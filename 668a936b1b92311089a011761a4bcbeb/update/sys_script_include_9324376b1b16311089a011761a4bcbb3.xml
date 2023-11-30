@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_prop_pocm.costModelUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <name>costModelUtil</name>
+        <script><![CDATA[var costModelUtil = Class.create();
+costModelUtil.prototype = {
+    initialize: function() {},
+
+
+    /**SNDOC
+    	@name calculateSegmentOrder
+    	@description description
+    
+    	@param {SysId} [] - description
+    
+    	@example
+    	example here
+    
+    	@returns {type} description
+    	*/
+    calculateSegmentOrder: function(segmentGr, order) {
+        if (!gs.nil(segmentGr.parent_segment)) {
+            var parentGr = segmentGr.parent_segment.getRefRecord();
+            if (parentGr.isValidRecord()) {
+                order++;
+                order = this.calculateSegmentOrder(parentGr, order);
+            }
+        }
+
+        return order;
+    },
+
+    /**SNDOC
+    	@name createCostObjects
+    	@description script to be called to generate cost objects in the cost model from records in existing SN tables
+    
+    	@param {costObjGenGR} [Gliderecord] - description
+    
+    	@example
+    	example here
+    
+    	@returns {type} description
+    	*/
+
+    createCostObjects: function(costObjGenGR) {
+        costObjGenGR.setValue("status", "2");
+        costObjGenGR.update();
+        var tableGR = new GlideRecord(costObjGenGR.getValue('table'));
+        tableGR.addEncodedQuery(costObjGenGR.getValue('condition'));
+        tableGR.query();
+        while (tableGR.next()) {
+            var costObjGR = new GlideRecord('x_prop_pocm_cost_object');
+            costObjGR.initialize();
+
+            //TO DO: determine field population logic
+            costObjGR.insert();
+        }
+        costObjGenGR.setValue('status', '3');
+        costObjGenGR.update();
+
+    },
+
+    type: 'costModelUtil'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2023-11-10 19:39:38</sys_created_on>
+        <sys_id>9324376b1b16311089a011761a4bcbb3</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>costModelUtil</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy>protected</sys_policy>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_script_include_9324376b1b16311089a011761a4bcbb3</sys_update_name>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2023-11-30 18:45:50</sys_updated_on>
+    </sys_script_include>
+</record_update>
