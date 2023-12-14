@@ -9,16 +9,15 @@
         <name>allocationUtil</name>
         <script><![CDATA[var allocationUtil = Class.create();
 allocationUtil.prototype = {
-    initialize: function() {
-    },
+    initialize: function() {},
 
-	calculatePercentage: function(percentAllocatedGr) {
-		var actionType = percentAllocatedGr.operation();
+    calculatePercentage: function(percentAllocatedGr) {
+        var actionType = percentAllocatedGr.operation();
         //var thresholdLimit = gs.getProperty('x_prop_commercial.enforce_percent_allocation_limit');
-		var thresholdLimit = true;
+        var thresholdLimit = true;
         var currentPercent = parseFloat(percentAllocatedGr.percentage);
         var percent = 0;
-		var tableName = percentAllocatedGr.allocation_rule.getTableName();
+        var tableName = percentAllocatedGr.allocation_rule.getTableName();
 
         var percentages = new GlideAggregate(tableName);
         percentages.addQuery('allocation_rule', percentAllocatedGr.allocation_rule);
@@ -40,61 +39,62 @@ allocationUtil.prototype = {
             gs.addErrorMessage('Total percent allocated cannot be over 100%');
         } else {
             var mappingGr = percentAllocatedGr.allocation_rule.getRefRecord();
-			if(mappingGr.isValidRecord()){
-				mappingGr.setValue('percent_allocated', percent);
+            if (mappingGr.isValidRecord()) {
+                mappingGr.setValue('percent_allocated', percent);
                 mappingGr.update();
-			}
+            }
         }
 
         return percentAllocatedGr;
-	}, 
+    },
 
-	getMappingOrder : function(tableName){
-		var mapGr = new GlideRecord(tableName);
-		mapGr.addActiveQuery();
-		mapGr.query();
+    getMappingOrder: function(tableName) {
+        var mapGr = new GlideRecord(tableName);
+        mapGr.addActiveQuery();
+        mapGr.query();
 
-		var mappingAr = [];
+        var mappingAr = [];
 
-		while(mapGr.next()){
-			var condition = mapGr.getValue('conditions');
-			var count = condition.split('^').length -1;
+        while (mapGr.next()) {
+            var condition = mapGr.getValue('conditions');
+            var count = condition.split('^').length - 1;
 
-			var mapObj = {
-				"condition" : condition,
-				"id": mapGr.getValue('sys_id'),
-				"condition_count" : count,
-				"priority" : mapGr.getValue('priority'),
-			};
-			mappingAr.push(mapObj);
-		}
+            var mapObj = {
+                "condition": condition,
+                "id": mapGr.getValue('sys_id'),
+                "condition_count": count,
+                "priority": mapGr.getValue('priority'),
+            };
+            mappingAr.push(mapObj);
+        }
 
-		mappingAr.sort(this._sortMappings);
+        mappingAr.sort(this._sortMappings);
 
-		return mappingAr;
-	},
+        return mappingAr;
+    },
 
-	_sortMappings : function(a,b) {
-		var result = 0;
-		if(a.condition_count > b.condition_count){
-			result = -1;
-		} else if (a.condition_count < b.condition_count){
-			result = 1;
-		}
-		return result;
-	},
+    _sortMappings: function(a, b) {
+        var result = 0;
+        if (a.condition_count > b.condition_count) {
+            result = -1;
+        } else if (a.condition_count < b.condition_count) {
+            result = 1;
+        }
+        return result;
+    },
 
-	mapFinancialTransactions: function(tableName){
+    mapFinancialTransactions: function(tableName) {
 
-		var maps = this.getMappingOrder(tableName);
+        var maps = this.getMappingOrder(tableName);
 
-		if(maps.length > 0){
-			for(var i =0; i < maps.length; i++){
-				var finGr = new GlideRecord('')
+        if (maps.length > 0) {
+            for (var i = 0; i < maps.length; i++) {
+                var finGr = new GlideRecord('');
 
-			}
-		}
-	},
+            }
+        }
+    },
+
 
     type: 'allocationUtil'
 };]]></script>
@@ -102,13 +102,13 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>5</sys_mod_count>
+        <sys_mod_count>9</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2023-12-01 16:20:00</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2023-12-13 20:11:14</sys_updated_on>
     </sys_script_include>
 </record_update>

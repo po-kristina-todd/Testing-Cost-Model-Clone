@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_prop_pocm.transactionMappingUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <name>transactionMappingUtil</name>
+        <script><![CDATA[var transactionMappingUtil = Class.create();
+transactionMappingUtil.prototype = {
+    initialize: function() {},
+    calculatePercentage: function(percentAllocatedGr) {
+        var actionType = percentAllocatedGr.operation();
+        var thresholdLimit = true;
+        var currentPercent = parseFloat(percentAllocatedGr.percentage);
+        var percent = 0;
+        var tableName = percentAllocatedGr.transaction_mapping_rule.getTableName();
+
+        var percentages = new GlideAggregate(tableName);
+        percentages.addQuery('transaction_mapping_rule', percentAllocatedGr.transaction_mapping_rule);
+        percentages.addQuery('sys_id', '!=', percentAllocatedGr.sys_id);
+        percentages.addAggregate('SUM', 'percentage');
+        percentages.groupBy('transaction_mapping_rule');
+        percentages.query();
+
+        while (percentages.next()) {
+            percent = parseFloat(percentages.getAggregate('SUM', 'percentage'));
+        }
+
+        if (actionType != 'delete') {
+            percent = percent + currentPercent;
+        }
+
+        if (percent > 100 && thresholdLimit) {
+            percentAllocatedGr.setAbortAction(true);
+            gs.addErrorMessage('Total percent allocated cannot be over 100%');
+        } else {
+            var mappingGr = percentAllocatedGr.transaction_mapping_rule.getRefRecord();
+            if (mappingGr.isValidRecord()) {
+                mappingGr.setValue('percent_allocated', percent);
+                mappingGr.update();
+            }
+        }
+
+        return percentAllocatedGr;
+    },
+
+
+    type: 'transactionMappingUtil'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2023-12-05 15:59:49</sys_created_on>
+        <sys_id>a54533a71bfa711089a011761a4bcbbb</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>transactionMappingUtil</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_script_include_a54533a71bfa711089a011761a4bcbbb</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2023-12-13 20:12:28</sys_updated_on>
+    </sys_script_include>
+</record_update>
