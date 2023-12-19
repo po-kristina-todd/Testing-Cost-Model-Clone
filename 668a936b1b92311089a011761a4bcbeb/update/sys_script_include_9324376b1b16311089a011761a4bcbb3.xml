@@ -24,8 +24,8 @@ costModelUtil.prototype = {
     	@returns {type} description
     	*/
     calculateSegmentOrder: function(segmentGr, order) {
-        if (!gs.nil(segmentGr.parent_segment)) {
-            var parentGr = segmentGr.parent_segment.getRefRecord();
+        if (!gs.nil(segmentGr.parent)) {
+            var parentGr = segmentGr.parent.getRefRecord();
             if (parentGr.isValidRecord()) {
                 order++;
                 order = this.calculateSegmentOrder(parentGr, order);
@@ -50,18 +50,73 @@ costModelUtil.prototype = {
     createCostObjects: function(costObjGenGR) {
         costObjGenGR.setValue("status", "2");
         costObjGenGR.update();
-        var tableGR = new GlideRecord(costObjGenGR.getValue('table'));
-        tableGR.addEncodedQuery(costObjGenGR.getValue('condition'));
+        var genTable = costObjGenGR.getValue("table");
+        var tableGR = new GlideRecord(genTable);
+        tableGR.addEncodedQuery(costObjGenGR.getValue("condition"));
         tableGR.query();
         while (tableGR.next()) {
-            var costObjGR = new GlideRecord('x_prop_pocm_cost_object');
-            costObjGR.initialize();
-
-            //TO DO: determine field population logic
-            costObjGR.insert();
+            var costObjGR = new GlideRecord("x_prop_pocm_cost_object");
+            costObjGR.addQuery('source_record', tableGR.getUniqueValue())
+            costObjGR.query();
+            if (!costObjGR.next()) {
+                costObjGR.initialize();
+                var mappingGR = new GlideRecord("x_prop_pocm_generator_field_mapping");
+                mappingGR.addQuery(
+                    "cost_object_generator",
+                    costObjGenGR.getUniqueValue()
+                );
+                mappingGR.addNotNullQuery("target_field");
+                mappingGR.query();
+                while (mappingGR.next()) {
+                    var sourceField = mappingGR.source_field.toString();
+                    var targetField = mappingGR.target_field.toString();
+                    costObjGR[targetField] = tableGR.getValue(sourceField);
+                }
+                costObjGR.source_table = genTable;
+                costObjGR.source_record = tableGR.getUniqueValue();
+                costObjGR.insert();
+            }
         }
-        costObjGenGR.setValue('status', '3');
+        costObjGenGR.setValue("status", "3");
         costObjGenGR.update();
+    },
+
+    /**SNDOC
+    	@name cascadeDelete
+    	@description script to be called from Cascade Updates on Delete BR on Cost Model table that will update references to that Cost Model and remove fields on the other table
+    
+    	@param {costModelRec} [Gliderecord] - Cost Model record
+    
+    	@example
+    	var helper = new x_prop_pocm.costModelUtilPublic();
+		helper.cascadeDelete(current);
+    
+    	*/
+
+    cascadeDelete: function(costModelRec) {
+
+        var costModelSys = costModelRec.getUniqueValue();
+        var allRuleGR = new GlideRecord('x_prop_pocm_allocation_rule');
+        allRuleGR.addQuery('cost_model', costModelSys);
+        allRuleGR.addActiveQuery();
+        allRuleGR.query();
+        while (allRuleGR.next()) {
+            allRuleGR.setValue('cost_model', '');
+            allRuleGR.setValue('active', false);
+            allRuleGR.setValue('state', 'draft');
+            allRuleGR.update();
+        }
+
+        var transMapGR = new GlideRecord('x_prop_pocm_mapping_rule');
+        transMapGR.addQuery('cost_model', costModelSys);
+        transMapGR.addActiveQuery();
+        transMapGR.query();
+        while (transMapGR.next()) {
+            transMapGR.setValue('cost_model', '');
+            transMapGR.setValue('active', false);
+            transMapGR.setValue('state', 'draft');
+            transMapGR.update();
+        }
 
     },
 
@@ -71,13 +126,13 @@ costModelUtil.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2023-11-10 19:39:38</sys_created_on>
         <sys_id>9324376b1b16311089a011761a4bcbb3</sys_id>
-        <sys_mod_count>6</sys_mod_count>
+        <sys_mod_count>21</sys_mod_count>
         <sys_name>costModelUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_9324376b1b16311089a011761a4bcbb3</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2023-11-30 18:45:50</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2023-12-19 15:19:57</sys_updated_on>
     </sys_script_include>
 </record_update>
