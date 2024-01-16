@@ -48,52 +48,172 @@ allocationUtil.prototype = {
         return percentAllocatedGr;
     },
 
-    getMappingOrder: function(tableName) {
-        var mapGr = new GlideRecord(tableName);
-        mapGr.addActiveQuery();
-        mapGr.query();
+    allocationAggregate: function(costModel, fiscalPeriods, costModelRunRec) {
 
-        var mappingAr = [];
+        this._updatCostModelRun(costModelRunRec.getUniqueValue(), {
+            'allocating_status_percent': 0,
+            'allocating_status': "running"
+        });
 
-        while (mapGr.next()) {
-            var condition = mapGr.getValue('conditions');
-            var count = condition.split('^').length - 1;
+        var clearCount = 0;
+        var statusPercent = 0;
 
-            var mapObj = {
-                "condition": condition,
-                "id": mapGr.getValue('sys_id'),
-                "condition_count": count,
-                "priority": mapGr.getValue('priority'),
-            };
-            mappingAr.push(mapObj);
-        }
+        var preAggregate = new GlideAggregate('x_prop_pocm_cost_object_aggregates');
+        preAggregate.addQuery('cost_model', costModel);
+        preAggregate.addQuery('fiscal_period', 'IN', fiscalPeriods);
+        preAggregate.addNotNullQuery('cost_object');
+        preAggregate.addNotNullQuery('amount');
+        preAggregate.groupBy('cost_object');
+        preAggregate.groupBy('fiscal_period');
+        preAggregate.addAggregate('SUM', 'amount');
+        preAggregate.addAggregate('SUM', 'units');
+        preAggregate.addAggregate('COUNT');
+        preAggregate.query();
+        while (preAggregate.next()) {
+            var coTotal = 0;
+            var units = preAggregate.getAggregate('units');
+            var costObj = preAggregate.cost_object;
+            var agg = parseFloat(preAggregate.getAggregate('SUM', 'amount'));
+            var totalAggregates = preAggregate.getAggregate('COUNT');
 
-        mappingAr.sort(this._sortMappings);
 
-        return mappingAr;
-    },
+            //create a new Cost Summary record with the aggregate
+            var costSummary = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
+            costSummary.initialize();
+            costSummary.service = costObj; //to object
+            //costSummary.units = units;
+            costSummary.base_amount = agg;
+            costSummary.amount = agg;
+            costSummary.fiscal_period = preAggregate.getValue('fiscal_period');
+            costSummary.cost_model = costModel;
+            costSummary.cost_model_run = costModelRunRec.sys_id;
+            costSummary.insert();
 
-    _sortMappings: function(a, b) {
-        var result = 0;
-        if (a.condition_count > b.condition_count) {
-            result = -1;
-        } else if (a.condition_count < b.condition_count) {
-            result = 1;
-        }
-        return result;
-    },
 
-    mapFinancialTransactions: function(tableName) {
+            //update the Cost Model Run rec's Allocating Status Percent
+            clearCount++;
+            var modCount = clearCount % 10;
 
-        var maps = this.getMappingOrder(tableName);
+            if (modCount == 0 || clearCount == totalAggregates) {
+                statusPercent = (clearCount / totalAggregates) * 100;
 
-        if (maps.length > 0) {
-            for (var i = 0; i < maps.length; i++) {
-                var finGr = new GlideRecord('');
-
+                this._updatCostModelRun(costModelRunRec.getUniqueValue(), {
+                    'allocating_status_percent': statusPercent
+                });
             }
         }
+
+
     },
+
+    rollUpAggregate: function(costModel, fiscalPeriods, costModelRunRec) {
+
+        this._updatCostModelRun(costModelRunRec.getUniqueValue(), {
+            'allocating_status_percent': 0,
+            'allocating_status': "Allocating to the next Cost Object"
+        });
+
+        var clearCount = 0;
+        var statusPercent = 0;
+
+        var segmentGR = new GlideRecord('x_prop_pocm_segment');
+        segmentGR.addQuery('cost_model', costModel);
+        segmentGR.orderByDesc('order');
+        segmentGR.query();
+
+        while (segmentGR.next()) {
+            var costSummary = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
+            costSummary.addQuery('cost_model', costModel);
+            costSummary.addQuery('cost_model_run', costModelRunRec.sys_id);
+            costSummary.addQuery('fiscal_period', 'IN', fiscalPeriods);
+            costSummary.addQuery('service.segment', segmentGR.sys_id);
+            costSummary.groupBy('service'); //grouping by the service -to object- so we can roll up to the next cost driver - 
+            costSummary.groupBy('fiscal_period');
+            costSummary.addAggregate('SUM', 'amount');
+            costSummary.addAggregate('COUNT');
+            costSummary.query();
+            while (costSummary.next()) {
+                var oldService = costSummary.service; //now the from object
+
+                var agg = parseFloat(costSummary.getAggregate('SUM', 'amount'));
+                var cdTotal;
+                var totalAggregates = costSummary.getAggregate('COUNT');
+
+                var allocationRule = new GlideRecord('x_prop_pocm_allocation_rule');
+                allocationRule.addQuery('cost_model', costModel);
+                allocationRule.addQuery('state', 'approved');
+                allocationRule.addQuery('from_cost_object', oldService);
+                allocationRule.addActiveQuery();
+                allocationRule.query();
+                while (allocationRule.next()) {
+                    
+
+                    var allocation = new GlideRecord('x_prop_pocm_allocations');
+                    allocation.addQuery('allocation_rule', allocationRule.getUniqueValue());
+                    allocation.query();
+                    while (allocation.next()) {
+                        var newService = allocation.to_cost_object; //now the to object
+                        var percent = allocation.getValue('percentage');
+                        cdTotal = ((agg * percent) / 100);
+
+						var units = 0;
+						var allocationUnit = '';
+						
+                        var operationalData = new GlideRecord('x_prop_pocm_operational_data');
+                        if (operationalData.get(allocation.operational_data)) {
+
+                            units = operationalData.quantity;
+                            allocationUnit = operationalData.allocation_unit;
+                        }
+
+                        var newSummary = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
+                        newSummary.initialize();
+
+                        newSummary.service = newService; //to object
+                        newSummary.cost_object = oldService; //from object
+                        newSummary.base_amount = cdTotal;
+                        newSummary.amount = cdTotal;
+                        newSummary.fiscal_period = costSummary.fiscal_period;
+                        newSummary.cost_model = costModel;
+                        newSummary.cost_model_run = costModelRunRec.sys_id;
+						newSummary.units = units;
+						newSummary.unit_type = allocationUnit;
+
+                        newSummary.insert();
+
+                    }
+
+                }
+
+
+
+                //updating the allocation status percentage on the Cost Model Run record
+                clearCount++;
+                var modCount = clearCount % 10;
+
+                if (modCount == 0 || clearCount == totalAggregates) {
+                    statusPercent = (clearCount / totalAggregates) * 100;
+
+                    this._updatCostModelRun(costModelRunRec.getUniqueValue(), {
+                        'allocating_status_percent': statusPercent
+                    });
+                }
+
+            }
+
+        }
+    },
+
+    _updatCostModelRun: function(costRunSysId, params) {
+        var costRun = new GlideRecord('x_prop_pocm_cost_model_run');
+        if (costRun.get(costRunSysId)) {
+            for (prop in params) {
+                costRun.setValue(prop, params[prop]);
+            }
+            costRun.update();
+        }
+    },
+
 
 
     type: 'allocationUtil'
@@ -102,13 +222,13 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>9</sys_mod_count>
+        <sys_mod_count>74</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2023-12-13 20:11:14</sys_updated_on>
+        <sys_updated_on>2024-01-12 18:34:27</sys_updated_on>
     </sys_script_include>
 </record_update>
