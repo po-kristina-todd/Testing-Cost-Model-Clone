@@ -32,7 +32,7 @@
         <script><![CDATA[(function executeRule(current, previous) {
 
     var dicGR = new GlideRecord("sys_dictionary");
-    var ec = "name=x_prop_pocm_cost_object^elementNOT LIKEsys_^elementISNOTEMPTY";
+    var ec = "name=x_prop_pocm_cost_object^elementISNOTEMPTY^elementNOT LIKEsys_^element!=cost_model^element!=source_table^element!=source_record";
     dicGR.addEncodedQuery(ec);
     dicGR.query();
     while (dicGR.next()) {
@@ -50,7 +50,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>6df5a2cd1bbaf5504929fc451a4bcb7f</sys_id>
-        <sys_mod_count>12</sys_mod_count>
+        <sys_mod_count>13</sys_mod_count>
         <sys_name>Create Field Mapping Records</sys_name>
         <sys_overrides/>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
@@ -58,7 +58,7 @@
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_6df5a2cd1bbaf5504929fc451a4bcb7f</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2023-12-29 15:17:58</sys_updated_on>
+        <sys_updated_on>2024-01-19 21:51:15</sys_updated_on>
         <template/>
         <when>before</when>
     </sys_script>
