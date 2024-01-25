@@ -46,7 +46,7 @@ costModelUtil.prototype = {
     	@returns {type} description
     	*/
 
-    createCostObjects: function(costObjGenGR) {
+    createCostObjects: function(costObjGenGR, create) {
         costObjGenGR.setValue("status", "2");
         costObjGenGR.update();
 
@@ -57,49 +57,17 @@ costModelUtil.prototype = {
         tableGR.query();
         while (tableGR.next()) {
             var costObjGR = new GlideRecord("x_prop_pocm_cost_object");
-            //Check if a cost object already exists for the records
-            costObjGR.addQuery('source_record', tableGR.getUniqueValue());
+            //Check if a cost object already exists for the records + cost model
+            var ec = 'cost_model=' + costObjGenGR.getValue('cost_model') + "^source_record=" + tableGR.getUniqueValue();
+            costObjGR.addEncodedQuery(ec);
             costObjGR.query();
             //if there is no matching cost object
             if (!costObjGR.next()) {
-                //initialize new cost object record
-                //costObjGR.initialize();
-                //get all field mappings for the cost object generator
-                var mappingGR = new GlideRecord("x_prop_pocm_generator_field_mapping");
-                mappingGR.addQuery(
-                    "cost_object_generator",
-                    costObjGenGR.getUniqueValue()
-                );
-                //only get the mapping records where the source field is not blank
-                mappingGR.addNotNullQuery("source_field");
-                mappingGR.query();
-                while (mappingGR.next()) {
-
-                    //set variables with to and from fields and field types
-                    var sourceField = mappingGR.source_field.toString();
-                    /* var field = grInc.getElement('priority');
-                    	var ed = field.getED();
-                    	var isEdge = ed.getInternalType();  */
-                    var ogsourceField = tableGR.getElement(sourceField);
-                    var sourceFieldED = ogsourceField.getED();
-                    var sourceFieldType = sourceFieldED.getInternalType();
-                    var targetField = mappingGR.target_field.toString();
-                    var ogtargetField = costObjGR.getElement(targetField);
-                    var targetFieldED = ogtargetField.getED();
-                    var targetFieldType = targetFieldED.getInternalType();
-                    if (sourceFieldType == targetFieldType) {
-                        costObjGR[targetField] = tableGR.getValue(sourceField);
-                    } else if (targetFieldType != sourceFieldType && targetFieldType == "string") {
-                        costObjGR[targetField] = tableGR[sourceField].getDisplayValue();
-                    } else {
-                        var sourceValue = tableGR.getValue(sourceField);
-                        var targetValue = this._mapFields(sourceValue, targetFieldType);
-                        costObjGR[targetField] = targetValue;
-                    }
-                }
-                costObjGR.source_table = cgSourceTable;
-                costObjGR.source_record = tableGR.getUniqueValue();
-                costObjGR.insert();
+                if (create){
+                    this._mapFields(costObjGenGR, costObjGR, tableGR, "insert");
+                }                
+            } else {
+                this._mapFields(costObjGenGR, costObjGR, tableGR, "update");
             }
         }
         costObjGenGR.setValue("status", "3");
@@ -110,27 +78,59 @@ costModelUtil.prototype = {
        	@name _mapFields
        	@description Used to map the the target fields from the source fields and can leverage custom actions leveraging the "x_prop_enablement.customTransformLogic" script include
        
-       	@param {GlideRecord} [targetGr] - GlideRecord that is being written to
-        @param {String} [targetValue] - the value that is expected to be placed on the target record
-        @param {Object} [mappings] - Oject that holds relevent information that can be used to map fields
-       
-       	@returns {GlideRecord} returns the same targetGr record that is passed in after values have been set
+       	@param {GlideRecord} [costObjGenGR] - Cost Object Generator GlideRecord 
+        @param {GlideRecord} [costObjGR] - Cost Object GlideRecord 
+        @param {GlideRecord} [tableGR] - Source Table GlideRecord 
+        @param {String} [action] - action to perform on Cost Oject - either "insert" or "update"
        	*/
-    _mapField: function(sourceValue, targetFieldType) {
-        var targetValue;
-        if (
-            targetFieldType == "Floating Point Number" ||
-            targetFieldType == "Integer"
-        ) {
-            var amount = parseFloat(sourceValue);
-            if (typeof amount == "number") {
-                targetValue = amount;
+    _mapFields: function(costObjGenGR, costObjGR, tableGR, action) {
+
+        //get all field mappings for the cost object generator
+        var mappingGR = new GlideRecord("x_prop_pocm_generator_field_mapping");
+        mappingGR.addQuery(
+            "cost_object_generator",
+            costObjGenGR.getUniqueValue()
+        );
+        //only get the mapping records where the source field is not blank
+        mappingGR.addNotNullQuery("source_field");
+        mappingGR.query();
+        while (mappingGR.next()) {
+
+            //set variables with to and from fields and field types
+            var sourceField = mappingGR.source_field.toString();
+            var ogsourceField = tableGR.getElement(sourceField);
+            var sourceFieldED = ogsourceField.getED();
+            var sourceFieldType = sourceFieldED.getInternalType();
+            var targetField = mappingGR.target_field.toString();
+            var ogtargetField = costObjGR.getElement(targetField);
+            var targetFieldED = ogtargetField.getED();
+            var targetFieldType = targetFieldED.getInternalType();
+            if (sourceFieldType == targetFieldType) {
+                costObjGR[targetField] = tableGR.getValue(sourceField);
+            } else if (targetFieldType != sourceFieldType && targetFieldType == "string") {
+                costObjGR[targetField] = tableGR[sourceField].getDisplayValue();
+            } else if (
+                targetFieldType == "Floating Point Number" ||
+                targetFieldType == "Integer"
+            ) {
+                var amount = parseFloat(sourceValue);
+                if (typeof amount == "number") {
+                    targetValue = amount;
+                }
+            } else if (targetFieldType == "Date") {
+                var newDate = new GlideDateTime(sourceValue);
+                targetValue = newDate.getDate();
             }
-        } else if (targetFieldType == "Date") {
-            var newDate = new GlideDateTime(sourceValue);
-            targetValue = newDate.getDate();
         }
-        return targetValue;
+        if (action == "insert") {
+            costObjGR.source_table = costObjGenGR.getValue("table");
+            costObjGR.source_record = tableGR.getUniqueValue();
+            costObjGR.cost_model = costObjGenGR.getValue("cost_model");
+            costObjGR.generated_from = "servicenow_table";
+            costObjGR.insert();
+        } else if (action == "update") {
+            costObjGR.update();
+        }
     },
 
     /**SNDOC
@@ -145,37 +145,54 @@ costModelUtil.prototype = {
     
     	*/
     runCostModel: function(costModelRunRec) {
-        gs.info('+++running cost model');
-        var fiscalPeriods = costModelRunRec.fiscal_period;
-        var costModel = costModelRunRec.cost_model;
+        try{
+            var fiscalPeriods = costModelRunRec.fiscal_period;
+            var costModel = costModelRunRec.cost_model;
+            var functionName = '';
+            var section = 'mapping_status';
 
-        var transactionHelper = new transactionMappingUtilPublic();
-        //clear mapping rules
-        transactionHelper.clearFinancialTransactions(costModel, fiscalPeriods, costModelRunRec);
-        gs.info('+++ past Clear');
+            var transactionHelper = new transactionMappingUtilPublic();
+            //clear mapping rules
+            functionName = 'clearFinancialTransactions';
+            transactionHelper.clearFinancialTransactions(costModel, fiscalPeriods, costModelRunRec.getUniqueValue());
 
-        //Set Transaction mapping rules
-        transactionHelper.mapFinancialTransactions(costModel, fiscalPeriods, costModelRunRec);
-        gs.info('+++ mapped transaction');
+            //Set Transaction mapping rules
+            functionName = 'mapFinancialTransactions';
+            transactionHelper.mapFinancialTransactions(costModel, fiscalPeriods, costModelRunRec.getUniqueValue());
 
-        //Delete the cost model aggregates
-        transactionHelper.deleteCostObjectAggregates(costModel, fiscalPeriods, costModelRunRec);
-        gs.info('+++ deletee cost object agg');
+            //Delete the cost model aggregates
+            functionName = 'deleteCostObjectAggregates';
+            transactionHelper.deleteCostObjectAggregates(costModel, fiscalPeriods, costModelRunRec.getUniqueValue());
 
-        //create the first aggregates based off of the transaction mappings
-        transactionHelper.aggragateFinancialTransaction(costModel, fiscalPeriods, costModelRunRec);
-        gs.info('+++ set agg');
+            //create the first aggregates based off of the transaction mappings
+            functionName = 'aggragateFinancialTransaction';
+            transactionHelper.aggragateFinancialTransaction(costModel, fiscalPeriods, costModelRunRec.getUniqueValue());
 
-        //use allocation rules to group money and write to the of the cost object aggregates
-        var allocationHelper = new allocationUtilPublic();
-        allocationHelper.allocationAggregate(costModel, fiscalPeriods, costModelRunRec);
-		gs.info('+++ cost summ 1');
+            section = 'allocating_status'
+            var allocationHelper = new allocationUtilPublic();
+            
+            //delete the existing Cost Summaries that match the cost model and fiscal periods
+            functionName = 'clearCostSummaries';
+            allocationHelper.clearCostSummaries(costModel, fiscalPeriods, costModelRunRec);
 
-        //Roll up the cost object allocations using the allocation rules in segment order
-        allocationHelper.rollUpAggregate(costModel, fiscalPeriods, costModelRunRec);
-		gs.info('+++ allocated');
+            //use allocation rules to group money and write to the of the cost object aggregates
+            functionName = 'allocationAggregate';
+            allocationHelper.allocationAggregate(costModel, fiscalPeriods, costModelRunRec);
+            gs.info('+++ cost summ 1');
 
-        //calculate reports
+            //Roll up the cost object allocations using the allocation rules in segment order
+            functionName = 'rollUpAggregate';
+            allocationHelper.rollUpAggregate(costModel, fiscalPeriods, costModelRunRec);
+            gs.info('+++ allocated');
+
+            //calculate reports
+        }catch(e){
+            var message = 'Proven Optics Cost Model -> ' + functionName + ': ' + e.message;
+            costModelRunRec.setValue('error_message', message);
+            costModelRunRec.setValue(section,'error');
+            costModelRunRec.update();
+        }
+        
     },
 
     /**SNDOC
@@ -263,13 +280,13 @@ costModelUtil.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2023-11-10 19:39:38</sys_created_on>
         <sys_id>9324376b1b16311089a011761a4bcbb3</sys_id>
-        <sys_mod_count>66</sys_mod_count>
+        <sys_mod_count>86</sys_mod_count>
         <sys_name>costModelUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_9324376b1b16311089a011761a4bcbb3</sys_update_name>
-        <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-01-11 16:54:58</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-01-25 17:33:17</sys_updated_on>
     </sys_script_include>
 </record_update>
