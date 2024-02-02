@@ -168,7 +168,7 @@ costModelUtil.prototype = {
             functionName = 'aggragateFinancialTransaction';
             transactionHelper.aggragateFinancialTransaction(costModel, fiscalPeriods, costModelRunRec.getUniqueValue());
 
-            section = 'allocating_status'
+            section = 'allocating_status';
             var allocationHelper = new allocationUtilPublic();
             
             //delete the existing Cost Summaries that match the cost model and fiscal periods
@@ -178,12 +178,11 @@ costModelUtil.prototype = {
             //use allocation rules to group money and write to the of the cost object aggregates
             functionName = 'allocationAggregate';
             allocationHelper.allocationAggregate(costModel, fiscalPeriods, costModelRunRec);
-            gs.info('+++ cost summ 1');
+
 
             //Roll up the cost object allocations using the allocation rules in segment order
             functionName = 'rollUpAggregate';
             allocationHelper.rollUpAggregate(costModel, fiscalPeriods, costModelRunRec);
-            gs.info('+++ allocated');
 
             //calculate reports
         }catch(e){
@@ -280,13 +279,13 @@ costModelUtil.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2023-11-10 19:39:38</sys_created_on>
         <sys_id>9324376b1b16311089a011761a4bcbb3</sys_id>
-        <sys_mod_count>86</sys_mod_count>
+        <sys_mod_count>87</sys_mod_count>
         <sys_name>costModelUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_9324376b1b16311089a011761a4bcbb3</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-01-25 17:33:17</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-02-02 19:20:06</sys_updated_on>
     </sys_script_include>
 </record_update>

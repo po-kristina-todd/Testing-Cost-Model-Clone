@@ -13,7 +13,7 @@
         <client_callable>false</client_callable>
         <collection>x_prop_pocm_allocation_rule</collection>
         <condition/>
-        <description>Prevents the same cost object from having multiple allocation rules per cost object</description>
+        <description>Prevents the same cost object from having multiple allocation rules per cost object for the same fiscal periods. Note: we are not checking the active flag because the other Allocation Rule may not be active yet.</description>
         <execute_function>false</execute_function>
         <filter_condition table="x_prop_pocm_allocation_rule">from_cost_objectISNOTEMPTY^cost_modelANYTHING^EQ<item endquery="false" field="from_cost_object" goto="false" newquery="false" operator="ISNOTEMPTY" or="false" value=""/>
             <item endquery="false" field="cost_model" goto="false" newquery="false" operator="ANYTHING" or="false" value=""/>
@@ -30,22 +30,41 @@
         <rest_service_text/>
         <rest_variables/>
         <role_conditions/>
-        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
-
-	var checkGr = new GlideRecord(current.getTableName());
-	checkGr.addQuery('cost_model',current.cost_model);
-	checkGr.addQuery('from_cost_object', current.from_cost_object);
-	checkGr.addQuery('sys_id','!=',current.sys_id);
-	checkGr.query();
-	//gs.info('++++++ current sys: '+ current.short_description+ ' : ' + current.sys_id);
-	if(checkGr.next()){
-		//gs.info('++++++ check sys: ' + current.short_description+ ' : ' + checkGr.sys_id);
-		var number = checkGr.number;
-		gs.addInfoMessage('This cost object already has an allocation rule defined: <a href="/x_prop_pocm_allocation_rule.do?sys_id=' + checkGr.sys_id + '">' + number + '</a>');
-		action.setRedirectURL(current);
-		current.setAbortAction(true);
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/ ) {
+    var queryStr = "";
+    if (current.active_from != '') {
+        var start = new GlideDateTime();
+        start.setValue(current.active_from.fiscal_start_date_time);
+        var startDate = start.getDate();
+        var startTime = start.getTime();
+        var startString = "javascript:gs.dateGenerate('" + startDate + "','" + startTime.getByFormat('hh:mm:ss') + "')";
 		
-	}
+    }
+
+    if (current.active_to != '') {
+        var end = new GlideDateTime();
+        end.setValue(current.active_to.fiscal_end_date_time);
+        var endDate = end.getDate();
+        var endTime = end.getTime();
+        var endString = "javascript:gs.dateGenerate('" + endDate + "','" + endTime.getByFormat('hh:mm:ss') + "')";
+		
+    }
+
+    if (startString && endString) {
+        queryStr = "^cost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id + "^active_from.fiscal_start_date_timeBETWEEN" + startString + "@" + endString + "^NQcost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id + "^active_to.fiscal_end_date_timeBETWEEN" + startString + "@" + endString + "^NQcost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id + "^active_fromISEMPTY^active_toISEMPTY^ORactive_to=NULL^active_from=NULL^NQcost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id + "^active_from.fiscal_start_date_time<=" + endString + "^active_toISEMPTY^ORactive_to=NULL^NQcost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id + "^active_from.fiscal_start_date_time<=" + startString + "^active_to.fiscal_end_date_time>=" + endString + "^EQ";
+    } else {
+        queryStr = "active_fromISEMPTY^active_toISEMPTY^ORactive_to=NULL^cost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id + "^NQactive_fromISNOTEMPTY^active_toISEMPTY^ORactive_to=NULL^cost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id+ "^NQactive_fromISNOTEMPTY^active_to.fiscal_end_date_time>=" + startString + "^cost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id;
+    }
+	
+    var checkGr = new GlideRecord(current.getTableName());
+    checkGr.addEncodedQuery(queryStr);
+    checkGr.query();
+    if (checkGr.next()) {
+        var number = checkGr.number;
+        gs.addInfoMessage('This cost object already has an allocation rule defined: <a href="/x_prop_pocm_allocation_rule.do?sys_id=' + checkGr.sys_id + '">' + number + '</a>');
+        //action.setRedirectURL(current);
+        current.setAbortAction(true);
+    }
 
 })(current, previous);]]></script>
         <sys_class_name>sys_script</sys_class_name>
@@ -54,15 +73,15 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>dbf26b561bf2b95089a011761a4bcbba</sys_id>
-        <sys_mod_count>11</sys_mod_count>
+        <sys_mod_count>40</sys_mod_count>
         <sys_name>preventDuplicateAllocation</sys_name>
         <sys_overrides/>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_dbf26b561bf2b95089a011761a4bcbba</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2023-12-14 19:32:55</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-02-02 20:18:17</sys_updated_on>
         <template/>
         <when>before</when>
     </sys_script>
