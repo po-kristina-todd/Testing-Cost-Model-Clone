@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description/>
+        <field>operational_data</field>
+        <global>true</global>
+        <isolate_script>true</isolate_script>
+        <messages/>
+        <name>Populate Fields on Operational Data</name>
+        <order/>
+        <script><![CDATA[function onChange(control, oldValue, newValue, isLoading, isTemplate) {
+    if (isLoading || newValue === '') {
+        return;
+    }
+
+    g_form.getReference('operational_data', opData);
+	
+}
+
+function opData(opData) {
+	g_form.setValue('to_cost_object', opData.getValue('to_cost_object'));
+	g_form.setValue('percentage', '');
+	g_form.setMandatory('percentage', false);
+	g_form.setReadOnly('percentage', true);
+	g_form.setReadOnly('to_cost_object', true);
+}
+]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-01-26 22:04:37</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>1538fc2c1b08025089a011761a4bcbb4</sys_id>
+        <sys_mod_count>15</sys_mod_count>
+        <sys_name>Populate Fields on Operational Data</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_script_client_1538fc2c1b08025089a011761a4bcbb4</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-02-06 19:43:31</sys_updated_on>
+        <table>x_prop_pocm_allocations</table>
+        <type>onChange</type>
+        <ui_type>10</ui_type>
+        <view/>
+    </sys_script_client>
+</record_update>

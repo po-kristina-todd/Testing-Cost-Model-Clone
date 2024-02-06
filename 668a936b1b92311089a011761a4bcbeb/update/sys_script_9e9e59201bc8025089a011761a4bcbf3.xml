@@ -2,7 +2,7 @@
     <sys_script action="INSERT_OR_UPDATE">
         <abort_action>false</abort_action>
         <access>package_private</access>
-        <action_delete>false</action_delete>
+        <action_delete>true</action_delete>
         <action_insert>true</action_insert>
         <action_query>false</action_query>
         <action_update>true</action_update>
@@ -15,7 +15,8 @@
         <condition/>
         <description/>
         <execute_function>false</execute_function>
-        <filter_condition table="x_prop_pocm_allocations">operational_dataISNOTEMPTY^EQ<item endquery="false" field="operational_data" goto="false" newquery="false" operator="ISNOTEMPTY" or="false" value=""/>
+        <filter_condition table="x_prop_pocm_allocations">operational_dataISNOTEMPTY^operational_dataVALCHANGES^EQ<item endquery="false" field="operational_data" goto="false" newquery="false" operator="ISNOTEMPTY" or="false" value=""/>
+            <item endquery="false" field="operational_data" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
             <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
         </filter_condition>
         <is_rest>false</is_rest>
@@ -29,13 +30,44 @@
         <rest_service_text/>
         <rest_variables/>
         <role_conditions/>
-        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/ ) {
+	
+    var quantity = parseFloat(current.operational_data.quantity);
+    var rule = current.allocation_rule;
+	var ruleTotal= 0;
 
-	var quantity = current.operational_data.quantity;
-	var capacity = current.to_cost_object.capacity;
+    var getQuantity = new GlideRecord('x_prop_pocm_allocations');
+    getQuantity.addQuery('allocation_rule', rule);
+    getQuantity.addQuery('sys_id', '!=', current.sys_id);
+    getQuantity.query();
+    while (getQuantity.next()) {
+		quantity += parseFloat(getQuantity.operational_data.quantity);
+    }
+	
+    var allocations = new GlideRecord('x_prop_pocm_allocations');
+    allocations.addQuery('allocation_rule', rule);
+    allocations.addQuery('sys_id', '!=', current.sys_id);
+    allocations.query();
+    while (allocations.next()) {
+        var allPercent = (allocations.operational_data.quantity / quantity) * 100;
+        var value = Math.floor(allPercent * 10000) / 10000;
+        if (allocations.percentage != value) {
+            allocations.percentage = Math.floor(allPercent * 10000) / 10000;
+            allocations.update();
+        }
+		ruleTotal += allocations.percentage;
+    }
 
-	var percent = (quantity / capacity) * 100;
-	current.percentage = percent;
+    var percent = (current.operational_data.quantity / quantity) * 100;
+    current.percentage = Math.floor(percent * 10000) / 10000;
+
+	ruleTotal += current.percentage;
+
+	var allRule = new GlideRecord('x_prop_pocm_allocation_rule');
+	if(allRule.get('sys_id', rule)){
+		allRule.percent_allocated = ruleTotal;
+		allRule.update();
+	}
 
 })(current, previous);]]></script>
         <sys_class_name>sys_script</sys_class_name>
@@ -44,15 +76,15 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>9e9e59201bc8025089a011761a4bcbf3</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>40</sys_mod_count>
         <sys_name>Populate Percentage Based on Op Data</sys_name>
         <sys_overrides/>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_9e9e59201bc8025089a011761a4bcbf3</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-01-29 23:26:11</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-02-06 20:07:03</sys_updated_on>
         <template/>
         <when>before</when>
     </sys_script>
