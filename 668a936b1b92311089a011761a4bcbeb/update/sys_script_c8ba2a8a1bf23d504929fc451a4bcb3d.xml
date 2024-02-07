@@ -15,8 +15,9 @@
         <condition/>
         <description/>
         <execute_function>false</execute_function>
-        <filter_condition table="x_prop_pocm_allocations">percentageVALCHANGES^percentageISNOTEMPTY^EQ<item endquery="false" field="percentage" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
+        <filter_condition table="x_prop_pocm_allocations">percentageVALCHANGES^percentageISNOTEMPTY^allocation_rule.allocation_methodology=2a3050871bee3d1089a011761a4bcb1c^EQ<item endquery="false" field="percentage" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
             <item endquery="false" field="percentage" goto="false" newquery="false" operator="ISNOTEMPTY" or="false" value=""/>
+            <item display_table="x_prop_pocm_allocation_methodology" display_value="Fixed Percent" endquery="false" field="allocation_rule.allocation_methodology" goto="false" newquery="false" operator="=" or="false" value="2a3050871bee3d1089a011761a4bcb1c"/>
             <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
         </filter_condition>
         <is_rest>false</is_rest>
@@ -33,7 +34,7 @@
         <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
 
 	// Add your code here
-	var helper = new x_prop_pocm.allocationUtil();
+	var helper = new x_prop_pocm.allocationUtilPublic();
 	helper.calculatePercentage(current);
 
 })(current, previous);]]></script>
@@ -43,7 +44,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>c8ba2a8a1bf23d504929fc451a4bcb3d</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>7</sys_mod_count>
         <sys_name>calculateTotalPercent</sys_name>
         <sys_overrides/>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
@@ -51,7 +52,7 @@
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_c8ba2a8a1bf23d504929fc451a4bcb3d</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2023-11-30 20:31:00</sys_updated_on>
+        <sys_updated_on>2024-02-07 16:35:19</sys_updated_on>
         <template/>
         <when>before</when>
     </sys_script>

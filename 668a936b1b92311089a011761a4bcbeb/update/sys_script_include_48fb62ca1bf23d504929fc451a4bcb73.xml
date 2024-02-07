@@ -11,6 +11,15 @@
 allocationUtil.prototype = {
     initialize: function() {},
 
+    /**SNDOC
+    	@name calculatePercentage
+    	@description Triggered from calculateTotalPercent business rule on percent change
+        @param {GlideRecord} [percentAllocatedGr] - Allocation GR that is triggering the calculateTotalPercent business rule on percent change
+    	@example
+			var helper = new x_prop_pocm.allocationUtil();
+			helper.calculatePercentage(current);
+
+    	*/
     calculatePercentage: function(percentAllocatedGr) {
         var actionType = percentAllocatedGr.operation();
         //var thresholdLimit = gs.getProperty('x_prop_commercial.enforce_percent_allocation_limit');
@@ -48,10 +57,21 @@ allocationUtil.prototype = {
         return percentAllocatedGr;
     },
 
+    /**SNDOC
+    	@name clearCostSummaries
+    	@description Clears the Cost Summaries that have already been created for this cost model and fiscal periods. triggered from costModelUtil.runCostModel
+        @param {GlideRecord} [costModelRunRec] - Cost Model Run Gliderecord that is running this cost model
+		@param {String} [fiscalPeriods] - list of sys_ids for the fiscal periods being run
+		@param {String} [costModel] - Sys Id for the cost model running
+    	@example
+            functionName = 'clearCostSummaries';
+            allocationHelper.clearCostSummaries(costModel, fiscalPeriods, costModelRunRec);
+    
+    	*/
     clearCostSummaries: function(costModel, fiscalPeriods, costModelRunRec) {
         this._updatCostModelRun(costModelRunRec.getUniqueValue(), {
             'allocating_status_percent': 0,
-            'allocating_status': 'In Progress'
+            'allocating_status': 'in_progress'
         });
 
         var costSums = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
@@ -67,20 +87,31 @@ allocationUtil.prototype = {
         });
     },
 
+    /**SNDOC
+    	@name allocationAggregate
+    	@description Takes the records on the Transaction Cost Object Assignment table for the specified Cost Model and Fiscal Periods and generates a Cost Summary by Cost Driver record
+        @param {GlideRecord} [costModelRunRec] - Cost Model Run Gliderecord that is running this cost model
+		@param {String} [fiscalPeriods] - list of sys_ids for the fiscal periods being run
+		@param {String} [costModel] - Sys Id for the cost model running
+    	@example
+            functionName = 'allocationAggregate';
+            allocationHelper.allocationAggregate(costModel, fiscalPeriods, costModelRunRec);
+    
+    	*/
     allocationAggregate: function(costModel, fiscalPeriods, costModelRunRec) {
 
-        var preAggregate = new GlideAggregate('x_prop_pocm_cost_object_aggregates');
+        var preAggregate = new GlideAggregate('x_prop_pocm_transaction_cost_object_assignment');
         preAggregate.addQuery('cost_model', costModel);
         preAggregate.addQuery('fiscal_period', 'IN', fiscalPeriods);
-        preAggregate.addNotNullQuery('cost_object');
+        preAggregate.addNotNullQuery('to_cost_object');
         preAggregate.addNotNullQuery('amount');
-        preAggregate.groupBy('cost_object');
+        preAggregate.groupBy('to_cost_object');
         preAggregate.groupBy('fiscal_period');
         preAggregate.addAggregate('SUM', 'amount');
         preAggregate.query();
         while (preAggregate.next()) {
 
-            var costObj = preAggregate.cost_object;
+            var costObj = preAggregate.to_cost_object;
             var agg = parseFloat(preAggregate.getAggregate('SUM', 'amount'));
 
             //create a new Cost Summary record with the aggregate
@@ -102,6 +133,17 @@ allocationUtil.prototype = {
 
     },
 
+    /**SNDOC
+    	@name rollUpAggregate
+    	@description Takes the Cost Summary by Cost Driver records for the specified Cost Model and Fiscal Periods and rolls them through the model
+        @param {GlideRecord} [costModelRunRec] - Cost Model Run Gliderecord that is running this cost model
+		@param {String} [fiscalPeriods] - list of sys_ids for the fiscal periods being run
+		@param {String} [costModel] - Sys Id for the cost model running
+    	@example
+            functionName = 'rollUpAggregate';
+            allocationHelper.rollUpAggregate(costModel, fiscalPeriods, costModelRunRec);
+    
+    	*/
     rollUpAggregate: function(costModel, fiscalPeriods, costModelRunRec) {
 
         var segmentGR = new GlideRecord('x_prop_pocm_segment');
@@ -179,8 +221,103 @@ allocationUtil.prototype = {
         //updating the allocation status percentage on the Cost Model Run record
         this._updatCostModelRun(costModelRunRec.getUniqueValue(), {
             'allocating_status_percent': 100,
-            'allocating_status': 'Complete'
+            'allocating_status': 'complete'
         });
+    },
+
+    /**SNDOC
+    	@name setActive
+    	@description Triggered from Activate Allocation Rules scheduled job to activate Allocation Rules that are set to start today
+    	@example
+			new x_prop_pocm.allocationUtilPublic().setActive();
+    
+    	*/
+    setActive: function() {
+        var allocationRule = new GlideRecord('x_prop_pocm_allocation_rule');
+        allocationRule.addEncodedQuery('active_from.fiscal_start_date_time<=javascript:gs.endOfToday()^active_to.fiscal_end_date_time>javascript:gs.endOfToday()^ORactive_to.fiscal_end_date_timeISEMPTY^active=false^state=approved');
+        allocationRule.query();
+        while (allocationRule.next()) {
+            allocationRule.active = true;
+            allocationRule.update();
+        }
+
+    },
+
+    /**SNDOC
+    	@name setInactive
+    	@description Triggered from Inactivate Allocation Rules scheduled job to inactivate Allocation Rules that are set to end today
+    	@example
+			new x_prop_pocm.allocationUtilPublic().setInactive();
+    
+    	*/
+    setInactive: function() {
+        var allocationRule = new GlideRecord('x_prop_pocm_allocation_rule');
+        allocationRule.addEncodedQuery('active_to.fiscal_end_date_time<javascript:gs.beginningOfToday()^active=true');
+        allocationRule.query();
+        while (allocationRule.next()) {
+            allocationRule.active = false;
+            allocationRule.state = 'draft';
+            allocationRule.update();
+        }
+    },
+
+    /**SNDOC
+    	@name runScriptAllocation
+    	@description Triggered from Run Scripted Allocation UI Action on Allocation Rule table to run the selected Allocation Unit's script
+    	@example
+			var helper = new allocationUtilPublic();
+			helper.runScriptAllocation(current);
+			action.setRedirectURL(current);
+    	@param {GlideRecord} [allocationRule] - Allocation Rule record from the triggered UI Action
+    	*/
+    runScriptAllocation: function(allocationRule) {
+        var allocationUnitGr = allocationRule.allocation_unit.getRefRecord();
+        if (allocationUnitGr.isValidRecord()) {
+            var evaluator = new GlideScopedEvaluator();
+            evaluator.putVariable("allocationRuleGr", allocationRule);
+            evaluator.putVariable("current", allocationUnitGr);
+            evaluator.evaluateScript(allocationUnitGr, 'script');
+        }
+    },
+
+    /**SNDOC
+    	@name calcAllocationPercent
+    	@description Triggered from Adjust Allocations on Quantity Update BR on Operational Data if Quantity changes. Takes the Op Data record to find the associated Allocation Rule and Allocations to calculate the percentage allocated to each Allocation based on the total quantity  
+    	@example
+			new x_prop_pocm.allocationUtil().calcAllocationPercent(current);
+    	@param {GlideRecord} [opDataRec] - Operational Data record from the triggered Business Rule
+    	*/
+    calcAllocationPercent: function(opDataRec) {
+
+        var allocation = new GlideRecord('x_prop_pocm_allocations');
+        allocation.addQuery('operational_data', opDataRec.sys_id);
+        allocation.query();
+        while (allocation.next()) {
+            var totalQuantity = 0;
+			var ruleTotal = 0;
+            var allocationGA = new GlideRecord('x_prop_pocm_allocations');
+            allocationGA.addQuery('allocation_rule', allocation.allocation_rule);
+            allocationGA.query();
+            while (allocationGA.next()) {
+                totalQuantity += parseFloat(allocationGA.operational_data.quantity);
+            }
+
+            var allocationGR = new GlideRecord('x_prop_pocm_allocations');
+            allocationGR.addQuery('allocation_rule', allocation.allocation_rule);
+            allocationGR.query();
+            while (allocationGR.next()) {
+                var allPercent = (allocationGR.operational_data.quantity / totalQuantity) * 100;
+                allocationGR.percentage = Math.floor(allPercent * 10000) / 10000;
+                allocationGR.update();
+				ruleTotal += Math.floor(allPercent * 10000) / 10000;
+            }
+
+            var allRule = new GlideRecord('x_prop_pocm_allocation_rule');
+            if (allRule.get('sys_id', allocation.allocation_rule)) {
+                allRule.percent_allocated = ruleTotal;
+                allRule.update();
+            }
+        }
     },
 
     _updatCostModelRun: function(costRunSysId, params) {
@@ -192,30 +329,19 @@ allocationUtil.prototype = {
             costRun.update();
         }
     },
-
-	runScriptAllocation: function(allocationRule){
-		var allocationUnitGr = allocationRule.allocation_unit.getRefRecord();
-		if (allocationUnitGr.isValidRecord()){
-			var evaluator = new GlideScopedEvaluator();
-			evaluator.putVariable("allocationRuleGr", allocationRule);
-            evaluator.putVariable("current", allocationUnitGr)
-			evaluator.evaluateScript(allocationUnitGr, 'script');
-		}
-	},
-	
     type: 'allocationUtil'
 };]]></script>
         <sys_class_name>sys_script_include</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>81</sys_mod_count>
+        <sys_mod_count>105</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-01-25 21:05:10</sys_updated_on>
+        <sys_updated_on>2024-02-07 17:05:24</sys_updated_on>
     </sys_script_include>
 </record_update>
