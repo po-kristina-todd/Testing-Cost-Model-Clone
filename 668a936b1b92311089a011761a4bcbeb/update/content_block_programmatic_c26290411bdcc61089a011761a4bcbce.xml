@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="content_block_programmatic">
+    <content_block_programmatic action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <category>general</category>
+        <condition/>
+        <conditional>false</conditional>
+        <frame/>
+        <logged_on>false</logged_on>
+        <name>Total IT Cost</name>
+        <programmatic_content><![CDATA[<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
+	<style>
+		.styled-table {
+			border-collapse: collapse;
+			margin: 25px 0;
+			font-size: 0.9em;
+			font-family: sans-serif;
+			width: 100%;
+		}
+		
+		.styled-table thead tr {
+			background-color:#fff;
+			color: #808080;
+			text-align: center;
+			border-bottom: 1px solid #dddddd;
+		}
+		
+		.styled-table th,
+		.styled-table td {
+			padding: 12px 15px;
+		}
+	
+		.styled-table tbody tr {
+			border-bottom: 1px solid #dddddd;
+		}
+
+		.styled-table tbody tr:nth-of-type(even) {
+			background-color: #f3f3f3;
+		}
+
+		.styled-table tbody tr:last-of-type {
+			border-bottom: 2px solid #808080;
+		}
+	</style>
+	
+	<script>	
+		var container = document.getElementById("myTextContainer");
+		
+		var defaultFilter = window.SNC.canvas.interactiveFilters.defaultValues;
+		//Check if the saved default filter is an empty object, this means no filter (all) is selected
+		if (Object.keys(defaultFilter).length === 0) {
+			container.textContent = "No Cost Model Selected";
+		} else {
+			findResults()
+		}
+		
+		//If we select "All", the filter is destroyed
+		CustomEvent.observe('dashboard_filter.removed', function() {
+			findResults();
+		});
+		
+		//If we select something other than all, a filter is added
+		CustomEvent.observe('dashboard_filter.added', function(filterMessage) {
+			findResults();	
+		});
+
+		function findResults(){
+			var filterDefault = '';
+			var defaultFilter = window.SNC.canvas.interactiveFilters.defaultValues;
+			for(var key in defaultFilter){
+				var filterText = defaultFilter[key][0].filter;
+				if (filterText.includes('cost_model')){
+					filterDefault = filterText;
+				}
+			}
+
+			if (filterDefault !=''){
+				var result = new GlideAjax('x_prop_pocm.costModalAjax');
+				result.addParam('sysparm_name','totalITCost');
+				result.addParam('sysparm_filter',filterDefault);
+				result.getXML(getResults);	
+			} else {
+				container.textContent = "No Cost Model Selected";
+			}
+		}
+		
+		function getResults(response){
+			var answer = response.responseXML.documentElement.getAttribute("answer");
+			container.innerHTML = (JSON.parse(answer));
+		}
+	</script>
+	<table class="styled-table">
+		<thead>
+			<tr>
+				<th>Cost Model</th>
+				<th>Last Run Fiscal Period Total</th>
+				<th>Previous Fiscal Period Total</th>
+				<th>Change</th>
+			</tr>
+		</thead>
+		<tbody id='myTextContainer'>
+		</tbody>
+	</table>
+</j:jelly>]]></programmatic_content>
+        <sys_class_name>content_block_programmatic</sys_class_name>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-02-09 18:38:42</sys_created_on>
+        <sys_id>c26290411bdcc61089a011761a4bcbce</sys_id>
+        <sys_mod_count>44</sys_mod_count>
+        <sys_name>Total IT Cost</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>content_block_programmatic_c26290411bdcc61089a011761a4bcbce</sys_update_name>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-02-12 23:21:53</sys_updated_on>
+        <two_phase>true</two_phase>
+    </content_block_programmatic>
+</record_update>
