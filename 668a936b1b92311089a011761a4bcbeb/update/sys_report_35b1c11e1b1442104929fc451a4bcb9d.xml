@@ -47,12 +47,13 @@
         <exp_report_attrs>true</exp_report_attrs>
         <field/>
         <field_list>number,cost_model,cost_object,service,fiscal_period,amount,cost_model_run,units,unit_type,direct_indirect</field_list>
-        <filter table="x_prop_pocm_cost_summary_by_cost_object">cost_modelISNOTEMPTY^service.segment.parentISEMPTY^fiscal_periodISNOTEMPTY^fiscal_period.fiscal_end_date_timeONLast year@javascript:gs.beginningOfLastYear()@javascript:gs.endOfLastYear()<item endquery="false" field="cost_model" goto="false" newquery="false" operator="ISNOTEMPTY" or="false" value=""/>
-            <item endquery="false" field="service.segment.parent" goto="false" newquery="false" operator="ISEMPTY" or="false" value=""/>
+        <filter table="x_prop_pocm_cost_summary_by_cost_object">cost_modelISNOTEMPTY^service.segment.order=1^fiscal_periodISNOTEMPTY^fiscal_period.fiscal_end_date_timeONLast Fiscal Year@javascript:sn_bc.GlideBusinessCalendarUtil.getCalendarStart('Fiscal Year', '-1', 'Last Fiscal Year')@javascript:sn_bc.GlideBusinessCalendarUtil.getCalendarEnd('Fiscal Year', '-1', 'Last Fiscal Year')^EQ<item endquery="false" field="cost_model" goto="false" newquery="false" operator="ISNOTEMPTY" or="false" value=""/>
+            <item endquery="false" field="service.segment.order" goto="false" newquery="false" operator="=" or="false" value="1"/>
             <item endquery="false" field="fiscal_period" goto="false" newquery="false" operator="ISNOTEMPTY" or="false" value=""/>
-            <item endquery="false" field="fiscal_period.fiscal_end_date_time" goto="false" newquery="false" operator="ON" or="false" value="Last year@javascript:gs.beginningOfLastYear()@javascript:gs.endOfLastYear()"/>
+            <item endquery="false" field="fiscal_period.fiscal_end_date_time" goto="false" newquery="false" operator="ON" or="false" value="Last Fiscal Year@javascript:sn_bc.GlideBusinessCalendarUtil.getCalendarStart('Fiscal Year', '-1', 'Last Fiscal Year')@javascript:sn_bc.GlideBusinessCalendarUtil.getCalendarEnd('Fiscal Year', '-1', 'Last Fiscal Year')"/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
         </filter>
-        <formatting_configuration>{"table":"incident","stringFormattingProperties":{},"durationFormattingProperties":{},"dateFormattingProperties":{},"numberFormattingProperties":{"amount,AGGREGATION":{"decimalPrecision":2,"groupingUsed":true,"roundingMode":"HALF_UP","metricPrefixSymbolUsed":false,"showOriginalNumberInTooltip":true,"addValueInTooltip":true}}}</formatting_configuration>
+        <formatting_configuration>{"table":"incident","stringFormattingProperties":{},"durationFormattingProperties":{},"dateFormattingProperties":{},"numberFormattingProperties":{}}</formatting_configuration>
         <from/>
         <funnel_neck_percent>30</funnel_neck_percent>
         <gauge_autoscale>true</gauge_autoscale>
@@ -110,14 +111,14 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-02-13 19:16:49</sys_created_on>
         <sys_id>35b1c11e1b1442104929fc451a4bcb9d</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_mod_count>5</sys_mod_count>
         <sys_name>Total IT Cost - Previous Year</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_report_35b1c11e1b1442104929fc451a4bcb9d</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-02-15 16:14:38</sys_updated_on>
+        <sys_updated_on>2024-02-20 18:53:29</sys_updated_on>
         <table>x_prop_pocm_cost_summary_by_cost_object</table>
         <title>Total IT Cost - Previous Year</title>
         <title_horizontal_alignment>center</title_horizontal_alignment>
