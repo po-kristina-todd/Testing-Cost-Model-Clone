@@ -153,6 +153,7 @@ allocationUtil.prototype = {
         segmentGR.query();
 
         while (segmentGR.next()) {
+
             var costSummary = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
             costSummary.addQuery('cost_model', costModel);
             costSummary.addQuery('cost_model_run', costModelRunRec.sys_id);
@@ -162,20 +163,24 @@ allocationUtil.prototype = {
             costSummary.groupBy('fiscal_period');
             costSummary.addAggregate('SUM', 'amount');
             costSummary.query();
+
             while (costSummary.next()) {
                 var oldService = costSummary.service; //now the from object
 
                 var agg = parseFloat(costSummary.getAggregate('SUM', 'amount'));
+                var totalUnitCount = 0;
                 var cdTotal;
 
                 var allocationRule = new GlideRecord('x_prop_pocm_allocation_rule');
                 allocationRule.addQuery('cost_model', costModel);
                 allocationRule.addQuery('state', 'approved');
+                allocationRule.addQuery('active',true);
                 allocationRule.addQuery('from_cost_object', oldService);
                 allocationRule.addActiveQuery();
                 allocationRule.query();
                 while (allocationRule.next()) {
-
+                    var sys_ids = [];
+                    var mainUnit = allocationRule.allocation_unit;
 
                     var allocation = new GlideRecord('x_prop_pocm_allocations');
                     allocation.addQuery('allocation_rule', allocationRule.getUniqueValue());
@@ -193,11 +198,14 @@ allocationUtil.prototype = {
 
                             units = operationalData.quantity;
                             allocationUnit = operationalData.allocation_unit;
+                        }else {
+                            units = parseFloat(percent);
+                            allocationUnit = mainUnit;
                         }
 
                         var newSummary = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
                         newSummary.initialize();
-
+                        totalUnitCount = totalUnitCount + units;
                         newSummary.service = newService; //to object
                         newSummary.cost_object = oldService; //from object
                         newSummary.base_amount = cdTotal;
@@ -208,15 +216,20 @@ allocationUtil.prototype = {
                         newSummary.units = units;
                         newSummary.unit_type = allocationUnit;
 						newSummary.direct_indirect = 'indirect';
-                        newSummary.insert();
-
+                        var sysId = newSummary.insert();
+                        sys_ids.push(sysId);
                     }
 
+                    var unitCost = (agg/totalUnitCount);
+                    var sumGr = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
+                    sumGr.addQuery('sys_id','IN',sys_ids);
+                    sumGr.query();
+                    while(sumGr.next()){
+                        sumGr.setValue('unit_cost',unitCost);
+                        sumGr.update();
+                    }
                 }
-
             }
-
-
         }
 		var endDate = new GlideDateTime();
         //updating the allocation status percentage on the Cost Model Run record
@@ -337,13 +350,13 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>106</sys_mod_count>
+        <sys_mod_count>114</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-02-12 19:16:56</sys_updated_on>
+        <sys_updated_on>2024-02-21 21:36:09</sys_updated_on>
     </sys_script_include>
 </record_update>
