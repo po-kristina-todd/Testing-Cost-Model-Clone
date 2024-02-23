@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="content_block_programmatic">
+    <content_block_programmatic action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <category>general</category>
+        <condition/>
+        <conditional>false</conditional>
+        <frame/>
+        <logged_on>false</logged_on>
+        <name>Unit Cost</name>
+        <programmatic_content><![CDATA[<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
+	<style>
+	
+	</style>
+	
+	<script>	
+		var amountContainer = document.getElementById("unitCostAmount");
+		
+		var costDefaultFilter = window.SNC.canvas.interactiveFilters.defaultValues;
+		//Check if the saved default filter is an empty object, this means no filter (all) is selected
+		if (Object.keys(costDefaultFilter).length === 0) {
+			amountContainer.textContent = "Please select a Cost Model, Fiscal Period(s), Segment, and Cost Object from the filters above";
+		} else{
+			getAmount()
+		}
+		
+		//If we select "All", the filter is destroyed
+		NOW.CustomEvent.observe('dashboard_filter.removed', function() {
+			getAmount();
+		});
+		
+		//If we select something other than all, a filter is added
+		NOW.CustomEvent.observe('dashboard_filter.added', function(filterMessage) {
+			getAmount();
+		});
+
+		function getAmount(){
+			var costObjectFilter = '';
+			var costDefaultFilter = window.SNC.canvas.interactiveFilters.defaultValues;
+			var fiscalSet = false;
+			var costSet = false;
+			var segmentSet = false;
+			var costObjectSet = false;
+
+			for(var key in costDefaultFilter){
+				var options = costDefaultFilter[key];
+
+				for (oKey in options){
+					var filterText = options[oKey].filter;
+					var table = options[oKey].table;
+					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('cost_model')){
+						costObjectFilter = costObjectFilter + filterText + '^';
+						costSet = true;
+					}
+
+					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('fiscal_period')){
+						costObjectFilter = costObjectFilter + filterText + '^';
+						fiscalSet = true;
+					}
+
+					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('segment=')){
+						costObjectFilter = costObjectFilter + filterText + '^';
+						segmentSet = true;
+					}
+
+					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('service=')){
+						costObjectFilter = costObjectFilter + filterText + '^';
+						costObjectSet = true;
+					}
+				}
+			}
+
+			if (costObjectFilter !='' &amp;&amp; costSet &amp;&amp; fiscalSet &amp;&amp; segmentSet &amp;&amp; costObjectSet){
+				var costValue = new GlideAjax('x_prop_pocm.costModalAjax');
+				costValue.addParam('sysparm_name','getCost');
+				costValue.addParam('sysparm_filter',costObjectFilter);
+				costValue.getXML(getCostResults);	
+			} else {
+				amountContainer.textContent = "Please select a Cost Model, Fiscal Period(s), Segment, and Cost Object from the filters above";
+			}
+		}
+		
+		function getCostResults(costResponse){
+			var unitCost = costResponse.responseXML.documentElement.getAttribute("answer");
+			var conResults = JSON.parse(unitCost);
+			var html = '';
+			if (conResults.length &gt; 0){
+				for(var i=0; i &lt; conResults.length;i++){
+					html = '<div class="single-score" style="font-size:33px; font-weight:300;">$' + (parseFloat(conResults[i].amount).toLocaleString()) + '</div>';
+				}
+			}else {
+				html = 'No Results Found';
+			}
+
+			amountContainer.innerHTML = html;
+		}
+	</script>
+	<div id='unitCostAmount'>
+		<div class="single-score" style="font-size:33px; font-weight:300;" id='unitCostAmount'>
+		</div>
+	</div>
+</j:jelly>]]></programmatic_content>
+        <sys_class_name>content_block_programmatic</sys_class_name>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-02-23 19:22:00</sys_created_on>
+        <sys_id>07c26c2d1b2c4e1089a011761a4bcb5e</sys_id>
+        <sys_mod_count>17</sys_mod_count>
+        <sys_name>Unit Cost</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>content_block_programmatic_07c26c2d1b2c4e1089a011761a4bcb5e</sys_update_name>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-02-23 20:06:54</sys_updated_on>
+        <two_phase>false</two_phase>
+    </content_block_programmatic>
+</record_update>

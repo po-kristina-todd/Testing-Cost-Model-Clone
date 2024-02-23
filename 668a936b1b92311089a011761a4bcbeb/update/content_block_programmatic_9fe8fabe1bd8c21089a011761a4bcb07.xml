@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="content_block_programmatic">
+    <content_block_programmatic action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <category>general</category>
+        <condition/>
+        <conditional>false</conditional>
+        <frame/>
+        <logged_on>false</logged_on>
+        <name>Top Consumers</name>
+        <programmatic_content><![CDATA[<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
+	<style>
+		.styled-table {
+			border-collapse: collapse;
+			margin: 25px 0;
+			font-size: 0.9em;
+			font-family: sans-serif;
+			width: 100%;
+		}
+		
+		.styled-table thead tr {
+			background-color:#fff;
+			color: #808080;
+			text-align: center;
+			border-bottom: 1px solid #dddddd;
+		}
+		
+		.styled-table th,
+		.styled-table td {
+			padding: 12px 15px;
+		}
+	
+		.styled-table tbody tr {
+			border-bottom: 1px solid #dddddd;
+		}
+
+		.styled-table tbody tr:nth-of-type(even) {
+			background-color: #f3f3f3;
+		}
+
+		.styled-table tbody tr:last-of-type {
+			border-bottom: 2px solid #808080;
+		}
+	</style>
+	
+	<script>	
+		var container = document.getElementById("myTextContainer");
+		
+		var defaultFilter = window.SNC.canvas.interactiveFilters.defaultValues;
+		//Check if the saved default filter is an empty object, this means no filter (all) is selected
+		if (Object.keys(defaultFilter).length === 0) {
+			container.textContent = "Please select a Cost Model, Fiscal Period(s), and Segment from the filters above";
+		} else {
+			findResults()
+		}
+		
+		//If we select "All", the filter is destroyed
+		NOW.CustomEvent.observe('dashboard_filter.removed', function() {
+			findResults();
+			//NOW.CustomEvent.fire('po_dashboard_filter.removed');
+		});
+		
+		//If we select something other than all, a filter is added
+		NOW.CustomEvent.observe('dashboard_filter.added', function(filterMessage) {
+			//NOW.CustomEvent.fire('po_dashboard_filter.added');
+			findResults();
+		});
+
+		function findResults(){
+			var defaultFilterValues = '';
+			var defaultFilter = window.SNC.canvas.interactiveFilters.defaultValues;
+			var fiscalSet = false;
+			var costSet = false;
+			var segmentSet = false;
+
+			for(var key in defaultFilter){
+				var options = defaultFilter[key];
+
+				for (oKey in options){
+
+					var filterText = options[oKey].filter;
+					var table = options[oKey].table;
+					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('cost_model')){
+						defaultFilterValues = defaultFilterValues + filterText + '^';
+						costSet = true;
+					}
+
+					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('fiscal_period')){
+						defaultFilterValues = defaultFilterValues + filterText + '^';
+						fiscalSet = true;
+					}
+
+					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('segment=')){
+						defaultFilterValues = defaultFilterValues + filterText + '^';
+						segmentSet = true;
+					}
+
+					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('service=')){
+						defaultFilterValues = defaultFilterValues + filterText + '^';
+					}
+				}
+			}
+
+			if (defaultFilterValues !='' &amp;&amp; costSet &amp;&amp; fiscalSet &amp;&amp; segmentSet){
+				var consumers = new GlideAjax('x_prop_pocm.costModalAjax');
+				consumers.addParam('sysparm_name','getTopConsumer');
+				consumers.addParam('sysparm_filter',defaultFilterValues);
+				consumers.getXML(getResults);	
+			} else {
+				container.textContent = "Please select a Cost Model, Fiscal Period(s), and Segment from the filters above";
+			}
+		}
+		
+		function getResults(response){
+			var consumers = response.responseXML.documentElement.getAttribute("answer");
+			var conResults = JSON.parse(consumers);
+			var html = '';
+			if (conResults.length &gt; 0){
+				for(var i=0; i &lt; conResults.length;i++){
+					html =  html + '<tr><td>' + conResults[i].to_cost_object + "</td><td>" + (parseFloat(conResults[i].amount).toLocaleString()) + '</td></tr>';
+				}
+			}else {
+				html = 'No Results Found';
+			}
+
+			container.innerHTML = html;
+		}
+	</script>
+	<table class="styled-table">
+		<thead>
+			<tr>
+				<th>Consuming Object</th>
+				<th>Amount</th>
+			</tr>
+		</thead>
+		<tbody id='myTextContainer'>
+		</tbody>
+	</table>
+</j:jelly>]]></programmatic_content>
+        <sys_class_name>content_block_programmatic</sys_class_name>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-02-15 17:14:38</sys_created_on>
+        <sys_id>9fe8fabe1bd8c21089a011761a4bcb07</sys_id>
+        <sys_mod_count>28</sys_mod_count>
+        <sys_name>Top Consumers</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>content_block_programmatic_9fe8fabe1bd8c21089a011761a4bcb07</sys_update_name>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-02-23 20:08:57</sys_updated_on>
+        <two_phase>false</two_phase>
+    </content_block_programmatic>
+</record_update>
