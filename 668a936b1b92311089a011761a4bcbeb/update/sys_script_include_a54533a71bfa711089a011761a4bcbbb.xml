@@ -60,8 +60,8 @@ transactionMappingUtil.prototype = {
 		@param {string} [costModel] - Sys id of the cost model to get the correct mapping transactions
         @returns An array of mapping transactions mapping in the order
 		*/
-    getMappingOrder: function(costModel) {
-        var mapGr = new GlideRecord('x_prop_pocm_mapping_rule');
+    getMappingOrder: function(tableName, costModel) {
+        var mapGr = new GlideRecord(tableName);
         mapGr.addActiveQuery();
         mapGr.addQuery('cost_model',costModel);
         mapGr.addQuery('state','approved');
@@ -80,6 +80,10 @@ transactionMappingUtil.prototype = {
                 "condition_count": count,
                 "priority": (parseInt(mapGr.getValue('priority'))),
             };
+
+            if (tableName == 'x_prop_enablement_category_mapping_rules'){
+                mapObj['category'] = mapGr.getValue('category');
+            }
             mappingAr.push(mapObj);
         }
 
@@ -119,7 +123,7 @@ transactionMappingUtil.prototype = {
         @param {String} [runSysId] - Run record sys id
         */
     mapFinancialTransactions: function(costModel, fiscalPeriods,runSysId) {
-        var maps = this.getMappingOrder(costModel);
+        var maps = this.getMappingOrder('x_prop_pocm_mapping_rule', costModel);
     
         if (maps.length > 0) {
             for (var i = 0; i < maps.length; i++) {
@@ -138,7 +142,7 @@ transactionMappingUtil.prototype = {
         }
 
         this._updatCostModelRun(runSysId,{
-            'mapping_status_percent': 50,
+            'mapping_status_percent': 60,
         })    
     },
 
@@ -154,19 +158,24 @@ transactionMappingUtil.prototype = {
             'mapping_status_percent': 0,
 
         })
+        var mappingCheck = gs.getProperty('x_prop_pocm.use_catergory_mapping');
         var finGr = new GlideRecord('x_prop_enablement_financial_transaction');
         finGr.addQuery('fiscal_period','IN', fiscalPeriod);
         finGr.addQuery('cost_model',costModel);
-        finGr.addNotNullQuery('transaction_mapping');
+        //finGr.addNotNullQuery('transaction_mapping');
         finGr.query();
         
         while (finGr.next()){
             finGr.setValue('transaction_mapping','');
+            
+            if(mappingCheck){
+                finGr.setValue('transaction_catergory','');
+            }
             finGr.update(); 
         }
 
         this._updatCostModelRun(runSysId,{
-            'mapping_status_percent': 25,
+            'mapping_status_percent': 20,
         })
     },
 
@@ -175,6 +184,7 @@ transactionMappingUtil.prototype = {
         @description Sums up financial transactions based on mappings and writes to the cost object aggregate table
         @param {string} [costModel] - Sys id of the cost model to get the correct mapping transactions
         @param {Object} [fiscalPeriods] - collection of fiscal period sys ids
+        @param {string} [runSysId] - cost model run sys id
         */
     aggragateFinancialTransaction: function(costModel, fiscalPeriods, runSysId){
 
@@ -227,6 +237,7 @@ transactionMappingUtil.prototype = {
         @description deletes all cost object aggregates for the fiscal periond and cost model before recalculating the cost model
         @param {string} [costModel] - Sys id of the cost model to get the correct mapping transactions
         @param {Object} [fiscalPeriods] - collection of fiscal period sys ids
+        @param {string} [runSysId] - cost model run sys id
         */
     deleteCostObjectAggregates: function(costModel, fiscalPeriods, runSysId){
         var aggGr = new GlideRecord('x_prop_pocm_transaction_cost_object_assignment');                    
@@ -237,9 +248,54 @@ transactionMappingUtil.prototype = {
             aggGr.deleteRecord();
         }
         this._updatCostModelRun(runSysId,{
-            'mapping_status_percent': 75,
+            'mapping_status_percent': 80,
         })
     },
+
+    /**SNDOC
+        @name mapTransactionCategories
+        @description Maps financial transactions catergory based on mappings
+        @param {string} [costModel] - Sys id of the cost model to get the correct mapping transactions
+        @param {Object} [fiscalPeriods] - collection of fiscal period sys ids
+        @param {string} [runSysId] - cost model run sys id
+        */
+    mapTransactionCategories: function(costModel, fiscalPeriods, runSysId){
+        var mappingCheck = gs.getProperty('x_prop_pocm.use_catergory_mapping');
+        if(mappingCheck){
+            var maps = this.getMappingOrder('x_prop_enablement_category_mapping_rules', costModel);
+                
+            if (maps.length > 0) {
+                for (var i = 0; i < maps.length; i++) {
+                    var finGr = new GlideRecord('x_prop_enablement_financial_transaction');
+                    finGr.addEncodedQuery(maps[i].condition);
+                    finGr.addQuery('fiscal_period','IN', fiscalPeriods);
+                    finGr.addQuery('cost_model',costModel);
+                    finGr.addNullQuery('transaction_category');
+                    finGr.query();
+
+                    while (finGr.next()){
+                        finGr.setValue('transaction_category',maps[i].category);
+                        finGr.update();
+                    }
+                }
+            }
+        }        
+
+        this._updatCostModelRun(runSysId,{
+            'mapping_status_percent': 40,
+        });    
+    },
+
+    /**SNDOC
+        @name calcSummariesbyCategory
+        @description Creates summary records grouping by Cost Model, Fiscal Period, Cost Object and Transaction Category
+        @param {string} [costModel] - Sys id of the cost model to get the correct mapping transactions
+        @param {Object} [fiscalPeriods] - collection of fiscal period sys ids
+        @param {string} [runSysId] - cost model run sys id
+        */
+	calcSummariesbyCategory: function(costModel, fiscalPeriods, runSysId){
+
+	},
 
     /**SNDOC
 		@name _updatCostModelRun
@@ -266,13 +322,13 @@ transactionMappingUtil.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2023-12-05 15:59:49</sys_created_on>
         <sys_id>a54533a71bfa711089a011761a4bcbbb</sys_id>
-        <sys_mod_count>57</sys_mod_count>
+        <sys_mod_count>61</sys_mod_count>
         <sys_name>transactionMappingUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_a54533a71bfa711089a011761a4bcbbb</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-02-27 20:08:53</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-02-28 22:11:15</sys_updated_on>
     </sys_script_include>
 </record_update>

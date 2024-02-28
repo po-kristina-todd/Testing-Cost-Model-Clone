@@ -156,6 +156,9 @@ costModelUtil.prototype = {
             functionName = 'clearFinancialTransactions';
             transactionHelper.clearFinancialTransactions(costModel, fiscalPeriods, costModelRunRec.getUniqueValue());
 
+			functionName = 'mapTransactionCategories';
+			transactionHelper.mapTransactionCategories(costModel, fiscalPeriods, costModelRunRec.getUniqueValue());
+
             //Set Transaction mapping rules
             functionName = 'mapFinancialTransactions';
             transactionHelper.mapFinancialTransactions(costModel, fiscalPeriods, costModelRunRec.getUniqueValue());
@@ -185,6 +188,10 @@ costModelUtil.prototype = {
             allocationHelper.rollUpAggregate(costModel, fiscalPeriods, costModelRunRec);
 
             //calculate reports
+            functionName = 'calculateSummariesByFTCat';
+            transactionHelper.calcSummariesbyCategory(costModel, fiscalPeriods, costModelRunRec.getUniqueValue());
+
+
         }catch(e){
             var message = 'Proven Optics Cost Model -> ' + functionName + ': ' + e.message;
             costModelRunRec.setValue('error_message', message);
@@ -279,13 +286,13 @@ costModelUtil.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2023-11-10 19:39:38</sys_created_on>
         <sys_id>9324376b1b16311089a011761a4bcbb3</sys_id>
-        <sys_mod_count>87</sys_mod_count>
+        <sys_mod_count>89</sys_mod_count>
         <sys_name>costModelUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_9324376b1b16311089a011761a4bcbb3</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-02-02 19:20:06</sys_updated_on>
+        <sys_updated_on>2024-02-28 22:01:36</sys_updated_on>
     </sys_script_include>
 </record_update>
