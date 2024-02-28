@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_page">
+    <sys_ui_page action="INSERT_OR_UPDATE">
+        <category>general</category>
+        <client_script><![CDATA[var myButton = document.getElementById('submit_btn');
+
+function onChange(){
+	myButton.removeAttribute('disabled');
+}
+
+]]></client_script>
+        <description/>
+        <direct>false</direct>
+        <endpoint>x_prop_pocm_choose_segment.do</endpoint>
+        <html><![CDATA[<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
+ <g:ui_form>
+  <input type="hidden" name="rule_sys_id" value="${sysparm_rule}" />
+
+	<g:evaluate> 
+		var costObj = new GlideRecord('x_prop_pocm_cost_object');
+    	if(costObj.get('${sysparm_object}')){
+			var fromSegment = costObj.segment;
+			var segmentOrder = costObj.segment.order;
+		}
+  	</g:evaluate>
+
+	<g:ui_reference name="segment_ref" id="segment_ref" query="cost_model=${sysparm_cost_model}^sys_id!=${fromSegment}^order${LT}${segmentOrder}" table="x_prop_pocm_segment" onchange="onChange()" />
+
+   <footer class="modal-footer flex">
+
+	<button id='submit_btn' type="submit" class="btn btn-primary" disabled="true">Submit</button>
+
+   </footer>
+
+</g:ui_form>
+</j:jelly>]]></html>
+        <name>choose_segment</name>
+        <processing_script><![CDATA[if (segment_ref != '') {
+    var helper = new allocationUtilPublic();
+    helper.spreadAllocation(segment_ref, rule_sys_id);
+}
+var url = "/x_prop_pocm_allocation_rule.do?sys_id=" + rule_sys_id;
+response.sendRedirect(url);]]></processing_script>
+        <sys_class_name>sys_ui_page</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-02-26 20:45:44</sys_created_on>
+        <sys_id>ab8484a61be882504929fc451a4bcb86</sys_id>
+        <sys_mod_count>29</sys_mod_count>
+        <sys_name>choose_segment</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy>protected</sys_policy>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ui_page_ab8484a61be882504929fc451a4bcb86</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-02-28 20:07:08</sys_updated_on>
+    </sys_ui_page>
+</record_update>
