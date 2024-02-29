@@ -6,7 +6,7 @@
         <conditional>false</conditional>
         <frame/>
         <logged_on>false</logged_on>
-        <name>Top Consumers</name>
+        <name>Where this cost object is allocating money to</name>
         <programmatic_content><![CDATA[<?xml version="1.0" encoding="utf-8" ?>
 <j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
 	<style>
@@ -75,28 +75,35 @@
 
 			for(var key in defaultFilter){
 				var options = defaultFilter[key];
+				for (var oKey in options){
+					if (oKey == 'selectedFilters'){
+						var cascade = options[oKey];
+						for(var fKey in cascade){
+							var sysID = cascade[fKey].value;
+							
+							if (segmentSet &amp;&amp; costSet){
+								defaultFilterValues = defaultFilterValues + ("cost_object="+sysID) + '^';
+							}
+							
+							if (!segmentSet &amp;&amp; costSet){
+								defaultFilterValues = defaultFilterValues + ("service.segment="+sysID) + '^';
+								segmentSet = true;
+							}
 
-				for (oKey in options){
-
+							if (!costSet){
+								defaultFilterValues = defaultFilterValues + ("cost_model="+sysID) + '^';
+								costSet = true;
+							}
+							
+						}
+					} else {
 					var filterText = options[oKey].filter;
 					var table = options[oKey].table;
-					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('cost_model')){
-						defaultFilterValues = defaultFilterValues + filterText + '^';
-						costSet = true;
-					}
-
-					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('fiscal_period')){
-						defaultFilterValues = defaultFilterValues + filterText + '^';
-						fiscalSet = true;
-					}
-
-					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('segment=')){
-						defaultFilterValues = defaultFilterValues + filterText + '^';
-						segmentSet = true;
-					}
-
-					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('service=')){
-						defaultFilterValues = defaultFilterValues + filterText + '^';
+						
+						if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('fiscal_period')){
+							defaultFilterValues = defaultFilterValues + filterText + '^';
+							fiscalSet = true;
+						}
 					}
 				}
 			}
@@ -141,14 +148,14 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-02-15 17:14:38</sys_created_on>
         <sys_id>9fe8fabe1bd8c21089a011761a4bcb07</sys_id>
-        <sys_mod_count>28</sys_mod_count>
-        <sys_name>Top Consumers</sys_name>
+        <sys_mod_count>46</sys_mod_count>
+        <sys_name>Where this cost object is allocating money to</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>content_block_programmatic_9fe8fabe1bd8c21089a011761a4bcb07</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-02-23 20:08:57</sys_updated_on>
+        <sys_updated_on>2024-02-29 18:27:03</sys_updated_on>
         <two_phase>false</two_phase>
     </content_block_programmatic>
 </record_update>

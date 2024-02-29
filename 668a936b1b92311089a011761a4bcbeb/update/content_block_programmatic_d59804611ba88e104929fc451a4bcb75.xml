@@ -74,26 +74,30 @@
 			for(var key in costFilters){
 				var options = costFilters[key];
 
-				for (oKey in options){
-					var filterText = options[oKey].filter;
-					var table = options[oKey].table;
-					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('cost_model')){
-						filterDefault = filterDefault + filterText + '^';
-						costSet = true;
-					}
+				for (var oKey in options){
+					if (oKey == 'selectedFilters'){
+						var cascade = options[oKey];
+						for(var fKey in cascade){
+							var sysID = cascade[fKey].value;
+						
+							if (!segmentSet &amp;&amp; costSet){
+								filterDefault = filterDefault + ("service.segment="+sysID) + '^';
+								segmentSet = true;
+							}
 
-					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('fiscal_period')){
-						filterDefault = filterDefault + filterText + '^';
-						fiscalSet = true;
-					}
-
-					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('segment=')){
-						filterDefault = filterDefault + filterText + '^';
-						segmentSet = true;
-					}
-
-					if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('service=')){
-						filterDefault = filterDefault + filterText + '^';
+							if (!costSet){
+								filterDefault = filterDefault + ("cost_model="+sysID) + '^';
+								costSet = true;
+							}
+						}
+					} else {
+						var filterText = options[oKey].filter;
+						var table = options[oKey].table;
+						
+						if (table == 'x_prop_pocm_cost_summary_by_cost_object' &amp;&amp; filterText.includes('fiscal_period')){
+							filterDefault = filterDefault + filterText + '^';
+							fiscalSet = true;
+						}
 					}
 				}
 			}
@@ -138,14 +142,14 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-02-23 17:27:27</sys_created_on>
         <sys_id>d59804611ba88e104929fc451a4bcb75</sys_id>
-        <sys_mod_count>14</sys_mod_count>
+        <sys_mod_count>15</sys_mod_count>
         <sys_name>Cost Object Unit Cost</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>content_block_programmatic_d59804611ba88e104929fc451a4bcb75</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-02-23 20:08:26</sys_updated_on>
+        <sys_updated_on>2024-02-29 18:35:55</sys_updated_on>
         <two_phase>false</two_phase>
     </content_block_programmatic>
 </record_update>

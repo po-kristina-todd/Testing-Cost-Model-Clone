@@ -137,6 +137,7 @@ costModalAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
 		var costGA = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');	
 		costGA.groupBy('cost_object');
 		costGA.addEncodedQuery(filter);
+		costGA.groupBy('unit_type');
 		costGA.addAggregate('AVG','unit_cost');
 		costGA.orderByAggregate('AVG','unit_cost');
 		costGA.query();
@@ -145,6 +146,7 @@ costModalAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
 			var costResult = {
 				'to_cost_object': costGA.cost_object.getDisplayValue(),
 				'amount': costGA.getAggregate('AVG','unit_cost'),
+				'unit_type': costGA.unit_type.getDisplayValue(),
 			};
 			results.push(costResult);
 		}
@@ -156,13 +158,13 @@ costModalAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-02-09 21:33:04</sys_created_on>
         <sys_id>f01a70091b500a1089a011761a4bcb9e</sys_id>
-        <sys_mod_count>70</sys_mod_count>
+        <sys_mod_count>73</sys_mod_count>
         <sys_name>costModalAjax</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_f01a70091b500a1089a011761a4bcb9e</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-02-23 19:29:06</sys_updated_on>
+        <sys_updated_on>2024-02-29 18:55:49</sys_updated_on>
     </sys_script_include>
 </record_update>
