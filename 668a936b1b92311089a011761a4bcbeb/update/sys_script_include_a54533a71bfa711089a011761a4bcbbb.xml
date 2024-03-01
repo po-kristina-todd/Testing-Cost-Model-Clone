@@ -169,7 +169,7 @@ transactionMappingUtil.prototype = {
             finGr.setValue('transaction_mapping','');
             
             if(mappingCheck){
-                finGr.setValue('transaction_catergory','');
+                finGr.setValue('transaction_category','');
             }
             finGr.update(); 
         }
@@ -261,24 +261,10 @@ transactionMappingUtil.prototype = {
         */
     mapTransactionCategories: function(costModel, fiscalPeriods, runSysId){
         var mappingCheck = gs.getProperty('x_prop_pocm.use_catergory_mapping');
+        
         if(mappingCheck){
-            var maps = this.getMappingOrder('x_prop_enablement_category_mapping_rules', costModel);
-                
-            if (maps.length > 0) {
-                for (var i = 0; i < maps.length; i++) {
-                    var finGr = new GlideRecord('x_prop_enablement_financial_transaction');
-                    finGr.addEncodedQuery(maps[i].condition);
-                    finGr.addQuery('fiscal_period','IN', fiscalPeriods);
-                    finGr.addQuery('cost_model',costModel);
-                    finGr.addNullQuery('transaction_category');
-                    finGr.query();
-
-                    while (finGr.next()){
-                        finGr.setValue('transaction_category',maps[i].category);
-                        finGr.update();
-                    }
-                }
-            }
+            var enablementHelper = new x_prop_enablement.enablementUtilPublic();
+            enablementHelper.mapTransactionCategories(costModel, fiscalPeriods);
         }        
 
         this._updatCostModelRun(runSysId,{
@@ -286,16 +272,7 @@ transactionMappingUtil.prototype = {
         });    
     },
 
-    /**SNDOC
-        @name calcSummariesbyCategory
-        @description Creates summary records grouping by Cost Model, Fiscal Period, Cost Object and Transaction Category
-        @param {string} [costModel] - Sys id of the cost model to get the correct mapping transactions
-        @param {Object} [fiscalPeriods] - collection of fiscal period sys ids
-        @param {string} [runSysId] - cost model run sys id
-        */
-	calcSummariesbyCategory: function(costModel, fiscalPeriods, runSysId){
 
-	},
 
     /**SNDOC
 		@name _updatCostModelRun
@@ -322,13 +299,13 @@ transactionMappingUtil.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2023-12-05 15:59:49</sys_created_on>
         <sys_id>a54533a71bfa711089a011761a4bcbbb</sys_id>
-        <sys_mod_count>61</sys_mod_count>
+        <sys_mod_count>64</sys_mod_count>
         <sys_name>transactionMappingUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_a54533a71bfa711089a011761a4bcbbb</sys_update_name>
-        <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-02-28 22:11:15</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-02-29 22:02:26</sys_updated_on>
     </sys_script_include>
 </record_update>
