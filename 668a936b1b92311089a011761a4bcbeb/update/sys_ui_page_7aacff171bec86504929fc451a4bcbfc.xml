@@ -14,8 +14,8 @@ function onChange(){
  <g:ui_form>
 
 
-	<input type="hidden" name="old_model_sys_id" value="${sysparm_cost_model}" />
-	<input type="hidden" name="old_model_name" value="${sysparm_name}" />
+	<input type="hidden" name="old_model_sys_id" value="${JS,HTML:sysparm_cost_model}" />
+	<input type="hidden" name="old_model_name" value="${JS,HTML:sysparm_name}" />
 
 	<h5>Enter a name for the new Cost Model:</h5>
 	<input name="new_model_name" class="form-control" onchange="onChange()" />
@@ -29,7 +29,7 @@ function onChange(){
  </g:ui_form>
 </j:jelly>]]></html>
         <name>clone_model</name>
-        <processing_script><![CDATA[var newModel = new GlideRecord('x_prop_pocm_cost_model');
+        <processing_script><![CDATA[var newModel = new GlideRecordSecure('x_prop_pocm_cost_model');
 newModel.initialize();
 newModel.name = new_model_name;
 newModel.short_description = "Cloned from " + old_model_name;
@@ -45,13 +45,13 @@ response.sendRedirect(url);]]></processing_script>
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-02-29 21:43:44</sys_created_on>
         <sys_id>7aacff171bec86504929fc451a4bcbfc</sys_id>
-        <sys_mod_count>16</sys_mod_count>
+        <sys_mod_count>18</sys_mod_count>
         <sys_name>clone_model</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ui_page_7aacff171bec86504929fc451a4bcbfc</sys_update_name>
-        <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-03-01 17:46:04</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-03-29 17:11:59</sys_updated_on>
     </sys_ui_page>
 </record_update>

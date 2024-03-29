@@ -14,17 +14,17 @@ function onChange(){
         <html><![CDATA[<?xml version="1.0" encoding="utf-8" ?>
 <j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
  <g:ui_form>
-  <input type="hidden" name="rule_sys_id" value="${sysparm_rule}" />
+  <input type="hidden" name="rule_sys_id" value="${JS,HTML:sysparm_rule}" />
 
 	<g:evaluate> 
-		var costObj = new GlideRecord('x_prop_pocm_cost_object');
-    	if(costObj.get('${sysparm_object}')){
+		var costObj = new GlideRecordSecure('x_prop_pocm_cost_object');
+    	if(costObj.get('${JS,HTML:sysparm_object}')){
 			var fromSegment = costObj.segment;
 			var segmentOrder = costObj.segment.order;
 		}
   	</g:evaluate>
 
-	<g:ui_reference name="segment_ref" id="segment_ref" query="cost_model=${sysparm_cost_model}^sys_id!=${fromSegment}^order${LT}${segmentOrder}" table="x_prop_pocm_segment" onchange="onChange()" />
+	<g:ui_reference name="segment_ref" id="segment_ref" query="cost_model=${JS,HTML:sysparm_cost_model}^sys_id!=${JS,HTML:fromSegment}^order${JS,HTML:LT}${JS,HTML:segmentOrder}" table="x_prop_pocm_segment" onchange="onChange()" />
 
    <footer class="modal-footer flex">
 
@@ -45,13 +45,13 @@ response.sendRedirect(url);]]></processing_script>
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-02-26 20:45:44</sys_created_on>
         <sys_id>ab8484a61be882504929fc451a4bcb86</sys_id>
-        <sys_mod_count>29</sys_mod_count>
+        <sys_mod_count>32</sys_mod_count>
         <sys_name>choose_segment</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ui_page_ab8484a61be882504929fc451a4bcb86</sys_update_name>
-        <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-02-28 20:07:08</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-03-29 17:03:22</sys_updated_on>
     </sys_ui_page>
 </record_update>
