@@ -4,16 +4,18 @@
         <admin_overrides>true</admin_overrides>
         <advanced>true</advanced>
         <condition/>
-        <description/>
+        <description>Allow read for records in x_prop_pocm_operational_data, for users with role x_prop_enablement.data_owner, and if the ACL script returns true.</description>
         <local_or_existing>Local</local_or_existing>
         <name>x_prop_pocm_operational_data</name>
         <operation display_value="read">read</operation>
         <script><![CDATA[var result = false;
-var definition = current.import_source.getRefRecord();
-var users = new x_prop_fm_app.POHelper().getRoledUsers('IN','x_prop_enablement.data_owner');
-var isDataOwner = users.indexOf(definition.data_owner);
+var userId = gs.getUserID();
+var users = new x_prop_enablement.enablementUtilPublic().getRoledUsers('IN','x_prop_enablement.data_owner');
+var isDataOwner = users.indexOf(userId);
 if(isDataOwner > -1){
-	result = true;
+	if(current.data_owner == userId){
+		result = true;
+	}	
 } 
 answer = result;]]></script>
         <security_attribute/>
@@ -21,14 +23,14 @@ answer = result;]]></script>
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-02-02 18:50:17</sys_created_on>
         <sys_id>eeb150321bc0c6104929fc451a4bcbf3</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>x_prop_pocm_operational_data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_security_acl_eeb150321bc0c6104929fc451a4bcbf3</sys_update_name>
-        <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-02-02 18:50:17</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-04-01 20:29:31</sys_updated_on>
         <type display_value="record">record</type>
     </sys_security_acl>
 </record_update>
