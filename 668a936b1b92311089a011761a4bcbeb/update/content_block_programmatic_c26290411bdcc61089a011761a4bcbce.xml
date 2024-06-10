@@ -6,7 +6,7 @@
         <conditional>false</conditional>
         <frame/>
         <logged_on>false</logged_on>
-        <name>Total IT Cost</name>
+        <name>Current Fiscal Period IT Cost</name>
         <programmatic_content><![CDATA[<?xml version="1.0" encoding="utf-8" ?>
 <j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
 	<style>
@@ -43,7 +43,7 @@
 		}
 	</style>
 	
-	<script>	
+	<script>
 		var container = document.getElementById("myTextContainer");
 		
 		var defaultFilter = window.SNC.canvas.interactiveFilters.defaultValues;
@@ -86,7 +86,23 @@
 		
 		function getResults(response){
 			var answer = response.responseXML.documentElement.getAttribute("answer");
-			container.innerHTML = (JSON.parse(answer));
+			var results = JSON.parse(answer);
+			var html = '';
+			if (results.length &gt; 0){
+				for (i in results){
+					if(results[i].initial_set){
+						if(results[i].trend_set){
+							html = html + '<tr><td>' + results[i].name + '</td><td>$' + (parseFloat(results[i].amount).toLocaleString()) + '</td><td>$' + (parseFloat(results[i].previous).toLocaleString()) +'</td><td>' + results[i].trend + '%</td></tr>';
+						} else {
+							html = html + '<tr><td>' + results[i].name + '</td><td>$' + (parseFloat(results[i].amount).toLocaleString()) + '</td><td>N/A</td><td>N/A</td></tr>';
+						}
+					}				
+				}
+			} else{
+				html = 'No Results Found';
+			}
+			
+			container.innerHTML = (html);
 		}
 	</script>
 	<table class="styled-table">
@@ -106,14 +122,14 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-02-09 18:38:42</sys_created_on>
         <sys_id>c26290411bdcc61089a011761a4bcbce</sys_id>
-        <sys_mod_count>44</sys_mod_count>
-        <sys_name>Total IT Cost</sys_name>
+        <sys_mod_count>84</sys_mod_count>
+        <sys_name>Current Fiscal Period IT Cost</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>content_block_programmatic_c26290411bdcc61089a011761a4bcbce</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-02-12 23:21:53</sys_updated_on>
+        <sys_updated_by>erin.kelly</sys_updated_by>
+        <sys_updated_on>2024-02-23 15:14:29</sys_updated_on>
         <two_phase>true</two_phase>
     </content_block_programmatic>
 </record_update>
