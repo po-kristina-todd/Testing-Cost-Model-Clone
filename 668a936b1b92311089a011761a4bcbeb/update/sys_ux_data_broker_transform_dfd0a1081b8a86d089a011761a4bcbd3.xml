@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.Delete Multiple Records POCM</api_name>
+        <description>Deletes multiple records on a given table.</description>
+        <mutates_server_data>true</mutates_server_data>
+        <name>Delete Multiple Records POCM</name>
+        <output_schema/>
+        <private>false</private>
+        <props>[&#13;
+  {&#13;
+    "name": "table",&#13;
+    "label": "Table",&#13;
+    "description": "Target table to edit",&#13;
+    "readOnly": false,&#13;
+    "fieldType": "table_name",&#13;
+    "mandatory": true,&#13;
+    "defaultValue": ""&#13;
+  },&#13;
+  {&#13;
+    "name": "query",&#13;
+    "label": "Conditions",&#13;
+    "description": "Encoded GlideRecord query condition",&#13;
+    "readOnly": false,&#13;
+    "fieldType": "condition_string",&#13;
+    "typeMetadata": {&#13;
+      "table": "@table"&#13;
+    },&#13;
+    "mandatory": true&#13;
+  }&#13;
+]</props>
+        <required_translations>[ {
+  "message" : "Conditions",
+  "comment" : ""
+}, {
+  "message" : "Encoded GlideRecord query condition",
+  "comment" : ""
+}, {
+  "message" : "Table",
+  "comment" : ""
+}, {
+  "message" : "Target table to edit",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(input) {
+	gs.info(JSON.stringify(input));
+	var gr = new GlideRecord(input.table);
+	gr.addEncodedQuery(input.query);
+	gr.query();
+	gr.deleteMultiple();
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-05-03 21:38:29</sys_created_on>
+        <sys_id>dfd0a1081b8a86d089a011761a4bcbd3</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>Delete Multiple Records POCM</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_dfd0a1081b8a86d089a011761a4bcbd3</sys_update_name>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-06-10 19:56:53</sys_updated_on>
+    </sys_ux_data_broker_transform>
+</record_update>

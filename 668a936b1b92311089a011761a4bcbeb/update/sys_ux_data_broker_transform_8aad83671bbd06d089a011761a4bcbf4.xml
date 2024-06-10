@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.Get list of fields for data translation</api_name>
+        <description>gets list of available fields to present as select box list on the Data Translation Rule pages</description>
+        <mutates_server_data>false</mutates_server_data>
+        <name>Get list of fields for data translation</name>
+        <output_schema/>
+        <private>false</private>
+        <props>[&#13;
+    {&#13;
+        "name": "fieldName",&#13;
+        "label": "Field Name",&#13;
+        "description": "List of Fields",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": false,&#13;
+        "defaultValue": ""&#13;
+    }&#13;
+]</props>
+        <required_translations>[ {
+  "message" : "Field Name",
+  "comment" : ""
+}, {
+  "message" : "List of Fields",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(){
+	var fieldsArr = [];
+	var choiceFieldGR = new GlideRecord('sys_choice');
+	choiceFieldGR.addEncodedQuery('inactive=false^name=x_prop_enablement_data_translation_rule^element=field');
+	choiceFieldGR.query();
+	while(choiceFieldGR.next()){
+		var fieldObj = {};
+		fieldObj.id = choiceFieldGR.getValue('value');
+		fieldObj.label = choiceFieldGR.getValue('label');
+		fieldsArr.push(fieldObj);
+	}
+	return fieldsArr;
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-05-02 16:14:50</sys_created_on>
+        <sys_id>8aad83671bbd06d089a011761a4bcbf4</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Get list of fields for data translation</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_8aad83671bbd06d089a011761a4bcbf4</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-05-02 16:27:45</sys_updated_on>
+    </sys_ux_data_broker_transform>
+</record_update>

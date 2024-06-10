@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.Get data owners</api_name>
+        <description>returns a list of data owners for use in a select field</description>
+        <mutates_server_data>false</mutates_server_data>
+        <name>Get data owners</name>
+        <output_schema/>
+        <private>false</private>
+        <props>[&#13;
+    {&#13;
+        "name": "dataOwnersScript",&#13;
+        "label": "Data Owner",&#13;
+        "description": "List of Data Owners",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": false,&#13;
+        "defaultValue": ""&#13;
+    }&#13;
+]</props>
+        <required_translations>[ {
+  "message" : "Data Owner",
+  "comment" : ""
+}, {
+  "message" : "List of Data Owners",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform() {
+		var dataOwnersArr = [];
+		var dataOwnersList = [];
+        var userRoleGR = new GlideRecord('sys_user_has_role');
+		var ec = "role=800591f91b8c821089a011761a4bcbcc";
+		userRoleGR.addEncodedQuery(ec);
+		userRoleGR.query();
+		while(userRoleGR.next()){
+			var userID = userRoleGR.getValue('user');
+			if(dataOwnersList.indexOf(userID) < 0){
+			dataOwnersList.push(userID);	
+			var userObj = {};
+			userObj.id = userID;
+			userObj.label = userRoleGR.getDisplayValue('user');
+			dataOwnersArr.push(userObj);
+			}
+		}
+		return dataOwnersArr;
+    }]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2024-05-02 17:28:20</sys_created_on>
+        <sys_id>c3fd97e71b7dc2d04929fc451a4bcb9c</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Get data owners</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_c3fd97e71b7dc2d04929fc451a4bcb9c</sys_update_name>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2024-06-07 19:40:38</sys_updated_on>
+    </sys_ux_data_broker_transform>
+</record_update>

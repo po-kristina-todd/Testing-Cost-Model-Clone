@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.insertRecordPOCM</api_name>
+        <description>Update records in the Cost Model Application</description>
+        <mutates_server_data>true</mutates_server_data>
+        <name>insertRecordPOCM</name>
+        <output_schema/>
+        <private>false</private>
+        <props>[&#13;
+    {&#13;
+        "name": "stateObj",&#13;
+        "label": "State Object",&#13;
+        "description": "Array of objects of fields and their values to be inserted",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "array",&#13;
+        "mandatory": false,&#13;
+        "defaultValue": ""&#13;
+    },&#13;
+    {&#13;
+        "name": "table",&#13;
+        "label": "Table",&#13;
+        "description": "Table of the record being created",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    }&#13;
+]</props>
+        <required_translations>[ {
+  "message" : "Array of objects of fields and their values to be inserted",
+  "comment" : ""
+}, {
+  "message" : "State Object",
+  "comment" : ""
+}, {
+  "message" : "Table",
+  "comment" : ""
+}, {
+  "message" : "Table of the record being created",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(input) {
+    var gr = new GlideRecord(input.table);
+	gr.initialize();
+	for (var key in input.stateObj) {
+		gr.setValue(key, input.stateObj[key]);
+	}
+	var id = gr.insert();
+	gs.info('++++++adfhakjldfhjkadhfjklahdfjkhlad ' + id);
+	return id;
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-05-31 22:41:32</sys_created_on>
+        <sys_id>2d4c35011b22c2504929fc451a4bcbf8</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>insertRecordPOCM</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_2d4c35011b22c2504929fc451a4bcbf8</sys_update_name>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-06-05 22:00:43</sys_updated_on>
+    </sys_ux_data_broker_transform>
+</record_update>
