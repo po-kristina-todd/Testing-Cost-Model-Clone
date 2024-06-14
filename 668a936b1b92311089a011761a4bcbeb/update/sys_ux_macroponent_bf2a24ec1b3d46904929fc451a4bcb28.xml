@@ -1082,7 +1082,7 @@
                                                     "payload": {
                                                         "type": "CLIENT_TRANSFORM_SCRIPT",
                                                         "script": {
-                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_pocm_cost_object_category'},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.context.props.costModel;\n\n\treturn {\n\t\troute: 'transaction-mapping-rules',\n\t\tfields: {'modelId': costModel,'table':'x_prop_enablement_category_mapping_rules'},\t\t\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Mapping Rules',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                             "apiVersion": "1.0.0",
                                                             "controllerElementId": null,
                                                             "scriptSysId": null,
@@ -1122,8 +1122,14 @@
                                         "value": "md"
                                     },
                                     "disabled": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
+                                        "type": "CLIENT_TRANSFORM_SCRIPT",
+                                        "script": {
+                                            "apiVersion": "2.0.0",
+                                            "controllerElementId": null,
+                                            "inlineScript": null,
+                                            "scriptSysId": "13120ea81b3ac29089a011761a4bcb06",
+                                            "target": null
+                                        }
                                     },
                                     "iconStart": {
                                         "type": "JSON_LITERAL",
@@ -1312,13 +1318,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-04-22 20:38:50</sys_created_on>
         <sys_id>bf2a24ec1b3d46904929fc451a4bcb28</sys_id>
-        <sys_mod_count>40</sys_mod_count>
+        <sys_mod_count>41</sys_mod_count>
         <sys_name>Default</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_bf2a24ec1b3d46904929fc451a4bcb28</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-06-10 19:48:24</sys_updated_on>
+        <sys_updated_on>2024-06-11 20:07:27</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>

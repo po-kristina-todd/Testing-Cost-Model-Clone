@@ -1,0 +1,2695 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_macroponent">
+    <sys_ux_macroponent action="DELETE">
+        <associated_types/>
+        <bundles/>
+        <category>page</category>
+        <component_dependencies/>
+        <composition>[
+    {
+        "definition": {
+            "id": "e9da68254e5ea0af81d301c61b372022",
+            "type": "MACROPONENT"
+        },
+        "elementId": "playbook_card_component",
+        "elementLabel": "Playbook Card",
+        "eventMappings": [
+            {
+                "eventMappingId": "cktepvjeoaaaaaakddghhslmnnsziijj",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "now_playbook_exp.PLAYBOOK_CARD#FORM_FIELDS_REQUIRED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "now_playbook_exp.PLAYBOOK_CARD#FORM_FIELDS_REQUIRED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                            "payload": {
+                                "container": {
+                                    "propName": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "formFieldsRequired"
+                                    },
+                                    "value": {
+                                        "binding": {
+                                            "address": [
+                                                "formFieldsRequired"
+                                            ]
+                                        },
+                                        "type": "EVENT_PAYLOAD_BINDING"
+                                    }
+                                },
+                                "type": "MAP_CONTAINER"
+                            },
+                            "sysId": "32408b42ff7a10109046e490703bf176"
+                        },
+                        "operation": null,
+                        "targetId": "cktepvjeoaaaaaalddghhsisdvhhddjjdd",
+                        "type": "EVENT"
+                    }
+                ]
+            }
+        ],
+        "isHero": false,
+        "isHidden": {
+            "type": "JSON_LITERAL",
+            "value": ""
+        },
+        "isNonDestructive": false,
+        "overrides": {
+            "composition": [
+                {
+                    "definition": {
+                        "id": "2d56f06d55f46bbd4e79b5e624beb940",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "rich_text_1",
+                    "elementLabel": "Description",
+                    "eventMappings": [
+                        
+                    ],
+                    "isHero": false,
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": ""
+                    },
+                    "isNonDestructive": false,
+                    "overrides": null,
+                    "propertyValues": {
+                        "html": {
+                            "binding": {
+                                "address": [
+                                    "experienceProperties",
+                                    "description",
+                                    "value"
+                                ],
+                                "category": "props"
+                            },
+                            "type": "CONTEXT_BINDING"
+                        }
+                    },
+                    "slot": "content",
+                    "styles": {
+                        "padding-bottom": "var(--now-static-space--lg)"
+                    }
+                },
+                {
+                    "definition": {
+                        "id": "cfdc0486addc8811fd5249eae681d12d",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "label_value_stacked_1",
+                    "elementLabel": "Record Fields",
+                    "eventMappings": [
+                        {
+                            "eventMappingId": "ckwbhhiiccljaaddcclccahhccyhbhhtybbm",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "sn_label_value.NOW_LABEL_VALUE_STACKED#TEXT_LINK_CLICKED",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "sn_label_value.NOW_LABEL_VALUE_STACKED#TEXT_LINK_CLICKED",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "sn_playbook_exp.PLAYBOOK_INTERNAL#OPEN_RECORD",
+                                        "payload": {
+                                            "container": {
+                                                "sys_id": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "item",
+                                                            "sysId"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                },
+                                                "table": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "item",
+                                                            "table"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                }
+                                            },
+                                            "type": "MAP_CONTAINER"
+                                        },
+                                        "sysId": "c0d0cee8c7123010bfbaf89f51c26017"
+                                    },
+                                    "operation": null,
+                                    "targetId": "ckwbhhiicclkaaddccmccahhcccbbiiwccebl",
+                                    "type": "EVENT"
+                                }
+                            ]
+                        }
+                    ],
+                    "isHero": false,
+                    "isHidden": {
+                        "binding": {
+                            "address": [
+                                "playbook_activity_ui",
+                                "fieldListProperties",
+                                "isHidden"
+                            ]
+                        },
+                        "type": "DATA_OUTPUT_BINDING"
+                    },
+                    "isNonDestructive": false,
+                    "overrides": null,
+                    "propertyValues": {
+                        "align": {
+                            "type": "JSON_LITERAL",
+                            "value": "horizontal"
+                        },
+                        "delimiter": {
+                            "type": "JSON_LITERAL",
+                            "value": ","
+                        },
+                        "itemMinWidth": {
+                            "type": "JSON_LITERAL",
+                            "value": "0"
+                        },
+                        "items": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "fieldListProperties",
+                                    "fieldListItems",
+                                    "record_fields"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "size": {
+                            "type": "JSON_LITERAL",
+                            "value": "sm"
+                        },
+                        "truncated": {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        },
+                        "wrapped": {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        }
+                    },
+                    "slot": "content",
+                    "styles": {
+                        "padding-bottom": "var(--now-static-space--lg)"
+                    }
+                },
+                {
+                    "definition": {
+                        "id": "0e238931bce36c9fe3b52475c69c85a3",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "attachments_1",
+                    "elementLabel": "Attachments",
+                    "eventMappings": [
+                        {
+                            "eventMappingId": "ckwpiiffbsgaabbccqddeggwsodffqwffv",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "sn_now_record_side.NOW_RECORD_COMMON_ATTACHMENT_CONNECTED#ADD_NOTIFICATIONS",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "sn_now_record_side.NOW_RECORD_COMMON_ATTACHMENT_CONNECTED#ADD_NOTIFICATIONS",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "sn_playbook_exp.ADD_NOTIFICATIONS_INTERNAL",
+                                        "payload": {
+                                            "container": {
+                                                "notifications": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "items"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                }
+                                            },
+                                            "type": "MAP_CONTAINER"
+                                        },
+                                        "sysId": "fd7a772cffb23010667053ea793bf1c3"
+                                    },
+                                    "operation": null,
+                                    "targetId": "ckwpiiffbsgaabbccrddeggwwdflniiffv",
+                                    "type": "EVENT"
+                                }
+                            ]
+                        }
+                    ],
+                    "isHero": false,
+                    "isHidden": {
+                        "binding": {
+                            "address": [
+                                "playbook_activity_ui",
+                                "attachmentsProperties",
+                                "isHidden"
+                            ]
+                        },
+                        "type": "DATA_OUTPUT_BINDING"
+                    },
+                    "isNonDestructive": false,
+                    "overrides": null,
+                    "propertyValues": {
+                        "isAttachmentUploadDisabled": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "isReadOnly": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "attachmentsProperties",
+                                    "readOnly"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "mode": {
+                            "type": "JSON_LITERAL",
+                            "value": "compact"
+                        },
+                        "recordDisplayValue": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "refreshRequested": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "attachmentsProperties",
+                                    "refreshRequested"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "sysId": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "attachmentsProperties",
+                                    "sysId"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "table": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "attachmentsProperties",
+                                    "table"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        }
+                    },
+                    "slot": "below-form",
+                    "styles": {
+                        "padding-bottom": "var(--now-static-space--lg)"
+                    }
+                },
+                {
+                    "definition": {
+                        "id": "c83e76841d9c05f3201aaed961806717",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "playbook_form_component",
+                    "elementLabel": "Playbook Form",
+                    "eventMappings": [
+                        {
+                            "eventMappingId": "cktuqkgblaaaaeeyddghhswqprddzwt",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "now_playbook_exp.PLAYBOOK_FORM#ADD_NOTIFICATIONS",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "now_playbook_exp.PLAYBOOK_FORM#ADD_NOTIFICATIONS",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "sn_playbook_exp.ADD_NOTIFICATIONS_INTERNAL",
+                                        "payload": {
+                                            "container": {
+                                                "notifications": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "notifications"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                }
+                                            },
+                                            "type": "MAP_CONTAINER"
+                                        },
+                                        "sysId": "fd7a772cffb23010667053ea793bf1c3"
+                                    },
+                                    "operation": null,
+                                    "targetId": "cktuqkgblaaaaeezddghhsfhmvkrqa",
+                                    "type": "EVENT"
+                                }
+                            ]
+                        },
+                        {
+                            "eventMappingId": "cktncohhlraaaabbhddghhsaeenjgqfk",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "now_playbook_exp.PLAYBOOK_FORM#OPEN_RECORD",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "now_playbook_exp.PLAYBOOK_FORM#OPEN_RECORD",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "sn_playbook_exp.PLAYBOOK_INTERNAL#OPEN_RECORD",
+                                        "payload": {
+                                            "container": {
+                                                "sys_id": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "sys_id"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                },
+                                                "table": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "table"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                }
+                                            },
+                                            "type": "MAP_CONTAINER"
+                                        },
+                                        "sysId": "c0d0cee8c7123010bfbaf89f51c26017"
+                                    },
+                                    "operation": null,
+                                    "targetId": "cktncohhlsaaaabbiddghhspgnighsdd",
+                                    "type": "EVENT"
+                                }
+                            ]
+                        },
+                        {
+                            "eventMappingId": "ckteysiienaaaaccffddghhsfeffdjcnv",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "now_playbook_exp.PLAYBOOK_FORM#RECORD_SET_FIELDS",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "now_playbook_exp.PLAYBOOK_FORM#RECORD_SET_FIELDS",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "sn_playbook_exp.PLAYBOOK_FORM_SET_FIELDS",
+                                        "payload": {
+                                            "container": {
+                                                "formFieldItems": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "formFieldItems"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                }
+                                            },
+                                            "type": "MAP_CONTAINER"
+                                        },
+                                        "sysId": "b9038863ff713010667053ea793bf12e"
+                                    },
+                                    "operation": null,
+                                    "targetId": "ckteysiienaaaaccggddghhsaajggjtnjjg",
+                                    "type": "EVENT"
+                                }
+                            ]
+                        }
+                    ],
+                    "isHero": false,
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": ""
+                    },
+                    "isNonDestructive": false,
+                    "overrides": null,
+                    "propertyValues": {
+                        "fieldInclusionList": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "fieldInclusionList"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "forcedViewName": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "forcedViewName"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "legacyWorkspaceId": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "legacyWorkspaceId"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "query": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "query"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "refreshRequested": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "refreshRequested"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "showFieldList": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "showFieldList"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "submitAction": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "submitAction"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "sysId": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "sysId"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "table": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "table"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "userSession": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "userSession"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "validateRequested": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "validateRequested"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "visible": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "visible"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        }
+                    },
+                    "slot": "form",
+                    "styles": {
+                        "padding-bottom": "var(--now-static-space--lg)"
+                    }
+                },
+                {
+                    "conditionals": [
+                        {
+                            "condition": {
+                                "script": {
+                                    "apiVersion": "1.0.0",
+                                    "inlineScript": "/**\n  * @param {params} params\n  * @param {api} params.api\n  * @param {any} params.imports\n  */\nfunction evaluateProperty({api}) {\n\treturn api.context.props.associatedRecord &amp;&amp; api.context.props.experienceProperties.show_checklist &amp;&amp; [true, 'true', 'yes', '1'].includes(api.context.props.experienceProperties.show_checklist.value);\n}",
+                                    "scriptSysId": null
+                                },
+                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                            },
+                            "item": {
+                                "definition": {
+                                    "id": "50f337c2a33e187a876827c5f8016f2f",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "sn_checklist_1",
+                                "elementLabel": "Checklist 1",
+                                "eventMappings": [
+                                    
+                                ],
+                                "isHero": false,
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": false
+                                },
+                                "isNonDestructive": false,
+                                "overrides": null,
+                                "propertyValues": {
+                                    "checklistId": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "documentId": {
+                                        "binding": {
+                                            "address": [
+                                                "associatedRecord"
+                                            ],
+                                            "category": "props"
+                                        },
+                                        "type": "CONTEXT_BINDING"
+                                    },
+                                    "title": {
+                                        "type": "JSON_LITERAL",
+                                        "value": ""
+                                    }
+                                },
+                                "slot": "content",
+                                "styles": {
+                                    "padding-bottom": "var(--proxy-global-space--lg)"
+                                }
+                            }
+                        }
+                    ],
+                    "definition": {
+                        "id": "",
+                        "type": "CONDITIONAL"
+                    },
+                    "elementId": "conditional_checklist",
+                    "elementLabel": "Conditional Checklist",
+                    "eventMappings": [
+                        
+                    ],
+                    "isHero": false,
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": ""
+                    },
+                    "isNonDestructive": false,
+                    "overrides": null,
+                    "propertyValues": {},
+                    "slot": "content",
+                    "styles": {}
+                }
+            ],
+            "layout": {}
+        },
+        "propertyValues": {
+            "activityState": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "activityState"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "assignedTo": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "assignedTo"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "associatedSysId": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "associatedSysId"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "associatedTable": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "associatedTable"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "cardFooter": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "cardFooter"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "configProperties": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "configProperties"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "contextId": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "contextId"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "daClientActionContract": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "declarativeActions": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "declarativeActions",
+                        "actions"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "declarativeModel": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "declarativeModel",
+                        "model"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "dispatchDeclarativeAction": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "dispatchDeclarativeAction"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "expandOnMountOrChange": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "expandOnMountOrChange"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "fillContainer": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "fillContainer"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "filterData": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "filterData"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "formFieldItems": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "formFieldItems"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "formFieldsRequired": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "formFieldsRequired"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "hasSufficientData": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "hasSufficientData"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "heading": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "heading"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "isAutomated": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "isAutomated"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "loading": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "loading"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "modalDeclarativeAction": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "modalDeclarativeAction"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "pendingDescription": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "pendingDescription"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "pendingTitle": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "pendingTitle"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "prioritized": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "prioritized"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "showSla": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "showSla"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "tagline": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "tagline"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "userSession": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "userSession"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            }
+        },
+        "slot": null,
+        "styles": null
+    }
+]</composition>
+        <da_relay_models/>
+        <data>[
+    {
+        "definition": {
+            "id": "c8d6649ec3310110948404186e40dd39",
+            "type": "CLIENT_STATE"
+        },
+        "elementId": "playbook_activity_ui",
+        "elementLabel": "Playbook Activity UI",
+        "eventMappings": [
+            
+        ],
+        "inputValues": {
+            "activityDefinitionId": {
+                "binding": {
+                    "address": [
+                        "activityDefinitionId"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "activityLabel": {
+                "binding": {
+                    "address": [
+                        "activityLabel"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "activityState": {
+                "binding": {
+                    "address": [
+                        "activityState"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "advanced": {
+                "binding": {
+                    "address": [
+                        "advanced"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "assignedTo": {
+                "binding": {
+                    "address": [
+                        "assignedTo"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "associatedRecord": {
+                "binding": {
+                    "address": [
+                        "associatedRecord"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "associatedTable": {
+                "binding": {
+                    "address": [
+                        "associatedTable"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "configProperties": {
+                "binding": {
+                    "address": [
+                        "configProperties"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "experienceProperties": {
+                "binding": {
+                    "address": [
+                        "experienceProperties"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "fieldListExperienceProperties": {
+                "type": "JSON_LITERAL",
+                "value": [
+                    "record_fields"
+                ]
+            },
+            "fillContainer": {
+                "binding": {
+                    "address": [
+                        "fillContainer"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "formFieldItems": {
+                "binding": {
+                    "address": [
+                        "formFieldItems"
+                    ]
+                },
+                "type": "STATE_BINDING"
+            },
+            "formFieldsRequired": {
+                "binding": {
+                    "address": [
+                        "formFieldsRequired"
+                    ]
+                },
+                "type": "STATE_BINDING"
+            },
+            "hasSufficientData": {
+                "binding": {
+                    "address": [
+                        "hasSufficientData"
+                    ]
+                },
+                "type": "STATE_BINDING"
+            },
+            "laneContext": {
+                "binding": {
+                    "address": [
+                        "laneContext"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "parentRecord": {
+                "binding": {
+                    "address": [
+                        "parentRecord"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "parentTable": {
+                "binding": {
+                    "address": [
+                        "parentTable"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "playbookContext": {
+                "binding": {
+                    "address": [
+                        "playbookContext"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "playbookExperienceId": {
+                "binding": {
+                    "address": [
+                        "playbookExperienceId"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "prioritized": {
+                "binding": {
+                    "address": [
+                        "prioritized"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            }
+        },
+        "readEvaluationMode": "EAGER"
+    }
+]</data>
+        <description/>
+        <dispatched_events>d3356afeff323010667053ea793bf143,fd7a772cffb23010667053ea793bf1c3,e3c2ca2cc7123010bfbaf89f51c260ce,3302cee8c7123010bfbaf89f51c26020,46e1ca2cc7123010bfbaf89f51c260c7,79a1cee8c7123010bfbaf89f51c2601c,9f51ca2cc7123010bfbaf89f51c260c3,c0d0cee8c7123010bfbaf89f51c26017,8dbd9324c3e33010fc7a60bc0eba8f7c</dispatched_events>
+        <events/>
+        <ext_controller_dep/>
+        <extends display_value="Base">814b032ec7653010bfbaf89f51c2608b</extends>
+        <extension_point/>
+        <handled_events>b8dbd1b3c3313010948404186e40dd54,b9038863ff713010667053ea793bf12e</handled_events>
+        <interactions/>
+        <interfaces/>
+        <internal_event_mappings>{
+    "MACROPONENT_PROPERTY_CHANGED": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_playbook_exp.PLAYBOOK_SUFFICIENT_DATA_CHECK",
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                },
+                "sysId": "b8dbd1b3c3313010948404186e40dd54"
+            },
+            "operation": null,
+            "targetId": "ckshhzxsaabaaaabbvddhiiddaazzpoxjjbb",
+            "type": "EVENT"
+        }
+    ],
+    "MACROPONENT_READY": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_playbook_exp.PLAYBOOK_SUFFICIENT_DATA_CHECK",
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                },
+                "sysId": "b8dbd1b3c3313010948404186e40dd54"
+            },
+            "operation": null,
+            "targetId": "cksjjgddknlaaaaaajddhiiddneetwlaeer",
+            "type": "EVENT"
+        }
+    ],
+    "sn_playbook_exp.PLAYBOOK_FORM_SET_FIELDS": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                "payload": {
+                    "container": {
+                        "propName": {
+                            "type": "JSON_LITERAL",
+                            "value": "formFieldItems"
+                        },
+                        "value": {
+                            "binding": {
+                                "address": [
+                                    "formFieldItems"
+                                ]
+                            },
+                            "type": "EVENT_PAYLOAD_BINDING"
+                        }
+                    },
+                    "type": "MAP_CONTAINER"
+                },
+                "sysId": "32408b42ff7a10109046e490703bf176"
+            },
+            "operation": null,
+            "targetId": "ckteyroggmaaaacceeddghhszeebiieiccu",
+            "type": "EVENT"
+        }
+    ],
+    "sn_playbook_exp.PLAYBOOK_SUFFICIENT_DATA_CHECK": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                "payload": {
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n* @param {any} params.imports\n*/\nfunction evaluateEvent({api, event}) {\n\t// INSERT ANY CUSTOM SUFFICIENT DATA LOGIC HERE\n\n\tconst {\n\t\tassociatedTable,\n\t\tassociatedRecord,\n\t\texperienceProperties,\n\t\tactivityState,\n\t\tactivityLabel\n\t} = api.context.props;\n\n\tconst {\n\t\tdescription = {},\n\t\ttitle = {},\n\t\tassociated_table = {},\n\t\tassociated_record = {},\n\t\tform_fields = {},\n\t\tform_view = {},\n\t\trecord_fields = {},\n\t\tattachment_source = {},\n\t\tshow_checklist = {}\n\t} = experienceProperties;\n\n\tconst propName = 'hasSufficientData';\n\n\t// a card is sufficient with a description or title\n\tif (description.value || title.value)\n\t    return {\n\t\t\tpropName,\n\t\t\tvalue: true\n\t\t};\n\n\t// without a description or title, a card must have an associated record and table\n\tif (!associated_table.value || !associated_record.value)\n\t    return {\n\t\t    propName,\n\t\t    value: false\n\t    };\n\n\t// If we have data to show for this associated record, we're all set\n\tif (\n\t\tform_fields.value ||\n\t\tform_view.value ||\n\t\trecord_fields.value ||\n\t\tattachment_source.value ||\n\t\tshow_checklist.value\n\t)\n\t\treturn {\n\t\t\tpropName,\n\t\t\tvalue: true\n\t\t};\n\n\t// No data to show\n\treturn {\n\t\tpropName,\n\t\tvalue: false\n\t};\n}",
+                        "scriptSysId": null
+                    },
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                },
+                "sysId": "32408b42ff7a10109046e490703bf176"
+            },
+            "operation": null,
+            "targetId": "cksjjgdduejjaaaaaamddhiiddqhhlaeuzdd",
+            "type": "EVENT"
+        }
+    ]
+}</internal_event_mappings>
+        <layout>{
+    "default": {
+        "children": null,
+        "isInline": null,
+        "items": [
+            {
+                "element_id": "playbook_card_component",
+                "rules": {},
+                "styles": {
+                    "flex": "1",
+                    "width": "100%"
+                }
+            }
+        ],
+        "root": null,
+        "rules": null,
+        "styles": {
+            "align-items": "stretch",
+            "flex-flow": "row nowrap",
+            "height": "100%",
+            "min-height": "5rem"
+        },
+        "templateId": "28bde4cd53431010e6bcddeeff7b12cc",
+        "type": "flex"
+    },
+    "version": "3.0.0"
+}</layout>
+        <macroponent_dependencies/>
+        <name>Cost Model - Custom Activity POC - List POC</name>
+        <output_prop_mapping/>
+        <props>[{"name":"experienceProperties","label":"Experience properties","description":"Collection of properties for the Activity UI based on the Experience Type","fieldType":"json","valueType":"object","typeMetadata":{"schema":{"type":"object","properties":{"tagline":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}}}},"is_automated":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"list_title":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}}}},"title":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}}}},"table":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"ui_view":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}}}},"icon":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"},"reference":{"type":"string"}}},"displayValue":{"type":"string"}}},"description":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"associated_table":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"row_count":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}}}},"list_query":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"experience_status_table":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"experience_status_record":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"record_fields":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"columns":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"associated_record":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"max_columns":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}}}}}}},"defaultValue":{"tagline":{"value":"","elementData":{"type":"string"}},"is_automated":{"value":"false","elementData":{"type":"boolean"},"displayValue":"false"},"list_title":{"value":"","elementData":{"type":"string"}},"title":{"value":"","elementData":{"type":"string"}},"table":{"value":"","elementData":{"type":"table_name"},"displayValue":""},"ui_view":{"value":"","elementData":{"type":"string"}},"icon":{"value":"","elementData":{"type":"reference","reference":"st_sys_design_system_icon"},"displayValue":""},"description":{"value":"","elementData":{"type":"html"},"displayValue":""},"associated_table":{"value":"","elementData":{"type":"table_name"},"displayValue":""},"row_count":{"value":"5","elementData":{"type":"string"}},"list_query":{"value":"","elementData":{"type":"conditions"},"displayValue":""},"experience_status_table":{"value":"sys_flow_data","elementData":{"type":"table_name"},"displayValue":"sys_flow_data"},"experience_status_record":{"value":"","elementData":{"type":"document_id"},"displayValue":""},"record_fields":{"value":"","elementData":{"type":"field_list"},"displayValue":""},"columns":{"value":"","elementData":{"type":"field_list"},"displayValue":""},"associated_record":{"value":"","elementData":{"type":"document_id"},"displayValue":""},"max_columns":{"value":"4","elementData":{"type":"string"}}},"selectable":false,"mandatory":false,"readOnly":false}]</props>
+        <required_translations>[ ]</required_translations>
+        <root_component/>
+        <root_component_config>{}</root_component_config>
+        <root_component_definition/>
+        <schema_version>1.0.0</schema_version>
+        <state_properties>[
+    {
+        "description": "",
+        "fieldType": "json",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": [
+                
+            ]
+        },
+        "label": "formFieldItems",
+        "name": "formFieldItems",
+        "shape": "",
+        "valueType": "json"
+    },
+    {
+        "description": "",
+        "fieldType": "boolean",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": true
+        },
+        "label": "hasSufficientData",
+        "name": "hasSufficientData",
+        "shape": "",
+        "valueType": "boolean"
+    },
+    {
+        "description": "",
+        "fieldType": "boolean",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": false
+        },
+        "label": "formFieldsRequired",
+        "name": "formFieldsRequired",
+        "shape": "",
+        "valueType": "boolean"
+    }
+]</state_properties>
+        <sys_class_name>sys_ux_macroponent</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-06-11 20:58:50</sys_created_on>
+        <sys_id>d04e4e681bb282904929fc451a4bcb65</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Cost Model - Custom Activity POC - List POC</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_macroponent_d04e4e681bb282904929fc451a4bcb65</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-06-11 20:58:50</sys_updated_on>
+    </sys_ux_macroponent>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>cf19ae38db479c9ce03ad7c8f4961998</instance_id>
+        <instance_name>ven03997</instance_name>
+        <name>sys_ux_macroponent_d04e4e681bb282904929fc451a4bcb65</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_macroponent"><sys_ux_macroponent action="INSERT_OR_UPDATE"><associated_types/><bundles/><category>page</category><component_dependencies/><composition>[
+    {
+        "definition": {
+            "id": "e9da68254e5ea0af81d301c61b372022",
+            "type": "MACROPONENT"
+        },
+        "elementId": "playbook_card_component",
+        "elementLabel": "Playbook Card",
+        "eventMappings": [
+            {
+                "eventMappingId": "cktepvjeoaaaaaakddghhslmnnsziijj",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "now_playbook_exp.PLAYBOOK_CARD#FORM_FIELDS_REQUIRED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "now_playbook_exp.PLAYBOOK_CARD#FORM_FIELDS_REQUIRED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                            "payload": {
+                                "container": {
+                                    "propName": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "formFieldsRequired"
+                                    },
+                                    "value": {
+                                        "binding": {
+                                            "address": [
+                                                "formFieldsRequired"
+                                            ]
+                                        },
+                                        "type": "EVENT_PAYLOAD_BINDING"
+                                    }
+                                },
+                                "type": "MAP_CONTAINER"
+                            },
+                            "sysId": "32408b42ff7a10109046e490703bf176"
+                        },
+                        "operation": null,
+                        "targetId": "cktepvjeoaaaaaalddghhsisdvhhddjjdd",
+                        "type": "EVENT"
+                    }
+                ]
+            }
+        ],
+        "isHero": false,
+        "isHidden": {
+            "type": "JSON_LITERAL",
+            "value": ""
+        },
+        "isNonDestructive": false,
+        "overrides": {
+            "composition": [
+                {
+                    "definition": {
+                        "id": "2d56f06d55f46bbd4e79b5e624beb940",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "rich_text_1",
+                    "elementLabel": "Description",
+                    "eventMappings": [
+                        
+                    ],
+                    "isHero": false,
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": ""
+                    },
+                    "isNonDestructive": false,
+                    "overrides": null,
+                    "propertyValues": {
+                        "html": {
+                            "binding": {
+                                "address": [
+                                    "experienceProperties",
+                                    "description",
+                                    "value"
+                                ],
+                                "category": "props"
+                            },
+                            "type": "CONTEXT_BINDING"
+                        }
+                    },
+                    "slot": "content",
+                    "styles": {
+                        "padding-bottom": "var(--now-static-space--lg)"
+                    }
+                },
+                {
+                    "definition": {
+                        "id": "cfdc0486addc8811fd5249eae681d12d",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "label_value_stacked_1",
+                    "elementLabel": "Record Fields",
+                    "eventMappings": [
+                        {
+                            "eventMappingId": "ckwbhhiiccljaaddcclccahhccyhbhhtybbm",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "sn_label_value.NOW_LABEL_VALUE_STACKED#TEXT_LINK_CLICKED",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "sn_label_value.NOW_LABEL_VALUE_STACKED#TEXT_LINK_CLICKED",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "sn_playbook_exp.PLAYBOOK_INTERNAL#OPEN_RECORD",
+                                        "payload": {
+                                            "container": {
+                                                "sys_id": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "item",
+                                                            "sysId"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                },
+                                                "table": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "item",
+                                                            "table"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                }
+                                            },
+                                            "type": "MAP_CONTAINER"
+                                        },
+                                        "sysId": "c0d0cee8c7123010bfbaf89f51c26017"
+                                    },
+                                    "operation": null,
+                                    "targetId": "ckwbhhiicclkaaddccmccahhcccbbiiwccebl",
+                                    "type": "EVENT"
+                                }
+                            ]
+                        }
+                    ],
+                    "isHero": false,
+                    "isHidden": {
+                        "binding": {
+                            "address": [
+                                "playbook_activity_ui",
+                                "fieldListProperties",
+                                "isHidden"
+                            ]
+                        },
+                        "type": "DATA_OUTPUT_BINDING"
+                    },
+                    "isNonDestructive": false,
+                    "overrides": null,
+                    "propertyValues": {
+                        "align": {
+                            "type": "JSON_LITERAL",
+                            "value": "horizontal"
+                        },
+                        "delimiter": {
+                            "type": "JSON_LITERAL",
+                            "value": ","
+                        },
+                        "itemMinWidth": {
+                            "type": "JSON_LITERAL",
+                            "value": "0"
+                        },
+                        "items": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "fieldListProperties",
+                                    "fieldListItems",
+                                    "record_fields"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "size": {
+                            "type": "JSON_LITERAL",
+                            "value": "sm"
+                        },
+                        "truncated": {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        },
+                        "wrapped": {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        }
+                    },
+                    "slot": "content",
+                    "styles": {
+                        "padding-bottom": "var(--now-static-space--lg)"
+                    }
+                },
+                {
+                    "definition": {
+                        "id": "0e238931bce36c9fe3b52475c69c85a3",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "attachments_1",
+                    "elementLabel": "Attachments",
+                    "eventMappings": [
+                        {
+                            "eventMappingId": "ckwpiiffbsgaabbccqddeggwsodffqwffv",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "sn_now_record_side.NOW_RECORD_COMMON_ATTACHMENT_CONNECTED#ADD_NOTIFICATIONS",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "sn_now_record_side.NOW_RECORD_COMMON_ATTACHMENT_CONNECTED#ADD_NOTIFICATIONS",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "sn_playbook_exp.ADD_NOTIFICATIONS_INTERNAL",
+                                        "payload": {
+                                            "container": {
+                                                "notifications": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "items"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                }
+                                            },
+                                            "type": "MAP_CONTAINER"
+                                        },
+                                        "sysId": "fd7a772cffb23010667053ea793bf1c3"
+                                    },
+                                    "operation": null,
+                                    "targetId": "ckwpiiffbsgaabbccrddeggwwdflniiffv",
+                                    "type": "EVENT"
+                                }
+                            ]
+                        }
+                    ],
+                    "isHero": false,
+                    "isHidden": {
+                        "binding": {
+                            "address": [
+                                "playbook_activity_ui",
+                                "attachmentsProperties",
+                                "isHidden"
+                            ]
+                        },
+                        "type": "DATA_OUTPUT_BINDING"
+                    },
+                    "isNonDestructive": false,
+                    "overrides": null,
+                    "propertyValues": {
+                        "isAttachmentUploadDisabled": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "isReadOnly": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "attachmentsProperties",
+                                    "readOnly"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "mode": {
+                            "type": "JSON_LITERAL",
+                            "value": "compact"
+                        },
+                        "recordDisplayValue": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "refreshRequested": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "attachmentsProperties",
+                                    "refreshRequested"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "sysId": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "attachmentsProperties",
+                                    "sysId"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "table": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "attachmentsProperties",
+                                    "table"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        }
+                    },
+                    "slot": "below-form",
+                    "styles": {
+                        "padding-bottom": "var(--now-static-space--lg)"
+                    }
+                },
+                {
+                    "definition": {
+                        "id": "c83e76841d9c05f3201aaed961806717",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "playbook_form_component",
+                    "elementLabel": "Playbook Form",
+                    "eventMappings": [
+                        {
+                            "eventMappingId": "cktuqkgblaaaaeeyddghhswqprddzwt",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "now_playbook_exp.PLAYBOOK_FORM#ADD_NOTIFICATIONS",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "now_playbook_exp.PLAYBOOK_FORM#ADD_NOTIFICATIONS",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "sn_playbook_exp.ADD_NOTIFICATIONS_INTERNAL",
+                                        "payload": {
+                                            "container": {
+                                                "notifications": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "notifications"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                }
+                                            },
+                                            "type": "MAP_CONTAINER"
+                                        },
+                                        "sysId": "fd7a772cffb23010667053ea793bf1c3"
+                                    },
+                                    "operation": null,
+                                    "targetId": "cktuqkgblaaaaeezddghhsfhmvkrqa",
+                                    "type": "EVENT"
+                                }
+                            ]
+                        },
+                        {
+                            "eventMappingId": "cktncohhlraaaabbhddghhsaeenjgqfk",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "now_playbook_exp.PLAYBOOK_FORM#OPEN_RECORD",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "now_playbook_exp.PLAYBOOK_FORM#OPEN_RECORD",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "sn_playbook_exp.PLAYBOOK_INTERNAL#OPEN_RECORD",
+                                        "payload": {
+                                            "container": {
+                                                "sys_id": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "sys_id"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                },
+                                                "table": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "table"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                }
+                                            },
+                                            "type": "MAP_CONTAINER"
+                                        },
+                                        "sysId": "c0d0cee8c7123010bfbaf89f51c26017"
+                                    },
+                                    "operation": null,
+                                    "targetId": "cktncohhlsaaaabbiddghhspgnighsdd",
+                                    "type": "EVENT"
+                                }
+                            ]
+                        },
+                        {
+                            "eventMappingId": "ckteysiienaaaaccffddghhsfeffdjcnv",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "now_playbook_exp.PLAYBOOK_FORM#RECORD_SET_FIELDS",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "now_playbook_exp.PLAYBOOK_FORM#RECORD_SET_FIELDS",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "sn_playbook_exp.PLAYBOOK_FORM_SET_FIELDS",
+                                        "payload": {
+                                            "container": {
+                                                "formFieldItems": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "formFieldItems"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                }
+                                            },
+                                            "type": "MAP_CONTAINER"
+                                        },
+                                        "sysId": "b9038863ff713010667053ea793bf12e"
+                                    },
+                                    "operation": null,
+                                    "targetId": "ckteysiienaaaaccggddghhsaajggjtnjjg",
+                                    "type": "EVENT"
+                                }
+                            ]
+                        }
+                    ],
+                    "isHero": false,
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": ""
+                    },
+                    "isNonDestructive": false,
+                    "overrides": null,
+                    "propertyValues": {
+                        "fieldInclusionList": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "fieldInclusionList"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "forcedViewName": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "forcedViewName"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "legacyWorkspaceId": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "legacyWorkspaceId"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "query": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "query"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "refreshRequested": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "refreshRequested"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "showFieldList": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "showFieldList"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "submitAction": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "submitAction"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "sysId": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "sysId"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "table": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "table"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "userSession": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "userSession"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "validateRequested": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "validateRequested"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        },
+                        "visible": {
+                            "binding": {
+                                "address": [
+                                    "playbook_activity_ui",
+                                    "playbookFormProperties",
+                                    "visible"
+                                ]
+                            },
+                            "type": "DATA_OUTPUT_BINDING"
+                        }
+                    },
+                    "slot": "form",
+                    "styles": {
+                        "padding-bottom": "var(--now-static-space--lg)"
+                    }
+                },
+                {
+                    "conditionals": [
+                        {
+                            "condition": {
+                                "script": {
+                                    "apiVersion": "1.0.0",
+                                    "inlineScript": "/**\n  * @param {params} params\n  * @param {api} params.api\n  * @param {any} params.imports\n  */\nfunction evaluateProperty({api}) {\n\treturn api.context.props.associatedRecord &amp;&amp; api.context.props.experienceProperties.show_checklist &amp;&amp; [true, 'true', 'yes', '1'].includes(api.context.props.experienceProperties.show_checklist.value);\n}",
+                                    "scriptSysId": null
+                                },
+                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                            },
+                            "item": {
+                                "definition": {
+                                    "id": "50f337c2a33e187a876827c5f8016f2f",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "sn_checklist_1",
+                                "elementLabel": "Checklist 1",
+                                "eventMappings": [
+                                    
+                                ],
+                                "isHero": false,
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": false
+                                },
+                                "isNonDestructive": false,
+                                "overrides": null,
+                                "propertyValues": {
+                                    "checklistId": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "documentId": {
+                                        "binding": {
+                                            "address": [
+                                                "associatedRecord"
+                                            ],
+                                            "category": "props"
+                                        },
+                                        "type": "CONTEXT_BINDING"
+                                    },
+                                    "title": {
+                                        "type": "JSON_LITERAL",
+                                        "value": ""
+                                    }
+                                },
+                                "slot": "content",
+                                "styles": {
+                                    "padding-bottom": "var(--proxy-global-space--lg)"
+                                }
+                            }
+                        }
+                    ],
+                    "definition": {
+                        "id": "",
+                        "type": "CONDITIONAL"
+                    },
+                    "elementId": "conditional_checklist",
+                    "elementLabel": "Conditional Checklist",
+                    "eventMappings": [
+                        
+                    ],
+                    "isHero": false,
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": ""
+                    },
+                    "isNonDestructive": false,
+                    "overrides": null,
+                    "propertyValues": {},
+                    "slot": "content",
+                    "styles": {}
+                }
+            ],
+            "layout": {}
+        },
+        "propertyValues": {
+            "activityState": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "activityState"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "assignedTo": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "assignedTo"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "associatedSysId": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "associatedSysId"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "associatedTable": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "associatedTable"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "cardFooter": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "cardFooter"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "configProperties": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "configProperties"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "contextId": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "contextId"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "daClientActionContract": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "declarativeActions": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "declarativeActions",
+                        "actions"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "declarativeModel": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "declarativeModel",
+                        "model"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "dispatchDeclarativeAction": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "dispatchDeclarativeAction"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "expandOnMountOrChange": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "expandOnMountOrChange"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "fillContainer": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "fillContainer"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "filterData": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "filterData"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "formFieldItems": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "formFieldItems"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "formFieldsRequired": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "formFieldsRequired"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "hasSufficientData": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "hasSufficientData"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "heading": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "heading"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "isAutomated": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "isAutomated"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "loading": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "loading"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "modalDeclarativeAction": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "modalDeclarativeAction"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "pendingDescription": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "pendingDescription"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "pendingTitle": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "pendingTitle"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "prioritized": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "prioritized"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "showSla": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "showSla"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "tagline": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "tagline"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "userSession": {
+                "binding": {
+                    "address": [
+                        "playbook_activity_ui",
+                        "playbookCardProperties",
+                        "userSession"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            }
+        },
+        "slot": null,
+        "styles": null
+    }
+]</composition><da_relay_models/><data>[
+    {
+        "definition": {
+            "id": "c8d6649ec3310110948404186e40dd39",
+            "type": "CLIENT_STATE"
+        },
+        "elementId": "playbook_activity_ui",
+        "elementLabel": "Playbook Activity UI",
+        "eventMappings": [
+            
+        ],
+        "inputValues": {
+            "activityDefinitionId": {
+                "binding": {
+                    "address": [
+                        "activityDefinitionId"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "activityLabel": {
+                "binding": {
+                    "address": [
+                        "activityLabel"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "activityState": {
+                "binding": {
+                    "address": [
+                        "activityState"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "advanced": {
+                "binding": {
+                    "address": [
+                        "advanced"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "assignedTo": {
+                "binding": {
+                    "address": [
+                        "assignedTo"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "associatedRecord": {
+                "binding": {
+                    "address": [
+                        "associatedRecord"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "associatedTable": {
+                "binding": {
+                    "address": [
+                        "associatedTable"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "configProperties": {
+                "binding": {
+                    "address": [
+                        "configProperties"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "experienceProperties": {
+                "binding": {
+                    "address": [
+                        "experienceProperties"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "fieldListExperienceProperties": {
+                "type": "JSON_LITERAL",
+                "value": [
+                    "record_fields"
+                ]
+            },
+            "fillContainer": {
+                "binding": {
+                    "address": [
+                        "fillContainer"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "formFieldItems": {
+                "binding": {
+                    "address": [
+                        "formFieldItems"
+                    ]
+                },
+                "type": "STATE_BINDING"
+            },
+            "formFieldsRequired": {
+                "binding": {
+                    "address": [
+                        "formFieldsRequired"
+                    ]
+                },
+                "type": "STATE_BINDING"
+            },
+            "hasSufficientData": {
+                "binding": {
+                    "address": [
+                        "hasSufficientData"
+                    ]
+                },
+                "type": "STATE_BINDING"
+            },
+            "laneContext": {
+                "binding": {
+                    "address": [
+                        "laneContext"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "parentRecord": {
+                "binding": {
+                    "address": [
+                        "parentRecord"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "parentTable": {
+                "binding": {
+                    "address": [
+                        "parentTable"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "playbookContext": {
+                "binding": {
+                    "address": [
+                        "playbookContext"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "playbookExperienceId": {
+                "binding": {
+                    "address": [
+                        "playbookExperienceId"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "prioritized": {
+                "binding": {
+                    "address": [
+                        "prioritized"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            }
+        },
+        "readEvaluationMode": "EAGER"
+    }
+]</data><description/><dispatched_events>d3356afeff323010667053ea793bf143,fd7a772cffb23010667053ea793bf1c3,e3c2ca2cc7123010bfbaf89f51c260ce,3302cee8c7123010bfbaf89f51c26020,46e1ca2cc7123010bfbaf89f51c260c7,79a1cee8c7123010bfbaf89f51c2601c,9f51ca2cc7123010bfbaf89f51c260c3,c0d0cee8c7123010bfbaf89f51c26017,8dbd9324c3e33010fc7a60bc0eba8f7c</dispatched_events><events/><ext_controller_dep/><extends display_value="Base">814b032ec7653010bfbaf89f51c2608b</extends><extension_point/><handled_events>b8dbd1b3c3313010948404186e40dd54,b9038863ff713010667053ea793bf12e</handled_events><interactions/><interfaces/><internal_event_mappings>{
+    "MACROPONENT_PROPERTY_CHANGED": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_playbook_exp.PLAYBOOK_SUFFICIENT_DATA_CHECK",
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                },
+                "sysId": "b8dbd1b3c3313010948404186e40dd54"
+            },
+            "operation": null,
+            "targetId": "ckshhzxsaabaaaabbvddhiiddaazzpoxjjbb",
+            "type": "EVENT"
+        }
+    ],
+    "MACROPONENT_READY": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_playbook_exp.PLAYBOOK_SUFFICIENT_DATA_CHECK",
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                },
+                "sysId": "b8dbd1b3c3313010948404186e40dd54"
+            },
+            "operation": null,
+            "targetId": "cksjjgddknlaaaaaajddhiiddneetwlaeer",
+            "type": "EVENT"
+        }
+    ],
+    "sn_playbook_exp.PLAYBOOK_FORM_SET_FIELDS": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                "payload": {
+                    "container": {
+                        "propName": {
+                            "type": "JSON_LITERAL",
+                            "value": "formFieldItems"
+                        },
+                        "value": {
+                            "binding": {
+                                "address": [
+                                    "formFieldItems"
+                                ]
+                            },
+                            "type": "EVENT_PAYLOAD_BINDING"
+                        }
+                    },
+                    "type": "MAP_CONTAINER"
+                },
+                "sysId": "32408b42ff7a10109046e490703bf176"
+            },
+            "operation": null,
+            "targetId": "ckteyroggmaaaacceeddghhszeebiieiccu",
+            "type": "EVENT"
+        }
+    ],
+    "sn_playbook_exp.PLAYBOOK_SUFFICIENT_DATA_CHECK": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                "payload": {
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n* @param {any} params.imports\n*/\nfunction evaluateEvent({api, event}) {\n\t// INSERT ANY CUSTOM SUFFICIENT DATA LOGIC HERE\n\n\tconst {\n\t\tassociatedTable,\n\t\tassociatedRecord,\n\t\texperienceProperties,\n\t\tactivityState,\n\t\tactivityLabel\n\t} = api.context.props;\n\n\tconst {\n\t\tdescription = {},\n\t\ttitle = {},\n\t\tassociated_table = {},\n\t\tassociated_record = {},\n\t\tform_fields = {},\n\t\tform_view = {},\n\t\trecord_fields = {},\n\t\tattachment_source = {},\n\t\tshow_checklist = {}\n\t} = experienceProperties;\n\n\tconst propName = 'hasSufficientData';\n\n\t// a card is sufficient with a description or title\n\tif (description.value || title.value)\n\t    return {\n\t\t\tpropName,\n\t\t\tvalue: true\n\t\t};\n\n\t// without a description or title, a card must have an associated record and table\n\tif (!associated_table.value || !associated_record.value)\n\t    return {\n\t\t    propName,\n\t\t    value: false\n\t    };\n\n\t// If we have data to show for this associated record, we're all set\n\tif (\n\t\tform_fields.value ||\n\t\tform_view.value ||\n\t\trecord_fields.value ||\n\t\tattachment_source.value ||\n\t\tshow_checklist.value\n\t)\n\t\treturn {\n\t\t\tpropName,\n\t\t\tvalue: true\n\t\t};\n\n\t// No data to show\n\treturn {\n\t\tpropName,\n\t\tvalue: false\n\t};\n}",
+                        "scriptSysId": null
+                    },
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                },
+                "sysId": "32408b42ff7a10109046e490703bf176"
+            },
+            "operation": null,
+            "targetId": "cksjjgdduejjaaaaaamddhiiddqhhlaeuzdd",
+            "type": "EVENT"
+        }
+    ]
+}</internal_event_mappings><layout>{
+    "default": {
+        "children": null,
+        "isInline": null,
+        "items": [
+            {
+                "element_id": "playbook_card_component",
+                "rules": {},
+                "styles": {
+                    "flex": "1",
+                    "width": "100%"
+                }
+            }
+        ],
+        "root": null,
+        "rules": null,
+        "styles": {
+            "align-items": "stretch",
+            "flex-flow": "row nowrap",
+            "height": "100%",
+            "min-height": "5rem"
+        },
+        "templateId": "28bde4cd53431010e6bcddeeff7b12cc",
+        "type": "flex"
+    },
+    "version": "3.0.0"
+}</layout><macroponent_dependencies/><name>Cost Model - Custom Activity POC - List POC</name><output_prop_mapping/><props>[{"name":"experienceProperties","label":"Experience properties","description":"Collection of properties for the Activity UI based on the Experience Type","fieldType":"json","valueType":"object","typeMetadata":{"schema":{"type":"object","properties":{"tagline":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}}}},"is_automated":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"list_title":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}}}},"title":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}}}},"table":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"ui_view":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}}}},"icon":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"},"reference":{"type":"string"}}},"displayValue":{"type":"string"}}},"description":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"associated_table":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"row_count":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}}}},"list_query":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"experience_status_table":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"experience_status_record":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"record_fields":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"columns":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"associated_record":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}},"displayValue":{"type":"string"}}},"max_columns":{"type":"object","properties":{"value":{"type":"string"},"elementData":{"type":"object","properties":{"type":{"type":"string"}}}}}}}},"defaultValue":{"tagline":{"value":"","elementData":{"type":"string"}},"is_automated":{"value":"false","elementData":{"type":"boolean"},"displayValue":"false"},"list_title":{"value":"","elementData":{"type":"string"}},"title":{"value":"","elementData":{"type":"string"}},"table":{"value":"","elementData":{"type":"table_name"},"displayValue":""},"ui_view":{"value":"","elementData":{"type":"string"}},"icon":{"value":"","elementData":{"type":"reference","reference":"st_sys_design_system_icon"},"displayValue":""},"description":{"value":"","elementData":{"type":"html"},"displayValue":""},"associated_table":{"value":"","elementData":{"type":"table_name"},"displayValue":""},"row_count":{"value":"5","elementData":{"type":"string"}},"list_query":{"value":"","elementData":{"type":"conditions"},"displayValue":""},"experience_status_table":{"value":"sys_flow_data","elementData":{"type":"table_name"},"displayValue":"sys_flow_data"},"experience_status_record":{"value":"","elementData":{"type":"document_id"},"displayValue":""},"record_fields":{"value":"","elementData":{"type":"field_list"},"displayValue":""},"columns":{"value":"","elementData":{"type":"field_list"},"displayValue":""},"associated_record":{"value":"","elementData":{"type":"document_id"},"displayValue":""},"max_columns":{"value":"4","elementData":{"type":"string"}}},"selectable":false,"mandatory":false,"readOnly":false}]</props><required_translations>[ ]</required_translations><root_component/><root_component_config>{}</root_component_config><root_component_definition/><schema_version>1.0.0</schema_version><state_properties>[
+    {
+        "description": "",
+        "fieldType": "json",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": [
+                
+            ]
+        },
+        "label": "formFieldItems",
+        "name": "formFieldItems",
+        "shape": "",
+        "valueType": "json"
+    },
+    {
+        "description": "",
+        "fieldType": "boolean",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": true
+        },
+        "label": "hasSufficientData",
+        "name": "hasSufficientData",
+        "shape": "",
+        "valueType": "boolean"
+    },
+    {
+        "description": "",
+        "fieldType": "boolean",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": false
+        },
+        "label": "formFieldsRequired",
+        "name": "formFieldsRequired",
+        "shape": "",
+        "valueType": "boolean"
+    }
+]</state_properties><sys_class_name>sys_ux_macroponent</sys_class_name><sys_created_by>reece.poulsen</sys_created_by><sys_created_on>2024-06-11 20:58:50</sys_created_on><sys_id>d04e4e681bb282904929fc451a4bcb65</sys_id><sys_mod_count>1</sys_mod_count><sys_name>Cost Model - Custom Activity POC - List POC</sys_name><sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package><sys_policy/><sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope><sys_update_name>sys_ux_macroponent_d04e4e681bb282904929fc451a4bcb65</sys_update_name><sys_updated_by>reece.poulsen</sys_updated_by><sys_updated_on>2024-06-11 20:58:50</sys_updated_on></sys_ux_macroponent></record_update>]]></payload>
+        <payload_hash>-787121591</payload_hash>
+        <record_name>Cost Model - Custom Activity POC - List POC</record_name>
+        <reverted_from/>
+        <source>03cba4031b66ca504929fc451a4bcbde</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-06-11 20:58:51</sys_created_on>
+        <sys_id>ec4e0e681bb282904929fc451a4bcbef</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1900918aee30000001</sys_recorded_at>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-06-11 20:58:51</sys_updated_on>
+        <type>UX Macroponent Definition</type>
+        <update_guid>244e0e6817b282905b868791029fbaef</update_guid>
+        <update_guid_history>244e0e6817b282905b868791029fbaef:-787121591,904e4e68ffb28290b75a91c2e3dbf567:202438335</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-06-11 21:02:07</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_macroponent">sys_ux_macroponent</sys_db_object>
+        <sys_id>04ff010d69ee42bc9a2806ae0f582690</sys_id>
+        <sys_metadata>d04e4e681bb282904929fc451a4bcb65</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Cost Model - Custom Activity POC - List POC</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_macroponent_d04e4e681bb282904929fc451a4bcb65</sys_update_name>
+        <sys_update_version display_value="sys_ux_macroponent_d04e4e681bb282904929fc451a4bcb65">ec4e0e681bb282904929fc451a4bcbef</sys_update_version>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-06-11 21:02:07</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

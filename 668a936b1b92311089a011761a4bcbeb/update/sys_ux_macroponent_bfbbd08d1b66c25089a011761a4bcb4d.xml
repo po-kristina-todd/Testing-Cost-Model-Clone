@@ -1691,19 +1691,19 @@
                                     {
                                         "element_id": "cost_model_select",
                                         "styles": {
-                                            "width": "25%"
+                                            "width": "35%"
                                         }
                                     },
                                     {
                                         "element_id": "priority_select",
                                         "styles": {
-                                            "width": "25%"
+                                            "width": "35%"
                                         }
                                     },
                                     {
                                         "element_id": "description_input",
                                         "styles": {
-                                            "width": "25%"
+                                            "width": "35%"
                                         }
                                     },
                                     {
@@ -3158,24 +3158,24 @@
                                                         "styles": null
                                                     },
                                                     {
-                                                        "elementId": "button_1",
+                                                        "elementId": "button_iconic_2",
                                                         "definition": {
-                                                            "id": "d37ce8abca89d02905fed903c8e34d8e",
+                                                            "id": "844d56291d91b330f2269558e3f47701",
                                                             "type": "MACROPONENT"
                                                         },
                                                         "preset": null,
-                                                        "elementLabel": "Button 1",
+                                                        "elementLabel": "Button iconic 2",
                                                         "eventMappings": [
                                                             {
-                                                                "eventMappingId": "clwzggfddhhhaabbwgddffhhvhfxccewrc",
+                                                                "eventMappingId": "clxbxicciibaahhdcddffhhvbbsiizwxjji",
                                                                 "isConfiguration": false,
                                                                 "offRowStorageId": null,
-                                                                "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                                "sourceEventApiName": "sn_button.NOW_BUTTON_ICONIC#CLICKED",
                                                                 "sourceEventCorrelationId": null,
                                                                 "sourceEventSysId": null,
                                                                 "targets": [
                                                                     {
-                                                                        "targetId": "clwzggfddhhhaabbwhddffhhvvaaxjujjtw",
+                                                                        "targetId": "clxbxicciibaahhddddffhhvhhccgjaakeehh",
                                                                         "type": "EVENT",
                                                                         "declarativeAction": null,
                                                                         "event": {
@@ -3183,7 +3183,7 @@
                                                                             "payload": {
                                                                                 "type": "CLIENT_TRANSFORM_SCRIPT",
                                                                                 "script": {
-                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar sysId = api.item.value.sys_id.value;\n\tvar selectedRecord = 'sys_id='+sysId;\n\n\treturn {\n\t\tpropName: 'selectedRecord',\n\t\tvalue: selectedRecord\n\t};\n}",
+                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\tvar sysId = api.item.value.sys_id.value;\n\tvar selectedRecord = 'sys_id='+sysId;\n\n\treturn {\n\t\tpropName: 'selectedRecord',\n\t\tvalue: selectedRecord\n\t};\n\n}",
                                                                                     "apiVersion": "1.0.0",
                                                                                     "controllerElementId": null,
                                                                                     "scriptSysId": null,
@@ -3198,7 +3198,7 @@
                                                                         "broker": null
                                                                     },
                                                                     {
-                                                                        "targetId": "clwzggmddoaaaabbyaaddffhhvgawpwvas",
+                                                                        "targetId": "clxbxjsffddaahheeddffhhvhddyoddhhgga",
                                                                         "type": "EVENT",
                                                                         "declarativeAction": null,
                                                                         "event": {
@@ -3218,7 +3218,7 @@
                                                                         "broker": null
                                                                     },
                                                                     {
-                                                                        "targetId": "clwzhhdkpsaabbyfddffhhvcpdbphojj",
+                                                                        "targetId": "clxbxpcrqaabbwffddffhhwwheeddeezmx",
                                                                         "type": "EVENT",
                                                                         "declarativeAction": null,
                                                                         "event": {
@@ -3228,7 +3228,7 @@
                                                                                 "value": {
                                                                                     "modalId": "[component-id$='custom_1']",
                                                                                     "headerLabel": null,
-                                                                                    "showModal": true,
+                                                                                    "showModal": null,
                                                                                     "displayOptions": null,
                                                                                     "bare": false,
                                                                                     "viewportElementId": null,
@@ -3247,23 +3247,23 @@
                                                                 ],
                                                                 "sourceEventDefinition": {
                                                                     "id": null,
-                                                                    "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                                    "apiName": "sn_button.NOW_BUTTON_ICONIC#CLICKED",
                                                                     "type": "UXEVENT"
                                                                 }
                                                             }
                                                         ],
                                                         "propertyValues": {
-                                                            "label": {
-                                                                "type": "TRANSLATION_LITERAL",
-                                                                "value": {
-                                                                    "code": null,
-                                                                    "message": "",
-                                                                    "comment": ""
-                                                                }
+                                                            "icon": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "trash-outline"
                                                             },
                                                             "variant": {
                                                                 "type": "JSON_LITERAL",
-                                                                "value": "secondary-negative"
+                                                                "value": "tertiary"
+                                                            },
+                                                            "bare": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": true
                                                             },
                                                             "size": {
                                                                 "type": "JSON_LITERAL",
@@ -3273,21 +3273,27 @@
                                                                 "type": "JSON_LITERAL",
                                                                 "value": false
                                                             },
-                                                            "icon": {
+                                                            "hidePadding": {
                                                                 "type": "JSON_LITERAL",
-                                                                "value": "trash-outline"
+                                                                "value": false
                                                             },
                                                             "tooltipContent": {
                                                                 "type": "TRANSLATION_LITERAL",
                                                                 "value": {
                                                                     "code": null,
-                                                                    "message": "Delete Allocation",
+                                                                    "message": "Enter a label",
                                                                     "comment": ""
                                                                 }
                                                             },
                                                             "configAria": {
                                                                 "type": "JSON_LITERAL",
-                                                                "value": {}
+                                                                "value": {
+                                                                    "aria-label": "Search"
+                                                                }
+                                                            },
+                                                            "highContrast": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
                                                             }
                                                         },
                                                         "isHidden": {
@@ -3337,7 +3343,7 @@
                                                                 }
                                                             },
                                                             {
-                                                                "element_id": "button_1",
+                                                                "element_id": "button_iconic_2",
                                                                 "styles": {}
                                                             }
                                                         ],
@@ -6386,6 +6392,19 @@
         "readOnly": false,
         "selectable": false,
         "inherited": false
+    },
+    {
+        "id": "clxjjjrffbqaaffiggddffhhwifsttddpff",
+        "name": "table",
+        "label": "Table",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
     }
 ]</props>
         <required_translations>[ {
@@ -6435,9 +6454,6 @@
   "comment" : ""
 }, {
   "message" : "Delete",
-  "comment" : ""
-}, {
-  "message" : "Delete Allocation",
   "comment" : ""
 }, {
   "message" : "Delete Mapping Rule",
@@ -6598,13 +6614,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-05-31 15:39:48</sys_created_on>
         <sys_id>bfbbd08d1b66c25089a011761a4bcb4d</sys_id>
-        <sys_mod_count>216</sys_mod_count>
+        <sys_mod_count>220</sys_mod_count>
         <sys_name>Default</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_bfbbd08d1b66c25089a011761a4bcb4d</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-06-07 20:19:22</sys_updated_on>
+        <sys_updated_on>2024-06-12 14:37:57</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>

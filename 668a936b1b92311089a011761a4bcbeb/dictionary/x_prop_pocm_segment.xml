@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="70a944b71b9631104929fc451a4bcb5e" label="Segment" max_length="40" name="x_prop_pocm_segment" type="collection">
+        <element label="Cost Model" mandatory="true" max_length="32" name="cost_model" reference="x_prop_pocm_cost_model" reference_cascade_rule="delete" type="reference"/>
+        <element display="true" label="Name" mandatory="true" max_length="40" name="name" type="string"/>
+        <element label="Order" max_length="40" name="order" read_only="true" type="integer"/>
+        <element label="Parent" max_length="32" name="parent" reference="x_prop_pocm_segment" reference_qual="javascript:'cost_model=' + current.cost_model" type="reference" use_reference_qualifier="advanced"/>
+        <element label="Short description" max_length="80" name="short_description" type="string"/>
+        <index name="index">
+            <element name="cost_model"/>
+        </index>
+        <index name="index2">
+            <element name="parent"/>
+        </index>
+    </element>
+</database>

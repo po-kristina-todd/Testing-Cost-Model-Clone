@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="bed067631bd2311089a011761a4bcbbb" label="Allocation Unit" max_length="40" name="x_prop_pocm_allocation_unit" type="collection">
+        <element label="Allocation Methodology" max_length="32" name="allocation_methodology" reference="x_prop_pocm_allocation_methodology" type="reference"/>
+        <element display="true" label="Allocation Unit" mandatory="true" max_length="40" name="name" type="string"/>
+        <element default="/*&#13;&#10;Calculate the allocations records and percentages&#13;&#10;Available variables:&#13;&#10;current :  Allocation Unit Record&#13;&#10;allocationRuleGr: Allocation rule that fired this script&#13;&#10;&#13;&#10;*/" label="Script" max_length="8000" name="script" type="script"/>
+        <element label="Scripted" max_length="40" name="scripted" type="boolean"/>
+        <index name="index">
+            <element name="allocation_methodology"/>
+        </index>
+    </element>
+</database>
