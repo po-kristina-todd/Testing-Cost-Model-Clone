@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Default">f98797081bd6c6144929fc451a4bcb81</macroponent>
+        <name>Create New Mapping Object</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+
+    var canSub = false;
+    var valueArr = api.state.newRecObj;
+    
+    var elementID = event.elementId;
+    console.log('#### after element ' + elementID);
+    var payloadVal = event.payload.value;
+    console.log('#### after payload');
+    valueArr[event.elementId] = event.payload.value;
+    console.log('#### valuearr= ' + valueArr.target_field + ' - $ ' + valueArr.source_field);
+    if (valueArr.target_field && valueArr.source_field) {
+        console.log('### in if');
+        canSub = true;
+    }
+    console.log('### after if');
+    api.setState('newRecObj', valueArr);
+    console.log('### after valuearr');
+
+    api.setState('canSubmitMapping', canSub);
+    console.log('### after cansub');
+
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-06-06 20:42:02</sys_created_on>
+        <sys_id>b58c44871b260e5089a011761a4bcb1f</sys_id>
+        <sys_mod_count>61</sys_mod_count>
+        <sys_name>Create New Mapping Object</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_b58c44871b260e5089a011761a4bcb1f</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-06-14 21:06:21</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>cf19ae38db479c9ce03ad7c8f4961998</instance_id>
+        <instance_name>ven03997</instance_name>
+        <name>sys_ux_client_script_b58c44871b260e5089a011761a4bcb1f</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;&lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;&lt;controller_preset/&gt;&lt;includes/&gt;&lt;macroponent display_value="Default"&gt;f98797081bd6c6144929fc451a4bcb81&lt;/macroponent&gt;&lt;name&gt;Create New Mapping Object&lt;/name&gt;&lt;preset/&gt;&lt;required_translations&gt;[
+    
+]&lt;/required_translations&gt;&lt;script&gt;&lt;![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+
+    var canSub = false;
+    var valueArr = api.state.newRecObj;
+    
+    var elementID = event.elementId;
+    console.log('#### after element ' + elementID);
+    var payloadVal = event.payload.value;
+    console.log('#### after payload');
+    valueArr[event.elementId] = event.payload.value;
+    console.log('#### valuearr= ' + valueArr.target_field + ' - $ ' + valueArr.source_field);
+    if (valueArr.target_field &amp;&amp; valueArr.source_field) {
+        console.log('### in if');
+        canSub = true;
+    }
+    console.log('### after if');
+    api.setState('newRecObj', valueArr);
+    console.log('### after valuearr');
+
+    api.setState('canSubmitMapping', canSub);
+    console.log('### after cansub');
+
+}]]&gt;&lt;/script&gt;&lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;&lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;kristina.todd&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2024-06-06 20:42:02&lt;/sys_created_on&gt;&lt;sys_id&gt;b58c44871b260e5089a011761a4bcb1f&lt;/sys_id&gt;&lt;sys_mod_count&gt;61&lt;/sys_mod_count&gt;&lt;sys_name&gt;Create New Mapping Object&lt;/sys_name&gt;&lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ux_client_script_b58c44871b260e5089a011761a4bcb1f&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;kristina.todd&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2024-06-14 21:06:21&lt;/sys_updated_on&gt;&lt;target&gt;macroponent&lt;/target&gt;&lt;type&gt;default&lt;/type&gt;&lt;/sys_ux_client_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-801031130</payload_hash>
+        <record_name>Create New Mapping Object</record_name>
+        <reverted_from/>
+        <source>de01b8ed1bbac69089a011761a4bcb49</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-06-14 21:06:21</sys_created_on>
+        <sys_id>a7bc21251bbe02104929fc451a4bcb29</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1901892a1270000001</sys_recorded_at>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-06-14 21:06:21</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>abbc21253fbe0210d50477d4ff103c28</update_guid>
+        <update_guid_history>abbc21253fbe0210d50477d4ff103c28:-801031130,ca7be161a1be0210885bda660c887190:389983238,359a29edb67e021064f6eca12a21eeae:1694493294,e6e9e5ad357e02109386d3633ccab79a:1616623210,0a38e9e9967e02107728a440bada3b19:-1843952466,02c721e9397e021016fff8b9b2f2d8b8:-636075692,e496ed29c17e0210e72eb8cbf0348415:1469435998,47f5ede5e97e0210d7dfe63633edec5e:-2028634626,076525e5af7e0210a0838fde8790a9cd:-1633258902,6cb425a5627e0210610980826dc2c9b7:1115730746,1012a161447e0210e9550fe7aae90c73:-1185451968,80e16161b57e02104188124ab8b43de0:354877792,fa21ad21457e0210722ff61475c0e5c7:-653262363,8430e9ad633e021030faa18f73a0b2fb:656869604,da7f1dadd03e021026a6c8c1ec124b23:558747278,350f91ade93e0210afe99c107affdb17:-1489763126,e44e192d753e02107f05d59dcfdf4a36:-130379642,6b9d512d183e02101e25b3a43b4f1d6f:-87861986,c9ecdda95f3e021003982a42f665082d:336080399,748bd929333e021081b3a45c185f17a2:528465971,094a95e5733e021085444db77d4f3cf4:-246427610,aad85d25fe3e021013fbd78b8054d76c:52712966,d5879da19c3e02106288a3417ed400ff:833528829,e4ac4125cefa02106a0f5a68a743d479:187198659,cc1a492110fa0210df5639cab5d3d60a:275783681,9a674d2d44ba021031bdcb56ca465d4b:-1801671750,92960de9e0ba02106e69eaa3ff01ba6e:878538408,4bb545e956ba02104e22c1623bdee07d:333403637,a556c3458f7286904e58e296222b6e61:1513488254,6ac4c7c120728690d550013d1472ae2e:657991726,ad7a54c774660e509227cc84c096ec38:1100365569</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-06-14 21:09:58</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>a5c6f23bcc154693a49f5db16a443159</sys_id>
+        <sys_metadata>b58c44871b260e5089a011761a4bcb1f</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Create New Mapping Object</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_b58c44871b260e5089a011761a4bcb1f</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_b58c44871b260e5089a011761a4bcb1f">a7bc21251bbe02104929fc451a4bcb29</sys_update_version>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-06-14 21:09:58</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
