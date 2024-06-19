@@ -783,7 +783,8 @@
                                             "styles": {
                                                 "flex-direction": "row",
                                                 "align-items": "center",
-                                                "justify-content": "space-around"
+                                                "justify-content": "flex-end",
+                                                "gap": "var(--now-scalable-space--sm)"
                                             },
                                             "items": [
                                                 {
@@ -1128,14 +1129,13 @@
                                         "value": null
                                     },
                                     "selectedItem": {
-                                        "type": "DATA_OUTPUT_BINDING",
-                                        "binding": {
-                                            "address": [
-                                                "look_up_a_single_record_1",
-                                                "items",
-                                                "1",
-                                                "id"
-                                            ]
+                                        "type": "CLIENT_TRANSFORM_SCRIPT",
+                                        "script": {
+                                            "apiVersion": "2.0.0",
+                                            "controllerElementId": null,
+                                            "inlineScript": null,
+                                            "scriptSysId": "e5c06f761b3646104929fc451a4bcb35",
+                                            "target": null
                                         }
                                     },
                                     "messages": {
@@ -5329,7 +5329,7 @@
                                         "type": "TRANSLATION_LITERAL",
                                         "value": {
                                             "code": null,
-                                            "message": "This Mapping rule cannot be edited once it's accepted",
+                                            "message": "This Mapping Rule cannot be edited once it's approved",
                                             "comment": ""
                                         }
                                     },
@@ -5784,7 +5784,7 @@
                             "payload": {
                                 "type": "CLIENT_TRANSFORM_SCRIPT",
                                 "script": {
-                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n\n    var total = 0;\n    var mainObj = api.state.mainRecordObj;\n    var recordInfo = api.data.look_up_a_single_record_1.result;\n    console.log('empty ', recordInfo);\n    console.log('empty ', recordInfo.state);\n    if (recordInfo.state == undefined) {\n        mainObj = {\n            'cost_model': '',\n            'priority': '',\n            'short_description': '',\n            'conditions': '',\n            'active': true\n        };\n    } else {\n        mainObj = {\n            'cost_model': recordInfo.cost_model.value,\n            'priority': recordInfo.priority.value,\n            'short_description': recordInfo.short_description.value,\n            'conditions': recordInfo.conditions.value,\n            'active': recordInfo.active.value\n        };\n    }\n\n\n\n    return {\n        propName: 'mainRecordObj',\n        value: mainObj\n    };\n}",
+                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n\n    var total = 0;\n    var mainObj = api.state.mainRecordObj;\n    var recordInfo = api.data.look_up_a_single_record_1.result;\n    \n    if (recordInfo.state == undefined) {\n        mainObj = {\n            'cost_model': '',\n            'priority': '',\n            'short_description': '',\n            'conditions': '',\n            'active': true\n        };\n    } else {\n        mainObj = {\n            'cost_model': recordInfo.cost_model.value,\n            'priority': recordInfo.priority.value,\n            'short_description': recordInfo.short_description.value,\n            'conditions': recordInfo.conditions.value,\n            'active': recordInfo.active.value\n        };\n    }\n\n\n\n    return {\n        propName: 'mainRecordObj',\n        value: mainObj\n    };\n}",
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
                                     "scriptSysId": null,
@@ -6032,22 +6032,6 @@
                 "sourceEventCorrelationId": null,
                 "sourceEventSysId": null,
                 "targets": [
-                    {
-                        "targetId": "clwzjjvhsaaaccggccddffhhviffkrddrzbb",
-                        "type": "CLIENT_SCRIPT",
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "clientScript": {
-                            "sysId": "8b83a9051bae82504929fc451a4bcba0",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            }
-                        },
-                        "conditional": null,
-                        "broker": null
-                    },
                     {
                         "targetId": "clxaaywjjffsaabbxbddffhhvcccddggugaq",
                         "type": "DATABROKER_OP",
@@ -6486,7 +6470,7 @@
   "message" : "Third",
   "comment" : ""
 }, {
-  "message" : "This Mapping rule cannot be edited once it's accepted",
+  "message" : "This Mapping Rule cannot be edited once it's approved",
   "comment" : ""
 }, {
   "message" : "To ",
@@ -6614,13 +6598,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-05-31 15:39:48</sys_created_on>
         <sys_id>bfbbd08d1b66c25089a011761a4bcb4d</sys_id>
-        <sys_mod_count>220</sys_mod_count>
+        <sys_mod_count>223</sys_mod_count>
         <sys_name>Default</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_bfbbd08d1b66c25089a011761a4bcb4d</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-06-12 14:37:57</sys_updated_on>
+        <sys_updated_on>2024-06-19 03:12:13</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
