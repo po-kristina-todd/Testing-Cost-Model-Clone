@@ -3936,7 +3936,61 @@
                                                         "elementLabel": "Target Field Select",
                                                         "elementId": "target_field_select",
                                                         "eventMappings": [
-                                                            
+                                                            {
+                                                                "eventMappingId": "clxzaadcciisaaccffwddffhhwezxbbeeaapdd",
+                                                                "isConfiguration": false,
+                                                                "offRowStorageId": null,
+                                                                "sourceEventApiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
+                                                                "sourceEventCorrelationId": null,
+                                                                "sourceEventSysId": null,
+                                                                "targets": [
+                                                                    {
+                                                                        "targetId": "clxzaadcciisaaccffxddffhhwgrddffdjjbbc",
+                                                                        "type": "EVENT",
+                                                                        "declarativeAction": null,
+                                                                        "event": {
+                                                                            "sysId": "282f2ca51bdac21089a011761a4bcbc9",
+                                                                            "payload": {
+                                                                                "type": "MAP_CONTAINER",
+                                                                                "container": {
+                                                                                    "sysId": {
+                                                                                        "type": "REPEATER_ITEM_BINDING",
+                                                                                        "binding": {
+                                                                                            "category": "value",
+                                                                                            "address": [
+                                                                                                "sys_id",
+                                                                                                "value"
+                                                                                            ]
+                                                                                        }
+                                                                                    },
+                                                                                    "fieldName": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "target_field"
+                                                                                    },
+                                                                                    "value": {
+                                                                                        "type": "EVENT_PAYLOAD_BINDING",
+                                                                                        "binding": {
+                                                                                            "address": [
+                                                                                                "value"
+                                                                                            ]
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            },
+                                                                            "apiName": "x_prop_pocm.UPDATE_TRANSFORM_MAPPINGS"
+                                                                        },
+                                                                        "operation": null,
+                                                                        "clientScript": null,
+                                                                        "conditional": null,
+                                                                        "broker": null
+                                                                    }
+                                                                ],
+                                                                "sourceEventDefinition": {
+                                                                    "id": null,
+                                                                    "apiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
+                                                                    "type": "UXEVENT"
+                                                                }
+                                                            }
                                                         ],
                                                         "propertyValues": {
                                                             "size": {
@@ -5456,12 +5510,44 @@
         "elementLabel": "Add Attachment Modal",
         "elementId": "add_attachment_modal",
         "eventMappings": [
-            
+            {
+                "eventMappingId": "clxzeezaahiaaccgoddffiiffbiiccqnhaav",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf_page.CANVAS_MODAL#CLOSED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "clxzeezaahiaaccgpddffiiffujjhqvdaab",
+                        "type": "DATABROKER_OP",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": {
+                            "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            },
+                            "operationName": "REFRESH",
+                            "parentResourceId": "look_up_transform_mappings_records"
+                        },
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf_page.CANVAS_MODAL#CLOSED",
+                    "type": "UXEVENT"
+                }
+            }
         ],
         "propertyValues": {
             "size": {
                 "type": "JSON_LITERAL",
-                "value": "md"
+                "value": "lg"
             },
             "bare": {
                 "type": "JSON_LITERAL",
@@ -5748,87 +5834,6 @@
                                 },
                                 "slot": null,
                                 "styles": null
-                            },
-                            {
-                                "definition": {
-                                    "id": "4335ba6dca80378f7ba7a67cd6667bec",
-                                    "type": "MACROPONENT"
-                                },
-                                "elementLabel": "Stylized text 6",
-                                "elementId": "stylized_text_6",
-                                "eventMappings": [
-                                    
-                                ],
-                                "propertyValues": {
-                                    "text": {
-                                        "type": "CONTEXT_BINDING",
-                                        "binding": {
-                                            "address": [
-                                                "sys"
-                                            ],
-                                            "category": "props"
-                                        }
-                                    },
-                                    "tag": {
-                                        "type": "JSON_LITERAL",
-                                        "value": "h2"
-                                    },
-                                    "css": {
-                                        "type": "JSON_LITERAL",
-                                        "value": "* { }"
-                                    },
-                                    "configAria": {
-                                        "type": "JSON_LITERAL",
-                                        "value": {}
-                                    }
-                                },
-                                "isHidden": {
-                                    "type": "JSON_LITERAL",
-                                    "value": null
-                                },
-                                "preset": null,
-                                "slot": null,
-                                "styles": null
-                            },
-                            {
-                                "definition": {
-                                    "id": "4335ba6dca80378f7ba7a67cd6667bec",
-                                    "type": "MACROPONENT"
-                                },
-                                "elementLabel": "Stylized text 7",
-                                "elementId": "stylized_text_7",
-                                "eventMappings": [
-                                    
-                                ],
-                                "propertyValues": {
-                                    "text": {
-                                        "type": "STATE_BINDING",
-                                        "binding": {
-                                            "address": [
-                                                "newDataImportSetupID"
-                                            ]
-                                        }
-                                    },
-                                    "tag": {
-                                        "type": "JSON_LITERAL",
-                                        "value": "h2"
-                                    },
-                                    "css": {
-                                        "type": "JSON_LITERAL",
-                                        "value": "* { }"
-                                    },
-                                    "configAria": {
-                                        "type": "JSON_LITERAL",
-                                        "value": {}
-                                    }
-                                },
-                                "isHidden": {
-                                    "type": "JSON_LITERAL",
-                                    "value": null
-                                },
-                                "preset": null,
-                                "slot": null,
-                                "styles": null
                             }
                         ],
                         "layout": {
@@ -5843,15 +5848,9 @@
                                 "items": [
                                     {
                                         "element_id": "add_attachment",
-                                        "styles": {}
-                                    },
-                                    {
-                                        "element_id": "stylized_text_6",
-                                        "styles": {}
-                                    },
-                                    {
-                                        "element_id": "stylized_text_7",
-                                        "styles": {}
+                                        "styles": {
+                                            "min-height": ""
+                                        }
                                     }
                                 ],
                                 "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
@@ -5933,7 +5932,7 @@
                                         "type": "TRANSLATION_LITERAL",
                                         "value": {
                                             "code": null,
-                                            "message": "Please attach only one file; if multiple files are attached, the correct file will not be imported.",
+                                            "message": "Please attach only one file, if multiple files are attached, the correct file will not be imported.",
                                             "comment": ""
                                         }
                                     },
@@ -7374,6 +7373,22 @@
                                                 },
                                                 "operation": null,
                                                 "clientScript": null,
+                                                "conditional": null,
+                                                "broker": null
+                                            },
+                                            {
+                                                "targetId": "clxzccbbvhhpaabbwcddffiiffhhopiiomaadd",
+                                                "type": "CLIENT_SCRIPT",
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": null,
+                                                "clientScript": {
+                                                    "sysId": "1d6f88341be642504929fc451a4bcb1e",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {}
+                                                    }
+                                                },
                                                 "conditional": null,
                                                 "broker": null
                                             }
@@ -9252,7 +9267,7 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\nlet elementId = event.payload.fieldName;\nlet sysId = event.payload.sysId;\nlet value = event.payload.value;\n\nlet updatedData = JSON.parse(JSON.stringify(api.state.multiTransformMappingUpdates));\nlet element = updatedData[sysId] || {};\nelement[elementId] = value;\nupdatedData[sysId] = element;\n//api.setState(\"updatedData\", updatedData);\n    return {\n        propName: 'multiTransformMappingUpdates',\n        value: updatedData\n    };\n}",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\nlet elementId = event.payload.fieldName;\nlet sysId = event.payload.sysId;\nlet value = event.payload.value;\n\nlet updatedData = JSON.parse(JSON.stringify(api.state.multiTransformMappingUpdates));\nlet element = updatedData[sysId] || {};\nelement[elementId] = value;\nupdatedData[sysId] = element;\n//api.setState(\"updatedData\", updatedData);\nconsole.log('+++++++++++ ',updatedData);\n    return {\n        propName: 'multiTransformMappingUpdates',\n        value: updatedData\n    };\n}",
                         "scriptSysId": null,
                         "target": null
                     },
@@ -9412,7 +9427,7 @@
   "message" : "Pick a name that is unique, which you can easily identify to update your data. ",
   "comment" : ""
 }, {
-  "message" : "Please attach only one file; if multiple files are attached, the correct file will not be imported.",
+  "message" : "Please attach only one file, if multiple files are attached, the correct file will not be imported.",
   "comment" : ""
 }, {
   "message" : "Save",
@@ -9608,13 +9623,13 @@
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-04-26 17:59:27</sys_created_on>
         <sys_id>4c1c68791b35ca904929fc451a4bcbea</sys_id>
-        <sys_mod_count>526</sys_mod_count>
+        <sys_mod_count>539</sys_mod_count>
         <sys_name>Default</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_4c1c68791b35ca904929fc451a4bcbea</sys_update_name>
-        <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-06-21 20:15:23</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-06-28 20:19:06</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
