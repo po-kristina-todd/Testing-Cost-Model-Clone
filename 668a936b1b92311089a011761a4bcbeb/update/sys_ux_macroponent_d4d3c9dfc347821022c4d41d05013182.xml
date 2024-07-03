@@ -1155,7 +1155,7 @@
                                                                                                     },
                                                                                                     {
                                                                                                         "definition": {
-                                                                                                            "id": "abe7db0526ec8705a0eff03521febfa3",
+                                                                                                            "id": "67d8bc45906c355a3100c0782f45487b",
                                                                                                             "type": "MACROPONENT"
                                                                                                         },
                                                                                                         "elementId": "value_link",
@@ -1168,7 +1168,7 @@
                                                                                                                 "apiVersion": "2.0.0",
                                                                                                                 "controllerElementId": null,
                                                                                                                 "inlineScript": null,
-                                                                                                                "scriptSysId": "91d4b55fc3cb821022c4d41d050131ab",
+                                                                                                                "scriptSysId": "33f806a3c343021022c4d41d050131ab",
                                                                                                                 "target": null
                                                                                                             },
                                                                                                             "type": "CLIENT_TRANSFORM_SCRIPT"
@@ -1177,23 +1177,19 @@
                                                                                                         "propertyValues": {
                                                                                                             "configAria": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": {
-                                                                                                                    "aria-label": "Accessible Label"
-                                                                                                                }
+                                                                                                                "value": {}
                                                                                                             },
-                                                                                                            "download": {
+                                                                                                            "disabled": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": null
+                                                                                                                "value": false
                                                                                                             },
-                                                                                                            "href": {
-                                                                                                                "binding": {
-                                                                                                                    "address": [
-                                                                                                                        "data",
-                                                                                                                        "url"
-                                                                                                                    ],
-                                                                                                                    "category": "value"
-                                                                                                                },
-                                                                                                                "type": "REPEATER_ITEM_BINDING"
+                                                                                                            "hideBlockPadding": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": true
+                                                                                                            },
+                                                                                                            "highContrast": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
                                                                                                             },
                                                                                                             "iconEnd": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -1206,20 +1202,19 @@
                                                                                                             "label": {
                                                                                                                 "binding": {
                                                                                                                     "address": [
-                                                                                                                        "data",
-                                                                                                                        "value"
+                                                                                                                        "label"
                                                                                                                     ],
                                                                                                                     "category": "value"
                                                                                                                 },
                                                                                                                 "type": "REPEATER_ITEM_BINDING"
                                                                                                             },
-                                                                                                            "opensWindow": {
+                                                                                                            "showInlinePadding": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
                                                                                                             },
-                                                                                                            "underlined": {
+                                                                                                            "size": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": false
+                                                                                                                "value": "sm"
                                                                                                             },
                                                                                                             "variant": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -1365,13 +1360,50 @@
                                                                             },
                                                                             {
                                                                                 "definition": {
-                                                                                    "id": "abe7db0526ec8705a0eff03521febfa3",
+                                                                                    "id": "67d8bc45906c355a3100c0782f45487b",
                                                                                     "type": "MACROPONENT"
                                                                                 },
-                                                                                "elementId": "view_all_data_sources_link",
-                                                                                "elementLabel": "View All Data Sources Link",
+                                                                                "elementId": "view_data_sources_button",
+                                                                                "elementLabel": "View Data Sources Button",
                                                                                 "eventMappings": [
-                                                                                    
+                                                                                    {
+                                                                                        "eventMappingId": "clyffxuwccfaabbvyddbhhoguggbeeaaly",
+                                                                                        "isConfiguration": false,
+                                                                                        "offRowStorageId": null,
+                                                                                        "sourceEventApiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                        "sourceEventCorrelationId": null,
+                                                                                        "sourceEventDefinition": {
+                                                                                            "apiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                            "id": null,
+                                                                                            "type": "UXEVENT"
+                                                                                        },
+                                                                                        "sourceEventSysId": null,
+                                                                                        "targets": [
+                                                                                            {
+                                                                                                "broker": null,
+                                                                                                "clientScript": null,
+                                                                                                "conditional": null,
+                                                                                                "declarativeAction": null,
+                                                                                                "event": {
+                                                                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                                    "payload": {
+                                                                                                        "script": {
+                                                                                                            "apiVersion": "1.0.0",
+                                                                                                            "controllerElementId": null,
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.seletedCostModel;\n\tvar queryParam = null;\n\tconsole.log('cost model: ' +costModel);\n\t\n\tif(costModel != null){\n\t\tvar query = 'cost_model=' +costModel;\n\t\tqueryParam = {'query': query};\n\t}\n\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_enablement_data_import_definition'},\n\t\t\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Data Sources',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                            "scriptSysId": null,
+                                                                                                            "target": null
+                                                                                                        },
+                                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                    },
+                                                                                                    "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                                },
+                                                                                                "operation": null,
+                                                                                                "targetId": "clyffxuwccfaabbvzddbhhofhlrbiot",
+                                                                                                "type": "EVENT"
+                                                                                            }
+                                                                                        ]
+                                                                                    }
                                                                                 ],
                                                                                 "isHidden": {
                                                                                     "type": "JSON_LITERAL",
@@ -1381,17 +1413,19 @@
                                                                                 "propertyValues": {
                                                                                     "configAria": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": {
-                                                                                            "aria-label": "Accessible Label"
-                                                                                        }
+                                                                                        "value": {}
                                                                                     },
-                                                                                    "download": {
+                                                                                    "disabled": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": null
+                                                                                        "value": false
                                                                                     },
-                                                                                    "href": {
+                                                                                    "hideBlockPadding": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": "https://www.servicenow.com/"
+                                                                                        "value": true
+                                                                                    },
+                                                                                    "highContrast": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": false
                                                                                     },
                                                                                     "iconEnd": {
                                                                                         "type": "JSON_LITERAL",
@@ -1406,16 +1440,16 @@
                                                                                         "value": {
                                                                                             "code": null,
                                                                                             "comment": "",
-                                                                                            "message": "View All Data Sources"
+                                                                                            "message": "View all Data Sources"
                                                                                         }
                                                                                     },
-                                                                                    "opensWindow": {
+                                                                                    "showInlinePadding": {
                                                                                         "type": "JSON_LITERAL",
                                                                                         "value": false
                                                                                     },
-                                                                                    "underlined": {
+                                                                                    "size": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": false
+                                                                                        "value": "sm"
                                                                                     },
                                                                                     "variant": {
                                                                                         "type": "JSON_LITERAL",
@@ -1443,9 +1477,9 @@
                                                                                         "styles": {}
                                                                                     },
                                                                                     {
-                                                                                        "element_id": "view_all_data_sources_link",
+                                                                                        "element_id": "view_data_sources_button",
                                                                                         "styles": {
-                                                                                            "font-size": "14px"
+                                                                                            "width": "fit-content"
                                                                                         }
                                                                                     }
                                                                                 ],
@@ -2401,10 +2435,10 @@
                                                                                                     },
                                                                                                     {
                                                                                                         "definition": {
-                                                                                                            "id": "abe7db0526ec8705a0eff03521febfa3",
+                                                                                                            "id": "67d8bc45906c355a3100c0782f45487b",
                                                                                                             "type": "MACROPONENT"
                                                                                                         },
-                                                                                                        "elementId": "value_link_2",
+                                                                                                        "elementId": "value_link_1",
                                                                                                         "elementLabel": "Value (Link)",
                                                                                                         "eventMappings": [
                                                                                                             
@@ -2414,7 +2448,7 @@
                                                                                                                 "apiVersion": "2.0.0",
                                                                                                                 "controllerElementId": null,
                                                                                                                 "inlineScript": null,
-                                                                                                                "scriptSysId": "95d4b55fc3cb821022c4d41d050131ab",
+                                                                                                                "scriptSysId": "73f806a3c343021022c4d41d050131ab",
                                                                                                                 "target": null
                                                                                                             },
                                                                                                             "type": "CLIENT_TRANSFORM_SCRIPT"
@@ -2423,23 +2457,19 @@
                                                                                                         "propertyValues": {
                                                                                                             "configAria": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": {
-                                                                                                                    "aria-label": "Accessible Label"
-                                                                                                                }
+                                                                                                                "value": {}
                                                                                                             },
-                                                                                                            "download": {
+                                                                                                            "disabled": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": null
+                                                                                                                "value": false
                                                                                                             },
-                                                                                                            "href": {
-                                                                                                                "binding": {
-                                                                                                                    "address": [
-                                                                                                                        "data",
-                                                                                                                        "url"
-                                                                                                                    ],
-                                                                                                                    "category": "value"
-                                                                                                                },
-                                                                                                                "type": "REPEATER_ITEM_BINDING"
+                                                                                                            "hideBlockPadding": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": true
+                                                                                                            },
+                                                                                                            "highContrast": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
                                                                                                             },
                                                                                                             "iconEnd": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -2452,20 +2482,19 @@
                                                                                                             "label": {
                                                                                                                 "binding": {
                                                                                                                     "address": [
-                                                                                                                        "data",
-                                                                                                                        "value"
+                                                                                                                        "label"
                                                                                                                     ],
                                                                                                                     "category": "value"
                                                                                                                 },
                                                                                                                 "type": "REPEATER_ITEM_BINDING"
                                                                                                             },
-                                                                                                            "opensWindow": {
+                                                                                                            "showInlinePadding": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
                                                                                                             },
-                                                                                                            "underlined": {
+                                                                                                            "size": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": false
+                                                                                                                "value": "sm"
                                                                                                             },
                                                                                                             "variant": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -2493,7 +2522,7 @@
                                                                                                                 "styles": {}
                                                                                                             },
                                                                                                             {
-                                                                                                                "element_id": "value_link_2",
+                                                                                                                "element_id": "value_link_1",
                                                                                                                 "styles": {}
                                                                                                             }
                                                                                                         ],
@@ -2603,13 +2632,50 @@
                                                                             },
                                                                             {
                                                                                 "definition": {
-                                                                                    "id": "abe7db0526ec8705a0eff03521febfa3",
+                                                                                    "id": "67d8bc45906c355a3100c0782f45487b",
                                                                                     "type": "MACROPONENT"
                                                                                 },
-                                                                                "elementId": "view_past_cost_model_runs_link",
-                                                                                "elementLabel": "View Past Cost Model Runs Link",
+                                                                                "elementId": "view_past_cost_model_runs_button",
+                                                                                "elementLabel": "View Past Cost Model Runs Button",
                                                                                 "eventMappings": [
-                                                                                    
+                                                                                    {
+                                                                                        "eventMappingId": "clyffxxfeegaabbwxddbhhoujnjjndmw",
+                                                                                        "isConfiguration": false,
+                                                                                        "offRowStorageId": null,
+                                                                                        "sourceEventApiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                        "sourceEventCorrelationId": null,
+                                                                                        "sourceEventDefinition": {
+                                                                                            "apiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                            "id": null,
+                                                                                            "type": "UXEVENT"
+                                                                                        },
+                                                                                        "sourceEventSysId": null,
+                                                                                        "targets": [
+                                                                                            {
+                                                                                                "broker": null,
+                                                                                                "clientScript": null,
+                                                                                                "conditional": null,
+                                                                                                "declarativeAction": null,
+                                                                                                "event": {
+                                                                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                                    "payload": {
+                                                                                                        "script": {
+                                                                                                            "apiVersion": "1.0.0",
+                                                                                                            "controllerElementId": null,
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.seletedCostModel;\n\tvar queryParam = null;\n\t\n\tif(costModel !=null){\n\t\tvar query = 'cost_model=' +costModel;\n\t\tqueryParam = {'query': query};\n\t}\n\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_pocm_cost_model_run'},\n\t\t\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Cost Model Runs',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                            "scriptSysId": null,
+                                                                                                            "target": null
+                                                                                                        },
+                                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                    },
+                                                                                                    "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                                },
+                                                                                                "operation": null,
+                                                                                                "targetId": "clyffxxfeegaabbwyddbhhovgjggvqhc",
+                                                                                                "type": "EVENT"
+                                                                                            }
+                                                                                        ]
+                                                                                    }
                                                                                 ],
                                                                                 "isHidden": {
                                                                                     "type": "JSON_LITERAL",
@@ -2619,17 +2685,19 @@
                                                                                 "propertyValues": {
                                                                                     "configAria": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": {
-                                                                                            "aria-label": "Accessible Label"
-                                                                                        }
+                                                                                        "value": {}
                                                                                     },
-                                                                                    "download": {
+                                                                                    "disabled": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": null
+                                                                                        "value": false
                                                                                     },
-                                                                                    "href": {
+                                                                                    "hideBlockPadding": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": "https://www.servicenow.com/"
+                                                                                        "value": true
+                                                                                    },
+                                                                                    "highContrast": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": false
                                                                                     },
                                                                                     "iconEnd": {
                                                                                         "type": "JSON_LITERAL",
@@ -2647,13 +2715,13 @@
                                                                                             "message": "View Past Cost Model Runs"
                                                                                         }
                                                                                     },
-                                                                                    "opensWindow": {
+                                                                                    "showInlinePadding": {
                                                                                         "type": "JSON_LITERAL",
                                                                                         "value": false
                                                                                     },
-                                                                                    "underlined": {
+                                                                                    "size": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": false
+                                                                                        "value": "sm"
                                                                                     },
                                                                                     "variant": {
                                                                                         "type": "JSON_LITERAL",
@@ -2681,9 +2749,9 @@
                                                                                         "styles": {}
                                                                                     },
                                                                                     {
-                                                                                        "element_id": "view_past_cost_model_runs_link",
+                                                                                        "element_id": "view_past_cost_model_runs_button",
                                                                                         "styles": {
-                                                                                            "font-size": "14px"
+                                                                                            "width": "fit-content"
                                                                                         }
                                                                                     }
                                                                                 ],
@@ -4464,13 +4532,50 @@
                                                                         "composition": [
                                                                             {
                                                                                 "definition": {
-                                                                                    "id": "abe7db0526ec8705a0eff03521febfa3",
+                                                                                    "id": "67d8bc45906c355a3100c0782f45487b",
                                                                                     "type": "MACROPONENT"
                                                                                 },
-                                                                                "elementId": "allocation_rules_link",
-                                                                                "elementLabel": "Allocation Rules Link",
+                                                                                "elementId": "allocation_rules_button",
+                                                                                "elementLabel": "Allocation Rules Button",
                                                                                 "eventMappings": [
-                                                                                    
+                                                                                    {
+                                                                                        "eventMappingId": "clyffxixhhuaaccccsddbhhoiipweevpah",
+                                                                                        "isConfiguration": false,
+                                                                                        "offRowStorageId": null,
+                                                                                        "sourceEventApiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                        "sourceEventCorrelationId": null,
+                                                                                        "sourceEventDefinition": {
+                                                                                            "apiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                            "id": null,
+                                                                                            "type": "UXEVENT"
+                                                                                        },
+                                                                                        "sourceEventSysId": null,
+                                                                                        "targets": [
+                                                                                            {
+                                                                                                "broker": null,
+                                                                                                "clientScript": null,
+                                                                                                "conditional": null,
+                                                                                                "declarativeAction": null,
+                                                                                                "event": {
+                                                                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                                    "payload": {
+                                                                                                        "script": {
+                                                                                                            "apiVersion": "1.0.0",
+                                                                                                            "controllerElementId": null,
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\t\n\tvar costModel = api.state.selectedCostModel;\n\tvar queryParam = null;\n\t\n\tif(costModel !=''){\n\t\tvar query = 'cost_model=' +costModel;\n\t\tqueryParam = {'query': query};\n\t}\n\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_pocm_allocation_rule'},\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Allocation Rules',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                            "scriptSysId": null,
+                                                                                                            "target": null
+                                                                                                        },
+                                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                    },
+                                                                                                    "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                                },
+                                                                                                "operation": null,
+                                                                                                "targetId": "clyffxixhhuaacccctddbhhoigofqjjccv",
+                                                                                                "type": "EVENT"
+                                                                                            }
+                                                                                        ]
+                                                                                    }
                                                                                 ],
                                                                                 "isHidden": {
                                                                                     "type": "JSON_LITERAL",
@@ -4480,17 +4585,19 @@
                                                                                 "propertyValues": {
                                                                                     "configAria": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": {
-                                                                                            "aria-label": "Accessible Label"
-                                                                                        }
+                                                                                        "value": {}
                                                                                     },
-                                                                                    "download": {
+                                                                                    "disabled": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": null
+                                                                                        "value": false
                                                                                     },
-                                                                                    "href": {
+                                                                                    "hideBlockPadding": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": "https://www.servicenow.com/"
+                                                                                        "value": true
+                                                                                    },
+                                                                                    "highContrast": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": false
                                                                                     },
                                                                                     "iconEnd": {
                                                                                         "type": "JSON_LITERAL",
@@ -4508,13 +4615,13 @@
                                                                                             "message": "Allocation Rules"
                                                                                         }
                                                                                     },
-                                                                                    "opensWindow": {
+                                                                                    "showInlinePadding": {
                                                                                         "type": "JSON_LITERAL",
                                                                                         "value": false
                                                                                     },
-                                                                                    "underlined": {
+                                                                                    "size": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": false
+                                                                                        "value": "md"
                                                                                     },
                                                                                     "variant": {
                                                                                         "type": "JSON_LITERAL",
@@ -4526,13 +4633,50 @@
                                                                             },
                                                                             {
                                                                                 "definition": {
-                                                                                    "id": "abe7db0526ec8705a0eff03521febfa3",
+                                                                                    "id": "67d8bc45906c355a3100c0782f45487b",
                                                                                     "type": "MACROPONENT"
                                                                                 },
-                                                                                "elementId": "mapping_rules_link",
-                                                                                "elementLabel": "Mapping Rules Link",
+                                                                                "elementId": "mapping_rules_button",
+                                                                                "elementLabel": "Mapping Rules Button",
                                                                                 "eventMappings": [
-                                                                                    
+                                                                                    {
+                                                                                        "eventMappingId": "clyffxjqbddaaccddhhddbhhoipffsjjhffc",
+                                                                                        "isConfiguration": false,
+                                                                                        "offRowStorageId": null,
+                                                                                        "sourceEventApiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                        "sourceEventCorrelationId": null,
+                                                                                        "sourceEventDefinition": {
+                                                                                            "apiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                            "id": null,
+                                                                                            "type": "UXEVENT"
+                                                                                        },
+                                                                                        "sourceEventSysId": null,
+                                                                                        "targets": [
+                                                                                            {
+                                                                                                "broker": null,
+                                                                                                "clientScript": null,
+                                                                                                "conditional": null,
+                                                                                                "declarativeAction": null,
+                                                                                                "event": {
+                                                                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                                    "payload": {
+                                                                                                        "script": {
+                                                                                                            "apiVersion": "1.0.0",
+                                                                                                            "controllerElementId": null,
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\n\treturn {\n\t\troute: 'transaction-mapping-rules',\n\t\tfields: {'modelId': costModel,'table':'x_prop_pocm_mapping_rule'},\t\t\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Mapping Rules',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                            "scriptSysId": null,
+                                                                                                            "target": null
+                                                                                                        },
+                                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                    },
+                                                                                                    "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                                },
+                                                                                                "operation": null,
+                                                                                                "targetId": "clyffxjqbddaaccddiiddbhhoiiyoueeiier",
+                                                                                                "type": "EVENT"
+                                                                                            }
+                                                                                        ]
+                                                                                    }
                                                                                 ],
                                                                                 "isHidden": {
                                                                                     "type": "JSON_LITERAL",
@@ -4542,17 +4686,19 @@
                                                                                 "propertyValues": {
                                                                                     "configAria": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": {
-                                                                                            "aria-label": "Accessible Label"
-                                                                                        }
+                                                                                        "value": {}
                                                                                     },
-                                                                                    "download": {
+                                                                                    "disabled": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": null
+                                                                                        "value": false
                                                                                     },
-                                                                                    "href": {
+                                                                                    "hideBlockPadding": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": "https://www.servicenow.com/"
+                                                                                        "value": true
+                                                                                    },
+                                                                                    "highContrast": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": false
                                                                                     },
                                                                                     "iconEnd": {
                                                                                         "type": "JSON_LITERAL",
@@ -4570,13 +4716,13 @@
                                                                                             "message": "Mapping Rules"
                                                                                         }
                                                                                     },
-                                                                                    "opensWindow": {
+                                                                                    "showInlinePadding": {
                                                                                         "type": "JSON_LITERAL",
                                                                                         "value": false
                                                                                     },
-                                                                                    "underlined": {
+                                                                                    "size": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": false
+                                                                                        "value": "md"
                                                                                     },
                                                                                     "variant": {
                                                                                         "type": "JSON_LITERAL",
@@ -4588,13 +4734,50 @@
                                                                             },
                                                                             {
                                                                                 "definition": {
-                                                                                    "id": "abe7db0526ec8705a0eff03521febfa3",
+                                                                                    "id": "67d8bc45906c355a3100c0782f45487b",
                                                                                     "type": "MACROPONENT"
                                                                                 },
-                                                                                "elementId": "category_mapping_rules_link",
-                                                                                "elementLabel": "Category Mapping Rules Link",
+                                                                                "elementId": "category_mapping_rules_button",
+                                                                                "elementLabel": "Category Mapping Rules Button",
                                                                                 "eventMappings": [
-                                                                                    
+                                                                                    {
+                                                                                        "eventMappingId": "clyffxkvwuaaccddwddbhhoeenxeddeeol",
+                                                                                        "isConfiguration": false,
+                                                                                        "offRowStorageId": null,
+                                                                                        "sourceEventApiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                        "sourceEventCorrelationId": null,
+                                                                                        "sourceEventDefinition": {
+                                                                                            "apiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                            "id": null,
+                                                                                            "type": "UXEVENT"
+                                                                                        },
+                                                                                        "sourceEventSysId": null,
+                                                                                        "targets": [
+                                                                                            {
+                                                                                                "broker": null,
+                                                                                                "clientScript": null,
+                                                                                                "conditional": null,
+                                                                                                "declarativeAction": null,
+                                                                                                "event": {
+                                                                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                                    "payload": {
+                                                                                                        "script": {
+                                                                                                            "apiVersion": "1.0.0",
+                                                                                                            "controllerElementId": null,
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\n\treturn {\n\t\troute: 'transaction-mapping-rules',\n\t\tfields: {'modelId': costModel,'table':'x_prop_enablement_category_mapping_rules'},\t\t\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Category Mapping Rules',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                            "scriptSysId": null,
+                                                                                                            "target": null
+                                                                                                        },
+                                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                    },
+                                                                                                    "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                                },
+                                                                                                "operation": null,
+                                                                                                "targetId": "clyffxkvwuaaccddxddbhhoqnijjbeme",
+                                                                                                "type": "EVENT"
+                                                                                            }
+                                                                                        ]
+                                                                                    }
                                                                                 ],
                                                                                 "isHidden": {
                                                                                     "type": "JSON_LITERAL",
@@ -4604,17 +4787,19 @@
                                                                                 "propertyValues": {
                                                                                     "configAria": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": {
-                                                                                            "aria-label": "Accessible Label"
-                                                                                        }
+                                                                                        "value": {}
                                                                                     },
-                                                                                    "download": {
+                                                                                    "disabled": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": null
+                                                                                        "value": false
                                                                                     },
-                                                                                    "href": {
+                                                                                    "hideBlockPadding": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": "https://www.servicenow.com/"
+                                                                                        "value": true
+                                                                                    },
+                                                                                    "highContrast": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": false
                                                                                     },
                                                                                     "iconEnd": {
                                                                                         "type": "JSON_LITERAL",
@@ -4632,13 +4817,13 @@
                                                                                             "message": "Category Mapping Rules"
                                                                                         }
                                                                                     },
-                                                                                    "opensWindow": {
+                                                                                    "showInlinePadding": {
                                                                                         "type": "JSON_LITERAL",
                                                                                         "value": false
                                                                                     },
-                                                                                    "underlined": {
+                                                                                    "size": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": false
+                                                                                        "value": "md"
                                                                                     },
                                                                                     "variant": {
                                                                                         "type": "JSON_LITERAL",
@@ -4650,13 +4835,50 @@
                                                                             },
                                                                             {
                                                                                 "definition": {
-                                                                                    "id": "abe7db0526ec8705a0eff03521febfa3",
+                                                                                    "id": "67d8bc45906c355a3100c0782f45487b",
                                                                                     "type": "MACROPONENT"
                                                                                 },
-                                                                                "elementId": "data_translation_rules_link",
-                                                                                "elementLabel": "Data Translation Rules Link",
+                                                                                "elementId": "data_translation_rules",
+                                                                                "elementLabel": "Data Translation Rules",
                                                                                 "eventMappings": [
-                                                                                    
+                                                                                    {
+                                                                                        "eventMappingId": "clyffxlnsggaacceepddbhhoweeuaxdrk",
+                                                                                        "isConfiguration": false,
+                                                                                        "offRowStorageId": null,
+                                                                                        "sourceEventApiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                        "sourceEventCorrelationId": null,
+                                                                                        "sourceEventDefinition": {
+                                                                                            "apiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                            "id": null,
+                                                                                            "type": "UXEVENT"
+                                                                                        },
+                                                                                        "sourceEventSysId": null,
+                                                                                        "targets": [
+                                                                                            {
+                                                                                                "broker": null,
+                                                                                                "clientScript": null,
+                                                                                                "conditional": null,
+                                                                                                "declarativeAction": null,
+                                                                                                "event": {
+                                                                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                                    "payload": {
+                                                                                                        "script": {
+                                                                                                            "apiVersion": "1.0.0",
+                                                                                                            "controllerElementId": null,
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\t\n\tvar costModel = api.state.selectedCostModel;\n\tvar queryParam = null;\n\t\n\tif(costModel !=''){\n\t\tqueryParam = {'costModel': costModel};\n\t}\n\tconsole.log(queryParam);\n\treturn {\n\t\troute: 'data-translation-rules',\n\t\tfields: null,\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Translation Rules',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n\n}",
+                                                                                                            "scriptSysId": null,
+                                                                                                            "target": null
+                                                                                                        },
+                                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                    },
+                                                                                                    "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                                },
+                                                                                                "operation": null,
+                                                                                                "targetId": "clyffxlnsggaacceeqddbhhoxlifdccbf",
+                                                                                                "type": "EVENT"
+                                                                                            }
+                                                                                        ]
+                                                                                    }
                                                                                 ],
                                                                                 "isHidden": {
                                                                                     "type": "JSON_LITERAL",
@@ -4666,17 +4888,19 @@
                                                                                 "propertyValues": {
                                                                                     "configAria": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": {
-                                                                                            "aria-label": "Accessible Label"
-                                                                                        }
+                                                                                        "value": {}
                                                                                     },
-                                                                                    "download": {
+                                                                                    "disabled": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": null
+                                                                                        "value": false
                                                                                     },
-                                                                                    "href": {
+                                                                                    "hideBlockPadding": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": "https://www.servicenow.com/"
+                                                                                        "value": true
+                                                                                    },
+                                                                                    "highContrast": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": false
                                                                                     },
                                                                                     "iconEnd": {
                                                                                         "type": "JSON_LITERAL",
@@ -4694,13 +4918,13 @@
                                                                                             "message": "Data Translation Rules"
                                                                                         }
                                                                                     },
-                                                                                    "opensWindow": {
+                                                                                    "showInlinePadding": {
                                                                                         "type": "JSON_LITERAL",
                                                                                         "value": false
                                                                                     },
-                                                                                    "underlined": {
+                                                                                    "size": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": false
+                                                                                        "value": "md"
                                                                                     },
                                                                                     "variant": {
                                                                                         "type": "JSON_LITERAL",
@@ -4716,19 +4940,19 @@
                                                                                 "children": null,
                                                                                 "items": [
                                                                                     {
-                                                                                        "element_id": "allocation_rules_link",
+                                                                                        "element_id": "allocation_rules_button",
                                                                                         "styles": {}
                                                                                     },
                                                                                     {
-                                                                                        "element_id": "mapping_rules_link",
+                                                                                        "element_id": "mapping_rules_button",
                                                                                         "styles": {}
                                                                                     },
                                                                                     {
-                                                                                        "element_id": "category_mapping_rules_link",
+                                                                                        "element_id": "category_mapping_rules_button",
                                                                                         "styles": {}
                                                                                     },
                                                                                     {
-                                                                                        "element_id": "data_translation_rules_link",
+                                                                                        "element_id": "data_translation_rules",
                                                                                         "styles": {}
                                                                                     }
                                                                                 ],
@@ -5091,13 +5315,50 @@
                                                             "composition": [
                                                                 {
                                                                     "definition": {
-                                                                        "id": "abe7db0526ec8705a0eff03521febfa3",
+                                                                        "id": "67d8bc45906c355a3100c0782f45487b",
                                                                         "type": "MACROPONENT"
                                                                     },
-                                                                    "elementId": "segments_link",
-                                                                    "elementLabel": "Segments Link",
+                                                                    "elementId": "segments_button",
+                                                                    "elementLabel": "Segments Button",
                                                                     "eventMappings": [
-                                                                        
+                                                                        {
+                                                                            "eventMappingId": "clyffxaaxopaabbwggddbhhodiidljbdk",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventDefinition": {
+                                                                                "apiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                "id": null,
+                                                                                "type": "UXEVENT"
+                                                                            },
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "broker": null,
+                                                                                    "clientScript": null,
+                                                                                    "conditional": null,
+                                                                                    "declarativeAction": null,
+                                                                                    "event": {
+                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                        "payload": {
+                                                                                            "script": {
+                                                                                                "apiVersion": "1.0.0",
+                                                                                                "controllerElementId": null,
+                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\t\n\tvar queryParam = null;\n\tif(costModel !=''){\n\t\tvar query = 'cost_model=' +costModel;\n\t\tqueryParam = {'query': query};\n\t}\n\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_pocm_segment'},\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Segment',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                "scriptSysId": null,
+                                                                                                "target": null
+                                                                                            },
+                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                        },
+                                                                                        "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                    },
+                                                                                    "operation": null,
+                                                                                    "targetId": "clyffxaaxoqaabbwhhddbhhoifbeendjjg",
+                                                                                    "type": "EVENT"
+                                                                                }
+                                                                            ]
+                                                                        }
                                                                     ],
                                                                     "isHidden": {
                                                                         "type": "JSON_LITERAL",
@@ -5107,17 +5368,19 @@
                                                                     "propertyValues": {
                                                                         "configAria": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": {
-                                                                                "aria-label": "Accessible Label"
-                                                                            }
+                                                                            "value": {}
                                                                         },
-                                                                        "download": {
+                                                                        "disabled": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": null
+                                                                            "value": false
                                                                         },
-                                                                        "href": {
+                                                                        "hideBlockPadding": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": "https://www.servicenow.com/"
+                                                                            "value": true
+                                                                        },
+                                                                        "highContrast": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
                                                                         },
                                                                         "iconEnd": {
                                                                             "type": "JSON_LITERAL",
@@ -5135,13 +5398,13 @@
                                                                                 "message": "Segments"
                                                                             }
                                                                         },
-                                                                        "opensWindow": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": true
-                                                                        },
-                                                                        "underlined": {
+                                                                        "showInlinePadding": {
                                                                             "type": "JSON_LITERAL",
                                                                             "value": false
+                                                                        },
+                                                                        "size": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "md"
                                                                         },
                                                                         "variant": {
                                                                             "type": "JSON_LITERAL",
@@ -5153,13 +5416,50 @@
                                                                 },
                                                                 {
                                                                     "definition": {
-                                                                        "id": "abe7db0526ec8705a0eff03521febfa3",
+                                                                        "id": "67d8bc45906c355a3100c0782f45487b",
                                                                         "type": "MACROPONENT"
                                                                     },
-                                                                    "elementId": "cost_objects_link",
-                                                                    "elementLabel": "Cost Objects Link",
+                                                                    "elementId": "cost_objects_button",
+                                                                    "elementLabel": "Cost Objects Button",
                                                                     "eventMappings": [
-                                                                        
+                                                                        {
+                                                                            "eventMappingId": "clyffxccrzvaabbwlddbhhouolaayhhhw",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventDefinition": {
+                                                                                "apiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                "id": null,
+                                                                                "type": "UXEVENT"
+                                                                            },
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "broker": null,
+                                                                                    "clientScript": null,
+                                                                                    "conditional": null,
+                                                                                    "declarativeAction": null,
+                                                                                    "event": {
+                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                        "payload": {
+                                                                                            "script": {
+                                                                                                "apiVersion": "1.0.0",
+                                                                                                "controllerElementId": null,
+                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\tvar queryParam = null;\n\t\n\tif(costModel !=''){\n\t\tvar query = 'cost_model=' +costModel;\n\t\tqueryParam = {'query': query};\n\t}\n\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_pocm_cost_object'},\n\t\t\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Cost Object',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                "scriptSysId": null,
+                                                                                                "target": null
+                                                                                            },
+                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                        },
+                                                                                        "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                    },
+                                                                                    "operation": null,
+                                                                                    "targetId": "clyffxccrzvaabbwmddbhhoiixtueeeec",
+                                                                                    "type": "EVENT"
+                                                                                }
+                                                                            ]
+                                                                        }
                                                                     ],
                                                                     "isHidden": {
                                                                         "type": "JSON_LITERAL",
@@ -5169,17 +5469,19 @@
                                                                     "propertyValues": {
                                                                         "configAria": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": {
-                                                                                "aria-label": "Accessible Label"
-                                                                            }
+                                                                            "value": {}
                                                                         },
-                                                                        "download": {
+                                                                        "disabled": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": null
+                                                                            "value": false
                                                                         },
-                                                                        "href": {
+                                                                        "hideBlockPadding": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": "https://www.servicenow.com/"
+                                                                            "value": true
+                                                                        },
+                                                                        "highContrast": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
                                                                         },
                                                                         "iconEnd": {
                                                                             "type": "JSON_LITERAL",
@@ -5197,13 +5499,13 @@
                                                                                 "message": "Cost Objects"
                                                                             }
                                                                         },
-                                                                        "opensWindow": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": true
-                                                                        },
-                                                                        "underlined": {
+                                                                        "showInlinePadding": {
                                                                             "type": "JSON_LITERAL",
                                                                             "value": false
+                                                                        },
+                                                                        "size": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "md"
                                                                         },
                                                                         "variant": {
                                                                             "type": "JSON_LITERAL",
@@ -5215,13 +5517,50 @@
                                                                 },
                                                                 {
                                                                     "definition": {
-                                                                        "id": "abe7db0526ec8705a0eff03521febfa3",
+                                                                        "id": "67d8bc45906c355a3100c0782f45487b",
                                                                         "type": "MACROPONENT"
                                                                     },
-                                                                    "elementId": "cost_object_categories_link",
-                                                                    "elementLabel": "Cost Object Categories Link",
+                                                                    "elementId": "cost_object_categories_button",
+                                                                    "elementLabel": "Cost Object Categories Button",
                                                                     "eventMappings": [
-                                                                        
+                                                                        {
+                                                                            "eventMappingId": "clyffxddkcclaabbwyddbhhocgkgvjjdd",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventDefinition": {
+                                                                                "apiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                "id": null,
+                                                                                "type": "UXEVENT"
+                                                                            },
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "broker": null,
+                                                                                    "clientScript": null,
+                                                                                    "conditional": null,
+                                                                                    "declarativeAction": null,
+                                                                                    "event": {
+                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                        "payload": {
+                                                                                            "script": {
+                                                                                                "apiVersion": "1.0.0",
+                                                                                                "controllerElementId": null,
+                                                                                                "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n    return {\n        route: \"list-view\",\n        fields: {\n            \"table\": \"x_prop_pocm_cost_object_category\"\n        },\n        params: null,\n        redirect: null,\n        passiveNavigation: null,\n        title: \"Cost Object Categories\",\n        multiInstField: null,\n        targetRoute: null,\n        external: null,\n        navigationOptions: null\n    };\n}",
+                                                                                                "scriptSysId": null,
+                                                                                                "target": null
+                                                                                            },
+                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                        },
+                                                                                        "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                    },
+                                                                                    "operation": null,
+                                                                                    "targetId": "clyffxddkcclaabbwzddbhhohhstayotm",
+                                                                                    "type": "EVENT"
+                                                                                }
+                                                                            ]
+                                                                        }
                                                                     ],
                                                                     "isHidden": {
                                                                         "type": "JSON_LITERAL",
@@ -5231,17 +5570,19 @@
                                                                     "propertyValues": {
                                                                         "configAria": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": {
-                                                                                "aria-label": "Accessible Label"
-                                                                            }
+                                                                            "value": {}
                                                                         },
-                                                                        "download": {
+                                                                        "disabled": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": null
+                                                                            "value": false
                                                                         },
-                                                                        "href": {
+                                                                        "hideBlockPadding": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": "https://www.servicenow.com/"
+                                                                            "value": true
+                                                                        },
+                                                                        "highContrast": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
                                                                         },
                                                                         "iconEnd": {
                                                                             "type": "JSON_LITERAL",
@@ -5259,13 +5600,13 @@
                                                                                 "message": "Cost Object Categories"
                                                                             }
                                                                         },
-                                                                        "opensWindow": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": true
-                                                                        },
-                                                                        "underlined": {
+                                                                        "showInlinePadding": {
                                                                             "type": "JSON_LITERAL",
                                                                             "value": false
+                                                                        },
+                                                                        "size": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "md"
                                                                         },
                                                                         "variant": {
                                                                             "type": "JSON_LITERAL",
@@ -5277,13 +5618,50 @@
                                                                 },
                                                                 {
                                                                     "definition": {
-                                                                        "id": "abe7db0526ec8705a0eff03521febfa3",
+                                                                        "id": "67d8bc45906c355a3100c0782f45487b",
                                                                         "type": "MACROPONENT"
                                                                     },
-                                                                    "elementId": "transaction_categories_link",
-                                                                    "elementLabel": "Transaction Categories Link",
+                                                                    "elementId": "financial_transactions_button",
+                                                                    "elementLabel": "Financial Transactions Button",
                                                                     "eventMappings": [
-                                                                        
+                                                                        {
+                                                                            "eventMappingId": "clyffxiiknxaabbzxddbhhogziiaaxiimu",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventDefinition": {
+                                                                                "apiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                "id": null,
+                                                                                "type": "UXEVENT"
+                                                                            },
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "broker": null,
+                                                                                    "clientScript": null,
+                                                                                    "conditional": null,
+                                                                                    "declarativeAction": null,
+                                                                                    "event": {
+                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                        "payload": {
+                                                                                            "script": {
+                                                                                                "apiVersion": "1.0.0",
+                                                                                                "controllerElementId": null,
+                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\tvar queryParam = null;\n\t\n\tif(costModel !=''){\n\t\tvar query = 'cost_model=' +costModel;\n\t\tqueryParam = {'query': query};\n\t}\n\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_enablement_financial_transaction'},\n\t\t\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Financial Transaction',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                "scriptSysId": null,
+                                                                                                "target": null
+                                                                                            },
+                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                        },
+                                                                                        "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                    },
+                                                                                    "operation": null,
+                                                                                    "targetId": "clyffxiiknxaabbzyddbhhoggatskccd",
+                                                                                    "type": "EVENT"
+                                                                                }
+                                                                            ]
+                                                                        }
                                                                     ],
                                                                     "isHidden": {
                                                                         "type": "JSON_LITERAL",
@@ -5293,79 +5671,19 @@
                                                                     "propertyValues": {
                                                                         "configAria": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": {
-                                                                                "aria-label": "Accessible Label"
-                                                                            }
+                                                                            "value": {}
                                                                         },
-                                                                        "download": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": null
-                                                                        },
-                                                                        "href": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": "https://www.servicenow.com/"
-                                                                        },
-                                                                        "iconEnd": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": null
-                                                                        },
-                                                                        "iconStart": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": null
-                                                                        },
-                                                                        "label": {
-                                                                            "type": "TRANSLATION_LITERAL",
-                                                                            "value": {
-                                                                                "code": null,
-                                                                                "comment": "",
-                                                                                "message": "Transaction Categories"
-                                                                            }
-                                                                        },
-                                                                        "opensWindow": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": true
-                                                                        },
-                                                                        "underlined": {
+                                                                        "disabled": {
                                                                             "type": "JSON_LITERAL",
                                                                             "value": false
                                                                         },
-                                                                        "variant": {
+                                                                        "hideBlockPadding": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": "primary"
-                                                                        }
-                                                                    },
-                                                                    "slot": null,
-                                                                    "styles": null
-                                                                },
-                                                                {
-                                                                    "definition": {
-                                                                        "id": "abe7db0526ec8705a0eff03521febfa3",
-                                                                        "type": "MACROPONENT"
-                                                                    },
-                                                                    "elementId": "financial_transactions_link",
-                                                                    "elementLabel": "Financial Transactions Link",
-                                                                    "eventMappings": [
-                                                                        
-                                                                    ],
-                                                                    "isHidden": {
-                                                                        "type": "JSON_LITERAL",
-                                                                        "value": null
-                                                                    },
-                                                                    "preset": null,
-                                                                    "propertyValues": {
-                                                                        "configAria": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": {
-                                                                                "aria-label": "Accessible Label"
-                                                                            }
+                                                                            "value": true
                                                                         },
-                                                                        "download": {
+                                                                        "highContrast": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": null
-                                                                        },
-                                                                        "href": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": "https://www.servicenow.com/"
+                                                                            "value": false
                                                                         },
                                                                         "iconEnd": {
                                                                             "type": "JSON_LITERAL",
@@ -5383,13 +5701,13 @@
                                                                                 "message": "Financial Transactions"
                                                                             }
                                                                         },
-                                                                        "opensWindow": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": true
-                                                                        },
-                                                                        "underlined": {
+                                                                        "showInlinePadding": {
                                                                             "type": "JSON_LITERAL",
                                                                             "value": false
+                                                                        },
+                                                                        "size": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "md"
                                                                         },
                                                                         "variant": {
                                                                             "type": "JSON_LITERAL",
@@ -5401,13 +5719,50 @@
                                                                 },
                                                                 {
                                                                     "definition": {
-                                                                        "id": "abe7db0526ec8705a0eff03521febfa3",
+                                                                        "id": "67d8bc45906c355a3100c0782f45487b",
                                                                         "type": "MACROPONENT"
                                                                     },
-                                                                    "elementId": "operational_data_link",
-                                                                    "elementLabel": "Operational Data Link",
+                                                                    "elementId": "transaction_categories_button",
+                                                                    "elementLabel": "Transaction Categories Button",
                                                                     "eventMappings": [
-                                                                        
+                                                                        {
+                                                                            "eventMappingId": "clyffxjjgrvaaccaadddbhhohddxfaddhhii",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventDefinition": {
+                                                                                "apiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                "id": null,
+                                                                                "type": "UXEVENT"
+                                                                            },
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "broker": null,
+                                                                                    "clientScript": null,
+                                                                                    "conditional": null,
+                                                                                    "declarativeAction": null,
+                                                                                    "event": {
+                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                        "payload": {
+                                                                                            "script": {
+                                                                                                "apiVersion": "1.0.0",
+                                                                                                "controllerElementId": null,
+                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\t\"table\": \"x_prop_enablement_transaction_category\"\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Transaction Categories\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                "scriptSysId": null,
+                                                                                                "target": null
+                                                                                            },
+                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                        },
+                                                                                        "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                    },
+                                                                                    "operation": null,
+                                                                                    "targetId": "clyffxjjgrvaaccaaeddbhhoffuywxeejjq",
+                                                                                    "type": "EVENT"
+                                                                                }
+                                                                            ]
+                                                                        }
                                                                     ],
                                                                     "isHidden": {
                                                                         "type": "JSON_LITERAL",
@@ -5417,17 +5772,120 @@
                                                                     "propertyValues": {
                                                                         "configAria": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": {
-                                                                                "aria-label": "Accessible Label"
-                                                                            }
+                                                                            "value": {}
                                                                         },
-                                                                        "download": {
+                                                                        "disabled": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "hideBlockPadding": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": true
+                                                                        },
+                                                                        "highContrast": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "iconEnd": {
                                                                             "type": "JSON_LITERAL",
                                                                             "value": null
                                                                         },
-                                                                        "href": {
+                                                                        "iconStart": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": "https://www.servicenow.com/"
+                                                                            "value": null
+                                                                        },
+                                                                        "label": {
+                                                                            "type": "TRANSLATION_LITERAL",
+                                                                            "value": {
+                                                                                "code": null,
+                                                                                "comment": "",
+                                                                                "message": "Transaction Categories"
+                                                                            }
+                                                                        },
+                                                                        "showInlinePadding": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "size": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "md"
+                                                                        },
+                                                                        "variant": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "primary"
+                                                                        }
+                                                                    },
+                                                                    "slot": null,
+                                                                    "styles": null
+                                                                },
+                                                                {
+                                                                    "definition": {
+                                                                        "id": "67d8bc45906c355a3100c0782f45487b",
+                                                                        "type": "MACROPONENT"
+                                                                    },
+                                                                    "elementId": "operational_data_button",
+                                                                    "elementLabel": "Operational Data Button",
+                                                                    "eventMappings": [
+                                                                        {
+                                                                            "eventMappingId": "clyffxbffaahhaaccaavddbhhoopqnkhhru",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventDefinition": {
+                                                                                "apiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                "id": null,
+                                                                                "type": "UXEVENT"
+                                                                            },
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "broker": null,
+                                                                                    "clientScript": null,
+                                                                                    "conditional": null,
+                                                                                    "declarativeAction": null,
+                                                                                    "event": {
+                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                        "payload": {
+                                                                                            "script": {
+                                                                                                "apiVersion": "1.0.0",
+                                                                                                "controllerElementId": null,
+                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\tvar queryParam = null;\n\t\n\tif(costModel !=''){\n\t\tvar query = 'cost_model=' +costModel;\n\t\tqueryParam = {'query': query};\n\t}\n\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_pocm_operational_data'},\t\t\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Operational Data',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                "scriptSysId": null,
+                                                                                                "target": null
+                                                                                            },
+                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                        },
+                                                                                        "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                    },
+                                                                                    "operation": null,
+                                                                                    "targetId": "clyffxbffaahhaaccaawddbhhodiiiidddlnl",
+                                                                                    "type": "EVENT"
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ],
+                                                                    "isHidden": {
+                                                                        "type": "JSON_LITERAL",
+                                                                        "value": null
+                                                                    },
+                                                                    "preset": null,
+                                                                    "propertyValues": {
+                                                                        "configAria": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": {}
+                                                                        },
+                                                                        "disabled": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "hideBlockPadding": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": true
+                                                                        },
+                                                                        "highContrast": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
                                                                         },
                                                                         "iconEnd": {
                                                                             "type": "JSON_LITERAL",
@@ -5445,13 +5903,13 @@
                                                                                 "message": "Operational Data"
                                                                             }
                                                                         },
-                                                                        "opensWindow": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": true
-                                                                        },
-                                                                        "underlined": {
+                                                                        "showInlinePadding": {
                                                                             "type": "JSON_LITERAL",
                                                                             "value": false
+                                                                        },
+                                                                        "size": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "md"
                                                                         },
                                                                         "variant": {
                                                                             "type": "JSON_LITERAL",
@@ -5463,13 +5921,50 @@
                                                                 },
                                                                 {
                                                                     "definition": {
-                                                                        "id": "abe7db0526ec8705a0eff03521febfa3",
+                                                                        "id": "67d8bc45906c355a3100c0782f45487b",
                                                                         "type": "MACROPONENT"
                                                                     },
-                                                                    "elementId": "allocation_units_link",
-                                                                    "elementLabel": "Allocation Units Link",
+                                                                    "elementId": "allocation_units_button",
+                                                                    "elementLabel": "Allocation Units Button",
                                                                     "eventMappings": [
-                                                                        
+                                                                        {
+                                                                            "eventMappingId": "clyffxbzggaaaaccbbcddbhhosffnpfshjj",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventDefinition": {
+                                                                                "apiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
+                                                                                "id": null,
+                                                                                "type": "UXEVENT"
+                                                                            },
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "broker": null,
+                                                                                    "clientScript": null,
+                                                                                    "conditional": null,
+                                                                                    "declarativeAction": null,
+                                                                                    "event": {
+                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                        "payload": {
+                                                                                            "script": {
+                                                                                                "apiVersion": "1.0.0",
+                                                                                                "controllerElementId": null,
+                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\t\"table\": \"x_prop_pocm_allocation_unit\"\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Allocation Units\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                "scriptSysId": null,
+                                                                                                "target": null
+                                                                                            },
+                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                        },
+                                                                                        "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                    },
+                                                                                    "operation": null,
+                                                                                    "targetId": "clyffxbzggaaaaccbbdddbhhoccccbbeeiivg",
+                                                                                    "type": "EVENT"
+                                                                                }
+                                                                            ]
+                                                                        }
                                                                     ],
                                                                     "isHidden": {
                                                                         "type": "JSON_LITERAL",
@@ -5479,17 +5974,19 @@
                                                                     "propertyValues": {
                                                                         "configAria": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": {
-                                                                                "aria-label": "Accessible Label"
-                                                                            }
+                                                                            "value": {}
                                                                         },
-                                                                        "download": {
+                                                                        "disabled": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": null
+                                                                            "value": false
                                                                         },
-                                                                        "href": {
+                                                                        "hideBlockPadding": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": "https://www.servicenow.com/"
+                                                                            "value": true
+                                                                        },
+                                                                        "highContrast": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
                                                                         },
                                                                         "iconEnd": {
                                                                             "type": "JSON_LITERAL",
@@ -5507,13 +6004,13 @@
                                                                                 "message": "Allocation Units"
                                                                             }
                                                                         },
-                                                                        "opensWindow": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": true
-                                                                        },
-                                                                        "underlined": {
+                                                                        "showInlinePadding": {
                                                                             "type": "JSON_LITERAL",
                                                                             "value": false
+                                                                        },
+                                                                        "size": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "md"
                                                                         },
                                                                         "variant": {
                                                                             "type": "JSON_LITERAL",
@@ -5529,31 +6026,31 @@
                                                                     "children": null,
                                                                     "items": [
                                                                         {
-                                                                            "element_id": "segments_link",
+                                                                            "element_id": "segments_button",
                                                                             "styles": {}
                                                                         },
                                                                         {
-                                                                            "element_id": "cost_objects_link",
+                                                                            "element_id": "cost_objects_button",
                                                                             "styles": {}
                                                                         },
                                                                         {
-                                                                            "element_id": "cost_object_categories_link",
+                                                                            "element_id": "cost_object_categories_button",
                                                                             "styles": {}
                                                                         },
                                                                         {
-                                                                            "element_id": "transaction_categories_link",
+                                                                            "element_id": "financial_transactions_button",
                                                                             "styles": {}
                                                                         },
                                                                         {
-                                                                            "element_id": "financial_transactions_link",
+                                                                            "element_id": "transaction_categories_button",
                                                                             "styles": {}
                                                                         },
                                                                         {
-                                                                            "element_id": "operational_data_link",
+                                                                            "element_id": "operational_data_button",
                                                                             "styles": {}
                                                                         },
                                                                         {
-                                                                            "element_id": "allocation_units_link",
+                                                                            "element_id": "allocation_units_button",
                                                                             "styles": {}
                                                                         }
                                                                     ],
@@ -8735,7 +9232,7 @@
             "selectedCostModel": {
                 "binding": {
                     "address": [
-                        "seletedCostModel"
+                        "selectedCostModel"
                     ]
                 },
                 "type": "STATE_BINDING"
@@ -8745,7 +9242,7 @@
     }
 ]</data>
         <description/>
-        <dispatched_events>6c4c54911b290a5089a011761a4bcbfc,7928685d1b290a5089a011761a4bcb39</dispatched_events>
+        <dispatched_events>6c4c54911b290a5089a011761a4bcbfc,7928685d1b290a5089a011761a4bcb39,8aa30e2bc303021022c4d41d050131bf</dispatched_events>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -9105,10 +9602,10 @@
   "message" : "User 3",
   "comment" : ""
 }, {
-  "message" : "View All Data Sources",
+  "message" : "View Past Cost Model Runs",
   "comment" : ""
 }, {
-  "message" : "View Past Cost Model Runs",
+  "message" : "View all Data Sources",
   "comment" : ""
 }, {
   "message" : "What Cost Model do you want to work on today?",
@@ -9143,7 +9640,7 @@
             },
             "type": "CONTEXT_BINDING"
         },
-        "name": "seletedCostModel",
+        "name": "selectedCostModel",
         "shape": "",
         "valueType": "string"
     },
@@ -9169,14 +9666,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-02 14:52:36</sys_created_on>
         <sys_id>d4d3c9dfc347821022c4d41d05013182</sys_id>
-        <sys_mod_count>152</sys_mod_count>
+        <sys_mod_count>180</sys_mod_count>
         <sys_name>Admin Home (Rework)</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d4d3c9dfc347821022c4d41d05013182</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-02 22:11:12</sys_updated_on>
+        <sys_updated_on>2024-07-03 14:48:38</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d4d3c9dfc347821022c4d41d05013182"/>
 </record_update>
