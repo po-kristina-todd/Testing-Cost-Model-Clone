@@ -204,6 +204,36 @@
                                                                                     },
                                                                                     "targetId": "clydhhozaoaabbxzddbhhpbbojnhkng",
                                                                                     "type": "DATABROKER_OP"
+                                                                                },
+                                                                                {
+                                                                                    "broker": null,
+                                                                                    "clientScript": null,
+                                                                                    "conditional": null,
+                                                                                    "declarativeAction": null,
+                                                                                    "event": {
+                                                                                        "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                                                                        "payload": {
+                                                                                            "container": {
+                                                                                                "propName": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "costModelToRun"
+                                                                                                },
+                                                                                                "value": {
+                                                                                                    "binding": {
+                                                                                                        "address": [
+                                                                                                            "value"
+                                                                                                        ]
+                                                                                                    },
+                                                                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                                                                }
+                                                                                            },
+                                                                                            "type": "MAP_CONTAINER"
+                                                                                        },
+                                                                                        "sysId": "32408b42ff7a10109046e490703bf176"
+                                                                                    },
+                                                                                    "operation": null,
+                                                                                    "targetId": "clydjjbbliisaabbyccddbhhpxmwapcceel",
+                                                                                    "type": "EVENT"
                                                                                 }
                                                                             ]
                                                                         }
@@ -1215,8 +1245,14 @@
                                                                                                                 "value": {}
                                                                                                             },
                                                                                                             "disabled": {
-                                                                                                                "type": "JSON_LITERAL",
-                                                                                                                "value": false
+                                                                                                                "script": {
+                                                                                                                    "apiVersion": "2.0.0",
+                                                                                                                    "controllerElementId": null,
+                                                                                                                    "inlineScript": null,
+                                                                                                                    "scriptSysId": "5cad105dc3d3021022c4d41d05013169",
+                                                                                                                    "target": null
+                                                                                                                },
+                                                                                                                "type": "CLIENT_TRANSFORM_SCRIPT"
                                                                                                             },
                                                                                                             "hideBlockPadding": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -2404,8 +2440,14 @@
                                                                                                                 "value": {}
                                                                                                             },
                                                                                                             "disabled": {
-                                                                                                                "type": "JSON_LITERAL",
-                                                                                                                "value": false
+                                                                                                                "script": {
+                                                                                                                    "apiVersion": "2.0.0",
+                                                                                                                    "controllerElementId": null,
+                                                                                                                    "inlineScript": null,
+                                                                                                                    "scriptSysId": "dcad105dc3d3021022c4d41d05013169",
+                                                                                                                    "target": null
+                                                                                                                },
+                                                                                                                "type": "CLIENT_TRANSFORM_SCRIPT"
                                                                                                             },
                                                                                                             "hideBlockPadding": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -2426,7 +2468,8 @@
                                                                                                             "label": {
                                                                                                                 "binding": {
                                                                                                                     "address": [
-                                                                                                                        "label"
+                                                                                                                        "data",
+                                                                                                                        "value"
                                                                                                                     ],
                                                                                                                     "category": "value"
                                                                                                                 },
@@ -2550,26 +2593,14 @@
                                                                                 "preset": null,
                                                                                 "propertyValues": {},
                                                                                 "repeatWith": {
-                                                                                    "type": "JSON_LITERAL",
-                                                                                    "value": [
-                                                                                        {
-                                                                                            "data": {
-                                                                                                "type": "link",
-                                                                                                "url": "",
-                                                                                                "value": "Cost Model Run Number"
-                                                                                            },
-                                                                                            "icon": "chart-funnel-outline",
-                                                                                            "label": "Last Cost Model Run"
-                                                                                        },
-                                                                                        {
-                                                                                            "data": {
-                                                                                                "type": "text",
-                                                                                                "value": "dd/mm/yyyy"
-                                                                                            },
-                                                                                            "icon": "clock-outline",
-                                                                                            "label": "Date"
-                                                                                        }
-                                                                                    ]
+                                                                                    "script": {
+                                                                                        "apiVersion": "2.0.0",
+                                                                                        "controllerElementId": null,
+                                                                                        "inlineScript": null,
+                                                                                        "scriptSysId": "9cad105dc3d3021022c4d41d05013169",
+                                                                                        "target": null
+                                                                                    },
+                                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
                                                                                 },
                                                                                 "slot": null,
                                                                                 "styles": null
@@ -2606,7 +2637,7 @@
                                                                                                         "script": {
                                                                                                             "apiVersion": "1.0.0",
                                                                                                             "controllerElementId": null,
-                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.seletedCostModel;\n\tvar queryParam = null;\n\t\n\tif(costModel !=null){\n\t\tvar query = 'cost_model=' +costModel;\n\t\tqueryParam = {'query': query};\n\t}\n\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_pocm_cost_model_run'},\n\t\t\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Cost Model Runs',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.costModelToRun || api.state.seletedCostModel;\n\tvar queryParam = null;\n\t\n\tif(costModel !=null){\n\t\tvar query = 'cost_model=' +costModel;\n\t\tqueryParam = {'query': query};\n\t}\n\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_pocm_cost_model_run'},\n\t\t\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Cost Model Runs',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                             "scriptSysId": null,
                                                                                                             "target": null
                                                                                                         },
@@ -2770,7 +2801,51 @@
                                                                                 "elementId": "select_cost_model",
                                                                                 "elementLabel": "Select Cost Model",
                                                                                 "eventMappings": [
-                                                                                    
+                                                                                    {
+                                                                                        "eventMappingId": "clydjjeecmmaabbzddddbhhpccncccffggggbb",
+                                                                                        "isConfiguration": false,
+                                                                                        "offRowStorageId": null,
+                                                                                        "sourceEventApiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
+                                                                                        "sourceEventCorrelationId": null,
+                                                                                        "sourceEventDefinition": {
+                                                                                            "apiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
+                                                                                            "id": null,
+                                                                                            "type": "UXEVENT"
+                                                                                        },
+                                                                                        "sourceEventSysId": null,
+                                                                                        "targets": [
+                                                                                            {
+                                                                                                "broker": null,
+                                                                                                "clientScript": null,
+                                                                                                "conditional": null,
+                                                                                                "declarativeAction": null,
+                                                                                                "event": {
+                                                                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                                                                                    "payload": {
+                                                                                                        "container": {
+                                                                                                            "propName": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "costModelToRun"
+                                                                                                            },
+                                                                                                            "value": {
+                                                                                                                "binding": {
+                                                                                                                    "address": [
+                                                                                                                        "value"
+                                                                                                                    ]
+                                                                                                                },
+                                                                                                                "type": "EVENT_PAYLOAD_BINDING"
+                                                                                                            }
+                                                                                                        },
+                                                                                                        "type": "MAP_CONTAINER"
+                                                                                                    },
+                                                                                                    "sysId": "32408b42ff7a10109046e490703bf176"
+                                                                                                },
+                                                                                                "operation": null,
+                                                                                                "targetId": "clydjjeecmmaabbzeeddbhhpiifeezpayo",
+                                                                                                "type": "EVENT"
+                                                                                            }
+                                                                                        ]
+                                                                                    }
                                                                                 ],
                                                                                 "isHidden": {
                                                                                     "type": "JSON_LITERAL",
@@ -2852,8 +2927,12 @@
                                                                                         "value": "none"
                                                                                     },
                                                                                     "selectedItem": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
+                                                                                        "binding": {
+                                                                                            "address": [
+                                                                                                "costModelToRun"
+                                                                                            ]
+                                                                                        },
+                                                                                        "type": "STATE_BINDING"
                                                                                     },
                                                                                     "size": {
                                                                                         "type": "JSON_LITERAL",
@@ -2871,7 +2950,51 @@
                                                                                 "elementId": "select_fiscal_period",
                                                                                 "elementLabel": "Select Fiscal Period",
                                                                                 "eventMappings": [
-                                                                                    
+                                                                                    {
+                                                                                        "eventMappingId": "clydjjggbaaffaabbzxddbhhpccddggnjjccyr",
+                                                                                        "isConfiguration": false,
+                                                                                        "offRowStorageId": null,
+                                                                                        "sourceEventApiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
+                                                                                        "sourceEventCorrelationId": null,
+                                                                                        "sourceEventDefinition": {
+                                                                                            "apiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
+                                                                                            "id": null,
+                                                                                            "type": "UXEVENT"
+                                                                                        },
+                                                                                        "sourceEventSysId": null,
+                                                                                        "targets": [
+                                                                                            {
+                                                                                                "broker": null,
+                                                                                                "clientScript": null,
+                                                                                                "conditional": null,
+                                                                                                "declarativeAction": null,
+                                                                                                "event": {
+                                                                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                                                                                    "payload": {
+                                                                                                        "container": {
+                                                                                                            "propName": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "selecedFiscalPeriod"
+                                                                                                            },
+                                                                                                            "value": {
+                                                                                                                "binding": {
+                                                                                                                    "address": [
+                                                                                                                        "value"
+                                                                                                                    ]
+                                                                                                                },
+                                                                                                                "type": "EVENT_PAYLOAD_BINDING"
+                                                                                                            }
+                                                                                                        },
+                                                                                                        "type": "MAP_CONTAINER"
+                                                                                                    },
+                                                                                                    "sysId": "32408b42ff7a10109046e490703bf176"
+                                                                                                },
+                                                                                                "operation": null,
+                                                                                                "targetId": "clydjjggbaaggaabbzyddbhhpbjxxdzbbff",
+                                                                                                "type": "EVENT"
+                                                                                            }
+                                                                                        ]
+                                                                                    }
                                                                                 ],
                                                                                 "isHidden": {
                                                                                     "type": "JSON_LITERAL",
@@ -2910,40 +3033,13 @@
                                                                                         "value": false
                                                                                     },
                                                                                     "items": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": [
-                                                                                            {
-                                                                                                "avatarProps": {
-                                                                                                    "imageSrc": "http://i.pravatar.cc/24?u=33",
-                                                                                                    "presence": "away",
-                                                                                                    "userName": "User 1"
-                                                                                                },
-                                                                                                "id": "usr1",
-                                                                                                "label": "User 1",
-                                                                                                "sublabel": "user1@servicenow.com"
-                                                                                            },
-                                                                                            {
-                                                                                                "avatarProps": {
-                                                                                                    "imageSrc": "http://i.pravatar.cc/24?u=34",
-                                                                                                    "presence": "busy",
-                                                                                                    "userName": "User 2"
-                                                                                                },
-                                                                                                "disabled": true,
-                                                                                                "id": "usr2",
-                                                                                                "label": "User 2",
-                                                                                                "sublabel": "user2@servicenow.com"
-                                                                                            },
-                                                                                            {
-                                                                                                "avatarProps": {
-                                                                                                    "imageSrc": "http://i.pravatar.cc/24?u=35",
-                                                                                                    "presence": "offline",
-                                                                                                    "userName": "User 3"
-                                                                                                },
-                                                                                                "id": "usr3",
-                                                                                                "label": "User 3",
-                                                                                                "sublabel": "user3@servicenow.com"
-                                                                                            }
-                                                                                        ]
+                                                                                        "binding": {
+                                                                                            "address": [
+                                                                                                "get_fiscal_period_selector_options",
+                                                                                                "output"
+                                                                                            ]
+                                                                                        },
+                                                                                        "type": "DATA_OUTPUT_BINDING"
                                                                                     },
                                                                                     "itemsListConstrain": {
                                                                                         "type": "JSON_LITERAL",
@@ -3012,8 +3108,14 @@
                                                                                         "value": {}
                                                                                     },
                                                                                     "disabled": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": false
+                                                                                        "script": {
+                                                                                            "apiVersion": "2.0.0",
+                                                                                            "controllerElementId": null,
+                                                                                            "inlineScript": null,
+                                                                                            "scriptSysId": "1cad105dc3d3021022c4d41d05013169",
+                                                                                            "target": null
+                                                                                        },
+                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
                                                                                     },
                                                                                     "icon": {
                                                                                         "type": "JSON_LITERAL",
@@ -8903,6 +9005,109 @@
             }
         },
         "readEvaluationMode": "EAGER"
+    },
+    {
+        "definition": {
+            "id": "b997a84053021010cbc2ddeeff7b1228",
+            "type": "COMPOSITE"
+        },
+        "elementId": "get_last_cost_model_run",
+        "elementLabel": "Get Last Cost Model Run",
+        "eventMappings": [
+            
+        ],
+        "inputValues": {
+            "encodedQuery": {
+                "transform": {
+                    "operands": {
+                        "container": [
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "cost_model="
+                            },
+                            {
+                                "binding": {
+                                    "address": [
+                                        "costModelToRun"
+                                    ]
+                                },
+                                "type": "STATE_BINDING"
+                            }
+                        ],
+                        "type": "LIST_CONTAINER"
+                    },
+                    "operator": "CONCAT"
+                },
+                "type": "CLIENT_TRANSFORM"
+            },
+            "limit": {
+                "type": "JSON_LITERAL",
+                "value": "1"
+            },
+            "offset": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "orderBy": {
+                "type": "JSON_LITERAL",
+                "value": "date_ran_complete"
+            },
+            "queryCategory": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "returnFieldMetadata": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "returnFields": {
+                "type": "JSON_LITERAL",
+                "value": "number,date_ran_complete"
+            },
+            "sortType": {
+                "type": "JSON_LITERAL",
+                "value": "desc"
+            },
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_pocm_cost_model_run"
+            }
+        },
+        "readEvaluationMode": "EAGER"
+    },
+    {
+        "definition": {
+            "id": "86cab34c1b9e4a1489a011761a4bcb20",
+            "type": "TRANSFORM"
+        },
+        "elementId": "get_fiscal_period_selector_options",
+        "elementLabel": "Get Fiscal Period Selector Options",
+        "eventMappings": [
+            
+        ],
+        "inputValues": {
+            "idField": {
+                "type": "JSON_LITERAL",
+                "value": "sys_id"
+            },
+            "includeEmpty": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "labelField": {
+                "type": "JSON_LITERAL",
+                "value": "name"
+            },
+            "query": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "tableName": {
+                "type": "JSON_LITERAL",
+                "value": "fiscal_period"
+            }
+        },
+        "readEvaluationMode": "EAGER"
     }
 ]</data>
         <description/>
@@ -8913,41 +9118,7 @@
         <handled_events>6a3e68651bdac21089a011761a4bcbad</handled_events>
         <interactions/>
         <interfaces/>
-        <internal_event_mappings>{
-    "MACROPONENT_READY": [
-        {
-            "broker": null,
-            "clientScript": null,
-            "conditional": null,
-            "declarativeAction": null,
-            "event": {
-                "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
-                "payload": {
-                    "container": {
-                        "propName": {
-                            "type": "JSON_LITERAL",
-                            "value": "selectedCostModel"
-                        },
-                        "value": {
-                            "binding": {
-                                "address": [
-                                    "selectedModel"
-                                ],
-                                "category": "props"
-                            },
-                            "type": "CONTEXT_BINDING"
-                        }
-                    },
-                    "type": "MAP_CONTAINER"
-                },
-                "sysId": "32408b42ff7a10109046e490703bf176"
-            },
-            "operation": null,
-            "targetId": "clydiiciccxaaccddtddbhhpekpjjnxnff",
-            "type": "EVENT"
-        }
-    ]
-}</internal_event_mappings>
+        <internal_event_mappings>{}</internal_event_mappings>
         <layout>{
     "default": {
         "children": null,
@@ -9049,9 +9220,6 @@
   "message" : "Data Translation Rules",
   "comment" : ""
 }, {
-  "message" : "Date",
-  "comment" : ""
-}, {
   "message" : "Define Allocations",
   "comment" : ""
 }, {
@@ -9062,9 +9230,6 @@
   "comment" : ""
 }, {
   "message" : "Go to Knowledge Base",
-  "comment" : ""
-}, {
-  "message" : "Last Cost Model Run",
   "comment" : ""
 }, {
   "message" : "Learn more about the app and get helpful tips for setting up and running your model",
@@ -9115,15 +9280,6 @@
   "message" : "Upload Transactions",
   "comment" : ""
 }, {
-  "message" : "User 1",
-  "comment" : ""
-}, {
-  "message" : "User 2",
-  "comment" : ""
-}, {
-  "message" : "User 3",
-  "comment" : ""
-}, {
   "message" : "View Past Cost Model Runs",
   "comment" : ""
 }, {
@@ -9142,16 +9298,6 @@
         <schema_version>1.0.0</schema_version>
         <state_properties>[
     {
-        "fieldType": "boolean",
-        "initialValue": {
-            "type": "JSON_LITERAL",
-            "value": false
-        },
-        "name": "costModelAvailable",
-        "shape": "",
-        "valueType": "boolean"
-    },
-    {
         "id": "",
         "initialValue": {
             "binding": {
@@ -9169,17 +9315,22 @@
     {
         "id": "",
         "initialValue": {
-            "type": "JSON_LITERAL",
-            "value": "sys_class_name=x_prop_enablement_data_import_definition"
+            "binding": {
+                "address": [
+                    "selectedModel"
+                ],
+                "category": "props"
+            },
+            "type": "CONTEXT_BINDING"
         },
-        "name": "dataLoadQuery",
+        "name": "costModelToRun",
         "shape": "",
         "valueType": "string"
     },
     {
         "id": "",
         "initialValue": null,
-        "name": "costModelRunQuery",
+        "name": "selecedFiscalPeriod",
         "shape": "",
         "valueType": "string"
     }
@@ -9188,14 +9339,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-02 14:52:36</sys_created_on>
         <sys_id>d4d3c9dfc347821022c4d41d05013182</sys_id>
-        <sys_mod_count>197</sys_mod_count>
+        <sys_mod_count>211</sys_mod_count>
         <sys_name>Admin Home (Rework)</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d4d3c9dfc347821022c4d41d05013182</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-08 17:17:07</sys_updated_on>
+        <sys_updated_on>2024-07-08 17:50:34</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d4d3c9dfc347821022c4d41d05013182"/>
 </record_update>
