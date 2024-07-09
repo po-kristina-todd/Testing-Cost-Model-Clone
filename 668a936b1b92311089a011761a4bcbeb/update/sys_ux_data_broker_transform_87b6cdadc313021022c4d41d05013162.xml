@@ -4,7 +4,7 @@
         <api_name>x_prop_pocm.Get Correlated Process Executions</api_name>
         <description>Gets all process executions with the given sys_id as the correlated record. Returns a list of processExecution objects with the following information inside&#13;
 {&#13;
-   sys_id, name, order, state, steps: [{sys_id, name, order, state}]&#13;
+   sys_id, process, name, order, state, steps: [{sys_id, name, order, state}]&#13;
 }</description>
         <mutates_server_data>false</mutates_server_data>
         <name>Get Correlated Process Executions</name>
@@ -55,6 +55,7 @@
 
 		processExecutions.push({
 			sys_id: processExeGR.getValue("sys_id"),
+			process: processExeGR.getValue("process"),
 			name: processExeGR.process.name + "",
 			order: processExeGR.process.order + "",
 			state: processExeGR.state.getDisplayValue(),
@@ -68,14 +69,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-09 15:10:03</sys_created_on>
         <sys_id>87b6cdadc313021022c4d41d05013162</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>Get Correlated Process Executions</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_87b6cdadc313021022c4d41d05013162</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-09 15:16:11</sys_updated_on>
+        <sys_updated_on>2024-07-09 18:55:36</sys_updated_on>
     </sys_ux_data_broker_transform>
     <sys_translated_text action="delete_multiple" query="documentkey=87b6cdadc313021022c4d41d05013162"/>
 </record_update>
