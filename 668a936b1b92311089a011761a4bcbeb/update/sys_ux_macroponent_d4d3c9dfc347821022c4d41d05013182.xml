@@ -172,6 +172,7 @@
                                                 "display": "flex",
                                                 "flex": "1 0 auto",
                                                 "flex-direction": "column",
+                                                "gap": "var(--now-scalable-space--xs)",
                                                 "width": "100%"
                                             },
                                             "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
@@ -474,7 +475,44 @@
                                                         "elementId": "button_1",
                                                         "elementLabel": "View Fiscal Calendar Button",
                                                         "eventMappings": [
-                                                            
+                                                            {
+                                                                "eventMappingId": "clyghhjffaanaabbwaddbhhpszbbfayvd",
+                                                                "isConfiguration": false,
+                                                                "offRowStorageId": null,
+                                                                "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                                "sourceEventCorrelationId": null,
+                                                                "sourceEventDefinition": {
+                                                                    "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                                    "id": null,
+                                                                    "type": "UXEVENT"
+                                                                },
+                                                                "sourceEventSysId": null,
+                                                                "targets": [
+                                                                    {
+                                                                        "broker": null,
+                                                                        "clientScript": null,
+                                                                        "conditional": null,
+                                                                        "declarativeAction": null,
+                                                                        "event": {
+                                                                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                            "payload": {
+                                                                                "script": {
+                                                                                    "apiVersion": "1.0.0",
+                                                                                    "controllerElementId": null,
+                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'fiscal_period'},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Fiscal Calendar',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                    "scriptSysId": null,
+                                                                                    "target": null
+                                                                                },
+                                                                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                            },
+                                                                            "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                        },
+                                                                        "operation": null,
+                                                                        "targetId": "clyghhjffaaoaabbwbddbhhpvwhrdyjje",
+                                                                        "type": "EVENT"
+                                                                    }
+                                                                ]
+                                                            }
                                                         ],
                                                         "isHidden": {
                                                             "type": "JSON_LITERAL",
@@ -511,7 +549,7 @@
                                                                 "value": {
                                                                     "code": null,
                                                                     "comment": "",
-                                                                    "message": "Enter a label"
+                                                                    "message": "View a list of fiscal periods "
                                                                 }
                                                             },
                                                             "variant": {
@@ -610,6 +648,26 @@
                                                                         "operation": null,
                                                                         "targetId": "clyghhaffcaaabbwqddbhhqhnbbhihqbb",
                                                                         "type": "EVENT"
+                                                                    },
+                                                                    {
+                                                                        "broker": null,
+                                                                        "clientScript": null,
+                                                                        "conditional": null,
+                                                                        "declarativeAction": null,
+                                                                        "event": {
+                                                                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                                                            "payload": {
+                                                                                "type": "JSON_LITERAL",
+                                                                                "value": {
+                                                                                    "propName": "costModelExists",
+                                                                                    "value": "true"
+                                                                                }
+                                                                            },
+                                                                            "sysId": "32408b42ff7a10109046e490703bf176"
+                                                                        },
+                                                                        "operation": null,
+                                                                        "targetId": "clyghhwdhoaabbzbddbhhpddddvcbbppk",
+                                                                        "type": "EVENT"
                                                                     }
                                                                 ]
                                                             }
@@ -649,7 +707,7 @@
                                                                 "value": {
                                                                     "code": null,
                                                                     "comment": "",
-                                                                    "message": "Enter a label"
+                                                                    "message": "Create a new Cost Model"
                                                                 }
                                                             },
                                                             "variant": {
@@ -11518,7 +11576,44 @@
         "elementId": "get_cost_model_selector_options",
         "elementLabel": "Get Cost Model Selector Options",
         "eventMappings": [
-            
+            {
+                "eventMappingId": "clyghhufpffaabbyjddbhhpynyvrscca",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                            "payload": {
+                                "script": {
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tpropName: \"costModelExists\",\n\t\tvalue: api.data.get_cost_model_selector_options.output.length &gt; 0\n\t};\n}",
+                                    "scriptSysId": null,
+                                    "target": null
+                                },
+                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                            },
+                            "sysId": "32408b42ff7a10109046e490703bf176"
+                        },
+                        "operation": null,
+                        "targetId": "clyghhufpffaabbykddbhhplhwffynst",
+                        "type": "EVENT"
+                    }
+                ]
+            }
         ],
         "inputValues": {
             "idField": {
@@ -12010,13 +12105,13 @@
   "message" : "Create a New Cost Model",
   "comment" : ""
 }, {
+  "message" : "Create a new Cost Model",
+  "comment" : ""
+}, {
   "message" : "Create a new cost model record",
   "comment" : ""
 }, {
   "message" : "Data Translation Rules",
-  "comment" : ""
-}, {
-  "message" : "Enter a label",
   "comment" : ""
 }, {
   "message" : "Financial Transactions",
@@ -12088,6 +12183,9 @@
   "message" : "View Past Cost Model Runs",
   "comment" : ""
 }, {
+  "message" : "View a list of fiscal periods ",
+  "comment" : ""
+}, {
   "message" : "View all Data Sources",
   "comment" : ""
 }, {
@@ -12155,20 +12253,31 @@
         "name": "processExecutionFound",
         "shape": "",
         "valueType": "boolean"
+    },
+    {
+        "fieldType": "boolean",
+        "id": "",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": false
+        },
+        "name": "costModelExists",
+        "shape": "",
+        "valueType": "boolean"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-02 14:52:36</sys_created_on>
         <sys_id>d4d3c9dfc347821022c4d41d05013182</sys_id>
-        <sys_mod_count>325</sys_mod_count>
+        <sys_mod_count>332</sys_mod_count>
         <sys_name>Admin Home</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d4d3c9dfc347821022c4d41d05013182</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-10 18:56:09</sys_updated_on>
+        <sys_updated_on>2024-07-10 19:15:47</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d4d3c9dfc347821022c4d41d05013182"/>
 </record_update>
