@@ -21,7 +21,7 @@ function handler({api, event, helpers, imports}) {
 
     if (recordInfo.cost_model == undefined) {
         mainObj = {
-            'cost_model': '',
+            'cost_model': api.context.props.costModel || '',
             'conditions': '',
             'allocation_unit':'',
             'data_owner':'',
@@ -29,8 +29,9 @@ function handler({api, event, helpers, imports}) {
             'import_file':'',
             'selected_cost_object':'',
             'source':'',
-            'source_type':'',
-            'source_table':''
+            'source_type': api.context.props.source || '',
+            'source_table':api.context.props.sourceTable || '',
+            'target' : api.context.props.table || '',
         };
     } else {
         mainObj = {
@@ -43,27 +44,32 @@ function handler({api, event, helpers, imports}) {
             'select_from_cost_object':recordInfo.select_from_cost_object.value,
             'source':recordInfo.source.value,
             'source_type':recordInfo.source_type.value,
-            'source_table':recordInfo.source_table.value
+            'source_table':recordInfo.source_table.value,
+            'target': recordInfo.target.value
         };
         
     }
- 
+    console.log('this is the source' + api.context.props.source);
     api.setState('importRecordObj',mainObj);
-    api.setState('importType','external');
+    api.setState('importType',api.context.props.source);
+    if (mainObj.source_table != ''){
+        api.setState('sourceTable',mainObj.source_table);
+    }
+    
 }]]></script>
         <script_api_version>2.0.0</script_api_version>
         <sys_class_name>sys_ux_client_script</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 21:35:15</sys_created_on>
         <sys_id>3dde1adf1b474a504929fc451a4bcbdf</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_mod_count>29</sys_mod_count>
         <sys_name>setPageDefaults</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_3dde1adf1b474a504929fc451a4bcbdf</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-07-02 22:21:42</sys_updated_on>
+        <sys_updated_on>2024-07-08 21:02:01</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>
