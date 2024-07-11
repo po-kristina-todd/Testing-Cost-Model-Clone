@@ -640,7 +640,7 @@
                                                                                     "redirect": null,
                                                                                     "route": "cost-model-creation",
                                                                                     "targetRoute": null,
-                                                                                    "title": null
+                                                                                    "title": "Cost Model Creation"
                                                                                 }
                                                                             },
                                                                             "sysId": "8aa30e2bc303021022c4d41d050131bf"
@@ -1391,10 +1391,10 @@
                                                                                                 "navigationOptions": null,
                                                                                                 "params": null,
                                                                                                 "passiveNavigation": null,
-                                                                                                "redirect": null,
+                                                                                                "redirect": true,
                                                                                                 "route": "cost-model-creation",
                                                                                                 "targetRoute": null,
-                                                                                                "title": null
+                                                                                                "title": "Cost Model Creation"
                                                                                             }
                                                                                         },
                                                                                         "sysId": "8aa30e2bc303021022c4d41d050131bf"
@@ -4827,249 +4827,6 @@
                                                                         "id": "d356d14b6e293a3020a244b63d278d8f",
                                                                         "type": "MACROPONENT"
                                                                     },
-                                                                    "elementId": "start_setup_container",
-                                                                    "elementLabel": "Start Setup Container",
-                                                                    "eventMappings": [
-                                                                        
-                                                                    ],
-                                                                    "isHidden": {
-                                                                        "binding": {
-                                                                            "address": [
-                                                                                "processExecutionFound"
-                                                                            ]
-                                                                        },
-                                                                        "type": "STATE_BINDING"
-                                                                    },
-                                                                    "overrides": {
-                                                                        "composition": [
-                                                                            {
-                                                                                "definition": {
-                                                                                    "id": "6f51fcc407363e5a52ac464315713ee9",
-                                                                                    "type": "MACROPONENT"
-                                                                                },
-                                                                                "elementId": "cost_model_not_setup",
-                                                                                "elementLabel": "Cost Model Not Setup",
-                                                                                "eventMappings": [
-                                                                                    
-                                                                                ],
-                                                                                "isHidden": {
-                                                                                    "type": "JSON_LITERAL",
-                                                                                    "value": null
-                                                                                },
-                                                                                "preset": null,
-                                                                                "propertyValues": {
-                                                                                    "actions": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "alignment": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": "vertical-centered"
-                                                                                    },
-                                                                                    "content": {
-                                                                                        "type": "TRANSLATION_LITERAL",
-                                                                                        "value": {
-                                                                                            "code": null,
-                                                                                            "comment": "",
-                                                                                            "message": "Click the start button to begin setting up this cost model"
-                                                                                        }
-                                                                                    },
-                                                                                    "heading": {
-                                                                                        "container": {
-                                                                                            "label": {
-                                                                                                "type": "TRANSLATION_LITERAL",
-                                                                                                "value": {
-                                                                                                    "code": null,
-                                                                                                    "comment": "",
-                                                                                                    "message": "Cost Model Not Setup"
-                                                                                                }
-                                                                                            },
-                                                                                            "level": {
-                                                                                                "type": "JSON_LITERAL",
-                                                                                                "value": 3
-                                                                                            }
-                                                                                        },
-                                                                                        "type": "MAP_CONTAINER"
-                                                                                    },
-                                                                                    "illustration": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": "add-data"
-                                                                                    }
-                                                                                },
-                                                                                "slot": null,
-                                                                                "styles": null
-                                                                            },
-                                                                            {
-                                                                                "definition": {
-                                                                                    "id": "d37ce8abca89d02905fed903c8e34d8e",
-                                                                                    "type": "MACROPONENT"
-                                                                                },
-                                                                                "elementId": "start_button",
-                                                                                "elementLabel": "Start Button",
-                                                                                "eventMappings": [
-                                                                                    {
-                                                                                        "eventMappingId": "clyerqabdaabbwuddbhhpjfscciiigf",
-                                                                                        "isConfiguration": false,
-                                                                                        "offRowStorageId": null,
-                                                                                        "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
-                                                                                        "sourceEventCorrelationId": null,
-                                                                                        "sourceEventDefinition": {
-                                                                                            "apiName": "sn_button.NOW_BUTTON#CLICKED",
-                                                                                            "id": null,
-                                                                                            "type": "UXEVENT"
-                                                                                        },
-                                                                                        "sourceEventSysId": null,
-                                                                                        "targets": [
-                                                                                            {
-                                                                                                "broker": null,
-                                                                                                "clientScript": null,
-                                                                                                "conditional": null,
-                                                                                                "declarativeAction": null,
-                                                                                                "event": null,
-                                                                                                "operation": {
-                                                                                                    "dataBrokerId": "cb3151441b4a86d089a011761a4bcbc7",
-                                                                                                    "operationName": "EXECUTE",
-                                                                                                    "parentResourceId": "create_process_execution",
-                                                                                                    "payload": {
-                                                                                                        "script": {
-                                                                                                            "apiVersion": "1.0.0",
-                                                                                                            "controllerElementId": null,
-                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tstateObj: [\n\t\t\t{field: \"process\", value: \"345b8d62c3b6021022c4d41d05013107\"},\n\t\t\t{field: \"correlated_table\", value: \"x_prop_pocm_cost_model\"},\n\t\t\t{field: \"correlated_record\", value: api.state.selectedCostModel},\n\t\t],\n\t\ttable: \"x_prop_enablement_process_execution\"\n\t};\n}",
-                                                                                                            "scriptSysId": null,
-                                                                                                            "target": null
-                                                                                                        },
-                                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
-                                                                                                    }
-                                                                                                },
-                                                                                                "targetId": "clyerqabdaabbwvddbhhpxasbbddnsaa",
-                                                                                                "type": "DATABROKER_OP"
-                                                                                            }
-                                                                                        ]
-                                                                                    }
-                                                                                ],
-                                                                                "isHidden": {
-                                                                                    "script": {
-                                                                                        "apiVersion": "2.0.0",
-                                                                                        "controllerElementId": null,
-                                                                                        "inlineScript": null,
-                                                                                        "scriptSysId": "3f5569a9c317021022c4d41d050131e1",
-                                                                                        "target": null
-                                                                                    },
-                                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
-                                                                                },
-                                                                                "preset": null,
-                                                                                "propertyValues": {
-                                                                                    "configAria": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": {}
-                                                                                    },
-                                                                                    "disabled": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": false
-                                                                                    },
-                                                                                    "icon": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "label": {
-                                                                                        "type": "TRANSLATION_LITERAL",
-                                                                                        "value": {
-                                                                                            "code": null,
-                                                                                            "comment": "",
-                                                                                            "message": "Start"
-                                                                                        }
-                                                                                    },
-                                                                                    "size": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": "md"
-                                                                                    },
-                                                                                    "tooltipContent": {
-                                                                                        "type": "TRANSLATION_LITERAL",
-                                                                                        "value": {
-                                                                                            "code": null,
-                                                                                            "comment": "",
-                                                                                            "message": "Start cost model setup"
-                                                                                        }
-                                                                                    },
-                                                                                    "variant": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": "primary"
-                                                                                    }
-                                                                                },
-                                                                                "slot": null,
-                                                                                "styles": null
-                                                                            }
-                                                                        ],
-                                                                        "layout": {
-                                                                            "default": {
-                                                                                "children": null,
-                                                                                "items": [
-                                                                                    {
-                                                                                        "element_id": "cost_model_not_setup",
-                                                                                        "styles": {}
-                                                                                    },
-                                                                                    {
-                                                                                        "element_id": "start_button",
-                                                                                        "styles": {
-                                                                                            "margin-top": "var(--now-scalable-space--sm)"
-                                                                                        }
-                                                                                    }
-                                                                                ],
-                                                                                "root": null,
-                                                                                "rules": null,
-                                                                                "styles": {
-                                                                                    "align-items": "center",
-                                                                                    "flex-direction": "column"
-                                                                                },
-                                                                                "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
-                                                                                "type": "flex"
-                                                                            },
-                                                                            "version": "3.0.0"
-                                                                        }
-                                                                    },
-                                                                    "preset": null,
-                                                                    "propertyValues": {
-                                                                        "ariaRegionHeadingLevel": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": "1"
-                                                                        },
-                                                                        "ariaRegionName": {
-                                                                            "type": "TRANSLATION_LITERAL",
-                                                                            "value": {
-                                                                                "code": null,
-                                                                                "comment": "",
-                                                                                "message": ""
-                                                                            }
-                                                                        },
-                                                                        "ariaRole": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": ""
-                                                                        },
-                                                                        "hideEmptyStateUi": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": true
-                                                                        },
-                                                                        "includeAriaHeading": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": false
-                                                                        },
-                                                                        "slotWrapperBehavior": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": "fullheight"
-                                                                        },
-                                                                        "type": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": "section"
-                                                                        }
-                                                                    },
-                                                                    "slot": null,
-                                                                    "styles": null
-                                                                },
-                                                                {
-                                                                    "definition": {
-                                                                        "id": "d356d14b6e293a3020a244b63d278d8f",
-                                                                        "type": "MACROPONENT"
-                                                                    },
                                                                     "elementId": "setup_progress_container",
                                                                     "elementLabel": "Setup Progress Container",
                                                                     "eventMappings": [
@@ -7024,12 +6781,6 @@
                                                                 "default": {
                                                                     "children": null,
                                                                     "items": [
-                                                                        {
-                                                                            "element_id": "start_setup_container",
-                                                                            "styles": {
-                                                                                "width": "100%"
-                                                                            }
-                                                                        },
                                                                         {
                                                                             "element_id": "setup_progress_container",
                                                                             "styles": {
@@ -12034,16 +11785,10 @@
   "message" : "Click Here",
   "comment" : ""
 }, {
-  "message" : "Click the start button to begin setting up this cost model",
-  "comment" : ""
-}, {
   "message" : "Contact Support",
   "comment" : ""
 }, {
   "message" : "Cost Model",
-  "comment" : ""
-}, {
-  "message" : "Cost Model Not Setup",
   "comment" : ""
 }, {
   "message" : "Cost Model Setup Progress",
@@ -12113,12 +11858,6 @@
   "comment" : ""
 }, {
   "message" : "Setup",
-  "comment" : ""
-}, {
-  "message" : "Start",
-  "comment" : ""
-}, {
-  "message" : "Start cost model setup",
   "comment" : ""
 }, {
   "message" : "Transaction Categories",
@@ -12215,14 +11954,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-02 14:52:36</sys_created_on>
         <sys_id>d4d3c9dfc347821022c4d41d05013182</sys_id>
-        <sys_mod_count>337</sys_mod_count>
+        <sys_mod_count>341</sys_mod_count>
         <sys_name>Admin Home</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d4d3c9dfc347821022c4d41d05013182</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-10 19:34:35</sys_updated_on>
+        <sys_updated_on>2024-07-11 14:49:40</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d4d3c9dfc347821022c4d41d05013182"/>
 </record_update>
