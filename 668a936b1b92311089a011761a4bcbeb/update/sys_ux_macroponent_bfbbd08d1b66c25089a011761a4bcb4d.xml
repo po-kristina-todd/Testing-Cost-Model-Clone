@@ -4685,7 +4685,7 @@
                                                     "payload": {
                                                         "type": "CLIENT_TRANSFORM_SCRIPT",
                                                         "script": {
-                                                            "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n    var tableName = api.state.selectedTable;\n    \n    if (tableName == 'x_prop_pocm_mapping_rule') {\n        console.log('redirect ', api.state.mainRecordObj); \n        return {\n            route: 'transaction-mapping-rules',\n            fields: {'modelId': api.state.mainRecordObj.cost_model,'table':'x_prop_pocm_mapping_rule'},\n            params: null,\n            redirect: null,\n            passiveNavigation: null,\n            title: 'Transaction Mapping Rules',\n            multiInstField: null,\n            targetRoute: null,\n            external: null,\n            navigationOptions: null\n        };\n    }\n}",
+                                                            "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n    var tableName = api.state.selectedTable;\n    \n    if (tableName == 'x_prop_pocm_mapping_rule') {\n        console.log('redirect ', api.state.mainRecordObj); \n        return {\n            route: 'transaction-mapping-rules',\n            fields: {'modelId': api.state.mainRecordObj.cost_model,'table':'x_prop_pocm_mapping_rule'},\n            params: null,\n            redirect: true,\n            passiveNavigation: null,\n            title: 'Transaction Mapping Rules',\n            multiInstField: null,\n            targetRoute: null,\n            external: null,\n            navigationOptions: null\n        };\n    }\n}",
                                                             "apiVersion": "1.0.0",
                                                             "controllerElementId": null,
                                                             "scriptSysId": null,
@@ -4696,7 +4696,24 @@
                                                 },
                                                 "operation": null,
                                                 "clientScript": null,
-                                                "conditional": null,
+                                                "conditional": {
+                                                    "type": "BINARY",
+                                                    "operation": {
+                                                        "operator": "EQUAL",
+                                                        "left": {
+                                                            "type": "STATE_BINDING",
+                                                            "binding": {
+                                                                "address": [
+                                                                    "selectedTable"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "right": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": "x_prop_pocm_mapping_rule"
+                                                        }
+                                                    }
+                                                },
                                                 "broker": null
                                             },
                                             {
@@ -6362,7 +6379,7 @@
                             "payload": {
                                 "type": "CLIENT_TRANSFORM_SCRIPT",
                                 "script": {
-                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n     \n    return {\n        route: 'transaction-mapping-rule-record',\n        fields: {\n            'sysId': event.payload.data.output,\n            'table': api.context.props.table\n        },\n        params: null,\n        redirect: null,\n        passiveNavigation: null,\n        title: null,\n        multiInstField: null,\n        targetRoute: null,\n        external: null,\n        navigationOptions: null\n    };\n  \n\n}",
+                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n     \n    return {\n        route: 'transaction-mapping-rule-record',\n        fields: {\n            'sysId': event.payload.data.output,\n            'table': api.context.props.table\n        },\n        params: null,\n        redirect: true,\n        passiveNavigation: null,\n        title: null,\n        multiInstField: null,\n        targetRoute: null,\n        external: null,\n        navigationOptions: null\n    };\n  \n\n}",
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
                                     "scriptSysId": null,
@@ -6378,12 +6395,12 @@
                             "operation": {
                                 "operator": "EQUAL",
                                 "left": {
-                                    "type": "STATE_BINDING",
+                                    "type": "CONTEXT_BINDING",
                                     "binding": {
                                         "address": [
-                                            "mappingQuery",
-                                            "sys_id"
-                                        ]
+                                            "sysId"
+                                        ],
+                                        "category": "props"
                                     }
                                 },
                                 "right": {
@@ -6420,12 +6437,49 @@
                             "operation": {
                                 "operator": "EQUAL",
                                 "left": {
-                                    "type": "STATE_BINDING",
+                                    "type": "CONTEXT_BINDING",
                                     "binding": {
                                         "address": [
-                                            "mainRecordObj",
-                                            "sys_id"
-                                        ]
+                                            "sysId"
+                                        ],
+                                        "category": "props"
+                                    }
+                                },
+                                "right": {
+                                    "type": "JSON_LITERAL",
+                                    "value": "-1"
+                                }
+                            }
+                        },
+                        "broker": null
+                    },
+                    {
+                        "targetId": "clynjjwkgbaaddrjddffiiffjjphlsjdgg",
+                        "type": "EVENT",
+                        "declarativeAction": null,
+                        "event": {
+                            "sysId": "76c5e86b1b53ce104929fc451a4bcb0a",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {
+                                    "status": "closed"
+                                }
+                            },
+                            "apiName": "x_prop_pocm.SCREEN_STATUS_CHANGED"
+                        },
+                        "operation": null,
+                        "clientScript": null,
+                        "conditional": {
+                            "type": "BINARY",
+                            "operation": {
+                                "operator": "EQUAL",
+                                "left": {
+                                    "type": "CONTEXT_BINDING",
+                                    "binding": {
+                                        "address": [
+                                            "sysId"
+                                        ],
+                                        "category": "props"
                                     }
                                 },
                                 "right": {
@@ -6495,7 +6549,57 @@
             }
         },
         "eventMappings": [
-            
+            {
+                "eventMappingId": "clynaddaaeejaabbwfddffhhxbjjaagbbjdz",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "clynaddaaeejaabbwgddffhhxeejccahxgaa",
+                        "type": "EVENT",
+                        "declarativeAction": null,
+                        "event": {
+                            "sysId": "8ea300371b3106d04929fc451a4bcb18",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {
+                                    "status": "closed"
+                                }
+                            },
+                            "apiName": "x_prop_pocm.SCREEN_STATUS_CHANGED"
+                        },
+                        "operation": null,
+                        "clientScript": null,
+                        "conditional": {
+                            "type": "BINARY",
+                            "operation": {
+                                "operator": "EQUAL",
+                                "left": {
+                                    "type": "STATE_BINDING",
+                                    "binding": {
+                                        "address": [
+                                            "selectedTable"
+                                        ]
+                                    }
+                                },
+                                "right": {
+                                    "type": "JSON_LITERAL",
+                                    "value": "x_prop_pocm_mapping_rule"
+                                }
+                            }
+                        },
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                    "type": "UXEVENT"
+                }
+            }
         ]
     },
     {
@@ -6527,7 +6631,7 @@
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
-        <handled_events/>
+        <handled_events>8ea300371b3106d04929fc451a4bcb18</handled_events>
         <interactions/>
         <interfaces/>
         <internal_event_mappings>{}</internal_event_mappings>
@@ -6849,13 +6953,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-05-31 15:39:48</sys_created_on>
         <sys_id>bfbbd08d1b66c25089a011761a4bcb4d</sys_id>
-        <sys_mod_count>262</sys_mod_count>
+        <sys_mod_count>270</sys_mod_count>
         <sys_name>Default</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_bfbbd08d1b66c25089a011761a4bcb4d</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-07-12 21:53:13</sys_updated_on>
+        <sys_updated_on>2024-07-15 17:58:22</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
