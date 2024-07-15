@@ -3,42 +3,35 @@
         <controller_preset/>
         <includes/>
         <macroponent display_value="Category Mapping Record">c80f85d41bb2829089a011761a4bcb69</macroponent>
-        <name>container_8/isHidden</name>
+        <name>New client script 1</name>
         <preset/>
         <required_translations>[
     
 ]</required_translations>
         <script><![CDATA[/**
- * @param {params} params
- * @param {api} params.api
- * @param {TransformApiHelpers} params.helpers
- */
-function evaluateProperty({
-    api,
-    helpers
-}) {
-    var recordInfo = api.data.look_up_a_single_record_1.result;
-    if (recordInfo.state == undefined) {
-        return true;
-    } else {
-        return false;
-    }
-
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+helpers.navigate.to('transaction-mapping-rules/09f76ba81bf4c2104929fc451a4bcbcb/x_prop_enablement_category_mapping_rules')
 }]]></script>
         <script_api_version>2.0.0</script_api_version>
         <sys_class_name>sys_ux_client_script</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
-        <sys_created_on>2024-06-10 21:44:02</sys_created_on>
-        <sys_id>340fcdd41bb2829089a011761a4bcb19</sys_id>
+        <sys_created_on>2024-07-15 19:20:29</sys_created_on>
+        <sys_id>2d1de4671b93ce104929fc451a4bcb7e</sys_id>
         <sys_mod_count>1</sys_mod_count>
-        <sys_name>container_8/isHidden</sys_name>
+        <sys_name>New client script 1</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
-        <sys_update_name>sys_ux_client_script_340fcdd41bb2829089a011761a4bcb19</sys_update_name>
+        <sys_update_name>sys_ux_client_script_2d1de4671b93ce104929fc451a4bcb7e</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-06-10 21:44:02</sys_updated_on>
+        <sys_updated_on>2024-07-15 19:20:29</sys_updated_on>
         <target>macroponent</target>
-        <type>transform</type>
+        <type>default</type>
     </sys_ux_client_script>
 </record_update>
