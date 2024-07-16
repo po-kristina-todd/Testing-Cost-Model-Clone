@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_action">
+    <sys_ui_action action="INSERT_OR_UPDATE">
+        <action_name/>
+        <active>true</active>
+        <client>false</client>
+        <client_script_v2><![CDATA[function onClick(g_form) {
+
+}]]></client_script_v2>
+        <comments/>
+        <condition>gs.hasRole("x_prop_pocm.admin") &amp;&amp; current.canWrite() </condition>
+        <form_action>false</form_action>
+        <form_button>false</form_button>
+        <form_button_v2>false</form_button_v2>
+        <form_context_menu>false</form_context_menu>
+        <form_link>false</form_link>
+        <form_menu_button_v2>false</form_menu_button_v2>
+        <form_style/>
+        <format_for_configurable_workspace>false</format_for_configurable_workspace>
+        <hint>Creates the necessary process execution stack for the given cost model if not already present</hint>
+        <isolate_script>false</isolate_script>
+        <list_action>true</list_action>
+        <list_banner_button>false</list_banner_button>
+        <list_button>false</list_button>
+        <list_choice>true</list_choice>
+        <list_context_menu>false</list_context_menu>
+        <list_link>false</list_link>
+        <list_save_with_form_button>false</list_save_with_form_button>
+        <list_style/>
+        <messages/>
+        <name>Generate Process Executions</name>
+        <onclick/>
+        <order>100</order>
+        <script><![CDATA[(function(costModelGR) {
+	try {
+		// Check to see if a process execution already exists for this cost model
+		const processExeGR = new GlideRecord("x_prop_enablement_process_execution");
+		if (!processExeGR.get("correlated_record", costModelGR.getValue("sys_id"))) {
+			// Get the first process in the cost_model process group
+			const groupName = "cost_model";
+			const processGR = new GlideRecord("x_prop_enablement_process");
+			processGR.addQuery("group", groupName);
+			processGR.orderBy("order");
+			processGR.setLimit(1);
+			processGR.query();
+
+			// Throw an error if not found
+			if (!processGR.next()) {
+				throw new Error(`Unable to find the first process in the '${groupName}' group`);
+			}
+
+			// If there isn't an already existing process execution for this cost model then create one
+			const newProcessExeGR = new GlideRecord("x_prop_enablement_process_execution");
+			newProcessExeGR.process = processGR.getValue("sys_id");
+			newProcessExeGR.correlated_table = "x_prop_pocm_cost_model";
+			newProcessExeGR.correlated_record = costModelGR.getValue("sys_id");
+			newProcessExeGR.insert();
+		}
+	} catch (e) {
+		gs.info(`Error in UI Action 'Generate Process Executions' ${e}`);
+	}
+})(current);]]></script>
+        <show_insert>true</show_insert>
+        <show_multiple_update>false</show_multiple_update>
+        <show_query>false</show_query>
+        <show_update>true</show_update>
+        <sys_class_name>sys_ui_action</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-07-11 15:09:51</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>57fadbc6c317821022c4d41d05013115</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Generate Process Executions</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ui_action_57fadbc6c317821022c4d41d05013115</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-07-11 15:25:05</sys_updated_on>
+        <table>x_prop_pocm_cost_model</table>
+        <ui11_compatible>true</ui11_compatible>
+        <ui16_compatible>false</ui16_compatible>
+    </sys_ui_action>
+</record_update>
