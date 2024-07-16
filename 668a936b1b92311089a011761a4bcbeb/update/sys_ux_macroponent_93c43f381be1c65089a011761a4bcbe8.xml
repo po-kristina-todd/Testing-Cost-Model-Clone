@@ -426,6 +426,17 @@
                                                     "id": "x_prop_pocm_mapping_rule"
                                                 },
                                                 "type": "table"
+                                            },
+                                            {
+                                                "field": {
+                                                    "id": "cost_model",
+                                                    "reference": "x_prop_pocm_cost_model",
+                                                    "type": "reference"
+                                                },
+                                                "table": {
+                                                    "id": "x_prop_pocm_segment"
+                                                },
+                                                "type": "table"
                                             }
                                         ]
                                     }
@@ -459,9 +470,9 @@
                                     "flex-direction": "row",
                                     "padding": "var(--now-scalable-space--xxl)",
                                     "padding-bottom": "var(--now-scalable-space--xxl)",
-                                    "padding-left": "var(--now-scalable-space--md)",
-                                    "padding-right": "0",
-                                    "padding-top": "0"
+                                    "padding-left": "var(--now-scalable-space--lg)",
+                                    "padding-right": "var(--now-scalable-space--xxl)",
+                                    "padding-top": "var(--now-scalable-space--xxl)"
                                 },
                                 "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
                                 "type": "flex"
@@ -4181,7 +4192,6 @@
                                                                                                                             "type": "JSON_LITERAL",
                                                                                                                             "value": [
                                                                                                                                 {
-                                                                                                                                    "disableRanges": false,
                                                                                                                                     "groupBy": [
                                                                                                                                         {
                                                                                                                                             "dataSource": "dGFibGV4X3Byb3BfZW5hYmxlbWVudF9maW5hbmNpYWxfdHJhbnNhY3Rpb24xNzIxMDY0MTcxMDI0",
@@ -4193,7 +4203,7 @@
                                                                                                                                     ],
                                                                                                                                     "maxNumberOfGroups": 15,
                                                                                                                                     "numberOfGroupsBasedOn": "NO_OF_GROUP_BASED_ON_PER_METRIC",
-                                                                                                                                    "showOthers": false
+                                                                                                                                    "showOthers": true
                                                                                                                                 }
                                                                                                                             ]
                                                                                                                         },
@@ -4937,7 +4947,6 @@
                                                                                                                             "type": "JSON_LITERAL",
                                                                                                                             "value": [
                                                                                                                                 {
-                                                                                                                                    "disableRanges": false,
                                                                                                                                     "groupBy": [
                                                                                                                                         {
                                                                                                                                             "dataSource": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X3N1bW1hcnlfYnlfY29zdF9vYmplY3QxNzIxMDY0MzkxNDQw",
@@ -4949,7 +4958,7 @@
                                                                                                                                     ],
                                                                                                                                     "maxNumberOfGroups": 15,
                                                                                                                                     "numberOfGroupsBasedOn": "NO_OF_GROUP_BASED_ON_PER_METRIC",
-                                                                                                                                    "showOthers": false
+                                                                                                                                    "showOthers": true
                                                                                                                                 }
                                                                                                                             ]
                                                                                                                         },
@@ -10250,6 +10259,200 @@
                                                                     },
                                                                     "slot": null,
                                                                     "styles": null
+                                                                },
+                                                                {
+                                                                    "definition": {
+                                                                        "id": "226449101138d0dff1abe0e1566c8b2a",
+                                                                        "type": "MACROPONENT"
+                                                                    },
+                                                                    "elementId": "filter_3",
+                                                                    "elementLabel": "Segment Filter",
+                                                                    "eventMappings": [
+                                                                        {
+                                                                            "eventMappingId": "clyoxjjjpccaaccaaaaddbhhoneezyhhyoi",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_component_filte.SN_COMPONENT_FILTER#APPLIED_ITEMS",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventDefinition": {
+                                                                                "apiName": "sn_component_filte.SN_COMPONENT_FILTER#APPLIED_ITEMS",
+                                                                                "id": null,
+                                                                                "type": "UXEVENT"
+                                                                            },
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "broker": null,
+                                                                                    "clientScript": {
+                                                                                        "payload": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": {}
+                                                                                        },
+                                                                                        "sysId": "1ce0b0e7c3d7021022c4d41d050131c8"
+                                                                                    },
+                                                                                    "conditional": null,
+                                                                                    "declarativeAction": null,
+                                                                                    "event": null,
+                                                                                    "operation": null,
+                                                                                    "targetId": "clyoxjjjpccaaccaabbddbhhoddvwrtiicy",
+                                                                                    "type": "CLIENT_SCRIPT"
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ],
+                                                                    "isHidden": {
+                                                                        "type": "JSON_LITERAL",
+                                                                        "value": null
+                                                                    },
+                                                                    "preset": null,
+                                                                    "propertyValues": {
+                                                                        "allowTimeSelection": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "allowedDateRanges": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "booleanLabelFalse": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "booleanLabelTrue": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "cascadeScope": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "cascadingConfig": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "datasource": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": {
+                                                                                "encodedQuery": "",
+                                                                                "table": {
+                                                                                    "id": "x_prop_pocm_segment",
+                                                                                    "label": "Segment"
+                                                                                },
+                                                                                "type": "table"
+                                                                            }
+                                                                        },
+                                                                        "dateFilterView": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "calendar-reldates"
+                                                                        },
+                                                                        "defaultBoolean": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "defaultDateEnd": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "defaultDateStart": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "defaultSelectedDateRange": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "defaultSelectedItems": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": [
+                                                                                
+                                                                            ]
+                                                                        },
+                                                                        "enableClearFilter": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": true
+                                                                        },
+                                                                        "enableResetToDefault": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "filterComponentType": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "singleselect"
+                                                                        },
+                                                                        "filterConfigurations": {
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "parFilters"
+                                                                                ]
+                                                                            },
+                                                                            "type": "STATE_BINDING"
+                                                                        },
+                                                                        "filterElementLayout": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "vertical"
+                                                                        },
+                                                                        "filterElementType": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "pill"
+                                                                        },
+                                                                        "filterId": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "1i2un9p9j5ndnlgl7fig"
+                                                                        },
+                                                                        "filterName": {
+                                                                            "type": "TRANSLATION_LITERAL",
+                                                                            "value": {
+                                                                                "code": null,
+                                                                                "comment": "",
+                                                                                "message": "Choose a Segment to look at"
+                                                                            }
+                                                                        },
+                                                                        "filterProperties": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "isShowSelectedValueInPill": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": true
+                                                                        },
+                                                                        "maxElements": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": 500
+                                                                        },
+                                                                        "sort": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "ASC"
+                                                                        },
+                                                                        "targets": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": [
+                                                                                {
+                                                                                    "field": {
+                                                                                        "id": "cost_object.segment",
+                                                                                        "reference": "x_prop_pocm_segment",
+                                                                                        "type": "reference"
+                                                                                    },
+                                                                                    "table": {
+                                                                                        "id": "x_prop_pocm_cost_summary_by_cost_object"
+                                                                                    },
+                                                                                    "type": "table"
+                                                                                },
+                                                                                {
+                                                                                    "field": {
+                                                                                        "id": "segment",
+                                                                                        "reference": "x_prop_pocm_segment",
+                                                                                        "type": "reference"
+                                                                                    },
+                                                                                    "table": {
+                                                                                        "id": "x_prop_pocm_cost_object"
+                                                                                    },
+                                                                                    "type": "table"
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "slot": null,
+                                                                    "styles": null
                                                                 }
                                                             ],
                                                             "layout": {
@@ -10258,6 +10461,10 @@
                                                                     "items": [
                                                                         {
                                                                             "element_id": "filter_2",
+                                                                            "styles": {}
+                                                                        },
+                                                                        {
+                                                                            "element_id": "filter_3",
                                                                             "styles": {}
                                                                         }
                                                                     ],
@@ -10627,7 +10834,7 @@
                                                                                                                         "type": "MACROPONENT"
                                                                                                                     },
                                                                                                                     "elementId": "single_score_13",
-                                                                                                                    "elementLabel": "Data",
+                                                                                                                    "elementLabel": "Cost In Segment",
                                                                                                                     "eventMappings": [
                                                                                                                         
                                                                                                                     ],
@@ -10696,8 +10903,63 @@
                                                                                                                             "value": null
                                                                                                                         },
                                                                                                                         "dataSources": {
-                                                                                                                            "type": "JSON_LITERAL",
-                                                                                                                            "value": null
+                                                                                                                            "container": [
+                                                                                                                                {
+                                                                                                                                    "container": {
+                                                                                                                                        "allowRealTime": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": true
+                                                                                                                                        },
+                                                                                                                                        "dataCategories": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": [
+                                                                                                                                                "trend",
+                                                                                                                                                "group",
+                                                                                                                                                "simple"
+                                                                                                                                            ]
+                                                                                                                                        },
+                                                                                                                                        "filterQuery": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "cost_modelISNOTEMPTY^fiscal_periodISNOTEMPTY^service.segmentISNOTEMPTY"
+                                                                                                                                        },
+                                                                                                                                        "id": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X3N1bW1hcnlfYnlfY29zdF9vYmplY3QxNzIxMTY1NzQ3NTI5"
+                                                                                                                                        },
+                                                                                                                                        "isDatabaseView": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": false
+                                                                                                                                        },
+                                                                                                                                        "label": {
+                                                                                                                                            "type": "TRANSLATION_LITERAL",
+                                                                                                                                            "value": {
+                                                                                                                                                "code": null,
+                                                                                                                                                "comment": "",
+                                                                                                                                                "message": "Cost Summary by Cost Driver"
+                                                                                                                                            }
+                                                                                                                                        },
+                                                                                                                                        "preferredVisualizations": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": [
+                                                                                                                                                "d24d53f60350de7a652caf3188a46ed2"
+                                                                                                                                            ]
+                                                                                                                                        },
+                                                                                                                                        "reportSourceSysId": {
+                                                                                                                                            "type": "JSON_LITERAL"
+                                                                                                                                        },
+                                                                                                                                        "sourceType": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "table"
+                                                                                                                                        },
+                                                                                                                                        "tableOrViewName": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "x_prop_pocm_cost_summary_by_cost_object"
+                                                                                                                                        }
+                                                                                                                                    },
+                                                                                                                                    "type": "MAP_CONTAINER"
+                                                                                                                                }
+                                                                                                                            ],
+                                                                                                                            "type": "LIST_CONTAINER"
                                                                                                                         },
                                                                                                                         "dateFormat": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -10800,8 +11062,45 @@
                                                                                                                             "value": "background"
                                                                                                                         },
                                                                                                                         "metrics": {
-                                                                                                                            "type": "JSON_LITERAL",
-                                                                                                                            "value": null
+                                                                                                                            "container": [
+                                                                                                                                {
+                                                                                                                                    "container": {
+                                                                                                                                        "aggregateField": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "amount"
+                                                                                                                                        },
+                                                                                                                                        "aggregateFunction": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "SUM"
+                                                                                                                                        },
+                                                                                                                                        "axisId": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "primary"
+                                                                                                                                        },
+                                                                                                                                        "dataSource": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X3N1bW1hcnlfYnlfY29zdF9vYmplY3QxNzIxMTY1NzQ3NTI5"
+                                                                                                                                        },
+                                                                                                                                        "id": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "ZEdGaWJHVjRYM0J5YjNCZmNHOWpiVjlqYjNOMFgzTjFiVzFoY25sZllubGZZMjl6ZEY5dlltcGxZM1F4TnpJeE1UWTFOelEzTlRJNTE3MjExNjU3NDg3NjQ="
+                                                                                                                                        },
+                                                                                                                                        "numberFormat": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": {
+                                                                                                                                                "abbreviationEnabled": false,
+                                                                                                                                                "customFormat": true,
+                                                                                                                                                "decimalPrecision": 2,
+                                                                                                                                                "numberInTooltipsEnabled": false,
+                                                                                                                                                "rounding": "HALF_UP",
+                                                                                                                                                "thousandSeparatorEnabled": true
+                                                                                                                                            }
+                                                                                                                                        }
+                                                                                                                                    },
+                                                                                                                                    "type": "MAP_CONTAINER"
+                                                                                                                                }
+                                                                                                                            ],
+                                                                                                                            "type": "LIST_CONTAINER"
                                                                                                                         },
                                                                                                                         "newReporting": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -10853,7 +11152,7 @@
                                                                                                                         },
                                                                                                                         "showChangeFrom": {
                                                                                                                             "type": "JSON_LITERAL",
-                                                                                                                            "value": "previous"
+                                                                                                                            "value": false
                                                                                                                         },
                                                                                                                         "showChangePercentage": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -10877,7 +11176,7 @@
                                                                                                                         },
                                                                                                                         "showFilterIcon": {
                                                                                                                             "type": "JSON_LITERAL",
-                                                                                                                            "value": true
+                                                                                                                            "value": false
                                                                                                                         },
                                                                                                                         "showFirstGroupAggregate": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -10897,7 +11196,7 @@
                                                                                                                         },
                                                                                                                         "showHeader": {
                                                                                                                             "type": "JSON_LITERAL",
-                                                                                                                            "value": true
+                                                                                                                            "value": false
                                                                                                                         },
                                                                                                                         "showHeaderSeparator": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -11014,7 +11313,10 @@
                                                                                                                         },
                                                                                                                         {
                                                                                                                             "element_id": "single_score_13",
-                                                                                                                            "styles": {}
+                                                                                                                            "styles": {
+                                                                                                                                "align-self": "center",
+                                                                                                                                "margin-top": "var(--now-scalable-space--3xl)"
+                                                                                                                            }
                                                                                                                         }
                                                                                                                     ],
                                                                                                                     "root": null,
@@ -11353,8 +11655,63 @@
                                                                                                                             "value": null
                                                                                                                         },
                                                                                                                         "dataSources": {
-                                                                                                                            "type": "JSON_LITERAL",
-                                                                                                                            "value": null
+                                                                                                                            "container": [
+                                                                                                                                {
+                                                                                                                                    "container": {
+                                                                                                                                        "allowRealTime": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": true
+                                                                                                                                        },
+                                                                                                                                        "dataCategories": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": [
+                                                                                                                                                "trend",
+                                                                                                                                                "group",
+                                                                                                                                                "simple"
+                                                                                                                                            ]
+                                                                                                                                        },
+                                                                                                                                        "filterQuery": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "segmentISNOTEMPTY"
+                                                                                                                                        },
+                                                                                                                                        "id": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X29iamVjdDE3MjExNjY0ODgwMDI="
+                                                                                                                                        },
+                                                                                                                                        "isDatabaseView": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": false
+                                                                                                                                        },
+                                                                                                                                        "label": {
+                                                                                                                                            "type": "TRANSLATION_LITERAL",
+                                                                                                                                            "value": {
+                                                                                                                                                "code": null,
+                                                                                                                                                "comment": "",
+                                                                                                                                                "message": "Cost Object"
+                                                                                                                                            }
+                                                                                                                                        },
+                                                                                                                                        "preferredVisualizations": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": [
+                                                                                                                                                "d24d53f60350de7a652caf3188a46ed2"
+                                                                                                                                            ]
+                                                                                                                                        },
+                                                                                                                                        "reportSourceSysId": {
+                                                                                                                                            "type": "JSON_LITERAL"
+                                                                                                                                        },
+                                                                                                                                        "sourceType": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "table"
+                                                                                                                                        },
+                                                                                                                                        "tableOrViewName": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "x_prop_pocm_cost_object"
+                                                                                                                                        }
+                                                                                                                                    },
+                                                                                                                                    "type": "MAP_CONTAINER"
+                                                                                                                                }
+                                                                                                                            ],
+                                                                                                                            "type": "LIST_CONTAINER"
                                                                                                                         },
                                                                                                                         "dateFormat": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -11457,8 +11814,36 @@
                                                                                                                             "value": "background"
                                                                                                                         },
                                                                                                                         "metrics": {
-                                                                                                                            "type": "JSON_LITERAL",
-                                                                                                                            "value": null
+                                                                                                                            "container": [
+                                                                                                                                {
+                                                                                                                                    "container": {
+                                                                                                                                        "aggregateFunction": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "COUNT"
+                                                                                                                                        },
+                                                                                                                                        "axisId": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "primary"
+                                                                                                                                        },
+                                                                                                                                        "dataSource": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X29iamVjdDE3MjExNjY0ODgwMDI="
+                                                                                                                                        },
+                                                                                                                                        "id": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": "ZEdGaWJHVjRYM0J5YjNCZmNHOWpiVjlqYjNOMFgyOWlhbVZqZERFM01qRXhOalkwT0Rnd01EST0xNzIxMTY2NDg5MDY5"
+                                                                                                                                        },
+                                                                                                                                        "numberFormat": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": {
+                                                                                                                                                "customFormat": false
+                                                                                                                                            }
+                                                                                                                                        }
+                                                                                                                                    },
+                                                                                                                                    "type": "MAP_CONTAINER"
+                                                                                                                                }
+                                                                                                                            ],
+                                                                                                                            "type": "LIST_CONTAINER"
                                                                                                                         },
                                                                                                                         "newReporting": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -11486,7 +11871,7 @@
                                                                                                                         },
                                                                                                                         "scoreSize": {
                                                                                                                             "type": "JSON_LITERAL",
-                                                                                                                            "value": "md"
+                                                                                                                            "value": "lg"
                                                                                                                         },
                                                                                                                         "scoreType": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -11510,7 +11895,7 @@
                                                                                                                         },
                                                                                                                         "showChangeFrom": {
                                                                                                                             "type": "JSON_LITERAL",
-                                                                                                                            "value": "previous"
+                                                                                                                            "value": false
                                                                                                                         },
                                                                                                                         "showChangePercentage": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -11554,7 +11939,7 @@
                                                                                                                         },
                                                                                                                         "showHeader": {
                                                                                                                             "type": "JSON_LITERAL",
-                                                                                                                            "value": true
+                                                                                                                            "value": false
                                                                                                                         },
                                                                                                                         "showHeaderSeparator": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -11671,7 +12056,14 @@
                                                                                                                         },
                                                                                                                         {
                                                                                                                             "element_id": "single_score_14",
-                                                                                                                            "styles": {}
+                                                                                                                            "styles": {
+                                                                                                                                "align-self": "center",
+                                                                                                                                "margin": "var(--now-scalable-space--xxl)",
+                                                                                                                                "margin-bottom": "var(--now-scalable-space--xxl)",
+                                                                                                                                "margin-left": "var(--now-scalable-space--xxl)",
+                                                                                                                                "margin-right": "var(--now-scalable-space--xxl)",
+                                                                                                                                "margin-top": "var(--now-scalable-space--xxl)"
+                                                                                                                            }
                                                                                                                         }
                                                                                                                     ],
                                                                                                                     "root": null,
@@ -11743,6 +12135,7 @@
                                                                                                                     "border-style": "solid",
                                                                                                                     "border-width": "1px",
                                                                                                                     "height": "100%",
+                                                                                                                    "position": "relative",
                                                                                                                     "width": "100%"
                                                                                                                 }
                                                                                                             },
@@ -12106,11 +12499,11 @@
                                                                                                     },
                                                                                                     {
                                                                                                         "definition": {
-                                                                                                            "id": "d24d53f60350de7a652caf3188a46ed2",
+                                                                                                            "id": "23051643b7e03010097cb81cde11a910",
                                                                                                             "type": "MACROPONENT"
                                                                                                         },
-                                                                                                        "elementId": "single_score_20",
-                                                                                                        "elementLabel": "Data",
+                                                                                                        "elementId": "vertical_bar_2",
+                                                                                                        "elementLabel": "Largest Cost Objects",
                                                                                                         "eventMappings": [
                                                                                                             
                                                                                                         ],
@@ -12150,10 +12543,15 @@
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": null
                                                                                                             },
+                                                                                                            "chartVariation": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "stacked"
+                                                                                                            },
                                                                                                             "colorConfig": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": {
-                                                                                                                    "type": "default"
+                                                                                                                    "palette": "354d28691b6c4e1089a011761a4bcbc3",
+                                                                                                                    "type": "palette"
                                                                                                                 }
                                                                                                             },
                                                                                                             "componentId": {
@@ -12174,19 +12572,86 @@
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": null
                                                                                                             },
+                                                                                                            "dataLabelPosition": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "middle"
+                                                                                                            },
                                                                                                             "dataPassthrough": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": null
                                                                                                             },
                                                                                                             "dataSources": {
-                                                                                                                "type": "JSON_LITERAL",
-                                                                                                                "value": null
+                                                                                                                "container": [
+                                                                                                                    {
+                                                                                                                        "container": {
+                                                                                                                            "allowRealTime": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": true
+                                                                                                                            },
+                                                                                                                            "dataCategories": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": [
+                                                                                                                                    "trend",
+                                                                                                                                    "group",
+                                                                                                                                    "simple"
+                                                                                                                                ]
+                                                                                                                            },
+                                                                                                                            "filterQuery": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "amountISNOTEMPTY^serviceISNOTEMPTY"
+                                                                                                                            },
+                                                                                                                            "id": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X3N1bW1hcnlfYnlfY29zdF9vYmplY3QxNzIxMTY2NzgzMDQx"
+                                                                                                                            },
+                                                                                                                            "isDatabaseView": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": false
+                                                                                                                            },
+                                                                                                                            "label": {
+                                                                                                                                "type": "TRANSLATION_LITERAL",
+                                                                                                                                "value": {
+                                                                                                                                    "code": null,
+                                                                                                                                    "comment": "",
+                                                                                                                                    "message": "Cost Summary by Cost Driver"
+                                                                                                                                }
+                                                                                                                            },
+                                                                                                                            "preferredVisualizations": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": [
+                                                                                                                                    "d24d53f60350de7a652caf3188a46ed2"
+                                                                                                                                ]
+                                                                                                                            },
+                                                                                                                            "reportSourceSysId": {
+                                                                                                                                "type": "JSON_LITERAL"
+                                                                                                                            },
+                                                                                                                            "sourceType": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "table"
+                                                                                                                            },
+                                                                                                                            "tableOrViewName": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "x_prop_pocm_cost_summary_by_cost_object"
+                                                                                                                            }
+                                                                                                                        },
+                                                                                                                        "type": "MAP_CONTAINER"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "type": "LIST_CONTAINER"
                                                                                                             },
                                                                                                             "dateFormat": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": "default"
                                                                                                             },
                                                                                                             "description": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "disableTooltip": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "drilldownLabel": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": null
                                                                                                             },
@@ -12224,11 +12689,15 @@
                                                                                                             },
                                                                                                             "enableRealTimeUpdate": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": false
+                                                                                                                "value": null
                                                                                                             },
                                                                                                             "endTime": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": null
+                                                                                                            },
+                                                                                                            "extensionType": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "bar"
                                                                                                             },
                                                                                                             "filterConfigurations": {
                                                                                                                 "binding": {
@@ -12252,7 +12721,23 @@
                                                                                                             },
                                                                                                             "groupBy": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": null
+                                                                                                                "value": [
+                                                                                                                    {
+                                                                                                                        "disableRanges": false,
+                                                                                                                        "groupBy": [
+                                                                                                                            {
+                                                                                                                                "dataSource": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X3N1bW1hcnlfYnlfY29zdF9vYmplY3QxNzIxMTY2NzgzMDQx",
+                                                                                                                                "groupByField": "service",
+                                                                                                                                "isChoice": false,
+                                                                                                                                "isPaBucket": false,
+                                                                                                                                "isRange": false
+                                                                                                                            }
+                                                                                                                        ],
+                                                                                                                        "maxNumberOfGroups": 10,
+                                                                                                                        "numberOfGroupsBasedOn": "NO_OF_GROUP_BASED_ON_PER_METRIC",
+                                                                                                                        "showOthers": true
+                                                                                                                    }
+                                                                                                                ]
                                                                                                             },
                                                                                                             "groupByConfig": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -12278,13 +12763,85 @@
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
                                                                                                             },
+                                                                                                            "hideYAxis0": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "hideYAxis1": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "hideYAxis2": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "hideYAxis3": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "hideYAxis4": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
                                                                                                             "iconStyle": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": "background"
                                                                                                             },
-                                                                                                            "metrics": {
+                                                                                                            "legendExpandToFit": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "legendHorizontalAlignment": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "center"
+                                                                                                            },
+                                                                                                            "legendMaxItemWidth": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": null
+                                                                                                            },
+                                                                                                            "legendPosition": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "bottom"
+                                                                                                            },
+                                                                                                            "lineStrokeWidth": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "2"
+                                                                                                            },
+                                                                                                            "metrics": {
+                                                                                                                "container": [
+                                                                                                                    {
+                                                                                                                        "container": {
+                                                                                                                            "aggregateField": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "amount"
+                                                                                                                            },
+                                                                                                                            "aggregateFunction": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "SUM"
+                                                                                                                            },
+                                                                                                                            "axisId": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "primary"
+                                                                                                                            },
+                                                                                                                            "dataSource": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X3N1bW1hcnlfYnlfY29zdF9vYmplY3QxNzIxMTY2NzgzMDQx"
+                                                                                                                            },
+                                                                                                                            "id": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "ZEdGaWJHVjRYM0J5YjNCZmNHOWpiVjlqYjNOMFgzTjFiVzFoY25sZllubGZZMjl6ZEY5dlltcGxZM1F4TnpJeE1UWTJOemd6TURReDE3MjExNjY3ODUxMDk="
+                                                                                                                            },
+                                                                                                                            "numberFormat": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": {
+                                                                                                                                    "customFormat": false
+                                                                                                                                }
+                                                                                                                            }
+                                                                                                                        },
+                                                                                                                        "type": "MAP_CONTAINER"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "type": "LIST_CONTAINER"
                                                                                                             },
                                                                                                             "newReporting": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -12295,12 +12852,11 @@
                                                                                                                 "value": 3
                                                                                                             },
                                                                                                             "period": {
-                                                                                                                "type": "JSON_LITERAL",
-                                                                                                                "value": "M"
+                                                                                                                "type": "JSON_LITERAL"
                                                                                                             },
                                                                                                             "refreshFrequency": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": null
+                                                                                                                "value": false
                                                                                                             },
                                                                                                             "refreshRequest": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -12318,6 +12874,12 @@
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": null
                                                                                                             },
+                                                                                                            "selectedElements": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": [
+                                                                                                                    
+                                                                                                                ]
+                                                                                                            },
                                                                                                             "showAbsolutePeriod": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
@@ -12332,21 +12894,25 @@
                                                                                                             },
                                                                                                             "showChange": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": false
+                                                                                                                "value": null
                                                                                                             },
                                                                                                             "showChangeFrom": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": "previous"
+                                                                                                                "value": null
                                                                                                             },
                                                                                                             "showChangePercentage": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": false
+                                                                                                                "value": null
                                                                                                             },
                                                                                                             "showComment": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
                                                                                                             },
                                                                                                             "showConfidenceBand": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "showDataLabels": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
                                                                                                             },
@@ -12360,7 +12926,7 @@
                                                                                                             },
                                                                                                             "showFilterIcon": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": true
+                                                                                                                "value": false
                                                                                                             },
                                                                                                             "showFirstGroupAggregate": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -12376,13 +12942,21 @@
                                                                                                             },
                                                                                                             "showGapPercentage": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": false
+                                                                                                                "value": null
                                                                                                             },
                                                                                                             "showHeader": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": true
+                                                                                                                "value": false
                                                                                                             },
                                                                                                             "showHeaderSeparator": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "showLegend": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "showLegendValue": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
                                                                                                             },
@@ -12391,6 +12965,10 @@
                                                                                                                 "value": false
                                                                                                             },
                                                                                                             "showMetricLabel": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "showOverlappingLabels": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
                                                                                                             },
@@ -12409,6 +12987,10 @@
                                                                                                             "showSparkline": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
+                                                                                                            },
+                                                                                                            "showStackedValues": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "none"
                                                                                                             },
                                                                                                             "showSubAggregate": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -12434,13 +13016,21 @@
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
                                                                                                             },
+                                                                                                            "showXGrid": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "showYGrid": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": true
+                                                                                                            },
                                                                                                             "showZero": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": true
                                                                                                             },
                                                                                                             "sortBy": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": null
+                                                                                                                "value": "value"
                                                                                                             },
                                                                                                             "sortByOrder": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -12477,6 +13067,134 @@
                                                                                                             "wrapTitle": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
+                                                                                                            },
+                                                                                                            "xAxisMaxLabelSize": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": 100
+                                                                                                            },
+                                                                                                            "xAxisTitle": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "xAxisTruncationType": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "end"
+                                                                                                            },
+                                                                                                            "xAxisWrapLabels": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "yAxis0From": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxis0Position": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "left"
+                                                                                                            },
+                                                                                                            "yAxis0Title": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxis0To": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxis1From": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxis1Position": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "right"
+                                                                                                            },
+                                                                                                            "yAxis1Title": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxis1To": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxis2From": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxis2Position": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "right"
+                                                                                                            },
+                                                                                                            "yAxis2Title": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxis2To": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxis3From": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxis3Position": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "right"
+                                                                                                            },
+                                                                                                            "yAxis3Title": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxis3To": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxis4From": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxis4Position": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "right"
+                                                                                                            },
+                                                                                                            "yAxis4Title": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxis4To": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxisFrom": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxisHidden": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "yAxisPosition": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "bottom"
+                                                                                                            },
+                                                                                                            "yAxisShowGrid": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": true
+                                                                                                            },
+                                                                                                            "yAxisStyle": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "default"
+                                                                                                            },
+                                                                                                            "yAxisTitle": {
+                                                                                                                "type": "TRANSLATION_LITERAL",
+                                                                                                                "value": {
+                                                                                                                    "code": null,
+                                                                                                                    "comment": "",
+                                                                                                                    "message": "Total Amount"
+                                                                                                                }
+                                                                                                            },
+                                                                                                            "yAxisTo": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
                                                                                                             }
                                                                                                         },
                                                                                                         "slot": null,
@@ -12496,8 +13214,10 @@
                                                                                                                 }
                                                                                                             },
                                                                                                             {
-                                                                                                                "element_id": "single_score_20",
-                                                                                                                "styles": {}
+                                                                                                                "element_id": "vertical_bar_2",
+                                                                                                                "styles": {
+                                                                                                                    "height": "350px"
+                                                                                                                }
                                                                                                             }
                                                                                                         ],
                                                                                                         "root": null,
@@ -13758,11 +14478,11 @@
                                                                                                     },
                                                                                                     {
                                                                                                         "definition": {
-                                                                                                            "id": "d24d53f60350de7a652caf3188a46ed2",
+                                                                                                            "id": "96abe7e38d8790718022c5630a92176c",
                                                                                                             "type": "MACROPONENT"
                                                                                                         },
-                                                                                                        "elementId": "single_score_21",
-                                                                                                        "elementLabel": "Data",
+                                                                                                        "elementId": "pie_3",
+                                                                                                        "elementLabel": "Segment Drivers",
                                                                                                         "eventMappings": [
                                                                                                             
                                                                                                         ],
@@ -13802,10 +14522,15 @@
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": null
                                                                                                             },
+                                                                                                            "chartVariation": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "stacked"
+                                                                                                            },
                                                                                                             "colorConfig": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": {
-                                                                                                                    "type": "default"
+                                                                                                                    "palette": "354d28691b6c4e1089a011761a4bcbc3",
+                                                                                                                    "type": "palette"
                                                                                                                 }
                                                                                                             },
                                                                                                             "componentId": {
@@ -13826,19 +14551,86 @@
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": null
                                                                                                             },
+                                                                                                            "dataLabelPosition": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "middle"
+                                                                                                            },
+                                                                                                            "dataLabelsType": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "both"
+                                                                                                            },
                                                                                                             "dataPassthrough": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": null
                                                                                                             },
                                                                                                             "dataSources": {
-                                                                                                                "type": "JSON_LITERAL",
-                                                                                                                "value": null
+                                                                                                                "container": [
+                                                                                                                    {
+                                                                                                                        "container": {
+                                                                                                                            "allowRealTime": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": true
+                                                                                                                            },
+                                                                                                                            "dataCategories": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": [
+                                                                                                                                    "trend",
+                                                                                                                                    "group",
+                                                                                                                                    "simple"
+                                                                                                                                ]
+                                                                                                                            },
+                                                                                                                            "filterQuery": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "amountISNOTEMPTY^cost_modelISNOTEMPTY"
+                                                                                                                            },
+                                                                                                                            "id": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X3N1bW1hcnlfYnlfY29zdF9vYmplY3QxNzIxMTY3NzA1NjI2"
+                                                                                                                            },
+                                                                                                                            "isDatabaseView": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": false
+                                                                                                                            },
+                                                                                                                            "label": {
+                                                                                                                                "type": "TRANSLATION_LITERAL",
+                                                                                                                                "value": {
+                                                                                                                                    "code": null,
+                                                                                                                                    "comment": "",
+                                                                                                                                    "message": "Cost Summary by Cost Driver"
+                                                                                                                                }
+                                                                                                                            },
+                                                                                                                            "preferredVisualizations": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": [
+                                                                                                                                    "d24d53f60350de7a652caf3188a46ed2"
+                                                                                                                                ]
+                                                                                                                            },
+                                                                                                                            "reportSourceSysId": {
+                                                                                                                                "type": "JSON_LITERAL"
+                                                                                                                            },
+                                                                                                                            "sourceType": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "table"
+                                                                                                                            },
+                                                                                                                            "tableOrViewName": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "x_prop_pocm_cost_summary_by_cost_object"
+                                                                                                                            }
+                                                                                                                        },
+                                                                                                                        "type": "MAP_CONTAINER"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "type": "LIST_CONTAINER"
                                                                                                             },
                                                                                                             "dateFormat": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": "default"
                                                                                                             },
                                                                                                             "description": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "drilldownLabel": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": null
                                                                                                             },
@@ -13904,7 +14696,22 @@
                                                                                                             },
                                                                                                             "groupBy": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": null
+                                                                                                                "value": [
+                                                                                                                    {
+                                                                                                                        "groupBy": [
+                                                                                                                            {
+                                                                                                                                "dataSource": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X3N1bW1hcnlfYnlfY29zdF9vYmplY3QxNzIxMTY3NzA1NjI2",
+                                                                                                                                "groupByField": "cost_object",
+                                                                                                                                "isChoice": false,
+                                                                                                                                "isPaBucket": false,
+                                                                                                                                "isRange": false
+                                                                                                                            }
+                                                                                                                        ],
+                                                                                                                        "maxNumberOfGroups": 15,
+                                                                                                                        "numberOfGroupsBasedOn": "NO_OF_GROUP_BASED_ON_PER_METRIC",
+                                                                                                                        "showOthers": true
+                                                                                                                    }
+                                                                                                                ]
                                                                                                             },
                                                                                                             "groupByConfig": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -13934,9 +14741,61 @@
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": "background"
                                                                                                             },
-                                                                                                            "metrics": {
+                                                                                                            "legendExpandToFit": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "legendHorizontalAlignment": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "center"
+                                                                                                            },
+                                                                                                            "legendMaxItemWidth": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": null
+                                                                                                            },
+                                                                                                            "legendPosition": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "bottom"
+                                                                                                            },
+                                                                                                            "maxLabelSize": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "metrics": {
+                                                                                                                "container": [
+                                                                                                                    {
+                                                                                                                        "container": {
+                                                                                                                            "aggregateField": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "amount"
+                                                                                                                            },
+                                                                                                                            "aggregateFunction": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "SUM"
+                                                                                                                            },
+                                                                                                                            "axisId": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "primary"
+                                                                                                                            },
+                                                                                                                            "dataSource": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X3N1bW1hcnlfYnlfY29zdF9vYmplY3QxNzIxMTY3NzA1NjI2"
+                                                                                                                            },
+                                                                                                                            "id": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": "ZEdGaWJHVjRYM0J5YjNCZmNHOWpiVjlqYjNOMFgzTjFiVzFoY25sZllubGZZMjl6ZEY5dlltcGxZM1F4TnpJeE1UWTNOekExTmpJMjE3MjExNjc3MDcxNjQ="
+                                                                                                                            },
+                                                                                                                            "numberFormat": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": {
+                                                                                                                                    "customFormat": false
+                                                                                                                                }
+                                                                                                                            }
+                                                                                                                        },
+                                                                                                                        "type": "MAP_CONTAINER"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "type": "LIST_CONTAINER"
                                                                                                             },
                                                                                                             "newReporting": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -13958,6 +14817,14 @@
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": ""
                                                                                                             },
+                                                                                                            "registerOrientation": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "horizontal"
+                                                                                                            },
+                                                                                                            "registerPosition": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "right"
+                                                                                                            },
                                                                                                             "scoreIcon": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": ""
@@ -13969,6 +14836,12 @@
                                                                                                             "scoreType": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": null
+                                                                                                            },
+                                                                                                            "selectedElements": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": [
+                                                                                                                    
+                                                                                                                ]
                                                                                                             },
                                                                                                             "showAbsolutePeriod": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -14002,6 +14875,10 @@
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
                                                                                                             },
+                                                                                                            "showDataLabels": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
                                                                                                             "showDataPassthrough": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
@@ -14032,9 +14909,17 @@
                                                                                                             },
                                                                                                             "showHeader": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": true
+                                                                                                                "value": false
                                                                                                             },
                                                                                                             "showHeaderSeparator": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "showLegend": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": true
+                                                                                                            },
+                                                                                                            "showLegendValue": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
                                                                                                             },
@@ -14043,6 +14928,26 @@
                                                                                                                 "value": false
                                                                                                             },
                                                                                                             "showMetricLabel": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "showOverlappingLabels": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "showRegister": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": true
+                                                                                                            },
+                                                                                                            "showRegisterOnSameLine": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "showRegisterPercentage": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "showRegisterValue": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
                                                                                                             },
@@ -14061,6 +14966,10 @@
                                                                                                             "showSparkline": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
+                                                                                                            },
+                                                                                                            "showStackedValues": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "none"
                                                                                                             },
                                                                                                             "showSubAggregate": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -14092,7 +15001,7 @@
                                                                                                             },
                                                                                                             "sortBy": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": null
+                                                                                                                "value": "value"
                                                                                                             },
                                                                                                             "sortByOrder": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -14122,6 +15031,10 @@
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": null
                                                                                                             },
+                                                                                                            "truncationType": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "end"
+                                                                                                            },
                                                                                                             "useRelativeScoreTime": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
@@ -14129,6 +15042,50 @@
                                                                                                             "wrapTitle": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": false
+                                                                                                            },
+                                                                                                            "xAxisMaxLabelSize": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": 100
+                                                                                                            },
+                                                                                                            "xAxisTitle": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "xAxisTruncationType": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "end"
+                                                                                                            },
+                                                                                                            "xAxisWrapLabels": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "yAxisFrom": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxisHidden": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "yAxisPosition": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "bottom"
+                                                                                                            },
+                                                                                                            "yAxisShowGrid": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": true
+                                                                                                            },
+                                                                                                            "yAxisStyle": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "clean"
+                                                                                                            },
+                                                                                                            "yAxisTitle": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
+                                                                                                            },
+                                                                                                            "yAxisTo": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": null
                                                                                                             }
                                                                                                         },
                                                                                                         "slot": null,
@@ -14148,8 +15105,10 @@
                                                                                                                 }
                                                                                                             },
                                                                                                             {
-                                                                                                                "element_id": "single_score_21",
-                                                                                                                "styles": {}
+                                                                                                                "element_id": "pie_3",
+                                                                                                                "styles": {
+                                                                                                                    "height": "400px"
+                                                                                                                }
                                                                                                             }
                                                                                                         ],
                                                                                                         "root": null,
@@ -15748,6 +16707,9 @@
   "message" : "Bill of IT",
   "comment" : ""
 }, {
+  "message" : "Choose a Segment to look at",
+  "comment" : ""
+}, {
   "message" : "Choose your Cost Model",
   "comment" : ""
 }, {
@@ -15829,6 +16791,9 @@
   "message" : "Top-Level Total",
   "comment" : ""
 }, {
+  "message" : "Total Amount",
+  "comment" : ""
+}, {
   "message" : "Total Unmapped Expenses",
   "comment" : ""
 }, {
@@ -15891,14 +16856,14 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-04-11 19:46:51</sys_created_on>
         <sys_id>93c43f381be1c65089a011761a4bcbe8</sys_id>
-        <sys_mod_count>265</sys_mod_count>
+        <sys_mod_count>303</sys_mod_count>
         <sys_name>Dashboard</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_93c43f381be1c65089a011761a4bcbe8</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-16 21:27:15</sys_updated_on>
+        <sys_updated_on>2024-07-16 22:15:47</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=93c43f381be1c65089a011761a4bcbe8"/>
 </record_update>
