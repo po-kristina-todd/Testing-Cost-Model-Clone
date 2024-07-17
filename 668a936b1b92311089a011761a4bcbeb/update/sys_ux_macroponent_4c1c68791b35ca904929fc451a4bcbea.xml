@@ -4850,8 +4850,22 @@
             }
         },
         "isHidden": {
-            "type": "JSON_LITERAL",
-            "value": null
+            "type": "BINARY",
+            "operation": {
+                "operator": "EQUAL",
+                "left": {
+                    "type": "STATE_BINDING",
+                    "binding": {
+                        "address": [
+                            "newDataImportSetupID"
+                        ]
+                    }
+                },
+                "right": {
+                    "type": "JSON_LITERAL",
+                    "value": "-1"
+                }
+            }
         },
         "preset": null,
         "slot": null,
@@ -8350,37 +8364,6 @@
         },
         "eventMappings": [
             {
-                "eventMappingId": "clwgujjiczaabbyaaddffhhvoyhhffaahbf",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf.DATA_FETCH_INITIATED",
-                "sourceEventCorrelationId": null,
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "targetId": "clwgujjiczaabbybbddffhhvtgmpiffgz",
-                        "type": "CLIENT_SCRIPT",
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "clientScript": {
-                            "sysId": "dda635b91b92461089a011761a4bcb6f",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            }
-                        },
-                        "conditional": null,
-                        "broker": null
-                    }
-                ],
-                "sourceEventDefinition": {
-                    "id": null,
-                    "apiName": "sn_uxf.DATA_FETCH_INITIATED",
-                    "type": "UXEVENT"
-                }
-            },
-            {
                 "eventMappingId": "clxareeoffiaabbzaaddffhhsleeaaaljjdf",
                 "isConfiguration": false,
                 "offRowStorageId": null,
@@ -8691,50 +8674,6 @@
                     "type": "UXEVENT"
                 }
             }
-        ]
-    },
-    {
-        "elementId": "update_record",
-        "elementLabel": "Update Record",
-        "readEvaluationMode": "EXPLICIT",
-        "definition": {
-            "id": "9b4b978353211010cbc2ddeeff7b1245",
-            "type": "GRAPHQL"
-        },
-        "inputValues": {
-            "table": {
-                "type": "JSON_LITERAL",
-                "value": ""
-            },
-            "recordId": {
-                "type": "JSON_LITERAL",
-                "value": ""
-            },
-            "templateFields": {
-                "type": "JSON_LITERAL",
-                "value": ""
-            },
-            "useSetDisplayValue": {
-                "type": "JSON_LITERAL",
-                "value": null
-            }
-        },
-        "eventMappings": [
-            
-        ]
-    },
-    {
-        "inputValues": {},
-        "dependencies": {},
-        "elementId": "related_items_user_preferences_1",
-        "elementLabel": "Related Items User Preferences 1",
-        "readEvaluationMode": "EAGER",
-        "definition": {
-            "id": "365c0e890767111017b703767cd3008e",
-            "type": "CONTROLLER"
-        },
-        "eventMappings": [
-            
         ]
     },
     {
@@ -9084,7 +9023,7 @@
         },
         "eventMappings": [
             {
-                "eventMappingId": "clxaajeescwaaddpiiddffhhrwggupniibbd",
+                "eventMappingId": "clypycbiaaaddveddffhhunqeehhffwq",
                 "isConfiguration": false,
                 "offRowStorageId": null,
                 "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
@@ -9092,7 +9031,7 @@
                 "sourceEventSysId": null,
                 "targets": [
                     {
-                        "targetId": "clxaajeescwaaddpjjddffhhrbbdehccxvp",
+                        "targetId": "clypycbiaaaddvfddffhhuoggmkibbvhh",
                         "type": "EVENT",
                         "declarativeAction": null,
                         "event": {
@@ -9102,10 +9041,10 @@
                                 "value": {
                                     "items": [
                                         {
-                                            "id": "alert_1",
+                                            "id": "save_alert",
                                             "status": "positive",
                                             "icon": "circle-check-fill",
-                                            "content": "Success!  Your updates have been saved."
+                                            "content": "Success! Your updates have been saved"
                                         }
                                     ]
                                 }
@@ -9118,7 +9057,7 @@
                         "broker": null
                     },
                     {
-                        "targetId": "clxaajhhekiaaddqvddffhhrrggggbrlccu",
+                        "targetId": "clypyegbwaaddwzddffhhusaeggnqxy",
                         "type": "EVENT",
                         "declarativeAction": null,
                         "event": {
@@ -9133,23 +9072,6 @@
                                 }
                             },
                             "apiName": "sn_uxf_page.NOW_UXF_PAGE#SET_LOADING_STATE"
-                        },
-                        "operation": null,
-                        "clientScript": null,
-                        "conditional": null,
-                        "broker": null
-                    },
-                    {
-                        "targetId": "clxaanecaaaaaddpjjddffhhrgtsbzxaak",
-                        "type": "EVENT",
-                        "declarativeAction": null,
-                        "event": {
-                            "sysId": "e1270f814da9399ec7c51a2cf36ecfa8",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            },
-                            "apiName": "sn_uxf_page.NOW_UXF_PAGE#CLEAR_NOTIFICATIONS"
                         },
                         "operation": null,
                         "clientScript": null,
@@ -9260,6 +9182,22 @@
             },
             "targetId": "clwsffffnqffaabbxlddffhhreggzddhurw",
             "type": "DATABROKER_OP"
+        },
+        {
+            "broker": null,
+            "clientScript": {
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                },
+                "sysId": "72631673db534e1047e2c58a13961924"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "clypzpyqlaaddzeeddffhhusogqfmhhj",
+            "type": "CLIENT_SCRIPT"
         }
     ],
     "x_prop_pocm.UPDATE_TRANSFORM_MAPPINGS": [
@@ -9274,7 +9212,7 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\nlet elementId = event.payload.fieldName;\nlet sysId = event.payload.sysId;\nlet value = event.payload.value;\n\nlet updatedData = JSON.parse(JSON.stringify(api.state.multiTransformMappingUpdates));\nlet element = updatedData[sysId] || {};\nelement[elementId] = value;\nupdatedData[sysId] = element;\n//api.setState(\"updatedData\", updatedData);\nconsole.log('+++++++++++ ',updatedData);\n    return {\n        propName: 'multiTransformMappingUpdates',\n        value: updatedData\n    };\n}",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\nlet elementId = event.payload.fieldName;\nlet sysId = event.payload.sysId;\nlet value = event.payload.value;\n\nlet updatedData = JSON.parse(JSON.stringify(api.state.multiTransformMappingUpdates));\nlet element = updatedData[sysId] || {};\nelement[elementId] = value;\nupdatedData[sysId] = element;\n//api.setState(\"updatedData\", updatedData);\n    return {\n        propName: 'multiTransformMappingUpdates',\n        value: updatedData\n    };\n}",
                         "scriptSysId": null,
                         "target": null
                     },
@@ -9345,7 +9283,7 @@
     "version": "3.0.0"
 }</layout>
         <macroponent_dependencies/>
-        <name>Default</name>
+        <name>Data Import Set up</name>
         <output_prop_mapping/>
         <props>[
     {
@@ -9630,13 +9568,13 @@
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-04-26 17:59:27</sys_created_on>
         <sys_id>4c1c68791b35ca904929fc451a4bcbea</sys_id>
-        <sys_mod_count>546</sys_mod_count>
-        <sys_name>Default</sys_name>
+        <sys_mod_count>555</sys_mod_count>
+        <sys_name>Data Import Set up</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_4c1c68791b35ca904929fc451a4bcbea</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-07-05 15:44:45</sys_updated_on>
+        <sys_updated_on>2024-07-17 15:21:46</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
