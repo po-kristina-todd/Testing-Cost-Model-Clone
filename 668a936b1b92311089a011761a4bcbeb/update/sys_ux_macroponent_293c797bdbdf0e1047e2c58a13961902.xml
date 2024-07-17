@@ -176,8 +176,15 @@
                                             ],
                                             "propertyValues": {
                                                 "text": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": "Let's workflow it."
+                                                    "type": "DATA_OUTPUT_BINDING",
+                                                    "binding": {
+                                                        "address": [
+                                                            "get_cost_object_gr",
+                                                            "result",
+                                                            "name",
+                                                            "displayValue"
+                                                        ]
+                                                    }
                                                 },
                                                 "tag": {
                                                     "type": "JSON_LITERAL",
@@ -185,7 +192,7 @@
                                                 },
                                                 "css": {
                                                     "type": "JSON_LITERAL",
-                                                    "value": "* { }"
+                                                    "value": "* { \r\n    margin-top: 10px;\r\n    margin-bottom: 0;\r\n}"
                                                 },
                                                 "configAria": {
                                                     "type": "JSON_LITERAL",
@@ -217,68 +224,17 @@
                                                 },
                                                 "align": {
                                                     "type": "JSON_LITERAL",
-                                                    "value": "vertical"
+                                                    "value": "horizontal"
                                                 },
                                                 "items": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": [
-                                                        {
-                                                            "label": "State",
-                                                            "value": {
-                                                                "type": "string",
-                                                                "value": "Closed",
-                                                                "previous": "Opened"
-                                                            }
-                                                        },
-                                                        {
-                                                            "label": "Impact",
-                                                            "value": {
-                                                                "type": "string",
-                                                                "value": "1 - High"
-                                                            }
-                                                        },
-                                                        {
-                                                            "label": "Category",
-                                                            "value": {
-                                                                "type": "string",
-                                                                "value": "Software"
-                                                            }
-                                                        },
-                                                        {
-                                                            "label": "Assignment group",
-                                                            "value": [
-                                                                {
-                                                                    "type": "string",
-                                                                    "value": "Software"
-                                                                },
-                                                                {
-                                                                    "type": "text-link",
-                                                                    "label": "Hardware",
-                                                                    "href": "#",
-                                                                    "underlined": true
-                                                                },
-                                                                {
-                                                                    "type": "string",
-                                                                    "value": "Telephony"
-                                                                },
-                                                                {
-                                                                    "type": "highlighted-value",
-                                                                    "label": "Routers"
-                                                                },
-                                                                {
-                                                                    "type": "string",
-                                                                    "value": "Monitors"
-                                                                }
-                                                            ]
-                                                        },
-                                                        {
-                                                            "label": "Assigned to",
-                                                            "value": {
-                                                                "type": "string",
-                                                                "value": "Fred Luddy"
-                                                            }
-                                                        }
-                                                    ]
+                                                    "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                    "script": {
+                                                        "apiVersion": "2.0.0",
+                                                        "controllerElementId": null,
+                                                        "inlineScript": null,
+                                                        "scriptSysId": "a8e9df84db678e1047e2c58a139619f0",
+                                                        "target": null
+                                                    }
                                                 },
                                                 "itemMinWidth": {
                                                     "type": "JSON_LITERAL",
@@ -290,7 +246,7 @@
                                                 },
                                                 "delimiter": {
                                                     "type": "JSON_LITERAL",
-                                                    "value": ","
+                                                    "value": " "
                                                 }
                                             },
                                             "isHidden": {
@@ -308,7 +264,10 @@
                                             "children": null,
                                             "rules": null,
                                             "styles": {
-                                                "flex-direction": "column"
+                                                "flex-direction": "column",
+                                                "gap": "var(--now-scalable-space--sm)",
+                                                "width": "100%",
+                                                "display": "flex"
                                             },
                                             "items": [
                                                 {
@@ -317,7 +276,12 @@
                                                 },
                                                 {
                                                     "element_id": "cost_object_description",
-                                                    "styles": {}
+                                                    "styles": {
+                                                        "background": "rgb(var(--now-color--neutral-1))",
+                                                        "border-color": "RGB(var(--now-color--neutral-5))",
+                                                        "border-width": "var(--now-static-space--xxs)",
+                                                        "border-style": "solid"
+                                                    }
                                                 }
                                             ],
                                             "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
@@ -334,14 +298,19 @@
                                 "children": null,
                                 "rules": null,
                                 "styles": {
-                                    "flex-direction": "column"
+                                    "flex-direction": "column",
+                                    "margin": "var(--now-scalable-space--md)",
+                                    "margin-bottom": "var(--now-scalable-space--md)",
+                                    "margin-left": "var(--now-scalable-space--md)",
+                                    "margin-right": "var(--now-scalable-space--md)",
+                                    "margin-top": "var(--now-scalable-space--md)",
+                                    "width": "100%",
+                                    "display": "flex"
                                 },
                                 "items": [
                                     {
                                         "element_id": "header_text_container",
-                                        "styles": {
-                                            "width": "100%"
-                                        }
+                                        "styles": {}
                                     }
                                 ],
                                 "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
@@ -767,7 +736,9 @@
                         },
                         {
                             "element_id": "tabs_1",
-                            "styles": {}
+                            "styles": {
+                                "background": "rgb(var(--now-color--neutral-1))"
+                            }
                         }
                     ],
                     "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
@@ -795,10 +766,10 @@
             "recordId": {
                 "type": "CONTEXT_BINDING",
                 "binding": {
-                    "category": "props",
                     "address": [
-                        "costObject"
-                    ]
+                        "costObjectID"
+                    ],
+                    "category": "props"
                 }
             },
             "returnFields": {
@@ -836,7 +807,8 @@
         "children": null,
         "rules": null,
         "styles": {
-            "flex-direction": "column"
+            "flex-direction": "column",
+            "background": "rgb(var(--now-color--neutral-1))"
         },
         "items": [
             {
@@ -886,28 +858,7 @@
   "message" : "All Allocation Rules",
   "comment" : ""
 }, {
-  "message" : "Assigned to",
-  "comment" : ""
-}, {
-  "message" : "Assignment group",
-  "comment" : ""
-}, {
-  "message" : "Category",
-  "comment" : ""
-}, {
   "message" : "Details",
-  "comment" : ""
-}, {
-  "message" : "Hardware",
-  "comment" : ""
-}, {
-  "message" : "Impact",
-  "comment" : ""
-}, {
-  "message" : "Routers",
-  "comment" : ""
-}, {
-  "message" : "State",
   "comment" : ""
 } ]</required_translations>
         <root_component/>
@@ -919,13 +870,13 @@
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-07-16 18:31:39</sys_created_on>
         <sys_id>293c797bdbdf0e1047e2c58a13961902</sys_id>
-        <sys_mod_count>7</sys_mod_count>
+        <sys_mod_count>17</sys_mod_count>
         <sys_name>Cost Object Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_293c797bdbdf0e1047e2c58a13961902</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-07-17 15:54:41</sys_updated_on>
+        <sys_updated_on>2024-07-17 20:32:27</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
