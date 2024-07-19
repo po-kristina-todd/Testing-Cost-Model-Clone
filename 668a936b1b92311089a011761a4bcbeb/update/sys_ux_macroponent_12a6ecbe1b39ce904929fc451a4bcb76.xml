@@ -162,13 +162,15 @@
                         "box-sizing": "border-box",
                         "grid-template-columns": "100fr",
                         "grid-template-rows": "1fr",
-                        "margin-bottom": "var(--now-scalable-space--xl)",
+                        "margin": "0",
+                        "margin-bottom": "0",
+                        "margin-left": "0",
+                        "margin-right": "0",
                         "margin-top": "var(--now-scalable-space--xl)",
                         "width": "100%"
                     },
                     "type": "grid"
                 },
-                "disableAutoReflow": true,
                 "queries": [
                     {
                         "layout": {
@@ -184,7 +186,10 @@
                                 "grid-template-columns": "1fr",
                                 "grid-template-rows": "1fr",
                                 "height": "fit-content",
-                                "margin-bottom": "var(--now-scalable-space--xl)",
+                                "margin": "0",
+                                "margin-bottom": "0",
+                                "margin-left": "0",
+                                "margin-right": "0",
                                 "margin-top": "var(--now-scalable-space--xl)",
                                 "max-height": "max-content",
                                 "min-height": "min-content",
@@ -242,7 +247,10 @@
                             "internal": {
                                 "box-sizing": "border-box",
                                 "grid-template-rows": "1fr",
-                                "margin-bottom": "var(--now-scalable-space--xl)",
+                                "margin": "0",
+                                "margin-bottom": "0",
+                                "margin-left": "0",
+                                "margin-right": "0",
                                 "margin-top": "var(--now-scalable-space--xl)",
                                 "width": "100%"
                             }
@@ -288,6 +296,100 @@
                     },
                     "overrides": {
                         "composition": [
+                            {
+                                "definition": {
+                                    "id": "844d56291d91b330f2269558e3f47701",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "button_iconic_1",
+                                "elementLabel": "Button iconic 1",
+                                "eventMappings": [
+                                    {
+                                        "eventMappingId": "clysvvfleeaahhdeddffhhreeiijfvmkp",
+                                        "isConfiguration": false,
+                                        "offRowStorageId": null,
+                                        "sourceEventApiName": "sn_button.NOW_BUTTON_ICONIC#CLICKED",
+                                        "sourceEventCorrelationId": null,
+                                        "sourceEventDefinition": {
+                                            "apiName": "sn_button.NOW_BUTTON_ICONIC#CLICKED",
+                                            "id": null,
+                                            "type": "UXEVENT"
+                                        },
+                                        "sourceEventSysId": null,
+                                        "targets": [
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": {
+                                                    "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                                                    "operationName": "REFRESH",
+                                                    "parentResourceId": "look_up_multiple_records_1",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {}
+                                                    }
+                                                },
+                                                "targetId": "clysvvfleeaahhdfddffhhraakjjbbjjrhhz",
+                                                "type": "DATABROKER_OP"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "preset": null,
+                                "propertyValues": {
+                                    "bare": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "configAria": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {
+                                            "aria-label": "Search"
+                                        }
+                                    },
+                                    "disabled": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "hidePadding": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "highContrast": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "icon": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "sync-outline"
+                                    },
+                                    "size": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "md"
+                                    },
+                                    "tooltipContent": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": "Refresh list"
+                                        }
+                                    },
+                                    "variant": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "secondary"
+                                    }
+                                },
+                                "slot": null,
+                                "styles": null
+                            },
                             {
                                 "definition": {
                                     "id": "22c67d9a1e515fef66442e1469bed3a2",
@@ -619,16 +721,23 @@
                                 "children": null,
                                 "items": [
                                     {
+                                        "element_id": "button_iconic_1",
+                                        "styles": {}
+                                    },
+                                    {
                                         "element_id": "dropdown_1",
                                         "styles": {
-                                            "margin-bottom": "var(--now-scalable-space--xs)",
-                                            "margin-right": "var(--now-scalable-space--md)"
+                                            "margin": "0",
+                                            "margin-bottom": "0",
+                                            "margin-left": "0",
+                                            "margin-right": "0",
+                                            "margin-top": "0"
                                         }
                                     },
                                     {
                                         "element_id": "dropdown_2",
                                         "styles": {
-                                            "margin-bottom": "var(--now-scalable-space--xs)"
+                                            "margin-bottom": "0"
                                         }
                                     }
                                 ],
@@ -640,6 +749,7 @@
                                     "align-items": "flex-end",
                                     "box-sizing": "border-box",
                                     "flex-direction": "row",
+                                    "gap": "var(--now-scalable-space--sm)",
                                     "height": "100%",
                                     "justify-content": "flex-end",
                                     "overflow": "auto"
@@ -669,6 +779,7 @@
                                             "align-items": "flex-end",
                                             "box-sizing": "border-box",
                                             "flex-direction": "row",
+                                            "gap": "var(--now-scalable-space--sm)",
                                             "height": "100%",
                                             "justify-content": "flex-end",
                                             "overflow": "auto"
@@ -701,13 +812,13 @@
                     "rules": null,
                     "styles": {
                         "box-sizing": "border-box",
+                        "column-gap": "var(--now-scalable-space--sm)",
                         "grid-template-columns": "100fr",
                         "grid-template-rows": "1fr",
                         "width": "100%"
                     },
                     "type": "grid"
                 },
-                "disableAutoReflow": true,
                 "queries": [
                     {
                         "layout": {
@@ -720,6 +831,7 @@
                             "rules": null,
                             "styles": {
                                 "box-sizing": "border-box",
+                                "column-gap": "var(--now-scalable-space--sm)",
                                 "grid-template-columns": "1fr",
                                 "grid-template-rows": "1fr",
                                 "height": "fit-content",
@@ -778,6 +890,7 @@
                             },
                             "internal": {
                                 "box-sizing": "border-box",
+                                "column-gap": "var(--now-scalable-space--sm)",
                                 "grid-template-rows": "1fr",
                                 "width": "100%"
                             }
@@ -1784,7 +1897,7 @@
                                                                                                             },
                                                                                                             "targetRoute": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": null
+                                                                                                                "value": "current"
                                                                                                             },
                                                                                                             "title": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -1797,6 +1910,25 @@
                                                                                                 },
                                                                                                 "operation": null,
                                                                                                 "targetId": "clyhodiwwaabbwpddffhhraacxlovccjj",
+                                                                                                "type": "EVENT"
+                                                                                            },
+                                                                                            {
+                                                                                                "broker": null,
+                                                                                                "clientScript": null,
+                                                                                                "conditional": null,
+                                                                                                "declarativeAction": null,
+                                                                                                "event": {
+                                                                                                    "apiName": "x_prop_pocm.SCREEN_STATUS_CHANGED",
+                                                                                                    "payload": {
+                                                                                                        "type": "JSON_LITERAL",
+                                                                                                        "value": {
+                                                                                                            "status": "closed"
+                                                                                                        }
+                                                                                                    },
+                                                                                                    "sysId": "8ea300371b3106d04929fc451a4bcb18"
+                                                                                                },
+                                                                                                "operation": null,
+                                                                                                "targetId": "clypwaauddqaaffkqddffhhqbobkleeyhh",
                                                                                                 "type": "EVENT"
                                                                                             }
                                                                                         ]
@@ -2499,16 +2631,17 @@
                     "rules": null,
                     "styles": {
                         "box-sizing": "border-box",
+                        "column-gap": "0",
                         "grid-template-columns": "100fr",
                         "grid-template-rows": "1fr",
                         "margin-bottom": "var(--now-scalable-space--xl)",
                         "margin-left": "0",
                         "margin-right": "0",
+                        "margin-top": "var(--now-scalable-space--lg)",
                         "width": "100%"
                     },
                     "type": "grid"
                 },
-                "disableAutoReflow": true,
                 "queries": [
                     {
                         "layout": {
@@ -2521,12 +2654,14 @@
                             "rules": null,
                             "styles": {
                                 "box-sizing": "border-box",
+                                "column-gap": "0",
                                 "grid-template-columns": "1fr",
                                 "grid-template-rows": "1fr",
                                 "height": "fit-content",
                                 "margin-bottom": "var(--now-scalable-space--xl)",
                                 "margin-left": "0",
                                 "margin-right": "0",
+                                "margin-top": "var(--now-scalable-space--lg)",
                                 "max-height": "max-content",
                                 "min-height": "min-content",
                                 "width": "100%"
@@ -2582,10 +2717,12 @@
                             },
                             "internal": {
                                 "box-sizing": "border-box",
+                                "column-gap": "0",
                                 "grid-template-rows": "1fr",
                                 "margin-bottom": "var(--now-scalable-space--xl)",
                                 "margin-left": "0",
                                 "margin-right": "0",
+                                "margin-top": "var(--now-scalable-space--lg)",
                                 "width": "100%"
                             }
                         }
@@ -2780,7 +2917,7 @@
                                 "elementLabel": "Button bare 2",
                                 "eventMappings": [
                                     {
-                                        "eventMappingId": "clyhnysixaabddddddffhhqggsjgbbkaaq",
+                                        "eventMappingId": "clypwzcabaaffmkddffhhqcdgfahhkcc",
                                         "isConfiguration": false,
                                         "offRowStorageId": null,
                                         "sourceEventApiName": "sn_button.NOW_BUTTON_BARE#CLICKED",
@@ -2807,10 +2944,6 @@
                                                             },
                                                             "fields": {
                                                                 "container": {
-                                                                    "sysId": {
-                                                                        "type": "JSON_LITERAL",
-                                                                        "value": "-1"
-                                                                    },
                                                                     "table": {
                                                                         "type": "JSON_LITERAL",
                                                                         "value": "x_prop_enablement_data_translation_rule"
@@ -2856,7 +2989,7 @@
                                                     "sysId": "86a651871b7d02d04929fc451a4bcbd8"
                                                 },
                                                 "operation": null,
-                                                "targetId": "clyhnysixaabddeeddffhhqpwrojchc",
+                                                "targetId": "clypwzcabaaffmlddffhhqggiimmpeexd",
                                                 "type": "EVENT"
                                             }
                                         ]
@@ -3976,6 +4109,22 @@
             "operation": null,
             "targetId": "clwffcuzaaraabbycddffhhqrcciiwhhffwq",
             "type": "CLIENT_SCRIPT"
+        },
+        {
+            "broker": null,
+            "clientScript": {
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                },
+                "sysId": "104ff9cc1ba3ce102bbfca292a4bcb0e"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "clypzfiijjtaabeeqddffhhqqccccbblfcw",
+            "type": "CLIENT_SCRIPT"
         }
     ]
 }</internal_event_mappings>
@@ -4074,6 +4223,9 @@
   "comment" : ""
 }, {
   "message" : "No, keep rule",
+  "comment" : ""
+}, {
+  "message" : "Refresh list",
   "comment" : ""
 }, {
   "message" : "Replace With",
@@ -4189,14 +4341,14 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-04-29 20:09:46</sys_created_on>
         <sys_id>12a6ecbe1b39ce904929fc451a4bcb76</sys_id>
-        <sys_mod_count>189</sys_mod_count>
+        <sys_mod_count>200</sys_mod_count>
         <sys_name>Data Translation Rules</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_12a6ecbe1b39ce904929fc451a4bcb76</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-07-12 17:08:24</sys_updated_on>
+        <sys_updated_on>2024-07-19 15:57:30</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=12a6ecbe1b39ce904929fc451a4bcb76"/>
 </record_update>
