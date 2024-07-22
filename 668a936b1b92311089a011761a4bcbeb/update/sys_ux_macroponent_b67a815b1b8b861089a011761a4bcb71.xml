@@ -3296,8 +3296,13 @@
                                                                             "value": "md"
                                                                         },
                                                                         "checked": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": false
+                                                                            "type": "STATE_BINDING",
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "importRecordObj",
+                                                                                    "schedule_automatic_imports"
+                                                                                ]
+                                                                            }
                                                                         },
                                                                         "disabled": {
                                                                             "type": "JSON_LITERAL",
@@ -3442,13 +3447,13 @@
                                             "overrides": {
                                                 "composition": [
                                                     {
-                                                        "elementId": "container_8",
+                                                        "elementId": "frequency_container",
                                                         "definition": {
                                                             "id": "d356d14b6e293a3020a244b63d278d8f",
                                                             "type": "MACROPONENT"
                                                         },
                                                         "preset": null,
-                                                        "elementLabel": "Container 8",
+                                                        "elementLabel": "Frequency Container",
                                                         "eventMappings": [
                                                             
                                                         ],
@@ -3495,13 +3500,13 @@
                                                         "overrides": {
                                                             "composition": [
                                                                 {
-                                                                    "elementId": "select_3",
+                                                                    "elementId": "frequency",
                                                                     "definition": {
                                                                         "id": "8592cf18d86865b5e96975a1294ed7a4",
                                                                         "type": "MACROPONENT"
                                                                     },
                                                                     "preset": null,
-                                                                    "elementLabel": "Select 3",
+                                                                    "elementLabel": "Frequency Selector",
                                                                     "eventMappings": [
                                                                         
                                                                     ],
@@ -3523,37 +3528,74 @@
                                                                             }
                                                                         },
                                                                         "items": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": [
+                                                                            "type": "LIST_CONTAINER",
+                                                                            "container": [
                                                                                 {
-                                                                                    "id": "usr1",
-                                                                                    "label": "User 1",
-                                                                                    "sublabel": "user1@servicenow.com",
-                                                                                    "avatarProps": {
-                                                                                        "userName": "User 1",
-                                                                                        "imageSrc": "http://i.pravatar.cc/24?u=33",
-                                                                                        "presence": "away"
+                                                                                    "type": "MAP_CONTAINER",
+                                                                                    "container": {
+                                                                                        "id": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": "daily"
+                                                                                        },
+                                                                                        "label": {
+                                                                                            "type": "TRANSLATION_LITERAL",
+                                                                                            "value": {
+                                                                                                "code": null,
+                                                                                                "message": "Daily",
+                                                                                                "comment": ""
+                                                                                            }
+                                                                                        }
                                                                                     }
                                                                                 },
                                                                                 {
-                                                                                    "id": "usr2",
-                                                                                    "label": "User 2",
-                                                                                    "sublabel": "user2@servicenow.com",
-                                                                                    "avatarProps": {
-                                                                                        "userName": "User 2",
-                                                                                        "imageSrc": "http://i.pravatar.cc/24?u=34",
-                                                                                        "presence": "busy"
-                                                                                    },
-                                                                                    "disabled": true
+                                                                                    "type": "MAP_CONTAINER",
+                                                                                    "container": {
+                                                                                        "id": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": "weekly"
+                                                                                        },
+                                                                                        "label": {
+                                                                                            "type": "TRANSLATION_LITERAL",
+                                                                                            "value": {
+                                                                                                "code": null,
+                                                                                                "message": "Weekly",
+                                                                                                "comment": ""
+                                                                                            }
+                                                                                        }
+                                                                                    }
                                                                                 },
                                                                                 {
-                                                                                    "id": "usr3",
-                                                                                    "label": "User 3",
-                                                                                    "sublabel": "user3@servicenow.com",
-                                                                                    "avatarProps": {
-                                                                                        "userName": "User 3",
-                                                                                        "imageSrc": "http://i.pravatar.cc/24?u=35",
-                                                                                        "presence": "offline"
+                                                                                    "type": "MAP_CONTAINER",
+                                                                                    "container": {
+                                                                                        "id": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": "monthly"
+                                                                                        },
+                                                                                        "label": {
+                                                                                            "type": "TRANSLATION_LITERAL",
+                                                                                            "value": {
+                                                                                                "code": null,
+                                                                                                "message": "Monthly",
+                                                                                                "comment": ""
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "type": "MAP_CONTAINER",
+                                                                                    "container": {
+                                                                                        "id": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": "periodically"
+                                                                                        },
+                                                                                        "label": {
+                                                                                            "type": "TRANSLATION_LITERAL",
+                                                                                            "value": {
+                                                                                                "code": null,
+                                                                                                "message": "Periodically",
+                                                                                                "comment": ""
+                                                                                            }
+                                                                                        }
                                                                                     }
                                                                                 }
                                                                             ]
@@ -3587,8 +3629,13 @@
                                                                             "value": null
                                                                         },
                                                                         "selectedItem": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": null
+                                                                            "type": "STATE_BINDING",
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "importRecordObj",
+                                                                                    "frequency"
+                                                                                ]
+                                                                            }
                                                                         },
                                                                         "messages": {
                                                                             "type": "JSON_LITERAL",
@@ -3621,15 +3668,90 @@
                                                                     },
                                                                     "slot": null,
                                                                     "styles": null
+                                                                }
+                                                            ],
+                                                            "layout": {
+                                                                "default": {
+                                                                    "type": "flex",
+                                                                    "root": null,
+                                                                    "children": null,
+                                                                    "rules": null,
+                                                                    "styles": {
+                                                                        "flex-direction": "column",
+                                                                        "width": "100%"
+                                                                    },
+                                                                    "items": [
+                                                                        {
+                                                                            "element_id": "frequency",
+                                                                            "styles": {}
+                                                                        }
+                                                                    ],
+                                                                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
                                                                 },
+                                                                "version": "3.0.0"
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "elementId": "daily_container",
+                                                        "definition": {
+                                                            "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                            "type": "MACROPONENT"
+                                                        },
+                                                        "preset": null,
+                                                        "elementLabel": "Daily Container",
+                                                        "eventMappings": [
+                                                            
+                                                        ],
+                                                        "propertyValues": {
+                                                            "ariaRegionName": {
+                                                                "type": "TRANSLATION_LITERAL",
+                                                                "value": {
+                                                                    "code": null,
+                                                                    "message": "",
+                                                                    "comment": ""
+                                                                }
+                                                            },
+                                                            "includeAriaHeading": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "ariaRegionHeadingLevel": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "1"
+                                                            },
+                                                            "type": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "section"
+                                                            },
+                                                            "ariaRole": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": ""
+                                                            },
+                                                            "hideEmptyStateUi": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": true
+                                                            },
+                                                            "slotWrapperBehavior": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "fullheight"
+                                                            }
+                                                        },
+                                                        "isHidden": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": null
+                                                        },
+                                                        "slot": null,
+                                                        "styles": null,
+                                                        "overrides": {
+                                                            "composition": [
                                                                 {
-                                                                    "elementId": "select_4",
                                                                     "definition": {
                                                                         "id": "8592cf18d86865b5e96975a1294ed7a4",
                                                                         "type": "MACROPONENT"
                                                                     },
-                                                                    "preset": null,
-                                                                    "elementLabel": "Select 4",
+                                                                    "elementLabel": "Day Selector",
+                                                                    "elementId": "day_of_week",
                                                                     "eventMappings": [
                                                                         
                                                                     ],
@@ -3646,42 +3768,130 @@
                                                                             "type": "TRANSLATION_LITERAL",
                                                                             "value": {
                                                                                 "code": null,
-                                                                                "message": "Day",
+                                                                                "message": "Day of Month",
                                                                                 "comment": ""
                                                                             }
                                                                         },
                                                                         "items": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": [
+                                                                            "type": "LIST_CONTAINER",
+                                                                            "container": [
                                                                                 {
-                                                                                    "id": "usr1",
-                                                                                    "label": "User 1",
-                                                                                    "sublabel": "user1@servicenow.com",
-                                                                                    "avatarProps": {
-                                                                                        "userName": "User 1",
-                                                                                        "imageSrc": "http://i.pravatar.cc/24?u=33",
-                                                                                        "presence": "away"
+                                                                                    "type": "MAP_CONTAINER",
+                                                                                    "container": {
+                                                                                        "id": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": "1"
+                                                                                        },
+                                                                                        "label": {
+                                                                                            "type": "TRANSLATION_LITERAL",
+                                                                                            "value": {
+                                                                                                "code": null,
+                                                                                                "message": "Monday",
+                                                                                                "comment": ""
+                                                                                            }
+                                                                                        }
                                                                                     }
                                                                                 },
                                                                                 {
-                                                                                    "id": "usr2",
-                                                                                    "label": "User 2",
-                                                                                    "sublabel": "user2@servicenow.com",
-                                                                                    "avatarProps": {
-                                                                                        "userName": "User 2",
-                                                                                        "imageSrc": "http://i.pravatar.cc/24?u=34",
-                                                                                        "presence": "busy"
-                                                                                    },
-                                                                                    "disabled": true
+                                                                                    "type": "MAP_CONTAINER",
+                                                                                    "container": {
+                                                                                        "id": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": "2"
+                                                                                        },
+                                                                                        "label": {
+                                                                                            "type": "TRANSLATION_LITERAL",
+                                                                                            "value": {
+                                                                                                "code": null,
+                                                                                                "message": "Tuesday",
+                                                                                                "comment": ""
+                                                                                            }
+                                                                                        }
+                                                                                    }
                                                                                 },
                                                                                 {
-                                                                                    "id": "usr3",
-                                                                                    "label": "User 3",
-                                                                                    "sublabel": "user3@servicenow.com",
-                                                                                    "avatarProps": {
-                                                                                        "userName": "User 3",
-                                                                                        "imageSrc": "http://i.pravatar.cc/24?u=35",
-                                                                                        "presence": "offline"
+                                                                                    "type": "MAP_CONTAINER",
+                                                                                    "container": {
+                                                                                        "id": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": "3"
+                                                                                        },
+                                                                                        "label": {
+                                                                                            "type": "TRANSLATION_LITERAL",
+                                                                                            "value": {
+                                                                                                "code": null,
+                                                                                                "message": "Wednesday",
+                                                                                                "comment": ""
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "type": "MAP_CONTAINER",
+                                                                                    "container": {
+                                                                                        "id": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": "4"
+                                                                                        },
+                                                                                        "label": {
+                                                                                            "type": "TRANSLATION_LITERAL",
+                                                                                            "value": {
+                                                                                                "code": null,
+                                                                                                "message": "Thursday",
+                                                                                                "comment": ""
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "type": "MAP_CONTAINER",
+                                                                                    "container": {
+                                                                                        "id": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": "5"
+                                                                                        },
+                                                                                        "label": {
+                                                                                            "type": "TRANSLATION_LITERAL",
+                                                                                            "value": {
+                                                                                                "code": null,
+                                                                                                "message": "Friday",
+                                                                                                "comment": ""
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "type": "MAP_CONTAINER",
+                                                                                    "container": {
+                                                                                        "id": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": "6"
+                                                                                        },
+                                                                                        "label": {
+                                                                                            "type": "TRANSLATION_LITERAL",
+                                                                                            "value": {
+                                                                                                "code": null,
+                                                                                                "message": "Saturday",
+                                                                                                "comment": ""
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "type": "MAP_CONTAINER",
+                                                                                    "container": {
+                                                                                        "id": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": "7"
+                                                                                        },
+                                                                                        "label": {
+                                                                                            "type": "TRANSLATION_LITERAL",
+                                                                                            "value": {
+                                                                                                "code": null,
+                                                                                                "message": "Sunday",
+                                                                                                "comment": ""
+                                                                                            }
+                                                                                        }
                                                                                     }
                                                                                 }
                                                                             ]
@@ -3693,6 +3903,187 @@
                                                                         "required": {
                                                                             "type": "JSON_LITERAL",
                                                                             "value": true
+                                                                        },
+                                                                        "hideRequiredIndicator": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "disabled": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "helperContent": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "invalid": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "autofocus": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "selectedItem": {
+                                                                            "type": "STATE_BINDING",
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "importRecordObj",
+                                                                                    "day_of_week"
+                                                                                ]
+                                                                            }
+                                                                        },
+                                                                        "messages": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": [
+                                                                                
+                                                                            ]
+                                                                        },
+                                                                        "itemsListConstrain": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": {}
+                                                                        },
+                                                                        "configAria": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "readonly": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "fieldLayout": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": {
+                                                                                "layout": "vertical"
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    "isHidden": {
+                                                                        "type": "JSON_LITERAL",
+                                                                        "value": null
+                                                                    },
+                                                                    "preset": null,
+                                                                    "slot": null,
+                                                                    "styles": null
+                                                                }
+                                                            ],
+                                                            "layout": {
+                                                                "default": {
+                                                                    "type": "flex",
+                                                                    "root": null,
+                                                                    "children": null,
+                                                                    "rules": null,
+                                                                    "styles": {
+                                                                        "flex-direction": "column"
+                                                                    },
+                                                                    "items": [
+                                                                        {
+                                                                            "element_id": "day_of_week",
+                                                                            "styles": {}
+                                                                        }
+                                                                    ],
+                                                                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
+                                                                },
+                                                                "version": "3.0.0"
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "definition": {
+                                                            "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                            "type": "MACROPONENT"
+                                                        },
+                                                        "elementLabel": "Monthly Container",
+                                                        "elementId": "monthly_container",
+                                                        "eventMappings": [
+                                                            
+                                                        ],
+                                                        "propertyValues": {
+                                                            "ariaRegionName": {
+                                                                "type": "TRANSLATION_LITERAL",
+                                                                "value": {
+                                                                    "code": null,
+                                                                    "message": "",
+                                                                    "comment": ""
+                                                                }
+                                                            },
+                                                            "includeAriaHeading": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "ariaRegionHeadingLevel": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "1"
+                                                            },
+                                                            "type": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "section"
+                                                            },
+                                                            "ariaRole": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": ""
+                                                            },
+                                                            "hideEmptyStateUi": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": true
+                                                            },
+                                                            "slotWrapperBehavior": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "fullheight"
+                                                            }
+                                                        },
+                                                        "isHidden": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": null
+                                                        },
+                                                        "preset": null,
+                                                        "slot": null,
+                                                        "styles": null,
+                                                        "overrides": {
+                                                            "composition": [
+                                                                {
+                                                                    "elementId": "day_of_month",
+                                                                    "definition": {
+                                                                        "id": "8592cf18d86865b5e96975a1294ed7a4",
+                                                                        "type": "MACROPONENT"
+                                                                    },
+                                                                    "preset": null,
+                                                                    "elementLabel": "Day of month selector",
+                                                                    "eventMappings": [
+                                                                        
+                                                                    ],
+                                                                    "propertyValues": {
+                                                                        "size": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "md"
+                                                                        },
+                                                                        "search": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "none"
+                                                                        },
+                                                                        "label": {
+                                                                            "type": "TRANSLATION_LITERAL",
+                                                                            "value": {
+                                                                                "code": null,
+                                                                                "message": "Day of Month",
+                                                                                "comment": ""
+                                                                            }
+                                                                        },
+                                                                        "items": {
+                                                                            "type": "STATE_BINDING",
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "datesForMonthSelect"
+                                                                                ]
+                                                                            }
+                                                                        },
+                                                                        "optional": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "required": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
                                                                         },
                                                                         "hideRequiredIndicator": {
                                                                             "type": "JSON_LITERAL",
@@ -3763,11 +4154,428 @@
                                                                     },
                                                                     "items": [
                                                                         {
-                                                                            "element_id": "select_3",
+                                                                            "element_id": "day_of_month",
+                                                                            "styles": {}
+                                                                        }
+                                                                    ],
+                                                                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
+                                                                },
+                                                                "version": "3.0.0"
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "elementId": "periodically_container",
+                                                        "definition": {
+                                                            "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                            "type": "MACROPONENT"
+                                                        },
+                                                        "preset": null,
+                                                        "elementLabel": "Periodically Container",
+                                                        "eventMappings": [
+                                                            
+                                                        ],
+                                                        "propertyValues": {
+                                                            "ariaRegionName": {
+                                                                "type": "TRANSLATION_LITERAL",
+                                                                "value": {
+                                                                    "code": null,
+                                                                    "message": "",
+                                                                    "comment": ""
+                                                                }
+                                                            },
+                                                            "includeAriaHeading": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "ariaRegionHeadingLevel": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "1"
+                                                            },
+                                                            "type": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "section"
+                                                            },
+                                                            "ariaRole": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": ""
+                                                            },
+                                                            "hideEmptyStateUi": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": true
+                                                            },
+                                                            "slotWrapperBehavior": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "fullheight"
+                                                            }
+                                                        },
+                                                        "isHidden": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": null
+                                                        },
+                                                        "slot": null,
+                                                        "styles": null,
+                                                        "overrides": {
+                                                            "composition": [
+                                                                {
+                                                                    "definition": {
+                                                                        "id": "d55a7d371eb1cb0b10c4be0e368a6352",
+                                                                        "type": "MACROPONENT"
+                                                                    },
+                                                                    "elementLabel": "Date-Time 1",
+                                                                    "elementId": "date_time_1",
+                                                                    "eventMappings": [
+                                                                        
+                                                                    ],
+                                                                    "propertyValues": {
+                                                                        "size": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "md"
+                                                                        },
+                                                                        "type": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "date"
+                                                                        },
+                                                                        "disabled": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "readonly": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "autofocus": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "value": {
+                                                                            "type": "STATE_BINDING",
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "importRecordObj",
+                                                                                    "interval_start_date"
+                                                                                ]
+                                                                            }
+                                                                        },
+                                                                        "name": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "label": {
+                                                                            "type": "TRANSLATION_LITERAL",
+                                                                            "value": {
+                                                                                "code": null,
+                                                                                "message": "Interval Start Date",
+                                                                                "comment": ""
+                                                                            }
+                                                                        },
+                                                                        "required": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "hideRequiredIndicator": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "optional": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "helperContent": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "invalid": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "messages": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": [
+                                                                                
+                                                                            ]
+                                                                        },
+                                                                        "format": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "yyyy-MM-dd"
+                                                                        },
+                                                                        "opened": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "footerActions": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": [
+                                                                                
+                                                                            ]
+                                                                        },
+                                                                        "showDefaultFooterActions": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "hideFooter": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "hideAdjacentDates": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "panelFitProps": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": {}
+                                                                        },
+                                                                        "weekdayHeadings": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "narrow"
+                                                                        },
+                                                                        "firstDayOfWeek": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "0"
+                                                                        },
+                                                                        "disableWeekends": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "weekendDays": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "[6,0]"
+                                                                        },
+                                                                        "disabledItems": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": [
+                                                                                
+                                                                            ]
+                                                                        },
+                                                                        "configAria": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": {}
+                                                                        },
+                                                                        "initialTime": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        }
+                                                                    },
+                                                                    "isHidden": {
+                                                                        "type": "JSON_LITERAL",
+                                                                        "value": null
+                                                                    },
+                                                                    "preset": null,
+                                                                    "slot": null,
+                                                                    "styles": null
+                                                                },
+                                                                {
+                                                                    "elementId": "input_1",
+                                                                    "definition": {
+                                                                        "id": "bb0f92e8d7eff1590624bfe69d316f23",
+                                                                        "type": "MACROPONENT"
+                                                                    },
+                                                                    "preset": null,
+                                                                    "elementLabel": "Input 1",
+                                                                    "eventMappings": [
+                                                                        {
+                                                                            "eventMappingId": "clyrdtjjkbbaaiizjjddffhhtbgpddaeeffii",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_input.NOW_INPUT#INVALID_SET",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "targetId": "clyrdtjjkccaaiizaddffhhtgigggxjaab",
+                                                                                    "type": "CLIENT_SCRIPT",
+                                                                                    "declarativeAction": null,
+                                                                                    "event": null,
+                                                                                    "operation": null,
+                                                                                    "clientScript": {
+                                                                                        "sysId": "8f7ac15b1b8b861089a011761a4bcb76",
+                                                                                        "payload": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": {}
+                                                                                        }
+                                                                                    },
+                                                                                    "conditional": null,
+                                                                                    "broker": null
+                                                                                }
+                                                                            ],
+                                                                            "sourceEventDefinition": {
+                                                                                "id": null,
+                                                                                "apiName": "sn_input.NOW_INPUT#INVALID_SET",
+                                                                                "type": "UXEVENT"
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "eventMappingId": "clyrdwzjjoaaiizeddffhhtfffwpddggbf",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_input.NOW_INPUT#VALUE_SET",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "targetId": "clyrdwzjjoaaiizfddffhhtyinbbeccnt",
+                                                                                    "type": "CLIENT_SCRIPT",
+                                                                                    "declarativeAction": null,
+                                                                                    "event": null,
+                                                                                    "operation": null,
+                                                                                    "clientScript": {
+                                                                                        "sysId": "8f7ac15b1b8b861089a011761a4bcb76",
+                                                                                        "payload": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": {}
+                                                                                        }
+                                                                                    },
+                                                                                    "conditional": null,
+                                                                                    "broker": null
+                                                                                }
+                                                                            ],
+                                                                            "sourceEventDefinition": {
+                                                                                "id": null,
+                                                                                "apiName": "sn_input.NOW_INPUT#VALUE_SET",
+                                                                                "type": "UXEVENT"
+                                                                            }
+                                                                        }
+                                                                    ],
+                                                                    "propertyValues": {
+                                                                        "size": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "md"
+                                                                        },
+                                                                        "type": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "number"
+                                                                        },
+                                                                        "disabled": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "readonly": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "autofocus": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "value": {
+                                                                            "type": "STATE_BINDING",
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "importRecordObj"
+                                                                                ]
+                                                                            }
+                                                                        },
+                                                                        "name": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "placeholder": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "minlength": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": ""
+                                                                        },
+                                                                        "maxlength": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": 2
+                                                                        },
+                                                                        "multiple": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "min": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "max": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "step": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "any"
+                                                                        },
+                                                                        "label": {
+                                                                            "type": "TRANSLATION_LITERAL",
+                                                                            "value": {
+                                                                                "code": null,
+                                                                                "message": "# of Days Between Triggers",
+                                                                                "comment": ""
+                                                                            }
+                                                                        },
+                                                                        "required": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "hideRequiredIndicator": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "optional": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "helperContent": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "invalid": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "pattern": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": ""
+                                                                        },
+                                                                        "messages": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": [
+                                                                                
+                                                                            ]
+                                                                        },
+                                                                        "configAria": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": {
+                                                                                "input": {}
+                                                                            }
+                                                                        },
+                                                                        "align": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "fieldLayout": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": {
+                                                                                "layout": "vertical"
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    "isHidden": {
+                                                                        "type": "JSON_LITERAL",
+                                                                        "value": null
+                                                                    },
+                                                                    "slot": null,
+                                                                    "styles": null
+                                                                }
+                                                            ],
+                                                            "layout": {
+                                                                "default": {
+                                                                    "type": "flex",
+                                                                    "root": null,
+                                                                    "children": null,
+                                                                    "rules": null,
+                                                                    "styles": {
+                                                                        "flex-direction": "column"
+                                                                    },
+                                                                    "items": [
+                                                                        {
+                                                                            "element_id": "date_time_1",
                                                                             "styles": {}
                                                                         },
                                                                         {
-                                                                            "element_id": "select_4",
+                                                                            "element_id": "input_1",
                                                                             "styles": {}
                                                                         }
                                                                     ],
@@ -3796,8 +4604,24 @@
                                                         },
                                                         "items": [
                                                             {
-                                                                "element_id": "container_8",
+                                                                "element_id": "frequency_container",
                                                                 "styles": {}
+                                                            },
+                                                            {
+                                                                "element_id": "daily_container",
+                                                                "styles": {
+                                                                    "width": "100%"
+                                                                }
+                                                            },
+                                                            {
+                                                                "element_id": "monthly_container",
+                                                                "styles": {}
+                                                            },
+                                                            {
+                                                                "element_id": "periodically_container",
+                                                                "styles": {
+                                                                    "width": "100%"
+                                                                }
                                                             }
                                                         ]
                                                     },
@@ -10388,7 +11212,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "cost_model,data_owner,source,import_file,allocation_unit,allocation_method,from_cost_object,conditions,select_from_cost_object,source_type,source_table,target"
+                "value": "cost_model,data_owner,source,import_file,allocation_unit,allocation_method,from_cost_object,conditions,select_from_cost_object,source_type,source_table,target,frequency,day_of_month,day_of_week,schedule_automatic_imports,days_interval,interval_start_date"
             },
             "returnTableMetadata": {
                 "type": "JSON_LITERAL",
@@ -11061,6 +11885,9 @@
     }
 ]</props>
         <required_translations>[ {
+  "message" : "# of Days Between Triggers",
+  "comment" : ""
+}, {
   "message" : "Add More",
   "comment" : ""
 }, {
@@ -11079,13 +11906,16 @@
   "message" : "Choose the cost model you want the rule to apply to.",
   "comment" : ""
 }, {
+  "message" : "Daily",
+  "comment" : ""
+}, {
   "message" : "Data Owner",
   "comment" : ""
 }, {
   "message" : "Data Source File Name",
   "comment" : ""
 }, {
-  "message" : "Day",
+  "message" : "Day of Month",
   "comment" : ""
 }, {
   "message" : "Delete",
@@ -11100,6 +11930,9 @@
   "message" : "Frequency",
   "comment" : ""
 }, {
+  "message" : "Friday",
+  "comment" : ""
+}, {
   "message" : "From Cost Object",
   "comment" : ""
 }, {
@@ -11109,13 +11942,28 @@
   "message" : "How do you measure usage in the document you’re uploading. What type of quantity does it contain?",
   "comment" : ""
 }, {
+  "message" : "Interval Start Date",
+  "comment" : ""
+}, {
+  "message" : "Monday",
+  "comment" : ""
+}, {
+  "message" : "Monthly",
+  "comment" : ""
+}, {
   "message" : "No, keep",
+  "comment" : ""
+}, {
+  "message" : "Periodically",
   "comment" : ""
 }, {
   "message" : "Pick a name that is unique, which you can easily identify to update your data. ",
   "comment" : ""
 }, {
   "message" : "Please attach only one file, if multiple files are attached, the correct file will not be imported.",
+  "comment" : ""
+}, {
+  "message" : "Saturday",
   "comment" : ""
 }, {
   "message" : "Save",
@@ -11145,6 +11993,9 @@
   "message" : "Submit &amp; Close",
   "comment" : ""
 }, {
+  "message" : "Sunday",
+  "comment" : ""
+}, {
   "message" : "Target Field",
   "comment" : ""
 }, {
@@ -11154,10 +12005,16 @@
   "message" : "The Source Field type does not match the Target Field type. Please double check this is intended.",
   "comment" : ""
 }, {
+  "message" : "Thursday",
+  "comment" : ""
+}, {
   "message" : "To ensure your data is imported accurately, we’ll need you to tell us how the fields in your document or ServiceNow table (we call these the “Source Fields”) correspond to the fields in the application (we refer to this as the Target Field). For each of the fields in our application table, tell us where we can find that field in your document or ServiceNow Table. If you'd rather skip linking a source field, simply click the delete icon next to it. And if there's a field in your document we missed, select 'Add More' to train the application accordingly!",
   "comment" : ""
 }, {
   "message" : "To upload cost objects from an external document, you will need to fill in the fields below. After you fill in the fields below, upload your document and tell the application how to interpret it.  Once you’ve created a Data Source for your document, you will always use the same Data Source each time you upload that document",
+  "comment" : ""
+}, {
+  "message" : "Tuesday",
   "comment" : ""
 }, {
   "message" : "Update Attachment",
@@ -11176,6 +12033,12 @@
   "comment" : ""
 }, {
   "message" : "Warning: this cannot be undone.",
+  "comment" : ""
+}, {
+  "message" : "Wednesday",
+  "comment" : ""
+}, {
+  "message" : "Weekly",
   "comment" : ""
 }, {
   "message" : "What cost model does this data belong to?",
@@ -11365,19 +12228,30 @@
         "name": "sourceMappingQuert",
         "shape": "",
         "valueType": "string"
+    },
+    {
+        "fieldType": "json",
+        "id": "",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": {}
+        },
+        "name": "datesForMonthSelect",
+        "shape": "",
+        "valueType": "json"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 15:21:42</sys_created_on>
         <sys_id>b67a815b1b8b861089a011761a4bcb71</sys_id>
-        <sys_mod_count>130</sys_mod_count>
+        <sys_mod_count>166</sys_mod_count>
         <sys_name>Import-Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_b67a815b1b8b861089a011761a4bcb71</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-07-08 23:00:06</sys_updated_on>
+        <sys_updated_on>2024-07-18 18:47:30</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
