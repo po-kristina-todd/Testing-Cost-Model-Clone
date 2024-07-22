@@ -16,10 +16,25 @@
         "fieldType": "string",&#13;
         "mandatory": true,&#13;
         "defaultValue": ""&#13;
+    },&#13;
+    {&#13;
+        "name": "fiscalPeriods",&#13;
+        "label": "Fiscal Periods",&#13;
+        "description": "A comma-separated list of fiscal period sys_ids",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
     }&#13;
 ]</props>
         <required_translations>[ {
+  "message" : "A comma-separated list of fiscal period sys_ids",
+  "comment" : ""
+}, {
   "message" : "Cost Model sys_id",
+  "comment" : ""
+}, {
+  "message" : "Fiscal Periods",
   "comment" : ""
 }, {
   "message" : "The sys_id of the cost model to get money blocker data for",
@@ -29,6 +44,7 @@
         <script><![CDATA[function transform(inputs) {
 	try {
 		const costModelSysId = inputs.costModelSysId;
+		const fiscalPeriodSysIds = inputs.fiscalPeriods;
 		const data = {
 			columns: [
 				{
@@ -44,7 +60,7 @@
 		const costGA = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
 		costGA.addQuery('cost_model',costModelSysId);
 		costGA.addQuery("fiscal_period", "IN", fiscalPeriods);
-		costGA.addQuery('service.segment.order','!=','1');//service.segment.order!=1^ORservice.segment.order=NULL
+		costGA.addQuery('service.segment.order','!=','1');
 		costGA.groupBy('cost_model');
 		costGA.groupBy('fiscal_period');
 		costGA.groupBy('service');
@@ -88,14 +104,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-16 18:53:39</sys_created_on>
         <sys_id>16704abfc3d7021022c4d41d050131c9</sys_id>
-        <sys_mod_count>7</sys_mod_count>
+        <sys_mod_count>8</sys_mod_count>
         <sys_name>Get Money Flow Blockers List Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_16704abfc3d7021022c4d41d050131c9</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-17 18:58:51</sys_updated_on>
+        <sys_updated_on>2024-07-22 16:51:30</sys_updated_on>
     </sys_ux_data_broker_transform>
     <sys_translated_text action="delete_multiple" query="documentkey=16704abfc3d7021022c4d41d050131c9"/>
 </record_update>
