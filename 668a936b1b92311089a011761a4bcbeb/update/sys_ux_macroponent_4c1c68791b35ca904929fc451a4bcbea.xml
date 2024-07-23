@@ -5577,7 +5577,7 @@
             },
             "resizableMinHeight": {
                 "type": "JSON_LITERAL",
-                "value": 133
+                "value": 450
             },
             "resizableMaxHeight": {
                 "type": "JSON_LITERAL",
@@ -5827,7 +5827,7 @@
                                     },
                                     "mode": {
                                         "type": "JSON_LITERAL",
-                                        "value": "full"
+                                        "value": "compact"
                                     },
                                     "refreshRequested": {
                                         "type": "JSON_LITERAL",
@@ -5862,14 +5862,14 @@
                                     "padding-top": "var(--now-scalable-space--xxl)",
                                     "padding-right": "var(--now-scalable-space--xxl)",
                                     "padding-bottom": "var(--now-scalable-space--xxl)",
-                                    "padding-left": "var(--now-scalable-space--xxl)"
+                                    "padding-left": "var(--now-scalable-space--xxl)",
+                                    "display": "flex",
+                                    "flex-grow": "1"
                                 },
                                 "items": [
                                     {
                                         "element_id": "add_attachment",
-                                        "styles": {
-                                            "min-height": ""
-                                        }
+                                        "styles": {}
                                     }
                                 ],
                                 "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
@@ -6170,7 +6170,10 @@
                         {
                             "element_id": "body_1",
                             "styles": {
-                                "background": "rgb(var(--now-color_surface--brand-1))"
+                                "background": "rgb(var(--now-color_surface--brand-1))",
+                                "flex-grow": "1",
+                                "max-height": "",
+                                "overflow-y": "hidden"
                             }
                         },
                         {
@@ -8372,22 +8375,6 @@
                 "sourceEventSysId": null,
                 "targets": [
                     {
-                        "targetId": "clxareeoffiaabbzbbddffhhsccytggwxeew",
-                        "type": "CLIENT_SCRIPT",
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "clientScript": {
-                            "sysId": "b2d516f71b4ac61489a011761a4bcb0f",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            }
-                        },
-                        "conditional": null,
-                        "broker": null
-                    },
-                    {
                         "targetId": "clxjbvsggiaabbwhhddffhhrrkeeiihheehv",
                         "type": "EVENT",
                         "declarativeAction": null,
@@ -8452,22 +8439,6 @@
                 "sourceEventSysId": null,
                 "targets": [
                     {
-                        "targetId": "clwiihhihffaacchhoddffhhrakpptadii",
-                        "type": "CLIENT_SCRIPT",
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "clientScript": {
-                            "sysId": "b2d516f71b4ac61489a011761a4bcb0f",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            }
-                        },
-                        "conditional": null,
-                        "broker": null
-                    },
-                    {
                         "targetId": "clxciieehhrhaaddpiddffhhrwefciulee",
                         "type": "EVENT",
                         "declarativeAction": null,
@@ -8476,7 +8447,7 @@
                             "payload": {
                                 "type": "CLIENT_TRANSFORM_SCRIPT",
                                 "script": {
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\nvar target = event.payload.data.output.data.GlideRecord_Mutation.insert_x_prop_enablement_data_import_definition.sys_id.value;\n\t// api.setState('newDataImportSetupID', target);\n\t// console.log(\"target: \" + target + \" newDataImportSetup \" + api.state.newDataImportSetupID);\n\treturn {\n\t\troute: 'data-import-set-up',\n\t\tfields: { 'table': 'x_prop_pocm_cost_object' },\n\t\tparams: { 'sys': target},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\nvar target = event.payload.data.output.data.GlideRecord_Mutation.insert_x_prop_enablement_data_import_definition.sys_id.value;\n\t// api.setState('newDataImportSetupID', target);\n\t// console.log(\"target: \" + target + \" newDataImportSetup \" + api.state.newDataImportSetupID);\n\treturn {\n\t\troute: 'data-import-set-up',\n\t\tfields: { 'table': 'x_prop_enablement_data_import_definition' },\n\t\tparams: { 'sys': target, 'tarTable': 'x_prop_pocm_cost_object'},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
                                     "scriptSysId": null,
@@ -8633,22 +8604,6 @@
                 "sourceEventCorrelationId": null,
                 "sourceEventSysId": null,
                 "targets": [
-                    {
-                        "targetId": "clwbbbqbffiaaccbeeddffiiaaehhdjjbbuiz",
-                        "type": "CLIENT_SCRIPT",
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "clientScript": {
-                            "sysId": "b2d516f71b4ac61489a011761a4bcb0f",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            }
-                        },
-                        "conditional": null,
-                        "broker": null
-                    },
                     {
                         "targetId": "clwbbbqphiiaaccbggddffiiaavhebvmzw",
                         "type": "DATABROKER_OP",
@@ -8866,22 +8821,6 @@
                         "clientScript": null,
                         "conditional": null,
                         "broker": null
-                    },
-                    {
-                        "targetId": "clwtjiioyhhaaccaarddffhhrffgzggiiigy",
-                        "type": "CLIENT_SCRIPT",
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "clientScript": {
-                            "sysId": "b2d516f71b4ac61489a011761a4bcb0f",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            }
-                        },
-                        "conditional": null,
-                        "broker": null
                     }
                 ],
                 "sourceEventDefinition": {
@@ -8966,37 +8905,7 @@
             }
         },
         "eventMappings": [
-            {
-                "eventMappingId": "clwjequaxaabbyyddffhhsvoliwilff",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
-                "sourceEventCorrelationId": null,
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "targetId": "clwjequaxaabbyzddffhhsdfddwomz",
-                        "type": "CLIENT_SCRIPT",
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "clientScript": {
-                            "sysId": "b2d516f71b4ac61489a011761a4bcb0f",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            }
-                        },
-                        "conditional": null,
-                        "broker": null
-                    }
-                ],
-                "sourceEventDefinition": {
-                    "id": null,
-                    "apiName": "sn_uxf.DATA_OP_SUCCEEDED",
-                    "type": "UXEVENT"
-                }
-            }
+            
         ]
     },
     {
@@ -9102,37 +9011,7 @@
             }
         },
         "eventMappings": [
-            {
-                "eventMappingId": "clwuqwocdaabbwzddffhhrawqdkvoii",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
-                "sourceEventCorrelationId": null,
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "targetId": "clwuqwocdaabbxaaddffhhrqhjjxwddky",
-                        "type": "CLIENT_SCRIPT",
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "clientScript": {
-                            "sysId": "b2d516f71b4ac61489a011761a4bcb0f",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            }
-                        },
-                        "conditional": null,
-                        "broker": null
-                    }
-                ],
-                "sourceEventDefinition": {
-                    "id": null,
-                    "apiName": "sn_uxf.DATA_OP_SUCCEEDED",
-                    "type": "UXEVENT"
-                }
-            }
+            
         ]
     }
 ]</data>
@@ -9568,13 +9447,13 @@
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-04-26 17:59:27</sys_created_on>
         <sys_id>4c1c68791b35ca904929fc451a4bcbea</sys_id>
-        <sys_mod_count>555</sys_mod_count>
+        <sys_mod_count>580</sys_mod_count>
         <sys_name>Data Import Set up</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_4c1c68791b35ca904929fc451a4bcbea</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-07-17 15:21:46</sys_updated_on>
+        <sys_updated_on>2024-07-23 20:03:45</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
