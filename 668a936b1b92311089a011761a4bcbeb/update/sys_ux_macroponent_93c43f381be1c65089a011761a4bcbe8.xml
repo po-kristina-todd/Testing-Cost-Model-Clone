@@ -7083,38 +7083,19 @@
                                                                                                             "id": "6f51fcc407363e5a52ac464315713ee9",
                                                                                                             "type": "MACROPONENT"
                                                                                                         },
-                                                                                                        "elementId": "empty_state_1",
                                                                                                         "elementLabel": "No Results",
+                                                                                                        "elementId": "empty_state_6",
                                                                                                         "eventMappings": [
                                                                                                             
                                                                                                         ],
-                                                                                                        "isHidden": {
-                                                                                                            "script": {
-                                                                                                                "apiVersion": "2.0.0",
-                                                                                                                "controllerElementId": null,
-                                                                                                                "inlineScript": null,
-                                                                                                                "scriptSysId": "15534637c31b021022c4d41d050131fb",
-                                                                                                                "target": null
-                                                                                                            },
-                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
-                                                                                                        },
-                                                                                                        "preset": null,
                                                                                                         "propertyValues": {
-                                                                                                            "actions": {
+                                                                                                            "illustration": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": null
+                                                                                                                "value": "completed-tasks"
                                                                                                             },
                                                                                                             "alignment": {
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": "vertical-centered"
-                                                                                                            },
-                                                                                                            "content": {
-                                                                                                                "type": "TRANSLATION_LITERAL",
-                                                                                                                "value": {
-                                                                                                                    "code": null,
-                                                                                                                    "comment": "",
-                                                                                                                    "message": ""
-                                                                                                                }
                                                                                                             },
                                                                                                             "heading": {
                                                                                                                 "container": {
@@ -7133,11 +7114,30 @@
                                                                                                                 },
                                                                                                                 "type": "MAP_CONTAINER"
                                                                                                             },
-                                                                                                            "illustration": {
+                                                                                                            "content": {
+                                                                                                                "type": "TRANSLATION_LITERAL",
+                                                                                                                "value": {
+                                                                                                                    "code": null,
+                                                                                                                    "comment": "",
+                                                                                                                    "message": ""
+                                                                                                                }
+                                                                                                            },
+                                                                                                            "actions": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": "completed-tasks"
+                                                                                                                "value": null
                                                                                                             }
                                                                                                         },
+                                                                                                        "isHidden": {
+                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                                                            "script": {
+                                                                                                                "apiVersion": "2.0.0",
+                                                                                                                "controllerElementId": null,
+                                                                                                                "inlineScript": null,
+                                                                                                                "scriptSysId": "31b502cadb634a50cb0e6ebcd39619b5",
+                                                                                                                "target": null
+                                                                                                            }
+                                                                                                        },
+                                                                                                        "preset": null,
                                                                                                         "slot": null,
                                                                                                         "styles": null
                                                                                                     },
@@ -7152,14 +7152,14 @@
                                                                                                             
                                                                                                         ],
                                                                                                         "isHidden": {
+                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT",
                                                                                                             "script": {
                                                                                                                 "apiVersion": "2.0.0",
                                                                                                                 "controllerElementId": null,
                                                                                                                 "inlineScript": null,
-                                                                                                                "scriptSysId": "15534637c31b021022c4d41d050131fb",
+                                                                                                                "scriptSysId": "71b502cadb634a50cb0e6ebcd39619b5",
                                                                                                                 "target": null
-                                                                                                            },
-                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                            }
                                                                                                         },
                                                                                                         "overrides": {
                                                                                                             "composition": [
@@ -8070,7 +8070,7 @@
                                                                                                                 }
                                                                                                             },
                                                                                                             {
-                                                                                                                "element_id": "empty_state_1",
+                                                                                                                "element_id": "empty_state_6",
                                                                                                                 "styles": {
                                                                                                                     "height": "450px",
                                                                                                                     "left": "50%",
@@ -11349,7 +11349,7 @@
                                                                                                                         },
                                                                                                                         "showFilterIcon": {
                                                                                                                             "type": "JSON_LITERAL",
-                                                                                                                            "value": false
+                                                                                                                            "value": true
                                                                                                                         },
                                                                                                                         "showFirstGroupAggregate": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -15297,10 +15297,10 @@
                                                                                                                         "groupBy": [
                                                                                                                             {
                                                                                                                                 "dataSource": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X3N1bW1hcnlfYnlfY29zdF9vYmplY3QxNzIxMTY3NzA1NjI2",
-                                                                                                                                "groupByField": "service",
+                                                                                                                                "groupByField": "cost_object",
+                                                                                                                                "isRange": false,
                                                                                                                                 "isChoice": false,
-                                                                                                                                "isPaBucket": false,
-                                                                                                                                "isRange": false
+                                                                                                                                "isPaBucket": false
                                                                                                                             }
                                                                                                                         ],
                                                                                                                         "maxNumberOfGroups": 15,
@@ -20270,7 +20270,8 @@
                                                                                                                                     ],
                                                                                                                                     "maxNumberOfGroups": 15,
                                                                                                                                     "numberOfGroupsBasedOn": "NO_OF_GROUP_BASED_ON_PER_METRIC",
-                                                                                                                                    "showOthers": true
+                                                                                                                                    "showOthers": true,
+                                                                                                                                    "disableRanges": false
                                                                                                                                 }
                                                                                                                             ]
                                                                                                                         },
@@ -22267,9 +22268,7 @@
                                                                                                                                                             }
                                                                                                                                                         },
                                                                                                                                                         "slot": null,
-                                                                                                                                                        "styles": {
-                                                                                                                                                            "padding-left": "0"
-                                                                                                                                                        }
+                                                                                                                                                        "styles": null
                                                                                                                                                     }
                                                                                                                                                 ],
                                                                                                                                                 "layout": {
@@ -22541,7 +22540,7 @@
                                                                                                                                                                         }
                                                                                                                                                                     },
                                                                                                                                                                     "slot": null,
-                                                                                                                                                                    "styles": {}
+                                                                                                                                                                    "styles": null
                                                                                                                                                                 },
                                                                                                                                                                 {
                                                                                                                                                                     "definition": {
@@ -22588,7 +22587,7 @@
                                                                                                                                                                         }
                                                                                                                                                                     },
                                                                                                                                                                     "slot": null,
-                                                                                                                                                                    "styles": {}
+                                                                                                                                                                    "styles": null
                                                                                                                                                                 }
                                                                                                                                                             ],
                                                                                                                                                             "layout": {
@@ -22841,7 +22840,7 @@
                                                                                                                                                                         }
                                                                                                                                                                     },
                                                                                                                                                                     "slot": null,
-                                                                                                                                                                    "styles": {}
+                                                                                                                                                                    "styles": null
                                                                                                                                                                 },
                                                                                                                                                                 {
                                                                                                                                                                     "definition": {
@@ -22888,7 +22887,7 @@
                                                                                                                                                                         }
                                                                                                                                                                     },
                                                                                                                                                                     "slot": null,
-                                                                                                                                                                    "styles": {}
+                                                                                                                                                                    "styles": null
                                                                                                                                                                 }
                                                                                                                                                             ],
                                                                                                                                                             "layout": {
@@ -23991,7 +23990,44 @@
         "elementId": "get_money_flow_blockers_list_data",
         "elementLabel": "Get Money Flow Blockers List Data",
         "eventMappings": [
-            
+            {
+                "eventMappingId": "clyysaafaggaabbxffddbhhqmceecddffk",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "clyysaafahhaabbxggddbhhqiiifeffeejjk",
+                        "type": "EVENT",
+                        "declarativeAction": null,
+                        "event": {
+                            "sysId": "32408b42ff7a10109046e490703bf176",
+                            "payload": {
+                                "type": "CLIENT_TRANSFORM_SCRIPT",
+                                "script": {
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconsole.log(`money flow blocker data ${JSON.stringify(api.data.get_money_flow_blockers_list_data.output, null, 2)}`)\n\treturn {\n\t\tpropName: null,\n\t\tvalue: null\n\t};\n}",
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "scriptSysId": null,
+                                    "target": null
+                                }
+                            },
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                        },
+                        "operation": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "type": "UXEVENT"
+                }
+            }
         ],
         "inputValues": {
             "costModelSysId": {
@@ -24225,6 +24261,7 @@
 ]</data>
         <description/>
         <dispatched_events>b92b31f3c3d7021022c4d41d050131a7</dispatched_events>
+        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -24255,9 +24292,7 @@
         <macroponent_dependencies/>
         <name>Dashboard</name>
         <output_prop_mapping/>
-        <props>[
-    
-]</props>
+        <props/>
         <required_translations>[ {
   "message" : "Bill of IT",
   "comment" : ""
@@ -24468,14 +24503,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-04-11 19:46:51</sys_created_on>
         <sys_id>93c43f381be1c65089a011761a4bcbe8</sys_id>
-        <sys_mod_count>479</sys_mod_count>
+        <sys_mod_count>485</sys_mod_count>
         <sys_name>Dashboard</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_93c43f381be1c65089a011761a4bcbe8</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-23 17:31:58</sys_updated_on>
+        <sys_updated_on>2024-07-23 19:04:10</sys_updated_on>
     </sys_ux_macroponent>
-    <sys_translated_text action="delete_multiple" query="documentkey=93c43f381be1c65089a011761a4bcbe8"/>
 </record_update>

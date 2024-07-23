@@ -44,7 +44,7 @@
         <script><![CDATA[function transform(inputs) {
 	try {
 		const costModelSysId = inputs.costModelSysId;
-		const fiscalPeriods = inputs.fiscalPeriods;
+		const fiscalPeriods = inputs.fiscalPeriods + "";
 		const data = {
 			columns: [
 				{
@@ -57,10 +57,11 @@
 			rows: []
 		};
 
-		const costGA = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
-		costGA.addQuery('cost_model',costModelSysId);
-		costGA.addQuery("fiscal_period", "IN", fiscalPeriods);
-		costGA.addQuery('service.segment.order','!=','1');
+
+		var costGA = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
+		costGA.addQuery('cost_model', costModelSysId);
+		if (fiscalPeriods) costGA.addQuery("fiscal_period", "IN", fiscalPeriods);
+		costGA.addQuery('service.segment.order','!=','1');//service.segment.order!=1^ORservice.segment.order=NULL
 		costGA.groupBy('cost_model');
 		costGA.groupBy('fiscal_period');
 		costGA.groupBy('service');
@@ -69,30 +70,50 @@
 
 		let rowCounter = 1;
 		while(costGA.next()){
-			const costObjectSysId = costGA.service;
-			const costObjectName = costGA.getDisplayValue('service');
-			const amount = costGA.getAggregate('SUM','amount');
 
-			data.rows.push({
-				"rowData": [
-					{
-						"column": "Cost Object",
-						"displayValue": costObjectName,
-						"table": "x_prop_pocm_cost_object",
-						"type": "reference",
-						"value": costObjectSysId
-					},
-					{
-						"column": "Amount",
-						"displayValue": "$" + amount,
-						"type": "string",
-						"value": "$" + amount
-					}
-				],
-				"rowNum": rowCounter
-			});
+			var service = costGA.getValue("service");
+			var fiscalPeriod = costGA.getValue("fiscal_period");
+			var costModel = costGA.getValue("cost_model");
 
-			rowCounter++;
+			var serviceName = costGA.getDisplayValue('service');
+			var fiscalName = costGA.getDisplayValue('fiscal_period');
+			var costModelName = costGA.getDisplayValue('cost_model');
+
+			var amount = costGA.getAggregate('SUM','amount');
+
+			var fromGA = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
+			fromGA.addQuery('cost_object',service);
+			fromGA.addQuery('fiscal_period',fiscalPeriod);
+			fromGA.addQuery('cost_model',costModel);
+			fromGA.query();
+
+			if (!fromGA.hasNext()){
+				var objResult = {
+					'object' : serviceName,
+					'amount' : amount,
+				};
+
+				data.rows.push({
+					"rowData": [
+						{
+							"column": "Cost Object",
+							"displayValue": serviceName,
+							"table": "x_prop_pocm_cost_object",
+							"type": "reference",
+							"value": service
+						},
+						{
+							"column": "Amount",
+							"displayValue": "$" + amount,
+							"type": "string",
+							"value": "$" + amount
+						}
+					],
+					"rowNum": rowCounter
+				});
+				
+				rowCounter++;
+			}
 		}
 		
 		return data;
@@ -104,14 +125,13 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-16 18:53:39</sys_created_on>
         <sys_id>16704abfc3d7021022c4d41d050131c9</sys_id>
-        <sys_mod_count>9</sys_mod_count>
+        <sys_mod_count>13</sys_mod_count>
         <sys_name>Get Money Flow Blockers List Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_16704abfc3d7021022c4d41d050131c9</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-22 17:30:39</sys_updated_on>
+        <sys_updated_on>2024-07-23 19:24:40</sys_updated_on>
     </sys_ux_data_broker_transform>
-    <sys_translated_text action="delete_multiple" query="documentkey=16704abfc3d7021022c4d41d050131c9"/>
 </record_update>
