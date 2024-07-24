@@ -66,51 +66,61 @@
 	}
 
 	try{
+		const nowUnixMS = new GlideDateTime().getNumericValue() + "";
 		const costModelSysId = inputs.costModelSysId;
 		if (!costModelSysId) return;
 
-		const allFiscalMonthsThisYearGR = new GlideRecord("fiscal_period");
-		allFiscalMonthsThisYearGR.addEncodedQuery("end_date_timeONThis Fiscal Year@javascript:sn_bc.GlideBusinessCalendarUtil.getCalendarStart('Fiscal Year', '0', 'This Fiscal Year')@javascript:sn_bc.GlideBusinessCalendarUtil.getCalendarEnd('Fiscal Year', '0', 'This Fiscal Year')");
-		allFiscalMonthsThisYearGR.addQuery("fiscal_type", "month");
-		allFiscalMonthsThisYearGR.orderBy("end_date_time");
-		allFiscalMonthsThisYearGR.query();
+		const fiscalsMonthsYtdGR = new GlideRecord("fiscal_period");
+		// fiscalsMonthsYtdGR.addEncodedQuery("end_date_timeONThis Fiscal Year@javascript:sn_bc.GlideBusinessCalendarUtil.getCalendarStart('Fiscal Year', '0', 'This Fiscal Year')@javascript:sn_bc.GlideBusinessCalendarUtil.getCalendarEnd('Fiscal Year', '0', 'This Fiscal Year')");
+		fiscalsMonthsYtdGR.addQuery("fiscal_type", "month");
+		fiscalsMonthsYtdGR.orderBy("end_date_time");
+		fiscalsMonthsYtdGR.query();
 
 		const sparklineData = [];
 		let totalCost = 0;
-		while(allFiscalMonthsThisYearGR.next()) {
-			const costSummaryGA = new GlideAggregate("x_prop_pocm_cost_summary_by_cost_object");
-			costSummaryGA.addQuery("fiscal_period", allFiscalMonthsThisYearGR.getValue("sys_id"));
-			costSummaryGA.addQuery("cost_model", costModelSysId);
-			costSummaryGA.addQuery("service.segment.order", "1");
-			costSummaryGA.groupBy("fiscal_period");
-			costSummaryGA.addAggregate("SUM", "amount");
-			costSummaryGA.query();
+		while(fiscalsMonthsYtdGR.next()) {
+			const fiscalPeriodStartUnixMS = convertToUnixEpochMs(fiscalsMonthsYtdGR.getValue("start_date_time")) + "";
 
-			let amount = "0";
-			let endDate = allFiscalMonthsThisYearGR.getValue("end_date_time");
-			if (costSummaryGA.next()) {
-				amount = costSummaryGA.getAggregate("SUM", "amount");
-				totalCost += amount;
-			} 
+			if (parseInt(nowUnixMS) > parseInt(fiscalPeriodStartUnixMS)) {
+				const costSummaryGA = new GlideAggregate("x_prop_pocm_cost_summary_by_cost_object");
+				costSummaryGA.addQuery("fiscal_period", fiscalsMonthsYtdGR.getValue("sys_id"));
+				costSummaryGA.addQuery("cost_model", costModelSysId);
+				costSummaryGA.addQuery("service.segment.order", "1");
+				costSummaryGA.groupBy("fiscal_period");
+				costSummaryGA.addAggregate("SUM", "amount");
+				costSummaryGA.query();
 
-			sparklineData.push({
-				timestamp: convertToUnixEpochMs(endDate),
-				value: amount
-			});
+				let amount = "0";
+				let endDate = fiscalsMonthsYtdGR.getValue("end_date_time");
+				if (costSummaryGA.next()) {
+					amount = costSummaryGA.getAggregate("SUM", "amount");
+					totalCost += amount;
+				} 
+
+				sparklineData.push({
+					timestamp: convertToUnixEpochMs(endDate) + "",
+					value: amount
+				});
+			}
 		}
-		
+
+		const curSparklineObj = sparklineData[sparklineData.length - 1];
+		const prevSparklineObj = sparklineData.length >= 2 ? sparklineData[sparklineData.length - 2] : curSparklineObj;
+		const changeAmount = curSparklineObj.value - prevSparklineObj.value;
+		const changeDirection = changeAmount > 0 ? "up" : changeAmount == 0 ? "steady" : "down";
+		const changePercent = prevSparklineObj.value != 0 ? (Math.abs(changeAmount) / prevSparklineObj.value) * 100 : Math.abs(changeAmount) / 100;
 		
 		const singleScoreData = {
 			data: [{
 				value: totalCost,
-				change: "0",
-				changePercent: "0"
+				change: changeAmount + "",
+				changePercent: changePercent + ""
 			}],
 			metadata: {
-				scoreDate: new GlideDateTime().getNumericValue() + "",
-				previousScoreDate: "1642809500000", // Like 1642809500000 (milliseconds since unix epoch)
+				scoreDate: nowUnixMS + "",
+				previousScoreDate: prevSparklineObj.timestamp, // Like 1642809500000 (milliseconds since unix epoch)
 				dataSourceLabel: "Current Fiscal Year",
-				changeArrow: "steady", // "steady" | "up" | "down"
+				changeArrow: changeDirection, // "steady" | "up" | "down"
 			},
 			sparkline: {
 				data: sparklineData,
@@ -138,14 +148,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-23 21:15:23</sys_created_on>
         <sys_id>ec23eacac3a306100ae9ffbc050131b6</sys_id>
-        <sys_mod_count>64</sys_mod_count>
+        <sys_mod_count>96</sys_mod_count>
         <sys_name>Get Total IT Cost YTD</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_ec23eacac3a306100ae9ffbc050131b6</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-24 22:12:55</sys_updated_on>
+        <sys_updated_on>2024-07-24 23:14:19</sys_updated_on>
     </sys_ux_data_broker_transform>
     <sys_translated_text action="delete_multiple" query="documentkey=ec23eacac3a306100ae9ffbc050131b6"/>
 </record_update>
