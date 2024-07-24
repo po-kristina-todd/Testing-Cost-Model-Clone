@@ -27,38 +27,6 @@
 } ]</required_translations>
         <schema_version>1.0.0</schema_version>
         <script><![CDATA[function transform(inputs) {
-
-	function convertToUnixEpochMs(timestamp) {
-		// Validate the input format using a regular expression
-		const regex = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/;
-		const match = timestamp.match(regex);
-
-		if (!match) {
-			throw new Error("Error: Invalid timestamp format. Expected format is YYYYMMDDTHHMMSS");
-		}
-
-		// Extract the date and time components from the matched groups
-		const [ , year, month, day, hour, minute, second ] = match;
-
-		// Create a Date object using the extracted components
-		const date = new Date(Date.UTC(
-			parseInt(year),
-			parseInt(month) - 1, // JavaScript months are 0-based
-			parseInt(day),
-			parseInt(hour),
-			parseInt(minute),
-			parseInt(second)
-		));
-
-		// Check if the created date is valid
-		if (isNaN(date.getTime())) {
-			throw new Error("Error: Invalid date components.");
-		}
-
-		// Return the Unix epoch time in milliseconds
-		return date.getTime();
-	}
-	
 	try{
 		const costModelSysId = inputs.costModelSysId;
 		if (!costModelSysId) return;
@@ -72,16 +40,31 @@
 
 		let totalCost = 0;
 		const sparklineData = [];
+		const fiscalPeriodsWithData = [];
 		while(costSummaryGA.next()) {
+			fiscalPeriodsWithData.push(costSummaryGA.getValue("fiscal_period"));
 			const amount = costSummaryGA.getAggregate("SUM", "amount");
 			const endDate = costSummaryGA.fiscal_period.end_date_time + "";
 			sparklineData.push({
-				timestamp: convertToUnixEpochMs(endDate),
+				timestamp: new GlideDateTime(endDate).getNumericValue() + "",
 				value: amount
 			});
 			totalCost += amount;
 		}
 		
+		const otherFiscalPeriodsThisYearGR = new GlideRecord("fiscal_period");
+		otherFiscalPeriodsThisYearGR.addEncodedQuery("end_date_timeONThis Fiscal Year@javascript:sn_bc.GlideBusinessCalendarUtil.getCalendarStart('Fiscal Year', '0', 'This Fiscal Year')@javascript:sn_bc.GlideBusinessCalendarUtil.getCalendarEnd('Fiscal Year', '0', 'This Fiscal Year')");
+		otherFiscalPeriodsThisYearGR.addQuery("sys_id", "NOT IN", fiscalPeriodsWithData);
+		otherFiscalPeriodsThisYearGR.addQuery("fiscal_type", "month");
+		otherFiscalPeriodsThisYearGR.orderBy("end_date_time");
+		otherFiscalPeriodsThisYearGR.query();
+
+		while(otherFiscalPeriodsThisYearGR.next()) {
+			sparklineData.push({
+				timestamp: new GlideDateTime(otherFiscalPeriodsThisYearGR.getValue("end_date_time")).getNumericValue() + "",
+				value: ""
+			});
+		}
 
 		const singleScoreData = {
 			data: [{
@@ -90,7 +73,7 @@
 				changePercent: "0"
 			}],
 			metadata: {
-				scoreDate: "1642809500000",
+				scoreDate: new GlideDateTime().getNumericValue() + "",
 				previousScoreDate: "1642809500000", // Like 1642809500000 (milliseconds since unix epoch)
 				dataSourceLabel: "Current Fiscal Year",
 				changeArrow: "steady", // "steady" | "up" | "down"
@@ -121,13 +104,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-23 21:15:23</sys_created_on>
         <sys_id>ec23eacac3a306100ae9ffbc050131b6</sys_id>
-        <sys_mod_count>31</sys_mod_count>
+        <sys_mod_count>35</sys_mod_count>
         <sys_name>Get Total IT Cost YTD</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_ec23eacac3a306100ae9ffbc050131b6</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-23 22:05:04</sys_updated_on>
+        <sys_updated_on>2024-07-24 15:21:05</sys_updated_on>
     </sys_ux_data_broker_transform>
+    <sys_translated_text action="delete_multiple" query="documentkey=ec23eacac3a306100ae9ffbc050131b6"/>
 </record_update>
