@@ -28,6 +28,7 @@
         <schema_version>1.0.0</schema_version>
         <script><![CDATA[function transform(inputs) {
 	try{
+		const uiHelper = new x_prop_pocm.costModelWorkspaceHelper();
 		const costObjectSysId = inputs.costObjectSysId;
 		if (!costObjectSysId) return;
 
@@ -67,9 +68,9 @@
 					},
 					{
 						"column": "Amount",
-						"displayValue": "$" + parseFloat(amount).toFixed(2),
+						"displayValue": uiHelper.formatToDollarAmount(amount),
 						"type": "string",
-						"value": "$" + parseFloat(amount).toFixed(2)
+						"value": uiHelper.formatToDollarAmount(amount)
 					}
 				],
 				"rowNum": rowCounter
@@ -87,14 +88,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-23 16:45:58</sys_created_on>
         <sys_id>0a27adcac3ebc2100ae9ffbc0501316b</sys_id>
-        <sys_mod_count>4</sys_mod_count>
+        <sys_mod_count>5</sys_mod_count>
         <sys_name>Get Cost Object Allocating List Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_0a27adcac3ebc2100ae9ffbc0501316b</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-23 17:13:29</sys_updated_on>
+        <sys_updated_on>2024-07-25 17:30:34</sys_updated_on>
     </sys_ux_data_broker_transform>
     <sys_translated_text action="delete_multiple" query="documentkey=0a27adcac3ebc2100ae9ffbc0501316b"/>
 </record_update>
