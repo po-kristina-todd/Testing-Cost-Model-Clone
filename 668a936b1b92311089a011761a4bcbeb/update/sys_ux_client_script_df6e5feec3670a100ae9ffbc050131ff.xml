@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Dashboard">93c43f381be1c65089a011761a4bcbe8</macroponent>
+        <name>Clear Selected Items for Tab</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+	const selectedTab = event.payload.selectedTab;
+	if (selectedTab == "id=overview") {
+        api.setState("fiscalPeriods", "");
+        api.setState("selectedSegment", "");
+        api.setState("selectedCostObject", "");
+	} else if (selectedTab == "id=cost_model") {
+        api.setState("selectedSegment", "");
+        api.setState("selectedCostObject", "");
+    } else if (selectedTab == "id=segment") {
+        api.setState("selectedCostObject", "");
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-07-25 17:42:01</sys_created_on>
+        <sys_id>df6e5feec3670a100ae9ffbc050131ff</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Clear Selected Items for Tab</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_df6e5feec3670a100ae9ffbc050131ff</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-07-25 17:42:35</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

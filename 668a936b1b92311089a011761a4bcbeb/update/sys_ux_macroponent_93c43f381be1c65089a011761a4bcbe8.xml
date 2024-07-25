@@ -562,26 +562,19 @@
                                 },
                                 {
                                     "broker": null,
-                                    "clientScript": null,
+                                    "clientScript": {
+                                        "payload": {
+                                            "type": "JSON_LITERAL",
+                                            "value": {}
+                                        },
+                                        "sysId": "df6e5feec3670a100ae9ffbc050131ff"
+                                    },
                                     "conditional": null,
                                     "declarativeAction": null,
-                                    "event": {
-                                        "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
-                                        "payload": {
-                                            "script": {
-                                                "apiVersion": "1.0.0",
-                                                "controllerElementId": null,
-                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst selectedTab = event.payload.selectedTab;\n\tconsole.log(`selectedTab ${selectedTab}`);\n\tif (selectedTab == \"id=overview\" || selectedTab == \"id=cost_model\" || selectedTab == \"id=segment\") {\n\t\treturn {\n\t\t\tpropName: \"selectedCostObject\",\n\t\t\tvalue: \"\"\n\t\t};\n\t}\n}",
-                                                "scriptSysId": null,
-                                                "target": null
-                                            },
-                                            "type": "CLIENT_TRANSFORM_SCRIPT"
-                                        },
-                                        "sysId": "32408b42ff7a10109046e490703bf176"
-                                    },
+                                    "event": null,
                                     "operation": null,
-                                    "targetId": "clyymccplwaaccaayddbhhpqhhtnggvcee",
-                                    "type": "EVENT"
+                                    "targetId": "clzbbkjjaahhhaacchnddbhhoaameeccjiccr",
+                                    "type": "CLIENT_SCRIPT"
                                 }
                             ]
                         }
@@ -25452,14 +25445,14 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-04-11 19:46:51</sys_created_on>
         <sys_id>93c43f381be1c65089a011761a4bcbe8</sys_id>
-        <sys_mod_count>525</sys_mod_count>
+        <sys_mod_count>526</sys_mod_count>
         <sys_name>Dashboard</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_93c43f381be1c65089a011761a4bcbe8</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-25 15:33:39</sys_updated_on>
+        <sys_updated_on>2024-07-25 17:41:58</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=93c43f381be1c65089a011761a4bcbe8"/>
 </record_update>
