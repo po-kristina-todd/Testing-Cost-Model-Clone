@@ -1011,15 +1011,19 @@
                                                                                                                 "value": "vertical-centered"
                                                                                                             },
                                                                                                             "emptyStateContent": {
-                                                                                                                "type": "JSON_LITERAL",
-                                                                                                                "value": "There are no scores available for the selected criteria. Contact your admin for more info."
+                                                                                                                "type": "TRANSLATION_LITERAL",
+                                                                                                                "value": {
+                                                                                                                    "code": null,
+                                                                                                                    "comment": "",
+                                                                                                                    "message": ""
+                                                                                                                }
                                                                                                             },
                                                                                                             "emptyStateHeading": {
                                                                                                                 "type": "TRANSLATION_LITERAL",
                                                                                                                 "value": {
                                                                                                                     "code": null,
                                                                                                                     "comment": "",
-                                                                                                                    "message": "No data available."
+                                                                                                                    "message": "Select a Cost Model"
                                                                                                                 }
                                                                                                             },
                                                                                                             "emptyStateIllustration": {
@@ -1032,7 +1036,7 @@
                                                                                                             },
                                                                                                             "enableCustomEmptyState": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": false
+                                                                                                                "value": true
                                                                                                             },
                                                                                                             "enableDrilldown": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -1857,15 +1861,19 @@
                                                                                                                 "value": "vertical-centered"
                                                                                                             },
                                                                                                             "emptyStateContent": {
-                                                                                                                "type": "JSON_LITERAL",
-                                                                                                                "value": "There are no scores available for the selected criteria. Contact your admin for more info."
+                                                                                                                "type": "TRANSLATION_LITERAL",
+                                                                                                                "value": {
+                                                                                                                    "code": null,
+                                                                                                                    "comment": "",
+                                                                                                                    "message": ""
+                                                                                                                }
                                                                                                             },
                                                                                                             "emptyStateHeading": {
                                                                                                                 "type": "TRANSLATION_LITERAL",
                                                                                                                 "value": {
                                                                                                                     "code": null,
                                                                                                                     "comment": "",
-                                                                                                                    "message": "No data available."
+                                                                                                                    "message": "Select a Cost Model"
                                                                                                                 }
                                                                                                             },
                                                                                                             "emptyStateIllustration": {
@@ -1878,7 +1886,7 @@
                                                                                                             },
                                                                                                             "enableCustomEmptyState": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": false
+                                                                                                                "value": true
                                                                                                             },
                                                                                                             "enableDrilldown": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -10812,7 +10820,114 @@
                                                                                                                     "elementId": "list___simple_2",
                                                                                                                     "elementLabel": "Transactions Not Mapped List",
                                                                                                                     "eventMappings": [
-                                                                                                                        
+                                                                                                                        {
+                                                                                                                            "eventMappingId": "clzbbkcaauuaacciggddbhhoqdeeohhwkv",
+                                                                                                                            "isConfiguration": false,
+                                                                                                                            "offRowStorageId": null,
+                                                                                                                            "sourceEventApiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#ROW_CLICKED",
+                                                                                                                            "sourceEventCorrelationId": null,
+                                                                                                                            "sourceEventDefinition": {
+                                                                                                                                "apiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#ROW_CLICKED",
+                                                                                                                                "id": null,
+                                                                                                                                "type": "UXEVENT"
+                                                                                                                            },
+                                                                                                                            "sourceEventSysId": null,
+                                                                                                                            "targets": [
+                                                                                                                                {
+                                                                                                                                    "broker": null,
+                                                                                                                                    "clientScript": {
+                                                                                                                                        "payload": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": {}
+                                                                                                                                        },
+                                                                                                                                        "sysId": "a4db3062c39f061022c4d41d050131e5"
+                                                                                                                                    },
+                                                                                                                                    "conditional": null,
+                                                                                                                                    "declarativeAction": null,
+                                                                                                                                    "event": null,
+                                                                                                                                    "operation": null,
+                                                                                                                                    "targetId": "clzbbkcaauuaaccihhddbhholxpjjgydz",
+                                                                                                                                    "type": "CLIENT_SCRIPT"
+                                                                                                                                },
+                                                                                                                                {
+                                                                                                                                    "broker": null,
+                                                                                                                                    "clientScript": null,
+                                                                                                                                    "conditional": null,
+                                                                                                                                    "declarativeAction": null,
+                                                                                                                                    "event": {
+                                                                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                                        "payload": {
+                                                                                                                                            "script": {
+                                                                                                                                                "apiVersion": "1.0.0",
+                                                                                                                                                "controllerElementId": null,
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: event.payload.table,\n\t\t\tsysId: event.payload.sys_id\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "scriptSysId": null,
+                                                                                                                                                "target": null
+                                                                                                                                            },
+                                                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                                        },
+                                                                                                                                        "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                                    },
+                                                                                                                                    "operation": null,
+                                                                                                                                    "targetId": "clzbbkeeaffaaccibddbhhooehggfujjw",
+                                                                                                                                    "type": "EVENT"
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "eventMappingId": "clzbbkciisccaaccijjddbhhoebbwddhggza",
+                                                                                                                            "isConfiguration": false,
+                                                                                                                            "offRowStorageId": null,
+                                                                                                                            "sourceEventApiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#VIEW_ALL_CLICKED",
+                                                                                                                            "sourceEventCorrelationId": null,
+                                                                                                                            "sourceEventDefinition": {
+                                                                                                                                "apiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#VIEW_ALL_CLICKED",
+                                                                                                                                "id": null,
+                                                                                                                                "type": "UXEVENT"
+                                                                                                                            },
+                                                                                                                            "sourceEventSysId": null,
+                                                                                                                            "targets": [
+                                                                                                                                {
+                                                                                                                                    "broker": null,
+                                                                                                                                    "clientScript": {
+                                                                                                                                        "payload": {
+                                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                                            "value": {}
+                                                                                                                                        },
+                                                                                                                                        "sysId": "a4db3062c39f061022c4d41d050131e5"
+                                                                                                                                    },
+                                                                                                                                    "conditional": null,
+                                                                                                                                    "declarativeAction": null,
+                                                                                                                                    "event": null,
+                                                                                                                                    "operation": null,
+                                                                                                                                    "targetId": "clzbbkciisccaacciaddbhhocchhbaaccmnv",
+                                                                                                                                    "type": "CLIENT_SCRIPT"
+                                                                                                                                },
+                                                                                                                                {
+                                                                                                                                    "broker": null,
+                                                                                                                                    "clientScript": null,
+                                                                                                                                    "conditional": null,
+                                                                                                                                    "declarativeAction": null,
+                                                                                                                                    "event": {
+                                                                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                                        "payload": {
+                                                                                                                                            "script": {
+                                                                                                                                                "apiVersion": "1.0.0",
+                                                                                                                                                "controllerElementId": null,
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.table\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "scriptSysId": null,
+                                                                                                                                                "target": null
+                                                                                                                                            },
+                                                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                                        },
+                                                                                                                                        "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                                    },
+                                                                                                                                    "operation": null,
+                                                                                                                                    "targetId": "clzbbkhnjaaaaeedeeddbhhojxzggddaagff",
+                                                                                                                                    "type": "EVENT"
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                                        }
                                                                                                                     ],
                                                                                                                     "isHidden": {
                                                                                                                         "type": "JSON_LITERAL",
@@ -11195,7 +11310,82 @@
                                                                                                                     "elementId": "list___simple_1",
                                                                                                                     "elementLabel": "Under Allocated List",
                                                                                                                     "eventMappings": [
-                                                                                                                        
+                                                                                                                        {
+                                                                                                                            "eventMappingId": "clzbbkjddluaaeedtddbhhofajjiejjlm",
+                                                                                                                            "isConfiguration": false,
+                                                                                                                            "offRowStorageId": null,
+                                                                                                                            "sourceEventApiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#ROW_CLICKED",
+                                                                                                                            "sourceEventCorrelationId": null,
+                                                                                                                            "sourceEventDefinition": {
+                                                                                                                                "apiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#ROW_CLICKED",
+                                                                                                                                "id": null,
+                                                                                                                                "type": "UXEVENT"
+                                                                                                                            },
+                                                                                                                            "sourceEventSysId": null,
+                                                                                                                            "targets": [
+                                                                                                                                {
+                                                                                                                                    "broker": null,
+                                                                                                                                    "clientScript": null,
+                                                                                                                                    "conditional": null,
+                                                                                                                                    "declarativeAction": null,
+                                                                                                                                    "event": {
+                                                                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                                        "payload": {
+                                                                                                                                            "script": {
+                                                                                                                                                "apiVersion": "1.0.0",
+                                                                                                                                                "controllerElementId": null,
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: event.payload.table,\n\t\t\tsysId: event.payload.sys_id\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "scriptSysId": null,
+                                                                                                                                                "target": null
+                                                                                                                                            },
+                                                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                                        },
+                                                                                                                                        "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                                    },
+                                                                                                                                    "operation": null,
+                                                                                                                                    "targetId": "clzbbkjddluaaeeduddbhhoccciiyrxks",
+                                                                                                                                    "type": "EVENT"
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "eventMappingId": "clzbbkjfjkaaeeefddbhhoduxjjiffyaa",
+                                                                                                                            "isConfiguration": false,
+                                                                                                                            "offRowStorageId": null,
+                                                                                                                            "sourceEventApiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#VIEW_ALL_CLICKED",
+                                                                                                                            "sourceEventCorrelationId": null,
+                                                                                                                            "sourceEventDefinition": {
+                                                                                                                                "apiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#VIEW_ALL_CLICKED",
+                                                                                                                                "id": null,
+                                                                                                                                "type": "UXEVENT"
+                                                                                                                            },
+                                                                                                                            "sourceEventSysId": null,
+                                                                                                                            "targets": [
+                                                                                                                                {
+                                                                                                                                    "broker": null,
+                                                                                                                                    "clientScript": null,
+                                                                                                                                    "conditional": null,
+                                                                                                                                    "declarativeAction": null,
+                                                                                                                                    "event": {
+                                                                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                                        "payload": {
+                                                                                                                                            "script": {
+                                                                                                                                                "apiVersion": "1.0.0",
+                                                                                                                                                "controllerElementId": null,
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.table\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "scriptSysId": null,
+                                                                                                                                                "target": null
+                                                                                                                                            },
+                                                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                                        },
+                                                                                                                                        "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                                    },
+                                                                                                                                    "operation": null,
+                                                                                                                                    "targetId": "clzbbkjfjkaaeeegddbhhoehiisekeef",
+                                                                                                                                    "type": "EVENT"
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                                        }
                                                                                                                     ],
                                                                                                                     "isHidden": {
                                                                                                                         "type": "JSON_LITERAL",
@@ -25326,6 +25516,9 @@
   "message" : "Segment Financials",
   "comment" : ""
 }, {
+  "message" : "Select a Cost Model",
+  "comment" : ""
+}, {
   "message" : "Select a Cost Object",
   "comment" : ""
 }, {
@@ -25445,14 +25638,14 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-04-11 19:46:51</sys_created_on>
         <sys_id>93c43f381be1c65089a011761a4bcbe8</sys_id>
-        <sys_mod_count>526</sys_mod_count>
+        <sys_mod_count>531</sys_mod_count>
         <sys_name>Dashboard</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_93c43f381be1c65089a011761a4bcbe8</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-25 17:41:58</sys_updated_on>
+        <sys_updated_on>2024-07-25 17:53:17</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=93c43f381be1c65089a011761a4bcbe8"/>
 </record_update>
