@@ -911,7 +911,37 @@
                                                                                                         "elementId": "single_score_17",
                                                                                                         "elementLabel": "Total IT Cost - YTD",
                                                                                                         "eventMappings": [
-                                                                                                            
+                                                                                                            {
+                                                                                                                "eventMappingId": "clzbbkqvfiaabbxnddbhhpzmbbuhhaasp",
+                                                                                                                "isConfiguration": false,
+                                                                                                                "offRowStorageId": null,
+                                                                                                                "sourceEventApiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                "sourceEventCorrelationId": null,
+                                                                                                                "sourceEventDefinition": {
+                                                                                                                    "apiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                    "id": null,
+                                                                                                                    "type": "UXEVENT"
+                                                                                                                },
+                                                                                                                "sourceEventSysId": null,
+                                                                                                                "targets": [
+                                                                                                                    {
+                                                                                                                        "broker": null,
+                                                                                                                        "clientScript": {
+                                                                                                                            "payload": {
+                                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                                "value": {}
+                                                                                                                            },
+                                                                                                                            "sysId": "a4db3062c39f061022c4d41d050131e5"
+                                                                                                                        },
+                                                                                                                        "conditional": null,
+                                                                                                                        "declarativeAction": null,
+                                                                                                                        "event": null,
+                                                                                                                        "operation": null,
+                                                                                                                        "targetId": "clzbbkqvfiaabbxoddbhhpeqpgymffaa",
+                                                                                                                        "type": "CLIENT_SCRIPT"
+                                                                                                                    }
+                                                                                                                ]
+                                                                                                            }
                                                                                                         ],
                                                                                                         "isHidden": {
                                                                                                             "type": "JSON_LITERAL",
@@ -1040,7 +1070,7 @@
                                                                                                             },
                                                                                                             "enableDrilldown": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": false
+                                                                                                                "value": true
                                                                                                             },
                                                                                                             "enableRealTimeUpdate": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -1890,7 +1920,7 @@
                                                                                                             },
                                                                                                             "enableDrilldown": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": false
+                                                                                                                "value": true
                                                                                                             },
                                                                                                             "enableRealTimeUpdate": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -3343,7 +3373,44 @@
                                                                                                         "elementId": "top_level_total",
                                                                                                         "elementLabel": "Top-Level Total",
                                                                                                         "eventMappings": [
-                                                                                                            
+                                                                                                            {
+                                                                                                                "eventMappingId": "clzbbksvybaabbxyddbhhpmujffjjtam",
+                                                                                                                "isConfiguration": false,
+                                                                                                                "offRowStorageId": null,
+                                                                                                                "sourceEventApiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                "sourceEventCorrelationId": null,
+                                                                                                                "sourceEventDefinition": {
+                                                                                                                    "apiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                    "id": null,
+                                                                                                                    "type": "UXEVENT"
+                                                                                                                },
+                                                                                                                "sourceEventSysId": null,
+                                                                                                                "targets": [
+                                                                                                                    {
+                                                                                                                        "broker": null,
+                                                                                                                        "clientScript": null,
+                                                                                                                        "conditional": null,
+                                                                                                                        "declarativeAction": null,
+                                                                                                                        "event": {
+                                                                                                                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                            "payload": {
+                                                                                                                                "script": {
+                                                                                                                                    "apiVersion": "1.0.0",
+                                                                                                                                    "controllerElementId": null,
+                                                                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                    "scriptSysId": null,
+                                                                                                                                    "target": null
+                                                                                                                                },
+                                                                                                                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                            },
+                                                                                                                            "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                        },
+                                                                                                                        "operation": null,
+                                                                                                                        "targetId": "clzbblffohuaaffkiiddbhhplfaaeeqticc",
+                                                                                                                        "type": "EVENT"
+                                                                                                                    }
+                                                                                                                ]
+                                                                                                            }
                                                                                                         ],
                                                                                                         "isHidden": {
                                                                                                             "type": "JSON_LITERAL",
@@ -3821,7 +3888,44 @@
                                                                                                         "elementId": "initial_expenses_total",
                                                                                                         "elementLabel": "Initial Expenses Total",
                                                                                                         "eventMappings": [
-                                                                                                            
+                                                                                                            {
+                                                                                                                "eventMappingId": "clzbbliimlpaafflhhddbhhpwvhhixid",
+                                                                                                                "isConfiguration": false,
+                                                                                                                "offRowStorageId": null,
+                                                                                                                "sourceEventApiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                "sourceEventCorrelationId": null,
+                                                                                                                "sourceEventDefinition": {
+                                                                                                                    "apiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                    "id": null,
+                                                                                                                    "type": "UXEVENT"
+                                                                                                                },
+                                                                                                                "sourceEventSysId": null,
+                                                                                                                "targets": [
+                                                                                                                    {
+                                                                                                                        "broker": null,
+                                                                                                                        "clientScript": null,
+                                                                                                                        "conditional": null,
+                                                                                                                        "declarativeAction": null,
+                                                                                                                        "event": {
+                                                                                                                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                            "payload": {
+                                                                                                                                "script": {
+                                                                                                                                    "apiVersion": "1.0.0",
+                                                                                                                                    "controllerElementId": null,
+                                                                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                    "scriptSysId": null,
+                                                                                                                                    "target": null
+                                                                                                                                },
+                                                                                                                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                            },
+                                                                                                                            "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                        },
+                                                                                                                        "operation": null,
+                                                                                                                        "targetId": "clzbbliimlpaaffliiddbhhpaauaafggtaau",
+                                                                                                                        "type": "EVENT"
+                                                                                                                    }
+                                                                                                                ]
+                                                                                                            }
                                                                                                         ],
                                                                                                         "isHidden": {
                                                                                                             "type": "JSON_LITERAL",
@@ -5072,7 +5176,44 @@
                                                                                                         "elementId": "vertical_bar_1",
                                                                                                         "elementLabel": "Spent on IT ",
                                                                                                         "eventMappings": [
-                                                                                                            
+                                                                                                            {
+                                                                                                                "eventMappingId": "clzbblcnggwaaffmiddbhhpoudeccbggr",
+                                                                                                                "isConfiguration": false,
+                                                                                                                "offRowStorageId": null,
+                                                                                                                "sourceEventApiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                "sourceEventCorrelationId": null,
+                                                                                                                "sourceEventDefinition": {
+                                                                                                                    "apiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                    "id": null,
+                                                                                                                    "type": "UXEVENT"
+                                                                                                                },
+                                                                                                                "sourceEventSysId": null,
+                                                                                                                "targets": [
+                                                                                                                    {
+                                                                                                                        "broker": null,
+                                                                                                                        "clientScript": null,
+                                                                                                                        "conditional": null,
+                                                                                                                        "declarativeAction": null,
+                                                                                                                        "event": {
+                                                                                                                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                            "payload": {
+                                                                                                                                "script": {
+                                                                                                                                    "apiVersion": "1.0.0",
+                                                                                                                                    "controllerElementId": null,
+                                                                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                    "scriptSysId": null,
+                                                                                                                                    "target": null
+                                                                                                                                },
+                                                                                                                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                            },
+                                                                                                                            "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                        },
+                                                                                                                        "operation": null,
+                                                                                                                        "targetId": "clzbbldhleaaffmkddbhhphiinioddaas",
+                                                                                                                        "type": "EVENT"
+                                                                                                                    }
+                                                                                                                ]
+                                                                                                            }
                                                                                                         ],
                                                                                                         "isHidden": {
                                                                                                             "type": "JSON_LITERAL",
@@ -6129,7 +6270,44 @@
                                                                                                                     "elementId": "pie_1",
                                                                                                                     "elementLabel": "General Ledger Cost Drivers",
                                                                                                                     "eventMappings": [
-                                                                                                                        
+                                                                                                                        {
+                                                                                                                            "eventMappingId": "clzbbldtheeaaffmwddbhhpiimeexocczj",
+                                                                                                                            "isConfiguration": false,
+                                                                                                                            "offRowStorageId": null,
+                                                                                                                            "sourceEventApiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                            "sourceEventCorrelationId": null,
+                                                                                                                            "sourceEventDefinition": {
+                                                                                                                                "apiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                                "id": null,
+                                                                                                                                "type": "UXEVENT"
+                                                                                                                            },
+                                                                                                                            "sourceEventSysId": null,
+                                                                                                                            "targets": [
+                                                                                                                                {
+                                                                                                                                    "broker": null,
+                                                                                                                                    "clientScript": null,
+                                                                                                                                    "conditional": null,
+                                                                                                                                    "declarativeAction": null,
+                                                                                                                                    "event": {
+                                                                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                                        "payload": {
+                                                                                                                                            "script": {
+                                                                                                                                                "apiVersion": "1.0.0",
+                                                                                                                                                "controllerElementId": null,
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "scriptSysId": null,
+                                                                                                                                                "target": null
+                                                                                                                                            },
+                                                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                                        },
+                                                                                                                                        "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                                    },
+                                                                                                                                    "operation": null,
+                                                                                                                                    "targetId": "clzbbldtheeaaffmxddbhhpvediiwczy",
+                                                                                                                                    "type": "EVENT"
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                                        }
                                                                                                                     ],
                                                                                                                     "isHidden": {
                                                                                                                         "type": "JSON_LITERAL",
@@ -6884,7 +7062,44 @@
                                                                                                                     "elementId": "pie_2",
                                                                                                                     "elementLabel": "Cost Object Category Cost",
                                                                                                                     "eventMappings": [
-                                                                                                                        
+                                                                                                                        {
+                                                                                                                            "eventMappingId": "clzbbsjjyaacaabbwnddbhhpnbbbkhejg",
+                                                                                                                            "isConfiguration": false,
+                                                                                                                            "offRowStorageId": null,
+                                                                                                                            "sourceEventApiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                            "sourceEventCorrelationId": null,
+                                                                                                                            "sourceEventDefinition": {
+                                                                                                                                "apiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                                "id": null,
+                                                                                                                                "type": "UXEVENT"
+                                                                                                                            },
+                                                                                                                            "sourceEventSysId": null,
+                                                                                                                            "targets": [
+                                                                                                                                {
+                                                                                                                                    "broker": null,
+                                                                                                                                    "clientScript": null,
+                                                                                                                                    "conditional": null,
+                                                                                                                                    "declarativeAction": null,
+                                                                                                                                    "event": {
+                                                                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                                        "payload": {
+                                                                                                                                            "script": {
+                                                                                                                                                "apiVersion": "1.0.0",
+                                                                                                                                                "controllerElementId": null,
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "scriptSysId": null,
+                                                                                                                                                "target": null
+                                                                                                                                            },
+                                                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                                        },
+                                                                                                                                        "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                                    },
+                                                                                                                                    "operation": null,
+                                                                                                                                    "targetId": "clzbbsjjyaadaabbwoddbhhpvpaavccubbdd",
+                                                                                                                                    "type": "EVENT"
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                                        }
                                                                                                                     ],
                                                                                                                     "isHidden": {
                                                                                                                         "type": "JSON_LITERAL",
@@ -10137,7 +10352,44 @@
                                                                                                                     "elementId": "single_score_8",
                                                                                                                     "elementLabel": "Unmapped Expenses",
                                                                                                                     "eventMappings": [
-                                                                                                                        
+                                                                                                                        {
+                                                                                                                            "eventMappingId": "clzbblhneeeaabbvxddbhhpycfnjjddff",
+                                                                                                                            "isConfiguration": false,
+                                                                                                                            "offRowStorageId": null,
+                                                                                                                            "sourceEventApiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                            "sourceEventCorrelationId": null,
+                                                                                                                            "sourceEventDefinition": {
+                                                                                                                                "apiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                                "id": null,
+                                                                                                                                "type": "UXEVENT"
+                                                                                                                            },
+                                                                                                                            "sourceEventSysId": null,
+                                                                                                                            "targets": [
+                                                                                                                                {
+                                                                                                                                    "broker": null,
+                                                                                                                                    "clientScript": null,
+                                                                                                                                    "conditional": null,
+                                                                                                                                    "declarativeAction": null,
+                                                                                                                                    "event": {
+                                                                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                                        "payload": {
+                                                                                                                                            "script": {
+                                                                                                                                                "apiVersion": "1.0.0",
+                                                                                                                                                "controllerElementId": null,
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "scriptSysId": null,
+                                                                                                                                                "target": null
+                                                                                                                                            },
+                                                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                                        },
+                                                                                                                                        "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                                    },
+                                                                                                                                    "operation": null,
+                                                                                                                                    "targetId": "clzbblhneeeaabbvyddbhhpbphxmozb",
+                                                                                                                                    "type": "EVENT"
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                                        }
                                                                                                                     ],
                                                                                                                     "isHidden": {
                                                                                                                         "type": "JSON_LITERAL",
@@ -12937,7 +13189,44 @@
                                                                                                                     "elementId": "single_score_13",
                                                                                                                     "elementLabel": "Cost In Segment",
                                                                                                                     "eventMappings": [
-                                                                                                                        
+                                                                                                                        {
+                                                                                                                            "eventMappingId": "clzbbsazddaabbwyddbhhpgxrrwwhhaa",
+                                                                                                                            "isConfiguration": false,
+                                                                                                                            "offRowStorageId": null,
+                                                                                                                            "sourceEventApiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                            "sourceEventCorrelationId": null,
+                                                                                                                            "sourceEventDefinition": {
+                                                                                                                                "apiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                                "id": null,
+                                                                                                                                "type": "UXEVENT"
+                                                                                                                            },
+                                                                                                                            "sourceEventSysId": null,
+                                                                                                                            "targets": [
+                                                                                                                                {
+                                                                                                                                    "broker": null,
+                                                                                                                                    "clientScript": null,
+                                                                                                                                    "conditional": null,
+                                                                                                                                    "declarativeAction": null,
+                                                                                                                                    "event": {
+                                                                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                                        "payload": {
+                                                                                                                                            "script": {
+                                                                                                                                                "apiVersion": "1.0.0",
+                                                                                                                                                "controllerElementId": null,
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "scriptSysId": null,
+                                                                                                                                                "target": null
+                                                                                                                                            },
+                                                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                                        },
+                                                                                                                                        "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                                    },
+                                                                                                                                    "operation": null,
+                                                                                                                                    "targetId": "clzbbsazddaabbwzddbhhpieggcajjjjp",
+                                                                                                                                    "type": "EVENT"
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                                        }
                                                                                                                     ],
                                                                                                                     "isHidden": {
                                                                                                                         "type": "JSON_LITERAL",
@@ -13620,7 +13909,44 @@
                                                                                                                     "elementId": "single_score_14",
                                                                                                                     "elementLabel": "Data",
                                                                                                                     "eventMappings": [
-                                                                                                                        
+                                                                                                                        {
+                                                                                                                            "eventMappingId": "clzbbscggeeuaabbxyddbhhpggaweemgggl",
+                                                                                                                            "isConfiguration": false,
+                                                                                                                            "offRowStorageId": null,
+                                                                                                                            "sourceEventApiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                            "sourceEventCorrelationId": null,
+                                                                                                                            "sourceEventDefinition": {
+                                                                                                                                "apiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                                "id": null,
+                                                                                                                                "type": "UXEVENT"
+                                                                                                                            },
+                                                                                                                            "sourceEventSysId": null,
+                                                                                                                            "targets": [
+                                                                                                                                {
+                                                                                                                                    "broker": null,
+                                                                                                                                    "clientScript": null,
+                                                                                                                                    "conditional": null,
+                                                                                                                                    "declarativeAction": null,
+                                                                                                                                    "event": {
+                                                                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                                        "payload": {
+                                                                                                                                            "script": {
+                                                                                                                                                "apiVersion": "1.0.0",
+                                                                                                                                                "controllerElementId": null,
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "scriptSysId": null,
+                                                                                                                                                "target": null
+                                                                                                                                            },
+                                                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                                        },
+                                                                                                                                        "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                                    },
+                                                                                                                                    "operation": null,
+                                                                                                                                    "targetId": "clzbbscggeeuaabbxzddbhhpnuaiojjqx",
+                                                                                                                                    "type": "EVENT"
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                                        }
                                                                                                                     ],
                                                                                                                     "isHidden": {
                                                                                                                         "type": "JSON_LITERAL",
@@ -14468,7 +14794,44 @@
                                                                                                         "elementId": "vertical_bar_2",
                                                                                                         "elementLabel": "Largest Cost Objects",
                                                                                                         "eventMappings": [
-                                                                                                            
+                                                                                                            {
+                                                                                                                "eventMappingId": "clzbbsbjjljjaabbxjjddbhhpjjlnhfptr",
+                                                                                                                "isConfiguration": false,
+                                                                                                                "offRowStorageId": null,
+                                                                                                                "sourceEventApiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                "sourceEventCorrelationId": null,
+                                                                                                                "sourceEventDefinition": {
+                                                                                                                    "apiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                    "id": null,
+                                                                                                                    "type": "UXEVENT"
+                                                                                                                },
+                                                                                                                "sourceEventSysId": null,
+                                                                                                                "targets": [
+                                                                                                                    {
+                                                                                                                        "broker": null,
+                                                                                                                        "clientScript": null,
+                                                                                                                        "conditional": null,
+                                                                                                                        "declarativeAction": null,
+                                                                                                                        "event": {
+                                                                                                                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                            "payload": {
+                                                                                                                                "script": {
+                                                                                                                                    "apiVersion": "1.0.0",
+                                                                                                                                    "controllerElementId": null,
+                                                                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                    "scriptSysId": null,
+                                                                                                                                    "target": null
+                                                                                                                                },
+                                                                                                                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                            },
+                                                                                                                            "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                        },
+                                                                                                                        "operation": null,
+                                                                                                                        "targetId": "clzbbsbjjljjaabbxaddbhhpwuffhhetddq",
+                                                                                                                        "type": "EVENT"
+                                                                                                                    }
+                                                                                                                ]
+                                                                                                            }
                                                                                                         ],
                                                                                                         "isHidden": {
                                                                                                             "type": "JSON_LITERAL",
@@ -16725,7 +17088,44 @@
                                                                                                         "elementId": "pie_3",
                                                                                                         "elementLabel": "Segment Drivers",
                                                                                                         "eventMappings": [
-                                                                                                            
+                                                                                                            {
+                                                                                                                "eventMappingId": "clzbbsbifdaabbxmddbhhpnbbfbbjaaccg",
+                                                                                                                "isConfiguration": false,
+                                                                                                                "offRowStorageId": null,
+                                                                                                                "sourceEventApiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                "sourceEventCorrelationId": null,
+                                                                                                                "sourceEventDefinition": {
+                                                                                                                    "apiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                    "id": null,
+                                                                                                                    "type": "UXEVENT"
+                                                                                                                },
+                                                                                                                "sourceEventSysId": null,
+                                                                                                                "targets": [
+                                                                                                                    {
+                                                                                                                        "broker": null,
+                                                                                                                        "clientScript": null,
+                                                                                                                        "conditional": null,
+                                                                                                                        "declarativeAction": null,
+                                                                                                                        "event": {
+                                                                                                                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                            "payload": {
+                                                                                                                                "script": {
+                                                                                                                                    "apiVersion": "1.0.0",
+                                                                                                                                    "controllerElementId": null,
+                                                                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                    "scriptSysId": null,
+                                                                                                                                    "target": null
+                                                                                                                                },
+                                                                                                                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                            },
+                                                                                                                            "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                        },
+                                                                                                                        "operation": null,
+                                                                                                                        "targetId": "clzbbsbifeaabbxnddbhhphhidpcccdp",
+                                                                                                                        "type": "EVENT"
+                                                                                                                    }
+                                                                                                                ]
+                                                                                                            }
                                                                                                         ],
                                                                                                         "isHidden": {
                                                                                                             "type": "JSON_LITERAL",
@@ -19747,7 +20147,7 @@
                                                                         "type": "MACROPONENT"
                                                                     },
                                                                     "elementId": "column_layout_6",
-                                                                    "elementLabel": "3 Column Layout",
+                                                                    "elementLabel": "2 Column Layout",
                                                                     "eventMappings": [
                                                                         
                                                                     ],
@@ -19949,7 +20349,44 @@
                                                                                                                                 "elementId": "single_score_16",
                                                                                                                                 "elementLabel": "Total Cost",
                                                                                                                                 "eventMappings": [
-                                                                                                                                    
+                                                                                                                                    {
+                                                                                                                                        "eventMappingId": "clzbbscgttaabbyaddbhhpwhmereibb",
+                                                                                                                                        "isConfiguration": false,
+                                                                                                                                        "offRowStorageId": null,
+                                                                                                                                        "sourceEventApiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                                        "sourceEventCorrelationId": null,
+                                                                                                                                        "sourceEventDefinition": {
+                                                                                                                                            "apiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                                            "id": null,
+                                                                                                                                            "type": "UXEVENT"
+                                                                                                                                        },
+                                                                                                                                        "sourceEventSysId": null,
+                                                                                                                                        "targets": [
+                                                                                                                                            {
+                                                                                                                                                "broker": null,
+                                                                                                                                                "clientScript": null,
+                                                                                                                                                "conditional": null,
+                                                                                                                                                "declarativeAction": null,
+                                                                                                                                                "event": {
+                                                                                                                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                                                    "payload": {
+                                                                                                                                                        "script": {
+                                                                                                                                                            "apiVersion": "1.0.0",
+                                                                                                                                                            "controllerElementId": null,
+                                                                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                            "scriptSysId": null,
+                                                                                                                                                            "target": null
+                                                                                                                                                        },
+                                                                                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                                                    },
+                                                                                                                                                    "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                                                },
+                                                                                                                                                "operation": null,
+                                                                                                                                                "targetId": "clzbbscgttaabbybddbhhppggccaaheeai",
+                                                                                                                                                "type": "EVENT"
+                                                                                                                                            }
+                                                                                                                                        ]
+                                                                                                                                    }
                                                                                                                                 ],
                                                                                                                                 "isHidden": {
                                                                                                                                     "type": "JSON_LITERAL",
@@ -21399,7 +21836,44 @@
                                                                                                                     "elementId": "pie_4",
                                                                                                                     "elementLabel": "Cost of Ownership",
                                                                                                                     "eventMappings": [
-                                                                                                                        
+                                                                                                                        {
+                                                                                                                            "eventMappingId": "clzbbsczfpaabbyyddbhhpmnbbzaxqs",
+                                                                                                                            "isConfiguration": false,
+                                                                                                                            "offRowStorageId": null,
+                                                                                                                            "sourceEventApiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                            "sourceEventCorrelationId": null,
+                                                                                                                            "sourceEventDefinition": {
+                                                                                                                                "apiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                                "id": null,
+                                                                                                                                "type": "UXEVENT"
+                                                                                                                            },
+                                                                                                                            "sourceEventSysId": null,
+                                                                                                                            "targets": [
+                                                                                                                                {
+                                                                                                                                    "broker": null,
+                                                                                                                                    "clientScript": null,
+                                                                                                                                    "conditional": null,
+                                                                                                                                    "declarativeAction": null,
+                                                                                                                                    "event": {
+                                                                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                                        "payload": {
+                                                                                                                                            "script": {
+                                                                                                                                                "apiVersion": "1.0.0",
+                                                                                                                                                "controllerElementId": null,
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "scriptSysId": null,
+                                                                                                                                                "target": null
+                                                                                                                                            },
+                                                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                                        },
+                                                                                                                                        "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                                    },
+                                                                                                                                    "operation": null,
+                                                                                                                                    "targetId": "clzbbsczfpaabbyzddbhhpcjjbbczddym",
+                                                                                                                                    "type": "EVENT"
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                                        }
                                                                                                                     ],
                                                                                                                     "isHidden": {
                                                                                                                         "type": "JSON_LITERAL",
@@ -22530,7 +23004,44 @@
                                                                                                                     "elementId": "vertical_bar_3",
                                                                                                                     "elementLabel": "Most Expensive Cost Objects",
                                                                                                                     "eventMappings": [
-                                                                                                                        
+                                                                                                                        {
+                                                                                                                            "eventMappingId": "clzbbscplbbaabbynddbhhpsvoccggaffn",
+                                                                                                                            "isConfiguration": false,
+                                                                                                                            "offRowStorageId": null,
+                                                                                                                            "sourceEventApiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                            "sourceEventCorrelationId": null,
+                                                                                                                            "sourceEventDefinition": {
+                                                                                                                                "apiName": "now_vis_extensions.NOW_VIS_WRAPPER#CLICKED",
+                                                                                                                                "id": null,
+                                                                                                                                "type": "UXEVENT"
+                                                                                                                            },
+                                                                                                                            "sourceEventSysId": null,
+                                                                                                                            "targets": [
+                                                                                                                                {
+                                                                                                                                    "broker": null,
+                                                                                                                                    "clientScript": null,
+                                                                                                                                    "conditional": null,
+                                                                                                                                    "declarativeAction": null,
+                                                                                                                                    "event": {
+                                                                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93c43f381be1c65089a011761a4bcbe8",
+                                                                                                                                        "payload": {
+                                                                                                                                            "script": {
+                                                                                                                                                "apiVersion": "1.0.0",
+                                                                                                                                                "controllerElementId": null,
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "scriptSysId": null,
+                                                                                                                                                "target": null
+                                                                                                                                            },
+                                                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                                        },
+                                                                                                                                        "sysId": "b92b31f3c3d7021022c4d41d050131a7"
+                                                                                                                                    },
+                                                                                                                                    "operation": null,
+                                                                                                                                    "targetId": "clzbbscplbbaabbyoddbhhpzgjjwyriiz",
+                                                                                                                                    "type": "EVENT"
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                                        }
                                                                                                                     ],
                                                                                                                     "isHidden": {
                                                                                                                         "type": "JSON_LITERAL",
@@ -24392,87 +24903,6 @@
                                                                                 },
                                                                                 "slot": null,
                                                                                 "styles": null
-                                                                            },
-                                                                            {
-                                                                                "definition": {
-                                                                                    "id": "d356d14b6e293a3020a244b63d278d8f",
-                                                                                    "type": "MACROPONENT"
-                                                                                },
-                                                                                "elementId": "__clyqiixiieetaabbvzddbhhqvkffboues__column_3",
-                                                                                "elementLabel": "Column 3",
-                                                                                "eventMappings": [
-                                                                                    
-                                                                                ],
-                                                                                "isHidden": {
-                                                                                    "type": "JSON_LITERAL",
-                                                                                    "value": null
-                                                                                },
-                                                                                "overrides": {
-                                                                                    "composition": [
-                                                                                        
-                                                                                    ],
-                                                                                    "layout": {
-                                                                                        "default": {
-                                                                                            "children": null,
-                                                                                            "items": [
-                                                                                                
-                                                                                            ],
-                                                                                            "root": null,
-                                                                                            "rules": {
-                                                                                                "flex-direction": "row"
-                                                                                            },
-                                                                                            "styles": {
-                                                                                                "align-items": "stretch",
-                                                                                                "box-sizing": "border-box",
-                                                                                                "flex-direction": "column",
-                                                                                                "height": "100%",
-                                                                                                "justify-content": "flex-start",
-                                                                                                "overflow": "auto"
-                                                                                            },
-                                                                                            "type": "flex"
-                                                                                        },
-                                                                                        "version": "3.0.0"
-                                                                                    }
-                                                                                },
-                                                                                "preset": null,
-                                                                                "propertyValues": {
-                                                                                    "hideEmptyStateUi": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": true
-                                                                                    },
-                                                                                    "slotWrapperBehavior": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": "contents"
-                                                                                    }
-                                                                                },
-                                                                                "scratchPad": {
-                                                                                    "uib": {
-                                                                                        "layout": {
-                                                                                            "column": {
-                                                                                                "columnNumber": 0,
-                                                                                                "id": "default",
-                                                                                                "styleConfig": {
-                                                                                                    "external": {
-                                                                                                        "display": "contents",
-                                                                                                        "width": "100%"
-                                                                                                    },
-                                                                                                    "internal": {
-                                                                                                        "align-items": "stretch",
-                                                                                                        "box-sizing": "border-box",
-                                                                                                        "flex-direction": "column",
-                                                                                                        "height": "100%",
-                                                                                                        "justify-content": "flex-start",
-                                                                                                        "overflow": "auto"
-                                                                                                    }
-                                                                                                }
-                                                                                            },
-                                                                                            "type": "column"
-                                                                                        },
-                                                                                        "version": "1.0.0"
-                                                                                    }
-                                                                                },
-                                                                                "slot": null,
-                                                                                "styles": null
                                                                             }
                                                                         ],
                                                                         "layout": {
@@ -24493,13 +24923,6 @@
                                                                                             "display": "contents",
                                                                                             "width": "100%"
                                                                                         }
-                                                                                    },
-                                                                                    {
-                                                                                        "element_id": "__clyqiixiieetaabbvzddbhhqvkffboues__column_3",
-                                                                                        "styles": {
-                                                                                            "display": "contents",
-                                                                                            "width": "100%"
-                                                                                        }
                                                                                     }
                                                                                 ],
                                                                                 "root": null,
@@ -24507,7 +24930,7 @@
                                                                                 "styles": {
                                                                                     "box-sizing": "border-box",
                                                                                     "column-gap": "var(--now-scalable-space--lg)",
-                                                                                    "grid-template-columns": "47.99679918971622fr 49.029409352351514fr 2.963791457932256fr",
+                                                                                    "grid-template-columns": "50fr 50fr",
                                                                                     "grid-template-rows": "1fr",
                                                                                     "height": "",
                                                                                     "min-height": "800px",
@@ -24579,17 +25002,12 @@
                                                                                         {
                                                                                             "columnNumber": 1,
                                                                                             "unit": "%",
-                                                                                            "width": 47.99679918971622
+                                                                                            "width": 50
                                                                                         },
                                                                                         {
                                                                                             "columnNumber": 2,
                                                                                             "unit": "%",
-                                                                                            "width": 49.029409352351514
-                                                                                        },
-                                                                                        {
-                                                                                            "columnNumber": 3,
-                                                                                            "unit": "%",
-                                                                                            "width": 2.963791457932256
+                                                                                            "width": 50
                                                                                         }
                                                                                     ],
                                                                                     "id": "UIB_COLUMN_SECTION_SINGLE_COLUMN_SECTION",
@@ -25638,14 +26056,14 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-04-11 19:46:51</sys_created_on>
         <sys_id>93c43f381be1c65089a011761a4bcbe8</sys_id>
-        <sys_mod_count>531</sys_mod_count>
+        <sys_mod_count>549</sys_mod_count>
         <sys_name>Dashboard</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_93c43f381be1c65089a011761a4bcbe8</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-25 17:53:17</sys_updated_on>
+        <sys_updated_on>2024-07-25 21:30:53</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=93c43f381be1c65089a011761a4bcbe8"/>
 </record_update>
