@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.Get Current Fiscal Period IT Cost List Data</api_name>
+        <description>Returns the data necessary for the custom list used in the 'Current Fiscal Period IT Cost' tile on the Cost Model Dashboard Overview page</description>
+        <mutates_server_data>false</mutates_server_data>
+        <name>Get Current Fiscal Period IT Cost List Data</name>
+        <output_schema/>
+        <private>false</private>
+        <props>[&#13;
+    {&#13;
+        "name": "costModelSysId",&#13;
+        "label": "Cost Model sys_id",&#13;
+        "description": "The sys_id of the Cost Model to get the current fiscal period IT cost data for",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    }&#13;
+]</props>
+        <required_translations>[ {
+  "message" : "Cost Model sys_id",
+  "comment" : ""
+}, {
+  "message" : "The sys_id of the Cost Model to get the current fiscal period IT cost data for",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(inputs) {
+    try {
+        const uiHelper = new x_prop_pocm.costModelWorkspaceHelper();
+        const costModelSysId = inputs.costModelSysId;
+
+		const now = new GlideDateTime();
+		const curFiscalMonthGR = new GlideRecord("fiscal_period");
+		curFiscalMonthGR.addQuery("fiscal_start_date_time", "<=", now);
+		curFiscalMonthGR.addQuery("fiscal_end_date_time", ">=", now);
+		curFiscalMonthGR.addQuery("fiscal_type", "month");
+		curFiscalMonthGR.query();
+
+		let curFiscalMonthSysId = "";
+		if (curFiscalMonthGR.next()) {
+			curFiscalMonthSysId = curFiscalMonthGR.getValue("sys_id");
+			gs.info("REECE DEBUG: " + curFiscalMonthSysId);
+		}
+
+        const data = {
+            columns: [
+				{
+                    "header": "Cost Model"
+                },
+                {
+                    "header": "Current Fiscal Period Total (Last Run)"
+                },
+                {
+                    "header": "Previous Fiscal Period Total"
+                },
+                {
+                    "header": "Change"
+                },
+            ],
+            rows: []
+        };
+
+        const costSummaryGA = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
+        if (costModelSysId) costSummaryGA.addQuery("cost_model", costModelSysId);
+		if (curFiscalMonthSysId) costSummaryGA.addQuery("fiscal_period", curFiscalMonthSysId);
+        costSummaryGA.addQuery('service.segment.order', '1');
+        costSummaryGA.groupBy('cost_model');
+        costSummaryGA.groupBy('fiscal_period');
+        costSummaryGA.orderByDesc('fiscal_period');
+        costSummaryGA.addAggregate('sum', 'amount');
+        costSummaryGA.query();
+
+		let costModels = [];
+        while (costSummaryGA.next()) {
+            var curCostModelName = costSummaryGA.cost_model.getDisplayValue();
+            var curCostModelSysId = costSummaryGA.getValue("cost_model");
+            var amount = parseFloat(costSummaryGA.getAggregate('sum', 'amount'));
+
+			costModels.push({
+				'cost_model': curCostModelSysId,
+				'amount': 0,
+				'trend': 0,
+				'previous': 0,
+				'name': '',
+				'initial_set': false,
+				'trend_set': false,
+			});
+
+            for (var j = 0; j < costModels.length; j++) {
+                if (costModels[j].cost_model == curCostModelSysId) {
+                    if (!costModels[j].trend_set) {
+                        costModels[j].name = curCostModelName;
+                        if (costModels[j].amount == 0 && !costModels[j].initial_set) {
+                            costModels[j].amount = amount;
+                            costModels[j].initial_set = true;
+                        } else {
+                            var recentMonth = costModels[j].amount;
+                            var trend = Math.floor((recentMonth - amount) / amount * 100);
+                            costModels[j].previous = amount;
+                            costModels[j].trend = trend;
+                            costModels[j].trend_set = true;
+                        }
+                    }
+                }
+            }
+        }
+
+        let rowCounter = 1;
+		costModels.forEach((costModelData) => {
+			data.rows.push({
+                "rowData": [{
+                        "column": "Cost Model",
+                        "displayValue": costModelData.name,
+                        "table": "x_prop_pocm_cost_object",
+                        "type": "reference",
+                        "value": costModelData.cost_model
+                    },
+                    {
+                        "column": "Current Fiscal Period Total (Last Run)",
+                        "displayValue": uiHelper.formatToDollarAmount(costModelData.amount),
+                        "type": "string",
+                        "value": costModelData.amount
+                    },
+					{
+                        "column": "Previous Fiscal Period Total",
+                        "displayValue": uiHelper.formatToDollarAmount(costModelData.previous),
+                        "type": "string",
+                        "value": costModelData.previous
+                    },
+					{
+                        "column": "Change",
+                        "displayValue": costModelData.trend + "%",
+                        "type": "string",
+                        "value": costModelData.trend
+                    }
+                ],
+                "rowNum": rowCounter
+            });
+
+            rowCounter++;
+		});
+
+        return data;
+    } catch (e) {
+        gs.error(`Error in the 'Get Cost Object Allocating List Data' Data Broker ${e}`);
+    }
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-07-26 15:53:08</sys_created_on>
+        <sys_id>05d73807c3af8a100ae9ffbc05013150</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Get Current Fiscal Period IT Cost List Data</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_05d73807c3af8a100ae9ffbc05013150</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-07-26 16:33:52</sys_updated_on>
+    </sys_ux_data_broker_transform>
+    <sys_translated_text action="delete_multiple" query="documentkey=05d73807c3af8a100ae9ffbc05013150"/>
+</record_update>
