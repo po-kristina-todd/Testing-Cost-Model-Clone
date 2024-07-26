@@ -41,7 +41,6 @@
 		let curFiscalMonthSysId = "";
 		if (curFiscalMonthGR.next()) {
 			curFiscalMonthSysId = curFiscalMonthGR.getValue("sys_id");
-			gs.info("REECE DEBUG: " + curFiscalMonthSysId);
 		}
 
         const data = {
@@ -64,7 +63,6 @@
 
         const costSummaryGA = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
         if (costModelSysId) costSummaryGA.addQuery("cost_model", costModelSysId);
-		if (curFiscalMonthSysId) costSummaryGA.addQuery("fiscal_period", curFiscalMonthSysId);
         costSummaryGA.addQuery('service.segment.order', '1');
         costSummaryGA.groupBy('cost_model');
         costSummaryGA.groupBy('fiscal_period');
@@ -86,6 +84,10 @@
 				'name': '',
 				'initial_set': false,
 				'trend_set': false,
+				"fiscal_period": {
+					"name": costSummaryGA.fiscal_period.getDisplayValue(),
+					"sys_id": costSummaryGA.getValue("fiscal_period")
+				}
 			});
 
             for (var j = 0; j < costModels.length; j++) {
@@ -107,39 +109,43 @@
             }
         }
 
+		gs.info(`REECE DEBUG: Cost Model Data ${JSON.stringify(costModels, null, 2)}`);
+
         let rowCounter = 1;
 		costModels.forEach((costModelData) => {
-			data.rows.push({
-                "rowData": [{
-                        "column": "Cost Model",
-                        "displayValue": costModelData.name,
-                        "table": "x_prop_pocm_cost_object",
-                        "type": "reference",
-                        "value": costModelData.cost_model
-                    },
-                    {
-                        "column": "Current Fiscal Period Total (Last Run)",
-                        "displayValue": uiHelper.formatToDollarAmount(costModelData.amount),
-                        "type": "string",
-                        "value": costModelData.amount
-                    },
-					{
-                        "column": "Previous Fiscal Period Total",
-                        "displayValue": uiHelper.formatToDollarAmount(costModelData.previous),
-                        "type": "string",
-                        "value": costModelData.previous
-                    },
-					{
-                        "column": "Change",
-                        "displayValue": costModelData.trend + "%",
-                        "type": "string",
-                        "value": costModelData.trend
-                    }
-                ],
-                "rowNum": rowCounter
-            });
+			if (costModelData.fiscal_period.sys_id == curFiscalMonthSysId) {
+				data.rows.push({
+					"rowData": [{
+							"column": "Cost Model",
+							"displayValue": costModelData.name,
+							"table": "x_prop_pocm_cost_object",
+							"type": "reference",
+							"value": costModelData.cost_model
+						},
+						{
+							"column": "Current Fiscal Period Total (Last Run)",
+							"displayValue": uiHelper.formatToDollarAmount(costModelData.amount),
+							"type": "string",
+							"value": costModelData.amount
+						},
+						{
+							"column": "Previous Fiscal Period Total",
+							"displayValue": uiHelper.formatToDollarAmount(costModelData.previous),
+							"type": "string",
+							"value": costModelData.previous
+						},
+						{
+							"column": "Change",
+							"displayValue": costModelData.trend + "%",
+							"type": "string",
+							"value": costModelData.trend
+						}
+					],
+					"rowNum": rowCounter
+				});
 
-            rowCounter++;
+				rowCounter++;
+			}
 		});
 
         return data;
@@ -151,14 +157,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-26 15:53:08</sys_created_on>
         <sys_id>05d73807c3af8a100ae9ffbc05013150</sys_id>
-        <sys_mod_count>6</sys_mod_count>
+        <sys_mod_count>8</sys_mod_count>
         <sys_name>Get Current Fiscal Period IT Cost List Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_05d73807c3af8a100ae9ffbc05013150</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-26 16:36:12</sys_updated_on>
+        <sys_updated_on>2024-07-26 16:40:41</sys_updated_on>
     </sys_ux_data_broker_transform>
     <sys_translated_text action="delete_multiple" query="documentkey=05d73807c3af8a100ae9ffbc05013150"/>
 </record_update>
