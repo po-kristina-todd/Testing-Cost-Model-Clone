@@ -3285,10 +3285,60 @@
                                                                         "id": "aad020b8b826fc5b585082458b66ea33",
                                                                         "type": "MACROPONENT"
                                                                     },
-                                                                    "elementLabel": "Toggle 1",
-                                                                    "elementId": "toggle_1",
+                                                                    "elementLabel": "Automatic imports",
+                                                                    "elementId": "schedule_automatic_imports",
                                                                     "eventMappings": [
-                                                                        
+                                                                        {
+                                                                            "eventMappingId": "clzaabubhhqaabbxeddffhhwpkwaavuyo",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_toggle.NOW_TOGGLE#CHECKED_SET",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "targetId": "clzaabubhhqaabbxfddffhhwcclehheetjjr",
+                                                                                    "type": "CLIENT_SCRIPT",
+                                                                                    "declarativeAction": null,
+                                                                                    "event": null,
+                                                                                    "operation": null,
+                                                                                    "clientScript": {
+                                                                                        "sysId": "babd31171bc34a504929fc451a4bcbba",
+                                                                                        "payload": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": {}
+                                                                                        }
+                                                                                    },
+                                                                                    "conditional": null,
+                                                                                    "broker": null
+                                                                                },
+                                                                                {
+                                                                                    "targetId": "clzaadeiulaaccccxddffhhyjjickivg",
+                                                                                    "type": "EVENT",
+                                                                                    "declarativeAction": null,
+                                                                                    "event": {
+                                                                                        "sysId": "32408b42ff7a10109046e490703bf176",
+                                                                                        "payload": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": {
+                                                                                                "propName": "showImport",
+                                                                                                "value": "true"
+                                                                                            }
+                                                                                        },
+                                                                                        "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                                                                                    },
+                                                                                    "operation": null,
+                                                                                    "clientScript": null,
+                                                                                    "conditional": null,
+                                                                                    "broker": null
+                                                                                }
+                                                                            ],
+                                                                            "sourceEventDefinition": {
+                                                                                "id": null,
+                                                                                "apiName": "sn_toggle.NOW_TOGGLE#CHECKED_SET",
+                                                                                "type": "UXEVENT"
+                                                                            }
+                                                                        }
                                                                     ],
                                                                     "propertyValues": {
                                                                         "size": {
@@ -3351,7 +3401,7 @@
                                                                     },
                                                                     "items": [
                                                                         {
-                                                                            "element_id": "toggle_1",
+                                                                            "element_id": "schedule_automatic_imports",
                                                                             "styles": {}
                                                                         }
                                                                     ],
@@ -3492,8 +3542,19 @@
                                                             }
                                                         },
                                                         "isHidden": {
-                                                            "type": "JSON_LITERAL",
-                                                            "value": null
+                                                            "type": "UNARY",
+                                                            "operation": {
+                                                                "operator": "NOT",
+                                                                "operand": {
+                                                                    "type": "STATE_BINDING",
+                                                                    "binding": {
+                                                                        "address": [
+                                                                            "importRecordObj",
+                                                                            "schedule_automatic_imports"
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            }
                                                         },
                                                         "slot": null,
                                                         "styles": null,
@@ -3508,7 +3569,37 @@
                                                                     "preset": null,
                                                                     "elementLabel": "Frequency Selector",
                                                                     "eventMappings": [
-                                                                        
+                                                                        {
+                                                                            "eventMappingId": "clzaabyaapxaabbyhddffhhwvdaaddsbbzi",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "targetId": "clzaabyaapxaabbyiddffhhwddgcchhmvwbb",
+                                                                                    "type": "CLIENT_SCRIPT",
+                                                                                    "declarativeAction": null,
+                                                                                    "event": null,
+                                                                                    "operation": null,
+                                                                                    "clientScript": {
+                                                                                        "sysId": "babd31171bc34a504929fc451a4bcbba",
+                                                                                        "payload": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": {}
+                                                                                        }
+                                                                                    },
+                                                                                    "conditional": null,
+                                                                                    "broker": null
+                                                                                }
+                                                                            ],
+                                                                            "sourceEventDefinition": {
+                                                                                "id": null,
+                                                                                "apiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
+                                                                                "type": "UXEVENT"
+                                                                            }
+                                                                        }
                                                                     ],
                                                                     "propertyValues": {
                                                                         "size": {
@@ -3738,8 +3829,14 @@
                                                             }
                                                         },
                                                         "isHidden": {
-                                                            "type": "JSON_LITERAL",
-                                                            "value": null
+                                                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                            "script": {
+                                                                "apiVersion": "2.0.0",
+                                                                "controllerElementId": null,
+                                                                "inlineScript": null,
+                                                                "scriptSysId": "87ecf4ba1ba3ce504929fc451a4bcba8",
+                                                                "target": null
+                                                            }
                                                         },
                                                         "slot": null,
                                                         "styles": null,
@@ -3753,7 +3850,37 @@
                                                                     "elementLabel": "Day Selector",
                                                                     "elementId": "day_of_week",
                                                                     "eventMappings": [
-                                                                        
+                                                                        {
+                                                                            "eventMappingId": "clzaabyasoaabbykddffhhwiipftjjldb",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "targetId": "clzaabyasoaabbylddffhhwrggjjhiivee",
+                                                                                    "type": "CLIENT_SCRIPT",
+                                                                                    "declarativeAction": null,
+                                                                                    "event": null,
+                                                                                    "operation": null,
+                                                                                    "clientScript": {
+                                                                                        "sysId": "babd31171bc34a504929fc451a4bcbba",
+                                                                                        "payload": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": {}
+                                                                                        }
+                                                                                    },
+                                                                                    "conditional": null,
+                                                                                    "broker": null
+                                                                                }
+                                                                            ],
+                                                                            "sourceEventDefinition": {
+                                                                                "id": null,
+                                                                                "apiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
+                                                                                "type": "UXEVENT"
+                                                                            }
+                                                                        }
                                                                     ],
                                                                     "propertyValues": {
                                                                         "size": {
@@ -3768,7 +3895,7 @@
                                                                             "type": "TRANSLATION_LITERAL",
                                                                             "value": {
                                                                                 "code": null,
-                                                                                "message": "Day of Month",
+                                                                                "message": "Day of Week",
                                                                                 "comment": ""
                                                                             }
                                                                         },
@@ -4033,8 +4160,44 @@
                                                             }
                                                         },
                                                         "isHidden": {
-                                                            "type": "JSON_LITERAL",
-                                                            "value": null
+                                                            "type": "BINARY",
+                                                            "operation": {
+                                                                "operator": "AND",
+                                                                "left": {
+                                                                    "type": "UNARY",
+                                                                    "operation": {
+                                                                        "operator": "NOT",
+                                                                        "operand": {
+                                                                            "type": "STATE_BINDING",
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "importRecordObj",
+                                                                                    "schedule_automatic_imports"
+                                                                                ]
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                },
+                                                                "right": {
+                                                                    "type": "BINARY",
+                                                                    "operation": {
+                                                                        "operator": "NOT_EQUAL",
+                                                                        "left": {
+                                                                            "type": "STATE_BINDING",
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "importRecordObj",
+                                                                                    "frequency"
+                                                                                ]
+                                                                            }
+                                                                        },
+                                                                        "right": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "monthly"
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
                                                         },
                                                         "preset": null,
                                                         "slot": null,
@@ -4050,7 +4213,67 @@
                                                                     "preset": null,
                                                                     "elementLabel": "Day of month selector",
                                                                     "eventMappings": [
-                                                                        
+                                                                        {
+                                                                            "eventMappingId": "clzaacfftnwaabbzbddffhhwrrgwrtlj",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "targetId": "clzaacfftnwaabbzcddffhhwqpffgucft",
+                                                                                    "type": "CLIENT_SCRIPT",
+                                                                                    "declarativeAction": null,
+                                                                                    "event": null,
+                                                                                    "operation": null,
+                                                                                    "clientScript": {
+                                                                                        "sysId": "babd31171bc34a504929fc451a4bcbba",
+                                                                                        "payload": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": {}
+                                                                                        }
+                                                                                    },
+                                                                                    "conditional": null,
+                                                                                    "broker": null
+                                                                                },
+                                                                                {
+                                                                                    "targetId": "clzaadeeggegaabbybbddffhhyeeggiiyxshhy",
+                                                                                    "type": "EVENT",
+                                                                                    "declarativeAction": null,
+                                                                                    "event": {
+                                                                                        "sysId": "32408b42ff7a10109046e490703bf176",
+                                                                                        "payload": {
+                                                                                            "type": "MAP_CONTAINER",
+                                                                                            "container": {
+                                                                                                "propName": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "importRecordObj"
+                                                                                                },
+                                                                                                "value": {
+                                                                                                    "type": "STATE_BINDING",
+                                                                                                    "binding": {
+                                                                                                        "address": [
+                                                                                                            "importRecordObj"
+                                                                                                        ]
+                                                                                                    }
+                                                                                                }
+                                                                                            }
+                                                                                        },
+                                                                                        "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                                                                                    },
+                                                                                    "operation": null,
+                                                                                    "clientScript": null,
+                                                                                    "conditional": null,
+                                                                                    "broker": null
+                                                                                }
+                                                                            ],
+                                                                            "sourceEventDefinition": {
+                                                                                "id": null,
+                                                                                "apiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
+                                                                                "type": "UXEVENT"
+                                                                            }
+                                                                        }
                                                                     ],
                                                                     "propertyValues": {
                                                                         "size": {
@@ -4210,8 +4433,38 @@
                                                             }
                                                         },
                                                         "isHidden": {
-                                                            "type": "JSON_LITERAL",
-                                                            "value": null
+                                                            "type": "BINARY",
+                                                            "operation": {
+                                                                "operator": "AND",
+                                                                "left": {
+                                                                    "type": "STATE_BINDING",
+                                                                    "binding": {
+                                                                        "address": [
+                                                                            "importRecordObj",
+                                                                            "schedule_automatic_imports"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                "right": {
+                                                                    "type": "BINARY",
+                                                                    "operation": {
+                                                                        "operator": "NOT_EQUAL",
+                                                                        "left": {
+                                                                            "type": "STATE_BINDING",
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "importRecordObj",
+                                                                                    "frequency"
+                                                                                ]
+                                                                            }
+                                                                        },
+                                                                        "right": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "periodically"
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
                                                         },
                                                         "slot": null,
                                                         "styles": null,
@@ -4365,7 +4618,7 @@
                                                                     "styles": null
                                                                 },
                                                                 {
-                                                                    "elementId": "input_1",
+                                                                    "elementId": "days_interval",
                                                                     "definition": {
                                                                         "id": "bb0f92e8d7eff1590624bfe69d316f23",
                                                                         "type": "MACROPONENT"
@@ -4427,6 +4680,22 @@
                                                                                     },
                                                                                     "conditional": null,
                                                                                     "broker": null
+                                                                                },
+                                                                                {
+                                                                                    "targetId": "clzaaciiccwqaabbzdddffhhwjjaabbvpccbt",
+                                                                                    "type": "CLIENT_SCRIPT",
+                                                                                    "declarativeAction": null,
+                                                                                    "event": null,
+                                                                                    "operation": null,
+                                                                                    "clientScript": {
+                                                                                        "sysId": "babd31171bc34a504929fc451a4bcbba",
+                                                                                        "payload": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": {}
+                                                                                        }
+                                                                                    },
+                                                                                    "conditional": null,
+                                                                                    "broker": null
                                                                                 }
                                                                             ],
                                                                             "sourceEventDefinition": {
@@ -4461,7 +4730,8 @@
                                                                             "type": "STATE_BINDING",
                                                                             "binding": {
                                                                                 "address": [
-                                                                                    "importRecordObj"
+                                                                                    "importRecordObj",
+                                                                                    "days_interval"
                                                                                 ]
                                                                             }
                                                                         },
@@ -4575,7 +4845,7 @@
                                                                             "styles": {}
                                                                         },
                                                                         {
-                                                                            "element_id": "input_1",
+                                                                            "element_id": "days_interval",
                                                                             "styles": {}
                                                                         }
                                                                     ],
@@ -11918,6 +12188,9 @@
   "message" : "Day of Month",
   "comment" : ""
 }, {
+  "message" : "Day of Week",
+  "comment" : ""
+}, {
   "message" : "Delete",
   "comment" : ""
 }, {
@@ -12245,13 +12518,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 15:21:42</sys_created_on>
         <sys_id>b67a815b1b8b861089a011761a4bcb71</sys_id>
-        <sys_mod_count>166</sys_mod_count>
+        <sys_mod_count>198</sys_mod_count>
         <sys_name>Import-Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_b67a815b1b8b861089a011761a4bcb71</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-07-18 18:47:30</sys_updated_on>
+        <sys_updated_on>2024-07-25 22:00:26</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
