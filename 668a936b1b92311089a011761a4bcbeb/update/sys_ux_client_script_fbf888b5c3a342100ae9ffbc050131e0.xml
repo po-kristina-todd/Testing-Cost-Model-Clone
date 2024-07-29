@@ -32,23 +32,25 @@ function handler({ api, event, helpers, imports }) {
         // Define the filter IDs
         const costModelFilterId = "1i2rpoug83ornqh0qc3";
         const fiscalPeriodFilterId = "1i2u0tgr4n6ngcmst63g";
-        const segmentFilterId = "1i2un9p9j5ndnlgl7fig";
-        const costObjectFilterId = "1i3145bl27qoubt262so";
+        const segmentFilterIdSegment = "segment_select_segment";
+        const segmentFilterIdCostObject = "segment_select_cost_object";
+        const costObjectFilterId = "cost_object_select_cost_object";
 
         switch (tab) {
             case 'id=overview':
-                moveFilters([fiscalPeriodFilterId, segmentFilterId, costObjectFilterId], activeFilters, inactiveFilters);
+                moveFilters([fiscalPeriodFilterId, segmentFilterIdSegment, segmentFilterIdCostObject, costObjectFilterId], activeFilters, inactiveFilters);
                 break;
             case 'id=cost_model':
-                moveFilters([segmentFilterId, costObjectFilterId], activeFilters, inactiveFilters);
+                moveFilters([segmentFilterIdSegment, segmentFilterIdCostObject, costObjectFilterId], activeFilters, inactiveFilters);
                 moveFilters([costModelFilterId, fiscalPeriodFilterId], inactiveFilters, activeFilters);
                 break;
             case 'id=segment':
-                moveFilters([costObjectFilterId], activeFilters, inactiveFilters);
-                moveFilters([costModelFilterId, fiscalPeriodFilterId, segmentFilterId], inactiveFilters, activeFilters);
+                moveFilters([segmentFilterIdCostObject, costObjectFilterId], activeFilters, inactiveFilters);
+                moveFilters([costModelFilterId, fiscalPeriodFilterId, segmentFilterIdSegment], inactiveFilters, activeFilters);
                 break;
             case 'id=cost_object':
-                moveFilters([costModelFilterId, fiscalPeriodFilterId, segmentFilterId, costObjectFilterId], inactiveFilters, activeFilters);
+                moveFilters([segmentFilterIdSegment], activeFilters, inactiveFilters);
+                moveFilters([costModelFilterId, fiscalPeriodFilterId, segmentFilterIdCostObject, costObjectFilterId], inactiveFilters, activeFilters);
                 break;
             default:
                 console.warn('Unknown tab:', tab);
@@ -56,10 +58,12 @@ function handler({ api, event, helpers, imports }) {
     }
 
     const selectedTab = event.payload.selectedTab;
-    let activeFilters = api.state.parFilters;
-    let inactiveFilters = api.state.inactiveFilters;
+    let activeFilters = [...api.state.parFilters];
+    let inactiveFilters = [...api.state.inactiveFilters];
 
     updateFilters(selectedTab, activeFilters, inactiveFilters);
+    console.log(`new activeFilters ${JSON.stringify(activeFilters, null, 2)}`);
+    console.log(`new inactiveFilters ${JSON.stringify(inactiveFilters, null, 2)}`);
 
     api.setState("parFilters", activeFilters);
     api.setState("inactiveFilters", inactiveFilters);
@@ -69,14 +73,14 @@ function handler({ api, event, helpers, imports }) {
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-22 15:16:25</sys_created_on>
         <sys_id>fbf888b5c3a342100ae9ffbc050131e0</sys_id>
-        <sys_mod_count>69</sys_mod_count>
+        <sys_mod_count>77</sys_mod_count>
         <sys_name>Match Filters to Tab</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_fbf888b5c3a342100ae9ffbc050131e0</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-29 19:54:46</sys_updated_on>
+        <sys_updated_on>2024-07-29 22:13:28</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>
