@@ -1349,6 +1349,29 @@
                                                                         "clientScript": null,
                                                                         "conditional": null,
                                                                         "broker": null
+                                                                    },
+                                                                    {
+                                                                        "targetId": "clzddaaeejddpaaccawddffhhwnxchgeeoe",
+                                                                        "type": "EVENT",
+                                                                        "declarativeAction": null,
+                                                                        "event": {
+                                                                            "sysId": "32408b42ff7a10109046e490703bf176",
+                                                                            "payload": {
+                                                                                "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                                "script": {
+                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconsole.log(event)\n\tvar query =\"nameSTARTSWITH\" + event.payload.value +\"^element!=NULL^\";\n\treturn {\n\t\tpropName: 'sourceMappingQuert',\n\t\tvalue: query\n\t};\n}",
+                                                                                    "apiVersion": "1.0.0",
+                                                                                    "controllerElementId": null,
+                                                                                    "scriptSysId": null,
+                                                                                    "target": null
+                                                                                }
+                                                                            },
+                                                                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                                                                        },
+                                                                        "operation": null,
+                                                                        "clientScript": null,
+                                                                        "conditional": null,
+                                                                        "broker": null
                                                                     }
                                                                 ],
                                                                 "sourceEventDefinition": {
@@ -4160,43 +4183,13 @@
                                                             }
                                                         },
                                                         "isHidden": {
-                                                            "type": "BINARY",
-                                                            "operation": {
-                                                                "operator": "AND",
-                                                                "left": {
-                                                                    "type": "UNARY",
-                                                                    "operation": {
-                                                                        "operator": "NOT",
-                                                                        "operand": {
-                                                                            "type": "STATE_BINDING",
-                                                                            "binding": {
-                                                                                "address": [
-                                                                                    "importRecordObj",
-                                                                                    "schedule_automatic_imports"
-                                                                                ]
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                },
-                                                                "right": {
-                                                                    "type": "BINARY",
-                                                                    "operation": {
-                                                                        "operator": "NOT_EQUAL",
-                                                                        "left": {
-                                                                            "type": "STATE_BINDING",
-                                                                            "binding": {
-                                                                                "address": [
-                                                                                    "importRecordObj",
-                                                                                    "frequency"
-                                                                                ]
-                                                                            }
-                                                                        },
-                                                                        "right": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": "monthly"
-                                                                        }
-                                                                    }
-                                                                }
+                                                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                            "script": {
+                                                                "apiVersion": "2.0.0",
+                                                                "controllerElementId": null,
+                                                                "inlineScript": null,
+                                                                "scriptSysId": "537fb8cb1ba702904929fc451a4bcba4",
+                                                                "target": null
                                                             }
                                                         },
                                                         "preset": null,
@@ -4433,37 +4426,13 @@
                                                             }
                                                         },
                                                         "isHidden": {
-                                                            "type": "BINARY",
-                                                            "operation": {
-                                                                "operator": "AND",
-                                                                "left": {
-                                                                    "type": "STATE_BINDING",
-                                                                    "binding": {
-                                                                        "address": [
-                                                                            "importRecordObj",
-                                                                            "schedule_automatic_imports"
-                                                                        ]
-                                                                    }
-                                                                },
-                                                                "right": {
-                                                                    "type": "BINARY",
-                                                                    "operation": {
-                                                                        "operator": "NOT_EQUAL",
-                                                                        "left": {
-                                                                            "type": "STATE_BINDING",
-                                                                            "binding": {
-                                                                                "address": [
-                                                                                    "importRecordObj",
-                                                                                    "frequency"
-                                                                                ]
-                                                                            }
-                                                                        },
-                                                                        "right": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": "periodically"
-                                                                        }
-                                                                    }
-                                                                }
+                                                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                            "script": {
+                                                                "apiVersion": "2.0.0",
+                                                                "controllerElementId": null,
+                                                                "inlineScript": null,
+                                                                "scriptSysId": "937fb8cb1ba702904929fc451a4bcba4",
+                                                                "target": null
                                                             }
                                                         },
                                                         "slot": null,
@@ -6908,12 +6877,13 @@
                                                                             }
                                                                         },
                                                                         "items": {
-                                                                            "type": "DATA_OUTPUT_BINDING",
-                                                                            "binding": {
-                                                                                "address": [
-                                                                                    "get_target_fields_for_dropdown",
-                                                                                    "output"
-                                                                                ]
+                                                                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                            "script": {
+                                                                                "apiVersion": "2.0.0",
+                                                                                "controllerElementId": null,
+                                                                                "inlineScript": null,
+                                                                                "scriptSysId": "f1b312cb1b6f02904929fc451a4bcb96",
+                                                                                "target": null
                                                                             }
                                                                         },
                                                                         "optional": {
@@ -11155,7 +11125,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "target_field,required,source_field,sys_created_on,source_field_type,target_field_type"
+                "value": "target_field,required,source_field,sys_created_on,source_field_type,target_field_type,data_import_definition,target_table"
             },
             "orderBy": {
                 "type": "JSON_LITERAL",
@@ -11932,6 +11902,36 @@
         "eventMappings": [
             
         ]
+    },
+    {
+        "elementId": "process_script_include_2",
+        "elementLabel": "Process Script Include 2",
+        "readEvaluationMode": "EAGER",
+        "definition": {
+            "id": "09c2051d1b53c21089a011761a4bcb26",
+            "type": "TRANSFORM"
+        },
+        "inputValues": {
+            "scriptName": {
+                "type": "JSON_LITERAL",
+                "value": "workspaceHelper"
+            },
+            "functionName": {
+                "type": "JSON_LITERAL",
+                "value": "getTableAndAvailableFields"
+            },
+            "inputValues": {
+                "type": "JSON_LITERAL",
+                "value": "{\"targetTables\":'x_prop_pocm_operational_data,x_prop_pocm_allocations,x_prop_pocm_allocation_rule'}"
+            },
+            "inputValue": {
+                "type": "JSON_LITERAL",
+                "value": "{\"targetTables\":\"x_prop_pocm_allocation_rule,x_prop_pocm_allocations,x_prop_pocm_operational_data\"}"
+            }
+        },
+        "eventMappings": [
+            
+        ]
     }
 ]</data>
         <description/>
@@ -12518,13 +12518,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 15:21:42</sys_created_on>
         <sys_id>b67a815b1b8b861089a011761a4bcb71</sys_id>
-        <sys_mod_count>198</sys_mod_count>
+        <sys_mod_count>216</sys_mod_count>
         <sys_name>Import-Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_b67a815b1b8b861089a011761a4bcb71</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-07-25 22:00:26</sys_updated_on>
+        <sys_updated_on>2024-07-26 22:42:03</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
