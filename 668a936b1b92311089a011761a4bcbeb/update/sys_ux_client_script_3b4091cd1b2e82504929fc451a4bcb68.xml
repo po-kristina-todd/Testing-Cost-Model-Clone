@@ -34,10 +34,9 @@ function handler({
             var updated = false;
 
             if (clientObj[sysId]) {
-                console.log('in object');
+              
 
                 if (clientObj[sysId].updated) {
-                    console.log('updated');
                     percentage = parseFloat(clientObj[sysId].percentage);
                     costObj = (clientObj[sysId].cost_object != null) ? clientObj[sysId].cost_object : results[i].cost_object.value;
                     updated = true;
@@ -53,7 +52,6 @@ function handler({
             total = total + percentage;
         }
     }
-console.log('retrievedOBJ', percentObj)
     api.setState('totalPercent', total);
     api.setState('percentObj', percentObj);
 }]]></script>
@@ -62,14 +60,14 @@ console.log('retrievedOBJ', percentObj)
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-05-31 20:17:47</sys_created_on>
         <sys_id>3b4091cd1b2e82504929fc451a4bcb68</sys_id>
-        <sys_mod_count>48</sys_mod_count>
+        <sys_mod_count>50</sys_mod_count>
         <sys_name>setPercentObject</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_3b4091cd1b2e82504929fc451a4bcb68</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-07-12 21:24:24</sys_updated_on>
+        <sys_updated_on>2024-07-29 19:56:32</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>
