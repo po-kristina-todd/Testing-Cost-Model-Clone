@@ -122,59 +122,6 @@
                                                             "broker": null,
                                                             "clientScript": null,
                                                             "conditional": {
-                                                                "operation": {
-                                                                    "operand": {
-                                                                        "binding": {
-                                                                            "address": [
-                                                                                "newRecord"
-                                                                            ]
-                                                                        },
-                                                                        "type": "STATE_BINDING"
-                                                                    },
-                                                                    "operator": "NOT"
-                                                                },
-                                                                "type": "UNARY"
-                                                            },
-                                                            "declarativeAction": null,
-                                                            "event": null,
-                                                            "operation": {
-                                                                "dataBrokerId": "ecea0c401b0686d089a011761a4bcb8c",
-                                                                "operationName": "EXECUTE",
-                                                                "parentResourceId": "pocm_update_record_1",
-                                                                "payload": {
-                                                                    "container": {
-                                                                        "stateObj": {
-                                                                            "binding": {
-                                                                                "address": [
-                                                                                    "clientStateValues"
-                                                                                ]
-                                                                            },
-                                                                            "type": "STATE_BINDING"
-                                                                        },
-                                                                        "sysID": {
-                                                                            "binding": {
-                                                                                "address": [
-                                                                                    "sysId"
-                                                                                ],
-                                                                                "category": "props"
-                                                                            },
-                                                                            "type": "CONTEXT_BINDING"
-                                                                        },
-                                                                        "table": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": "x_prop_enablement_data_translation_rule"
-                                                                        }
-                                                                    },
-                                                                    "type": "MAP_CONTAINER"
-                                                                }
-                                                            },
-                                                            "targetId": "clvraanjkhhaabbxdddffhhzjaadddncki",
-                                                            "type": "DATABROKER_OP"
-                                                        },
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": null,
-                                                            "conditional": {
                                                                 "binding": {
                                                                     "address": [
                                                                         "newRecord"
@@ -207,6 +154,59 @@
                                                                 }
                                                             },
                                                             "targetId": "clzhhgqjbiaabbxjddffhhruvowemsc",
+                                                            "type": "DATABROKER_OP"
+                                                        },
+                                                        {
+                                                            "broker": null,
+                                                            "clientScript": null,
+                                                            "conditional": {
+                                                                "operation": {
+                                                                    "operand": {
+                                                                        "binding": {
+                                                                            "address": [
+                                                                                "newRecord"
+                                                                            ]
+                                                                        },
+                                                                        "type": "STATE_BINDING"
+                                                                    },
+                                                                    "operator": "NOT"
+                                                                },
+                                                                "type": "UNARY"
+                                                            },
+                                                            "declarativeAction": null,
+                                                            "event": null,
+                                                            "operation": {
+                                                                "dataBrokerId": "fafcac301b66825089a011761a4bcbc4",
+                                                                "operationName": "EXECUTE",
+                                                                "parentResourceId": "updaterecordpocm_1",
+                                                                "payload": {
+                                                                    "container": {
+                                                                        "stateObj": {
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "clientStateValues"
+                                                                                ]
+                                                                            },
+                                                                            "type": "STATE_BINDING"
+                                                                        },
+                                                                        "sysID": {
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "sysId"
+                                                                                ],
+                                                                                "category": "props"
+                                                                            },
+                                                                            "type": "CONTEXT_BINDING"
+                                                                        },
+                                                                        "table": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "x_prop_enablement_data_translation_rule"
+                                                                        }
+                                                                    },
+                                                                    "type": "MAP_CONTAINER"
+                                                                }
+                                                            },
+                                                            "targetId": "clziitwgztaabbxccddffhhqcchywiitlo",
                                                             "type": "DATABROKER_OP"
                                                         }
                                                     ]
@@ -3829,6 +3829,131 @@
             }
         },
         "readEvaluationMode": "EXPLICIT"
+    },
+    {
+        "definition": {
+            "id": "fafcac301b66825089a011761a4bcbc4",
+            "type": "TRANSFORM"
+        },
+        "elementId": "updaterecordpocm_1",
+        "elementLabel": "updateRecordPOCM 1",
+        "eventMappings": [
+            {
+                "eventMappingId": "clziityedgaaccaaeeddffhhqykieehhkme",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf_page.NOW_UXF_PAGE#ADD_NOTIFICATIONS",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {
+                                    "items": [
+                                        {
+                                            "content": "Success! Your updates have been saved",
+                                            "icon": "circle-check-fill",
+                                            "id": "alert_1",
+                                            "status": "positive"
+                                        }
+                                    ]
+                                }
+                            },
+                            "sysId": "49fe7d575f983bb3f8eea3fa8d40694c"
+                        },
+                        "operation": null,
+                        "targetId": "clziityedgaaccaaffddffhhqsjjshhcbba",
+                        "type": "EVENT"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf_page.NOW_UXF_PAGE#SET_LOADING_STATE",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {
+                                    "action": null,
+                                    "label": null,
+                                    "loading": false,
+                                    "nonBlocking": false
+                                }
+                            },
+                            "sysId": "0404f68486f1baab1dc7ef2a27a3de50"
+                        },
+                        "operation": null,
+                        "targetId": "clziityycchhaacccceddffhhqnxlskahaa",
+                        "type": "EVENT"
+                    }
+                ]
+            },
+            {
+                "eventMappingId": "clziitzffbffaaccccpddffhhqbbhcbbnbbzk",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_OP_INITIATED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_OP_INITIATED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf_page.NOW_UXF_PAGE#SET_LOADING_STATE",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {
+                                    "action": null,
+                                    "label": "Loading...",
+                                    "loading": true,
+                                    "nonBlocking": false
+                                }
+                            },
+                            "sysId": "0404f68486f1baab1dc7ef2a27a3de50"
+                        },
+                        "operation": null,
+                        "targetId": "clziitzffbffaaccccqddffhhqtjddeejiikee",
+                        "type": "EVENT"
+                    }
+                ]
+            }
+        ],
+        "inputValues": {
+            "stateObj": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "sysID": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            }
+        },
+        "readEvaluationMode": "EXPLICIT"
     }
 ]</data>
         <description/>
@@ -4178,14 +4303,14 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-05-02 15:41:22</sys_created_on>
         <sys_id>880643af1b7d06d089a011761a4bcbc1</sys_id>
-        <sys_mod_count>199</sys_mod_count>
+        <sys_mod_count>200</sys_mod_count>
         <sys_name>Data Translation Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_880643af1b7d06d089a011761a4bcbc1</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-07-29 21:25:59</sys_updated_on>
+        <sys_updated_on>2024-07-30 19:48:44</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=880643af1b7d06d089a011761a4bcbc1"/>
 </record_update>
