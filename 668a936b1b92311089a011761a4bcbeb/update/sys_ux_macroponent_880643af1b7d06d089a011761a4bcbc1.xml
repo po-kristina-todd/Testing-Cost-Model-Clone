@@ -185,9 +185,9 @@
                                                             "declarativeAction": null,
                                                             "event": null,
                                                             "operation": {
-                                                                "dataBrokerId": "cb3151441b4a86d089a011761a4bcbc7",
+                                                                "dataBrokerId": "2d4c35011b22c2504929fc451a4bcbf8",
                                                                 "operationName": "EXECUTE",
-                                                                "parentResourceId": "pocm_create_record_1",
+                                                                "parentResourceId": "insertrecordpocm_1",
                                                                 "payload": {
                                                                     "container": {
                                                                         "stateObj": {
@@ -206,7 +206,7 @@
                                                                     "type": "MAP_CONTAINER"
                                                                 }
                                                             },
-                                                            "targetId": "clwiaasaavbaabbwcddffhhvgtjjiaaeeei",
+                                                            "targetId": "clzhhgqjbiaabbxjddffhhruvowemsc",
                                                             "type": "DATABROKER_OP"
                                                         }
                                                     ]
@@ -523,7 +523,7 @@
                                     "id": "8592cf18d86865b5e96975a1294ed7a4",
                                     "type": "MACROPONENT"
                                 },
-                                "elementId": "select_1",
+                                "elementId": "cost_model",
                                 "elementLabel": "Cost Model Selector",
                                 "eventMappings": [
                                     {
@@ -744,7 +744,7 @@
                                 "children": null,
                                 "items": [
                                     {
-                                        "element_id": "select_1",
+                                        "element_id": "cost_model",
                                         "styles": {
                                             "width": "35%"
                                         }
@@ -853,7 +853,7 @@
                                                             "id": "8592cf18d86865b5e96975a1294ed7a4",
                                                             "type": "MACROPONENT"
                                                         },
-                                                        "elementId": "select_2",
+                                                        "elementId": "field",
                                                         "elementLabel": "Field Selector",
                                                         "eventMappings": [
                                                             {
@@ -1063,7 +1063,7 @@
                                                         "children": null,
                                                         "items": [
                                                             {
-                                                                "element_id": "select_2",
+                                                                "element_id": "field",
                                                                 "styles": {
                                                                     "flex": "none",
                                                                     "width": "35%"
@@ -1349,7 +1349,7 @@
                                                             "id": "bb0f92e8d7eff1590624bfe69d316f23",
                                                             "type": "MACROPONENT"
                                                         },
-                                                        "elementId": "input_1",
+                                                        "elementId": "replace_with",
                                                         "elementLabel": "Replace With Input",
                                                         "eventMappings": [
                                                             {
@@ -1649,7 +1649,7 @@
                                                         "children": null,
                                                         "items": [
                                                             {
-                                                                "element_id": "input_1",
+                                                                "element_id": "replace_with",
                                                                 "styles": {
                                                                     "width": "35%"
                                                                 }
@@ -1930,7 +1930,7 @@
                                     "id": "9954dccfd63d28785f1b8392b19a73a2",
                                     "type": "MACROPONENT"
                                 },
-                                "elementId": "condition_builder_1",
+                                "elementId": "conditions",
                                 "elementLabel": "Condition Builder 1",
                                 "eventMappings": [
                                     {
@@ -2107,7 +2107,7 @@
                                         "styles": {}
                                     },
                                     {
-                                        "element_id": "condition_builder_1",
+                                        "element_id": "conditions",
                                         "styles": {}
                                     }
                                 ],
@@ -3754,14 +3754,14 @@
     },
     {
         "definition": {
-            "id": "cb3151441b4a86d089a011761a4bcbc7",
+            "id": "2d4c35011b22c2504929fc451a4bcbf8",
             "type": "TRANSFORM"
         },
-        "elementId": "pocm_create_record_1",
-        "elementLabel": "POCM Create Record 1",
+        "elementId": "insertrecordpocm_1",
+        "elementLabel": "insertRecordPOCM 1",
         "eventMappings": [
             {
-                "eventMappingId": "clyixyeeqhaaffkuddffhhqbbbbymqbbyg",
+                "eventMappingId": "clzhhhjjwldaaccaaaaddffhhrucmccglhn",
                 "isConfiguration": false,
                 "offRowStorageId": null,
                 "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
@@ -3773,6 +3773,25 @@
                 },
                 "sourceEventSysId": null,
                 "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "x_prop_pocm.SCREEN_STATUS_CHANGED",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {
+                                    "status": "closed"
+                                }
+                            },
+                            "sysId": "8ea300371b3106d04929fc451a4bcb18"
+                        },
+                        "operation": null,
+                        "targetId": "clzhhhaaweaaccaaeddffhhrbbiixsgdvm",
+                        "type": "EVENT"
+                    },
                     {
                         "broker": null,
                         "clientScript": null,
@@ -3793,26 +3812,7 @@
                             "sysId": "23639dc41b4a86d089a011761a4bcbb7"
                         },
                         "operation": null,
-                        "targetId": "clyiyaazmpaafflbbddffhhqzeebvlueeee",
-                        "type": "EVENT"
-                    },
-                    {
-                        "broker": null,
-                        "clientScript": null,
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": {
-                            "apiName": "x_prop_pocm.SCREEN_STATUS_CHANGED",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {
-                                    "status": "closed"
-                                }
-                            },
-                            "sysId": "8ea300371b3106d04929fc451a4bcb18"
-                        },
-                        "operation": null,
-                        "targetId": "clyrbeehsfaaczffddffhhqdxhhffcjjbee",
+                        "targetId": "clzhhiaagffddaabbwnddffhhqffwochggbz",
                         "type": "EVENT"
                     }
                 ]
@@ -4167,9 +4167,7 @@
         "id": "",
         "initialValue": {
             "type": "JSON_LITERAL",
-            "value": [
-                
-            ]
+            "value": {}
         },
         "name": "clientStateValues",
         "shape": "",
@@ -4180,14 +4178,14 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-05-02 15:41:22</sys_created_on>
         <sys_id>880643af1b7d06d089a011761a4bcbc1</sys_id>
-        <sys_mod_count>190</sys_mod_count>
+        <sys_mod_count>199</sys_mod_count>
         <sys_name>Data Translation Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_880643af1b7d06d089a011761a4bcbc1</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-07-18 19:10:36</sys_updated_on>
+        <sys_updated_on>2024-07-29 21:25:59</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=880643af1b7d06d089a011761a4bcbc1"/>
 </record_update>
