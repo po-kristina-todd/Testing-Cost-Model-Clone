@@ -20713,7 +20713,7 @@
                                                                                             "script": {
                                                                                                 "apiVersion": "1.0.0",
                                                                                                 "controllerElementId": null,
-                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tif (event.payload.value) {\n\t\treturn {\n\t\t\tpropName: \"selectedSegment\",\n\t\t\tvalue: event.payload.value\n\t\t};\n\t}\n}",
+                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tif (event.payload.value) {\n\t\treturn {\n\t\t\tpropName: \"selectedSegmentCostObject\",\n\t\t\tvalue: event.payload.value\n\t\t};\n\t}\n}",
                                                                                                 "scriptSysId": null,
                                                                                                 "target": null
                                                                                             },
@@ -21115,7 +21115,7 @@
                                                                                 "operand": {
                                                                                     "binding": {
                                                                                         "address": [
-                                                                                            "selectedSegment"
+                                                                                            "selectedSegmentCostObject"
                                                                                         ]
                                                                                     },
                                                                                     "type": "STATE_BINDING"
@@ -25429,21 +25429,14 @@
                                                                                                                             }
                                                                                                                         },
                                                                                                                         "heading": {
-                                                                                                                            "container": {
-                                                                                                                                "label": {
-                                                                                                                                    "type": "TRANSLATION_LITERAL",
-                                                                                                                                    "value": {
-                                                                                                                                        "code": null,
-                                                                                                                                        "comment": "",
-                                                                                                                                        "message": "Select a Cost Object"
-                                                                                                                                    }
-                                                                                                                                },
-                                                                                                                                "level": {
-                                                                                                                                    "type": "JSON_LITERAL",
-                                                                                                                                    "value": 3
-                                                                                                                                }
+                                                                                                                            "script": {
+                                                                                                                                "apiVersion": "2.0.0",
+                                                                                                                                "controllerElementId": null,
+                                                                                                                                "inlineScript": null,
+                                                                                                                                "scriptSysId": "2a592ed0c3b346500ae9ffbc05013146",
+                                                                                                                                "target": null
                                                                                                                             },
-                                                                                                                            "type": "MAP_CONTAINER"
+                                                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
                                                                                                                         },
                                                                                                                         "illustration": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -27206,7 +27199,7 @@
                             {
                                 "binding": {
                                     "address": [
-                                        "selectedSegment"
+                                        "selectedSegmentCostObject"
                                     ]
                                 },
                                 "type": "STATE_BINDING"
@@ -27222,7 +27215,7 @@
                                             {
                                                 "binding": {
                                                     "address": [
-                                                        "selectedSegment"
+                                                        "selectedSegmentCostObject"
                                                     ]
                                                 },
                                                 "type": "STATE_BINDING"
@@ -27400,9 +27393,6 @@
   "message" : "Select a Cost Model",
   "comment" : ""
 }, {
-  "message" : "Select a Cost Object",
-  "comment" : ""
-}, {
   "message" : "Select a segment",
   "comment" : ""
 }, {
@@ -27542,20 +27532,27 @@
         "name": "selectedTab",
         "shape": "",
         "valueType": "string"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "selectedSegmentCostObject",
+        "shape": "",
+        "valueType": "string"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-04-11 19:46:51</sys_created_on>
         <sys_id>93c43f381be1c65089a011761a4bcbe8</sys_id>
-        <sys_mod_count>635</sys_mod_count>
+        <sys_mod_count>638</sys_mod_count>
         <sys_name>Dashboard</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_93c43f381be1c65089a011761a4bcbe8</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-30 21:20:57</sys_updated_on>
+        <sys_updated_on>2024-07-30 21:30:54</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=93c43f381be1c65089a011761a4bcbe8"/>
 </record_update>
