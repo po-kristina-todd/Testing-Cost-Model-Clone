@@ -36,13 +36,14 @@ function handler({ api, event, helpers, imports }) {
 		customFilterObj.label = "Choose a Segment to look at";
 		customFilterObj.apply_to =[
 			"x_prop_pocm_segment.sys_id",
-			"x_prop_pocm_cost_summary_by_cost_object.cost_object.segment"
+			"x_prop_pocm_cost_summary_by_cost_object.service.segment",
+			"x_prop_pocm_cost_object.segment"
 		];
 	} else if (elementId.includes("cost_object_select")) {
 		customFilterObj.label = "Choose a Cost Object to look at";
 		customFilterObj.apply_to = [
 			"x_prop_pocm_cost_object.sys_id",
-			"x_prop_pocm_cost_summary_by_cost_object.cost_object"
+			"x_prop_pocm_cost_summary_by_cost_object.service"
 		];
 	};
 
@@ -63,14 +64,14 @@ function handler({ api, event, helpers, imports }) {
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-29 20:36:35</sys_created_on>
         <sys_id>8f93d904c37b82500ae9ffbc050131d8</sys_id>
-        <sys_mod_count>15</sys_mod_count>
+        <sys_mod_count>21</sys_mod_count>
         <sys_name> (Select) Apply PAR Filters</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_8f93d904c37b82500ae9ffbc050131d8</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-29 22:21:43</sys_updated_on>
+        <sys_updated_on>2024-07-30 19:30:16</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>
