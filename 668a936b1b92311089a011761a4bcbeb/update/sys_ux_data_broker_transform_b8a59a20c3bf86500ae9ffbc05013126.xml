@@ -46,13 +46,12 @@
 		const uiHelper = new x_prop_pocm.costModelWorkspaceHelper();
 		const costModelSysId = inputs.costModelSysId;
 		const fiscalPeriods = inputs.fiscalPeriods + "";
-		if (!costModelSysId) return;
 		let difference = 0;
 
 		// Calculate the top level total
 		let topLevelTotal = 0;
 		const costSummaryGA = new GlideAggregate("x_prop_pocm_cost_summary_by_cost_object");
-		costSummaryGA.addQuery("cost_model", costModelSysId);
+		if (costModelSysId) costSummaryGA.addQuery("cost_model", costModelSysId);
 		if (fiscalPeriods) costSummaryGA.addQuery("fiscal_period", "IN", fiscalPeriods);
 		costSummaryGA.addQuery("fiscal_period", "!=", "");
 		costSummaryGA.addQuery("service.segment.order", "1");
@@ -60,14 +59,14 @@
 		costSummaryGA.addAggregate("SUM", "amount");
 		costSummaryGA.query();
 
-		if (costSummaryGA.next()) {
-			topLevelTotal = costSummaryGA.getAggregate("SUM", "amount");
+		while (costSummaryGA.next()) {
+			topLevelTotal += parseFloat(costSummaryGA.getAggregate("SUM", "amount"));
 		}
 
 		// Calculate the initial expenses
 		let initialExpenses = 0;
 		const finTransactionGA = new GlideAggregate("x_prop_enablement_financial_transaction");
-		finTransactionGA.addQuery("cost_model", costModelSysId);
+		if (costModelSysId) finTransactionGA.addQuery("cost_model", costModelSysId);
 		if (fiscalPeriods) finTransactionGA.addQuery("fiscal_period", "IN", fiscalPeriods);
 		finTransactionGA.addQuery("fiscal_period", "!=", "");
 		finTransactionGA.addQuery("transaction_mapping", "!=", "");
@@ -75,8 +74,8 @@
 		finTransactionGA.addAggregate("SUM", "amount");
 		finTransactionGA.query();
 
-		if (finTransactionGA.next()) {
-			initialExpenses = finTransactionGA.getAggregate("SUM", "amount");
+		while (finTransactionGA.next()) {
+			initialExpenses += parseFloat(finTransactionGA.getAggregate("SUM", "amount"));
 		}
 
 		// Subtract the top level total from the initial expenses
@@ -91,14 +90,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-31 14:35:30</sys_created_on>
         <sys_id>b8a59a20c3bf86500ae9ffbc05013126</sys_id>
-        <sys_mod_count>10</sys_mod_count>
+        <sys_mod_count>12</sys_mod_count>
         <sys_name>Get Top Level Totals Difference</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_b8a59a20c3bf86500ae9ffbc05013126</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-31 15:27:41</sys_updated_on>
+        <sys_updated_on>2024-07-31 15:54:51</sys_updated_on>
     </sys_ux_data_broker_transform>
     <sys_translated_text action="delete_multiple" query="documentkey=b8a59a20c3bf86500ae9ffbc05013126"/>
 </record_update>
