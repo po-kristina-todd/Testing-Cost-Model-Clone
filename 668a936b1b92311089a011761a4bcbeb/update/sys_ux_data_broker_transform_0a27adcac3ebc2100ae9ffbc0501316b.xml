@@ -42,18 +42,18 @@
 } ]</required_translations>
         <schema_version>1.0.0</schema_version>
         <script><![CDATA[function transform(inputs) {
-	try{
+	try {
 		const uiHelper = new x_prop_pocm.costModelWorkspaceHelper();
 		const costObjectSysId = inputs.costObjectSysId;
 		const fiscalPeriods = inputs.fiscalPeriods + "";
 		if (!costObjectSysId) return;
 
-		const costGA = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');	
+		const costGA = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
 		costGA.addQuery("cost_object", costObjectSysId);
 		if (fiscalPeriods) costGA.addQuery("fiscal_period", "IN", fiscalPeriods);
 		costGA.groupBy('service');
-		costGA.addAggregate('SUM','amount');
-		costGA.orderByAggregate('SUM','amount');
+		costGA.addAggregate('SUM', 'amount');
+		costGA.orderByAggregate('SUM', 'amount');
 		costGA.query();
 
 		const data = {
@@ -69,10 +69,11 @@
 		};
 
 		let rowCounter = 1;
-		while(costGA.next()){
+		while (costGA.next()) {
+			const currencySymbol = costGA.amount.getDisplayValue()[0];
 			const serviceName = costGA.service.getDisplayValue();
 			const serviceSysId = costGA.getValue("service");
-			const amount = costGA.getAggregate('SUM','amount');
+			const amount = costGA.getAggregate('SUM', 'amount');
 
 			data.rows.push({
 				"rowData": [
@@ -85,9 +86,9 @@
 					},
 					{
 						"column": "Amount",
-						"displayValue": uiHelper.formatToDollarAmount(amount),
+						"displayValue": uiHelper.formatToCurrencyAmount(amount, currencySymbol),
 						"type": "string",
-						"value": uiHelper.formatToDollarAmount(amount)
+						"value": uiHelper.formatToCurrencyAmount(amount, currencySymbol)
 					}
 				],
 				"rowNum": rowCounter
@@ -95,24 +96,24 @@
 
 			rowCounter++;
 		}
-		
+
 		return data;
-	} catch(e) {
-		gs.error(`Error in the 'Get Cost Object Allocating List Data' Data Broker ${e}`);		
+	} catch (e) {
+		gs.error(`Error in the 'Get Cost Object Allocating List Data' Data Broker ${e}`);
 	}
 }]]></script>
         <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-23 16:45:58</sys_created_on>
         <sys_id>0a27adcac3ebc2100ae9ffbc0501316b</sys_id>
-        <sys_mod_count>7</sys_mod_count>
+        <sys_mod_count>9</sys_mod_count>
         <sys_name>Get Cost Object Allocating List Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_0a27adcac3ebc2100ae9ffbc0501316b</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-31 15:28:52</sys_updated_on>
+        <sys_updated_on>2024-07-31 18:21:57</sys_updated_on>
     </sys_ux_data_broker_transform>
     <sys_translated_text action="delete_multiple" query="documentkey=0a27adcac3ebc2100ae9ffbc0501316b"/>
 </record_update>
