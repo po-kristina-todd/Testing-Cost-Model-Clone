@@ -24,14 +24,9 @@ api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
     var mainRecord = api.state.importRecordObj;
     
     if (api.context.props.sys != '-1') {
-        //var approve = api.state.approve;
         if (mainRecord.updated) {
             delete mainRecord['updated'];
 
-            // if (approve){
-            //     mainRecord['state'] = 'approved';
-            // }
-            
             api.data.updaterecordpocm_1.execute({
                 'table': 'x_prop_enablement_data_import_definition',
                 'sysID': api.context.props.sys,
@@ -40,19 +35,6 @@ api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
 
         }
 
-        // let allocations = api.state.percentObj;
-        // console.log('allocations', allocations);
-        // for (let key in allocations) {
-        //     if (allocations[key].updated) {
-        //         delete allocations[key]['updated'];
-        //         console.log('keys', allocations[key]);
-        //         api.data.updaterecordpocm_1.execute({
-        //             'table': 'x_prop_pocm_transaction_mapping_allocation',
-        //             'sysID': key,
-        //             'stateObj': allocations[key]
-        //         });
-        //     }
-        // }
     } else if (api.context.props.sys == '-1'){
         if (mainRecord.updated) {
             delete mainRecord['updated'];
@@ -64,38 +46,38 @@ api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
         }
     }
 
-    api.emit("NOW_UXF_PAGE#ADD_NOTIFICATIONS", {
-        items: [{
-            id: "alert1",
-            status: "info",
-            icon: "circle-check-outline",
-            content: {
-                type: "html",
-                value: "<span>" + "Saved" + "</span>"
-            },
-            action: {
-                type: "dismiss"
-            },
-        }]
-    });
-    api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
-        id: "page_load_blocker",
-        loading: false
-    });
+    // api.emit("NOW_UXF_PAGE#ADD_NOTIFICATIONS", {
+    //     items: [{
+    //         id: "alert1",
+    //         status: "info",
+    //         icon: "circle-check-outline",
+    //         content: {
+    //             type: "html",
+    //             value: "<span>" + "Saved" + "</span>"
+    //         },
+    //         action: {
+    //             type: "dismiss"
+    //         },
+    //     }]
+    // });
+    // api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
+    //     id: "page_load_blocker",
+    //     loading: false
+    // });
 }]]></script>
         <script_api_version>2.0.0</script_api_version>
         <sys_class_name>sys_ux_client_script</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-05 20:13:10</sys_created_on>
         <sys_id>7bc0e5981bdf4e504929fc451a4bcb71</sys_id>
-        <sys_mod_count>11</sys_mod_count>
+        <sys_mod_count>13</sys_mod_count>
         <sys_name>insertUpdateRecord</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_7bc0e5981bdf4e504929fc451a4bcb71</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-07-05 22:25:40</sys_updated_on>
+        <sys_updated_on>2024-08-01 19:41:55</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>
