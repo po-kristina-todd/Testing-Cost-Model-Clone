@@ -14,23 +14,30 @@
   * @param {TransformApiHelpers} params.helpers
   */
 function evaluateProperty({api, helpers}) {
-  console.log('object ' + api.state.importRecordObj.target,api.state.importRecordObj.target =='x_prop_pocm_cost_object')
-  console.log('external '+api.state.importRecordObj.source_type,api.state.importRecordObj.source_type =='external')
-	return !(api.state.importRecordObj.source_type =='external' && api.state.importRecordObj.target =='x_prop_pocm_cost_object');
+  var hide = false;
+  if(api.state.importRecordObj.source_type == 'external'){
+    hide = true;
+  }
+
+  if (api.state.importRecordObj.target =='x_prop_pocm_cost_object'){
+    hide = true;
+  }
+
+	return hide;
 }]]></script>
         <script_api_version>2.0.0</script_api_version>
         <sys_class_name>sys_ux_client_script</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 22:26:38</sys_created_on>
         <sys_id>de372a9b1b874a504929fc451a4bcb1b</sys_id>
-        <sys_mod_count>21</sys_mod_count>
+        <sys_mod_count>25</sys_mod_count>
         <sys_name>column_layout_5/isHidden</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_de372a9b1b874a504929fc451a4bcb1b</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-07-30 22:45:35</sys_updated_on>
+        <sys_updated_on>2024-08-02 21:16:15</sys_updated_on>
         <target>macroponent</target>
         <type>transform</type>
     </sys_ux_client_script>

@@ -24,8 +24,7 @@ api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
     var mainRecord = api.state.importRecordObj;
     
     if (api.context.props.sys != '-1') {
-        if (mainRecord.updated) {
-            delete mainRecord['updated'];
+        
 
             api.data.updaterecordpocm_1.execute({
                 'table': 'x_prop_enablement_data_import_definition',
@@ -33,7 +32,7 @@ api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
                 'stateObj': mainRecord
             });
 
-        }
+       
 
     } else if (api.context.props.sys == '-1'){
         if (mainRecord.updated) {
@@ -70,14 +69,14 @@ api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-05 20:13:10</sys_created_on>
         <sys_id>7bc0e5981bdf4e504929fc451a4bcb71</sys_id>
-        <sys_mod_count>13</sys_mod_count>
+        <sys_mod_count>15</sys_mod_count>
         <sys_name>insertUpdateRecord</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_7bc0e5981bdf4e504929fc451a4bcb71</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-08-01 19:41:55</sys_updated_on>
+        <sys_updated_on>2024-08-02 20:43:35</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>

@@ -80,11 +80,13 @@
                             "value": "header-primary"
                         },
                         "label": {
-                            "type": "TRANSLATION_LITERAL",
-                            "value": {
-                                "code": null,
-                                "message": "Set up a Cost Object Data Source",
-                                "comment": ""
+                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                            "script": {
+                                "apiVersion": "2.0.0",
+                                "controllerElementId": null,
+                                "inlineScript": null,
+                                "scriptSysId": "0d9cc1dd1b7bca904929fc451a4bcb60",
+                                "target": null
                             }
                         },
                         "wontWrap": {
@@ -201,11 +203,13 @@
                     ],
                     "propertyValues": {
                         "text": {
-                            "type": "TRANSLATION_LITERAL",
-                            "value": {
-                                "code": null,
-                                "message": "To upload cost objects from an external document, you will need to fill in the fields below. After you fill in the fields below, upload your document and tell the application how to interpret it.  Once you’ve created a Data Source for your document, you will always use the same Data Source each time you upload that document",
-                                "comment": ""
+                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                            "script": {
+                                "apiVersion": "2.0.0",
+                                "controllerElementId": null,
+                                "inlineScript": null,
+                                "scriptSysId": "b86abd111b37829089a011761a4bcb83",
+                                "target": null
                             }
                         },
                         "tag": {
@@ -662,6 +666,22 @@
                                                                         "operation": null,
                                                                         "clientScript": {
                                                                             "sysId": "babd31171bc34a504929fc451a4bcbba",
+                                                                            "payload": {
+                                                                                "type": "JSON_LITERAL",
+                                                                                "value": {}
+                                                                            }
+                                                                        },
+                                                                        "conditional": null,
+                                                                        "broker": null
+                                                                    },
+                                                                    {
+                                                                        "targetId": "clzdffyaaycaabbzhhddffhhwxnmsqklw",
+                                                                        "type": "CLIENT_SCRIPT",
+                                                                        "declarativeAction": null,
+                                                                        "event": null,
+                                                                        "operation": null,
+                                                                        "clientScript": {
+                                                                            "sysId": "9f7ac15b1b8b861089a011761a4bcb7f",
                                                                             "payload": {
                                                                                 "type": "JSON_LITERAL",
                                                                                 "value": {}
@@ -1179,40 +1199,13 @@
                                                                 }
                                                             },
                                                             "items": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": [
-                                                                    {
-                                                                        "id": "usr1",
-                                                                        "label": "User 1",
-                                                                        "sublabel": "user1@servicenow.com",
-                                                                        "avatarProps": {
-                                                                            "userName": "User 1",
-                                                                            "imageSrc": "http://i.pravatar.cc/24?u=33",
-                                                                            "presence": "away"
-                                                                        }
-                                                                    },
-                                                                    {
-                                                                        "id": "usr2",
-                                                                        "label": "User 2",
-                                                                        "sublabel": "user2@servicenow.com",
-                                                                        "avatarProps": {
-                                                                            "userName": "User 2",
-                                                                            "imageSrc": "http://i.pravatar.cc/24?u=34",
-                                                                            "presence": "busy"
-                                                                        },
-                                                                        "disabled": true
-                                                                    },
-                                                                    {
-                                                                        "id": "usr3",
-                                                                        "label": "User 3",
-                                                                        "sublabel": "user3@servicenow.com",
-                                                                        "avatarProps": {
-                                                                            "userName": "User 3",
-                                                                            "imageSrc": "http://i.pravatar.cc/24?u=35",
-                                                                            "presence": "offline"
-                                                                        }
-                                                                    }
-                                                                ]
+                                                                "type": "DATA_OUTPUT_BINDING",
+                                                                "binding": {
+                                                                    "address": [
+                                                                        "allocation_unit_dropdown",
+                                                                        "output"
+                                                                    ]
+                                                                }
                                                             },
                                                             "optional": {
                                                                 "type": "JSON_LITERAL",
@@ -1247,8 +1240,13 @@
                                                                 "value": null
                                                             },
                                                             "selectedItem": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": null
+                                                                "type": "STATE_BINDING",
+                                                                "binding": {
+                                                                    "address": [
+                                                                        "importRecordObj",
+                                                                        "allocation_unit"
+                                                                    ]
+                                                                }
                                                             },
                                                             "messages": {
                                                                 "type": "JSON_LITERAL",
@@ -1276,7 +1274,14 @@
                                                             }
                                                         },
                                                         "isHidden": {
-                                                            "type": "JSON_LITERAL"
+                                                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                            "script": {
+                                                                "apiVersion": "2.0.0",
+                                                                "controllerElementId": null,
+                                                                "inlineScript": null,
+                                                                "scriptSysId": "4d9cc1dd1b7bca904929fc451a4bcb60",
+                                                                "target": null
+                                                            }
                                                         },
                                                         "preset": null,
                                                         "slot": null,
@@ -1973,11 +1978,13 @@
                                                                     ],
                                                                     "propertyValues": {
                                                                         "label": {
-                                                                            "type": "TRANSLATION_LITERAL",
-                                                                            "value": {
-                                                                                "code": null,
-                                                                                "message": "Delete Attachment",
-                                                                                "comment": ""
+                                                                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                            "script": {
+                                                                                "apiVersion": "2.0.0",
+                                                                                "controllerElementId": null,
+                                                                                "inlineScript": null,
+                                                                                "scriptSysId": "8d9cc1dd1b7bca904929fc451a4bcb60",
+                                                                                "target": null
                                                                             }
                                                                         },
                                                                         "variant": {
@@ -1989,8 +1996,14 @@
                                                                             "value": "md"
                                                                         },
                                                                         "disabled": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": false
+                                                                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                            "script": {
+                                                                                "apiVersion": "2.0.0",
+                                                                                "controllerElementId": null,
+                                                                                "inlineScript": null,
+                                                                                "scriptSysId": "a66405151b7bca904929fc451a4bcbad",
+                                                                                "target": null
+                                                                            }
                                                                         },
                                                                         "icon": {
                                                                             "type": "JSON_LITERAL",
@@ -3031,8 +3044,13 @@
                                                     }
                                                 },
                                                 "encodedQuery": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": ""
+                                                    "type": "STATE_BINDING",
+                                                    "binding": {
+                                                        "address": [
+                                                            "importRecordObj",
+                                                            "conditions"
+                                                        ]
+                                                    }
                                                 },
                                                 "hideActionBar": {
                                                     "type": "JSON_LITERAL",
@@ -7802,55 +7820,6 @@
                                         "sourceEventSysId": null,
                                         "targets": [
                                             {
-                                                "targetId": "clwjedsjvaabbwffddffhhsjjlccbbccezm",
-                                                "type": "DATABROKER_OP",
-                                                "declarativeAction": null,
-                                                "event": null,
-                                                "operation": {
-                                                    "dataBrokerId": "5d1672961b96c6104929fc451a4bcbd3",
-                                                    "payload": {
-                                                        "type": "MAP_CONTAINER",
-                                                        "container": {
-                                                            "updatedRecords": {
-                                                                "type": "STATE_BINDING",
-                                                                "binding": {
-                                                                    "address": [
-                                                                        "multiTransformMappingUpdates"
-                                                                    ]
-                                                                }
-                                                            },
-                                                            "updateTable": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": "x_prop_enablement_transform_mappings"
-                                                            }
-                                                        }
-                                                    },
-                                                    "operationName": "EXECUTE",
-                                                    "parentResourceId": "update_transform_mapping_records_1"
-                                                },
-                                                "clientScript": null,
-                                                "conditional": null,
-                                                "broker": null
-                                            },
-                                            {
-                                                "targetId": "clxoukvaauaabbwwddffhhsqesggplcct",
-                                                "type": "DATABROKER_OP",
-                                                "declarativeAction": null,
-                                                "event": null,
-                                                "operation": {
-                                                    "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
-                                                    "payload": {
-                                                        "type": "JSON_LITERAL",
-                                                        "value": {}
-                                                    },
-                                                    "operationName": "REFRESH",
-                                                    "parentResourceId": "look_up_transform_mappings_records"
-                                                },
-                                                "clientScript": null,
-                                                "conditional": null,
-                                                "broker": null
-                                            },
-                                            {
                                                 "targetId": "clyjjjjdxrccaabbzddddffhhwffeeeeaiizddw",
                                                 "type": "CLIENT_SCRIPT",
                                                 "declarativeAction": null,
@@ -8060,45 +8029,6 @@
                                                 "broker": null
                                             },
                                             {
-                                                "targetId": "clwurgrqccaabbwiiddffhhsddwoccqjjtk",
-                                                "type": "DATABROKER_OP",
-                                                "declarativeAction": null,
-                                                "event": null,
-                                                "operation": {
-                                                    "dataBrokerId": "ecea0c401b0686d089a011761a4bcb8c",
-                                                    "payload": {
-                                                        "type": "MAP_CONTAINER",
-                                                        "container": {
-                                                            "stateObj": {
-                                                                "type": "STATE_BINDING",
-                                                                "binding": {
-                                                                    "address": [
-                                                                        "dataImportFieldValues"
-                                                                    ]
-                                                                }
-                                                            },
-                                                            "sysID": {
-                                                                "type": "STATE_BINDING",
-                                                                "binding": {
-                                                                    "address": [
-                                                                        "newDataImportSetupID"
-                                                                    ]
-                                                                }
-                                                            },
-                                                            "table": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": "x_prop_enablement_data_import_definition"
-                                                            }
-                                                        }
-                                                    },
-                                                    "operationName": "EXECUTE",
-                                                    "parentResourceId": "pocm_update_record_1"
-                                                },
-                                                "clientScript": null,
-                                                "conditional": null,
-                                                "broker": null
-                                            },
-                                            {
                                                 "targetId": "clwuripaeeaabbxoddffhhsreedomrrj",
                                                 "type": "DATABROKER_OP",
                                                 "declarativeAction": null,
@@ -8126,65 +8056,18 @@
                                                 "broker": null
                                             },
                                             {
-                                                "targetId": "clwzbbjjxaazaabbxiddffhhrhhkccqqffucc",
-                                                "type": "EVENT",
+                                                "targetId": "clzczclcddaacchheddffhhvbbccjjebnkl",
+                                                "type": "CLIENT_SCRIPT",
                                                 "declarativeAction": null,
-                                                "event": {
-                                                    "sysId": "033225811bae82504929fc451a4bcb39",
-                                                    "payload": {
-                                                        "type": "MAP_CONTAINER",
-                                                        "container": {
-                                                            "route": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": "list-view"
-                                                            },
-                                                            "fields": {
-                                                                "type": "MAP_CONTAINER",
-                                                                "container": {
-                                                                    "table": {
-                                                                        "type": "JSON_LITERAL",
-                                                                        "value": "x_prop_pocm_cost_object"
-                                                                    }
-                                                                }
-                                                            },
-                                                            "params": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": null
-                                                            },
-                                                            "redirect": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": null
-                                                            },
-                                                            "passiveNavigation": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": null
-                                                            },
-                                                            "title": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": null
-                                                            },
-                                                            "multiInstField": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": null
-                                                            },
-                                                            "targetRoute": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": null
-                                                            },
-                                                            "external": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": null
-                                                            },
-                                                            "navigationOptions": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": null
-                                                            }
-                                                        }
-                                                    },
-                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_4c1c68791b35ca904929fc451a4bcbea"
-                                                },
+                                                "event": null,
                                                 "operation": null,
-                                                "clientScript": null,
+                                                "clientScript": {
+                                                    "sysId": "7bc0e5981bdf4e504929fc451a4bcb71",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {}
+                                                    }
+                                                },
                                                 "conditional": null,
                                                 "broker": null
                                             }
@@ -11076,7 +10959,7 @@
     },
     {
         "elementId": "get_target_fields_for_dropdown",
-        "elementLabel": "Get target fields for dropdown",
+        "elementLabel": "(DELETE) Get target fields for dropdown",
         "readEvaluationMode": "EAGER",
         "definition": {
             "id": "86cab34c1b9e4a1489a011761a4bcb20",
@@ -11338,37 +11221,7 @@
             }
         },
         "eventMappings": [
-            {
-                "eventMappingId": "clwjequaxaabbyyddffhhsvoliwilff",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
-                "sourceEventCorrelationId": null,
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "targetId": "clwjequaxaabbyzddffhhsdfddwomz",
-                        "type": "CLIENT_SCRIPT",
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "clientScript": {
-                            "sysId": "8f7ac15b1b8b861089a011761a4bcb76",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            }
-                        },
-                        "conditional": null,
-                        "broker": null
-                    }
-                ],
-                "sourceEventDefinition": {
-                    "id": null,
-                    "apiName": "sn_uxf.DATA_OP_SUCCEEDED",
-                    "type": "UXEVENT"
-                }
-            }
+            
         ]
     },
     {
@@ -11491,7 +11344,49 @@
             }
         },
         "eventMappings": [
-            
+            {
+                "eventMappingId": "clzczjwgqaaccazddffhhviilgghheddtd",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "clzczjwgqaaccbaaddffhhvjwomffwvw",
+                        "type": "EVENT",
+                        "declarativeAction": null,
+                        "event": {
+                            "sysId": "bbc0e5981bdf4e504929fc451a4bcb71",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {
+                                    "route": "import-results",
+                                    "fields": null,
+                                    "params": null,
+                                    "redirect": null,
+                                    "passiveNavigation": null,
+                                    "title": null,
+                                    "multiInstField": null,
+                                    "targetRoute": null,
+                                    "external": null,
+                                    "navigationOptions": null
+                                }
+                            },
+                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_b67a815b1b8b861089a011761a4bcb71"
+                        },
+                        "operation": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                    "type": "UXEVENT"
+                }
+            }
         ]
     },
     {
@@ -11650,7 +11545,74 @@
             }
         },
         "eventMappings": [
-            
+            {
+                "eventMappingId": "clzczggdcffaaccffhhddffhhvniitdwepr",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "clzczggdcffaaccffiiddffhhvjjxkiikrqcc",
+                        "type": "EVENT",
+                        "declarativeAction": null,
+                        "event": {
+                            "sysId": "0404f68486f1baab1dc7ef2a27a3de50",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {
+                                    "loading": false,
+                                    "label": null,
+                                    "action": null,
+                                    "nonBlocking": false
+                                }
+                            },
+                            "apiName": "sn_uxf_page.NOW_UXF_PAGE#SET_LOADING_STATE"
+                        },
+                        "operation": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
+                    },
+                    {
+                        "targetId": "clzdeecceeddbbaaggeeggddffhhvziiaaogkoi",
+                        "type": "DATABROKER_OP",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": {
+                            "dataBrokerId": "5d1672961b96c6104929fc451a4bcbd3",
+                            "payload": {
+                                "type": "MAP_CONTAINER",
+                                "container": {
+                                    "updatedRecords": {
+                                        "type": "STATE_BINDING",
+                                        "binding": {
+                                            "address": [
+                                                "multiTransformMappingUpdates"
+                                            ]
+                                        }
+                                    },
+                                    "updateTable": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "x_prop_enablement_transform_mappings"
+                                    }
+                                }
+                            },
+                            "operationName": "EXECUTE",
+                            "parentResourceId": "update_transform_mapping_records_1"
+                        },
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                    "type": "UXEVENT"
+                }
+            }
         ]
     },
     {
@@ -11703,6 +11665,44 @@
                         "availableTargetTables"
                     ]
                 }
+            }
+        },
+        "eventMappings": [
+            
+        ]
+    },
+    {
+        "elementId": "allocation_unit_dropdown",
+        "elementLabel": "Get Available Allocation Units",
+        "readEvaluationMode": "EXPLICIT",
+        "definition": {
+            "id": "86cab34c1b9e4a1489a011761a4bcb20",
+            "type": "TRANSFORM"
+        },
+        "inputValues": {
+            "tableName": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_pocm_allocation_unit"
+            },
+            "query": {
+                "type": "STATE_BINDING",
+                "binding": {
+                    "address": [
+                        "allocationUnitQuery"
+                    ]
+                }
+            },
+            "labelField": {
+                "type": "JSON_LITERAL",
+                "value": "name"
+            },
+            "idField": {
+                "type": "JSON_LITERAL",
+                "value": "sys_id"
+            },
+            "includeEmpty": {
+                "type": "JSON_LITERAL",
+                "value": ""
             }
         },
         "eventMappings": [
@@ -11970,9 +11970,6 @@
   "message" : "Delete",
   "comment" : ""
 }, {
-  "message" : "Delete Attachment",
-  "comment" : ""
-}, {
   "message" : "Does someone else at your organization own or manage this data? You can assign them as the data owner and in the future, they will have the ability to upload this data for you. ",
   "comment" : ""
 }, {
@@ -12027,9 +12024,6 @@
   "message" : "Schedule Automatic Imports",
   "comment" : ""
 }, {
-  "message" : "Set up a Cost Object Data Source",
-  "comment" : ""
-}, {
   "message" : "Source Field",
   "comment" : ""
 }, {
@@ -12064,9 +12058,6 @@
   "comment" : ""
 }, {
   "message" : "To ensure your data is imported accurately, we’ll need you to tell us how the fields in your document or ServiceNow table (we call these the “Source Fields”) correspond to the fields in the application (we refer to this as the Target Field). For each of the fields in our application table, tell us where we can find that field in your document or ServiceNow Table. If you'd rather skip linking a source field, simply click the delete icon next to it. And if there's a field in your document we missed, select 'Add More' to train the application accordingly!",
-  "comment" : ""
-}, {
-  "message" : "To upload cost objects from an external document, you will need to fill in the fields below. After you fill in the fields below, upload your document and tell the application how to interpret it.  Once you’ve created a Data Source for your document, you will always use the same Data Source each time you upload that document",
   "comment" : ""
 }, {
   "message" : "Tuesday",
@@ -12327,19 +12318,26 @@
         "name": "tableToDelete",
         "shape": "",
         "valueType": "string"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "allocationUnitQuery",
+        "shape": "",
+        "valueType": "string"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 15:21:42</sys_created_on>
         <sys_id>b67a815b1b8b861089a011761a4bcb71</sys_id>
-        <sys_mod_count>292</sys_mod_count>
+        <sys_mod_count>311</sys_mod_count>
         <sys_name>Import-Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_b67a815b1b8b861089a011761a4bcb71</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-08-01 20:55:20</sys_updated_on>
+        <sys_updated_on>2024-08-02 22:58:50</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
