@@ -4939,7 +4939,7 @@
                                                                                                                                 "script": {
                                                                                                                                     "apiVersion": "1.0.0",
                                                                                                                                     "controllerElementId": null,
-                                                                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\treturn {\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table,\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: event.payload.data.elements[0],\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                                     "scriptSysId": null,
                                                                                                                                     "target": null
                                                                                                                                 },
@@ -5454,7 +5454,7 @@
                                                                                                                                 "script": {
                                                                                                                                     "apiVersion": "1.0.0",
                                                                                                                                     "controllerElementId": null,
-                                                                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\treturn {\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table,\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: event.payload.data.elements[0],\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                                     "scriptSysId": null,
                                                                                                                                     "target": null
                                                                                                                                 },
@@ -6909,7 +6909,7 @@
                                                                                                                                 "script": {
                                                                                                                                     "apiVersion": "1.0.0",
                                                                                                                                     "controllerElementId": null,
-                                                                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\treturn {\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table,\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: event.payload.data.elements[0],\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                                     "scriptSysId": null,
                                                                                                                                     "target": null
                                                                                                                                 },
@@ -7332,7 +7332,7 @@
                                                                                                             },
                                                                                                             "showHeader": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": false
+                                                                                                                "value": true
                                                                                                             },
                                                                                                             "showHeaderSeparator": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -8003,7 +8003,7 @@
                                                                                                                                             "script": {
                                                                                                                                                 "apiVersion": "1.0.0",
                                                                                                                                                 "controllerElementId": null,
-                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\treturn {\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table,\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: event.payload.data.elements[0],\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                                                 "scriptSysId": null,
                                                                                                                                                 "target": null
                                                                                                                                             },
@@ -8795,7 +8795,7 @@
                                                                                                                                             "script": {
                                                                                                                                                 "apiVersion": "1.0.0",
                                                                                                                                                 "controllerElementId": null,
-                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\treturn {\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table,\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: event.payload.data.elements[0],\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                                                 "scriptSysId": null,
                                                                                                                                                 "target": null
                                                                                                                                             },
@@ -9014,6 +9014,7 @@
                                                                                                                             "type": "JSON_LITERAL",
                                                                                                                             "value": [
                                                                                                                                 {
+                                                                                                                                    "disableRanges": false,
                                                                                                                                     "groupBy": [
                                                                                                                                         {
                                                                                                                                             "dataSource": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X3N1bW1hcnlfYnlfY29zdF9vYmplY3QxNzIxMDY0MzkxNDQw",
@@ -9221,7 +9222,7 @@
                                                                                                                         },
                                                                                                                         "showHeader": {
                                                                                                                             "type": "JSON_LITERAL",
-                                                                                                                            "value": false
+                                                                                                                            "value": true
                                                                                                                         },
                                                                                                                         "showHeaderSeparator": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -12078,7 +12079,7 @@
                                                                                                                                             "script": {
                                                                                                                                                 "apiVersion": "1.0.0",
                                                                                                                                                 "controllerElementId": null,
-                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\treturn {\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table,\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: event.payload.data.elements[0],\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                                                 "scriptSysId": null,
                                                                                                                                                 "target": null
                                                                                                                                             },
@@ -12451,7 +12452,7 @@
                                                                                                                         },
                                                                                                                         "showHeader": {
                                                                                                                             "type": "JSON_LITERAL",
-                                                                                                                            "value": false
+                                                                                                                            "value": true
                                                                                                                         },
                                                                                                                         "showHeaderSeparator": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -14689,7 +14690,7 @@
                                                                                                                                             "script": {
                                                                                                                                                 "apiVersion": "1.0.0",
                                                                                                                                                 "controllerElementId": null,
-                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\treturn {\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table,\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: event.payload.data.elements[0],\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                                                 "scriptSysId": null,
                                                                                                                                                 "target": null
                                                                                                                                             },
@@ -15062,7 +15063,7 @@
                                                                                                                         },
                                                                                                                         "showHeader": {
                                                                                                                             "type": "JSON_LITERAL",
-                                                                                                                            "value": false
+                                                                                                                            "value": true
                                                                                                                         },
                                                                                                                         "showHeaderSeparator": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -15181,7 +15182,7 @@
                                                                                                                             "element_id": "single_score_13",
                                                                                                                             "styles": {
                                                                                                                                 "align-self": "center",
-                                                                                                                                "margin-top": "var(--now-scalable-space--3xl)"
+                                                                                                                                "margin-top": "var(--now-scalable-space--lg)"
                                                                                                                             }
                                                                                                                         }
                                                                                                                     ],
@@ -15409,7 +15410,7 @@
                                                                                                                                             "script": {
                                                                                                                                                 "apiVersion": "1.0.0",
                                                                                                                                                 "controllerElementId": null,
-                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\treturn {\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table,\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: event.payload.data.elements[0],\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                                                 "scriptSysId": null,
                                                                                                                                                 "target": null
                                                                                                                                             },
@@ -15773,7 +15774,7 @@
                                                                                                                         },
                                                                                                                         "showHeader": {
                                                                                                                             "type": "JSON_LITERAL",
-                                                                                                                            "value": false
+                                                                                                                            "value": true
                                                                                                                         },
                                                                                                                         "showHeaderSeparator": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -15892,11 +15893,11 @@
                                                                                                                             "element_id": "single_score_14",
                                                                                                                             "styles": {
                                                                                                                                 "align-self": "center",
-                                                                                                                                "margin": "var(--now-scalable-space--xxl)",
-                                                                                                                                "margin-bottom": "var(--now-scalable-space--xxl)",
-                                                                                                                                "margin-left": "var(--now-scalable-space--xxl)",
-                                                                                                                                "margin-right": "var(--now-scalable-space--xxl)",
-                                                                                                                                "margin-top": "var(--now-scalable-space--xxl)"
+                                                                                                                                "margin": "0",
+                                                                                                                                "margin-bottom": "var(--now-scalable-space--lg)",
+                                                                                                                                "margin-left": "0",
+                                                                                                                                "margin-right": "0",
+                                                                                                                                "margin-top": "var(--now-scalable-space--lg)"
                                                                                                                             }
                                                                                                                         }
                                                                                                                     ],
@@ -16294,7 +16295,7 @@
                                                                                                                                 "script": {
                                                                                                                                     "apiVersion": "1.0.0",
                                                                                                                                     "controllerElementId": null,
-                                                                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\treturn {\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table,\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: event.payload.data.elements[0],\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                                     "scriptSysId": null,
                                                                                                                                     "target": null
                                                                                                                                 },
@@ -16525,6 +16526,7 @@
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": [
                                                                                                                     {
+                                                                                                                        "disableRanges": false,
                                                                                                                         "groupBy": [
                                                                                                                             {
                                                                                                                                 "dataSource": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X3N1bW1hcnlfYnlfY29zdF9vYmplY3QxNzIxMTY2NzgzMDQx",
@@ -16747,7 +16749,7 @@
                                                                                                             },
                                                                                                             "showHeader": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": false
+                                                                                                                "value": true
                                                                                                             },
                                                                                                             "showHeaderSeparator": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -17017,7 +17019,7 @@
                                                                                                             {
                                                                                                                 "element_id": "vertical_bar_2",
                                                                                                                 "styles": {
-                                                                                                                    "height": "350px"
+                                                                                                                    "height": "400px"
                                                                                                                 }
                                                                                                             }
                                                                                                         ],
@@ -18581,7 +18583,7 @@
                                                                                                                                 "script": {
                                                                                                                                     "apiVersion": "1.0.0",
                                                                                                                                     "controllerElementId": null,
-                                                                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\treturn {\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table,\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: event.payload.data.elements[0],\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                                     "scriptSysId": null,
                                                                                                                                     "target": null
                                                                                                                                 },
@@ -18808,6 +18810,7 @@
                                                                                                                 "type": "JSON_LITERAL",
                                                                                                                 "value": [
                                                                                                                     {
+                                                                                                                        "disableRanges": false,
                                                                                                                         "groupBy": [
                                                                                                                             {
                                                                                                                                 "dataSource": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X3N1bW1hcnlfYnlfY29zdF9vYmplY3QxNzIxMTY3NzA1NjI2",
@@ -19019,7 +19022,7 @@
                                                                                                             },
                                                                                                             "showHeader": {
                                                                                                                 "type": "JSON_LITERAL",
-                                                                                                                "value": false
+                                                                                                                "value": true
                                                                                                             },
                                                                                                             "showHeaderSeparator": {
                                                                                                                 "type": "JSON_LITERAL",
@@ -21722,7 +21725,7 @@
                                                                                                                                                         "script": {
                                                                                                                                                             "apiVersion": "1.0.0",
                                                                                                                                                             "controllerElementId": null,
-                                                                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\treturn {\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table,\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: event.payload.data.elements[0],\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                                                             "scriptSysId": null,
                                                                                                                                                             "target": null
                                                                                                                                                         },
@@ -22164,7 +22167,7 @@
                                                                                                                                     },
                                                                                                                                     "showHeader": {
                                                                                                                                         "type": "JSON_LITERAL",
-                                                                                                                                        "value": false
+                                                                                                                                        "value": true
                                                                                                                                     },
                                                                                                                                     "showHeaderSeparator": {
                                                                                                                                         "type": "JSON_LITERAL",
@@ -22435,7 +22438,7 @@
                                                                                                                                         "element_id": "single_score_16",
                                                                                                                                         "styles": {
                                                                                                                                             "align-self": "center",
-                                                                                                                                            "margin-top": "var(--now-scalable-space--3xl)"
+                                                                                                                                            "margin-top": "var(--now-scalable-space--lg)"
                                                                                                                                         }
                                                                                                                                     }
                                                                                                                                 ],
@@ -23310,7 +23313,7 @@
                                                                                                                                             "script": {
                                                                                                                                                 "apiVersion": "1.0.0",
                                                                                                                                                 "controllerElementId": null,
-                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\treturn {\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table,\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: event.payload.data.elements[0],\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                                                 "scriptSysId": null,
                                                                                                                                                 "target": null
                                                                                                                                             },
@@ -23545,6 +23548,7 @@
                                                                                                                             "type": "JSON_LITERAL",
                                                                                                                             "value": [
                                                                                                                                 {
+                                                                                                                                    "disableRanges": false,
                                                                                                                                     "groupBy": [
                                                                                                                                         {
                                                                                                                                             "dataSource": "dGFibGV4X3Byb3BfcG9jbV9jb3N0X3N1bW1hcnlfYnlfY29zdF9vYmplY3QxNzIxMTY2NzgzMDQx",
@@ -23779,7 +23783,7 @@
                                                                                                                         },
                                                                                                                         "showHeader": {
                                                                                                                             "type": "JSON_LITERAL",
-                                                                                                                            "value": false
+                                                                                                                            "value": true
                                                                                                                         },
                                                                                                                         "showHeaderSeparator": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -24478,7 +24482,7 @@
                                                                                                                                             "script": {
                                                                                                                                                 "apiVersion": "1.0.0",
                                                                                                                                                 "controllerElementId": null,
-                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table\n\t\t},\n\t\tparams: {\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\treturn {\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\ttable: event.payload.params.table,\n\t\t\tquery: event.payload.params.query\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: event.payload.data.elements[0],\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                                                 "scriptSysId": null,
                                                                                                                                                 "target": null
                                                                                                                                             },
@@ -24948,7 +24952,7 @@
                                                                                                                         },
                                                                                                                         "showHeader": {
                                                                                                                             "type": "JSON_LITERAL",
-                                                                                                                            "value": false
+                                                                                                                            "value": true
                                                                                                                         },
                                                                                                                         "showHeaderSeparator": {
                                                                                                                             "type": "JSON_LITERAL",
@@ -27718,14 +27722,14 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-04-11 19:46:51</sys_created_on>
         <sys_id>93c43f381be1c65089a011761a4bcbe8</sys_id>
-        <sys_mod_count>644</sys_mod_count>
+        <sys_mod_count>656</sys_mod_count>
         <sys_name>Dashboard</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_93c43f381be1c65089a011761a4bcbe8</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-31 15:57:05</sys_updated_on>
+        <sys_updated_on>2024-08-05 16:39:15</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=93c43f381be1c65089a011761a4bcbe8"/>
 </record_update>
