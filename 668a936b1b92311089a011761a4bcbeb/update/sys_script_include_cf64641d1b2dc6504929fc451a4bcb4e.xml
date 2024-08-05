@@ -25,6 +25,7 @@ costModelWorkspaceHelper.prototype = {
 	formatToCurrencyAmount: function (amount, currencySymbol) {
 		// Convert input to a number
 		let number = parseFloat(amount);
+		if (!currencySymbol) currencySymbol = "";
 
 		// Check if the input is a valid number
 		if (isNaN(number)) {
@@ -48,19 +49,57 @@ costModelWorkspaceHelper.prototype = {
 		return dollarAmount;
 	},
 
+	convertToUnixEpochMs: function (timestamp) {
+		// Validate the input format using a regular expression
+		const regex = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/;
+		const match = timestamp.match(regex);
+
+		if (!match) {
+			throw new Error(`Error: Invalid timestamp format. Expected format is YYYYMMDDTHHMMSS, received: ${timestamp}`);
+		}
+
+		// Extract the date and time components from the matched groups
+		const [, year, month, day, hour, minute, second] = match;
+
+		// Convert to integers
+		const y = parseInt(year, 10);
+		const m = parseInt(month, 10) - 1; // JavaScript months are 0-based
+		const d = parseInt(day, 10);
+		const h = parseInt(hour, 10);
+		const min = parseInt(minute, 10);
+		const s = parseInt(second, 10);
+
+		// Check if the date components form a valid date
+		if (m < 0 || m > 11 || d < 1 || d > 31 || h < 0 || h > 23 || min < 0 || min > 59 || s < 0 || s > 59) {
+			throw new Error(`Error: Invalid date components for timestamp: ${timestamp}`);
+		}
+
+		// Create a Date object using the extracted components
+		const date = new Date(Date.UTC(y, m, d, h, min, s));
+
+		// Additional validation to ensure the date is correctly formed
+		if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m || date.getUTCDate() !== d ||
+			date.getUTCHours() !== h || date.getUTCMinutes() !== min || date.getUTCSeconds() !== s) {
+			throw new Error(`Error: Invalid date components for timestamp: ${timestamp}`);
+		}
+
+		// Return the Unix epoch time in milliseconds
+		return date.getTime();
+	},
+
 	type: 'costModelWorkspaceHelper'
 };]]></script>
         <sys_class_name>sys_script_include</sys_class_name>
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-04-12 18:16:28</sys_created_on>
         <sys_id>cf64641d1b2dc6504929fc451a4bcb4e</sys_id>
-        <sys_mod_count>7</sys_mod_count>
+        <sys_mod_count>9</sys_mod_count>
         <sys_name>costModelWorkspaceHelper</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_cf64641d1b2dc6504929fc451a4bcb4e</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-31 18:19:29</sys_updated_on>
+        <sys_updated_on>2024-08-05 21:47:33</sys_updated_on>
     </sys_script_include>
 </record_update>

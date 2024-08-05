@@ -27,45 +27,8 @@
 } ]</required_translations>
         <schema_version>1.0.0</schema_version>
         <script><![CDATA[function transform(inputs) {
-	function convertToUnixEpochMs(timestamp) {
-		// Validate the input format using a regular expression
-		const regex = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/;
-		const match = timestamp.match(regex);
-
-		if (!match) {
-			throw new Error(`Error: Invalid timestamp format. Expected format is YYYYMMDDTHHMMSS, received: ${timestamp}`);
-		}
-
-		// Extract the date and time components from the matched groups
-		const [, year, month, day, hour, minute, second] = match;
-
-		// Convert to integers
-		const y = parseInt(year, 10);
-		const m = parseInt(month, 10) - 1; // JavaScript months are 0-based
-		const d = parseInt(day, 10);
-		const h = parseInt(hour, 10);
-		const min = parseInt(minute, 10);
-		const s = parseInt(second, 10);
-
-		// Check if the date components form a valid date
-		if (m < 0 || m > 11 || d < 1 || d > 31 || h < 0 || h > 23 || min < 0 || min > 59 || s < 0 || s > 59) {
-			throw new Error(`Error: Invalid date components for timestamp: ${timestamp}`);
-		}
-
-		// Create a Date object using the extracted components
-		const date = new Date(Date.UTC(y, m, d, h, min, s));
-
-		// Additional validation to ensure the date is correctly formed
-		if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m || date.getUTCDate() !== d ||
-			date.getUTCHours() !== h || date.getUTCMinutes() !== min || date.getUTCSeconds() !== s) {
-			throw new Error(`Error: Invalid date components for timestamp: ${timestamp}`);
-		}
-
-		// Return the Unix epoch time in milliseconds
-		return date.getTime();
-	}
-
 	try {
+		const uiHelper = new x_prop_pocm.CostModelWorkspaceHelper();
 		const nowUnixMS = new GlideDateTime().getNumericValue() + "";
 		const costModelSysId = inputs.costModelSysId;
 		if (!costModelSysId) return;
@@ -80,7 +43,7 @@
 		let totalAmount = 0;
 		let currencySymbol;
 		while (fiscalsMonthsYtdGR.next()) {
-			const fiscalPeriodStartUnixMS = convertToUnixEpochMs(fiscalsMonthsYtdGR.getValue("start_date_time")) + "";
+			const fiscalPeriodStartUnixMS = uiHelper.convertToUnixEpochMs(fiscalsMonthsYtdGR.getValue("start_date_time")) + "";
 
 			if (parseInt(nowUnixMS) > parseInt(fiscalPeriodStartUnixMS)) {
 				const costSummaryGA = new GlideAggregate("x_prop_pocm_cost_summary_by_cost_object");
@@ -100,7 +63,7 @@
 				}
 
 				sparklineData.push({
-					timestamp: convertToUnixEpochMs(endDate) + "",
+					timestamp: uiHelper.convertToUnixEpochMs(endDate) + "",
 					value: amount
 				});
 			}
@@ -164,14 +127,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-23 21:15:23</sys_created_on>
         <sys_id>ec23eacac3a306100ae9ffbc050131b6</sys_id>
-        <sys_mod_count>121</sys_mod_count>
+        <sys_mod_count>123</sys_mod_count>
         <sys_name>Get Total IT Cost YTD</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_ec23eacac3a306100ae9ffbc050131b6</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-31 18:31:59</sys_updated_on>
+        <sys_updated_on>2024-08-05 21:49:22</sys_updated_on>
     </sys_ux_data_broker_transform>
     <sys_translated_text action="delete_multiple" query="documentkey=ec23eacac3a306100ae9ffbc050131b6"/>
 </record_update>
