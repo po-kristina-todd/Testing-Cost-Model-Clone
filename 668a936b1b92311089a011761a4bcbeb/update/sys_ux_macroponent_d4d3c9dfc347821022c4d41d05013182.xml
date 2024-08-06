@@ -6001,7 +6001,7 @@
                                                                                                         "script": {
                                                                                                             "apiVersion": "1.0.0",
                                                                                                             "controllerElementId": null,
-                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst firstProcessExe = api.data.get_correlated_process_executions.output[0];\n\treturn {\n\t\troute: \"cost-model-setup\",\n\t\tfields: {\n\t\t\tcostModelSysId: api.state.selectedCostModel,\n\t\t\tprocessExeSysId: firstProcessExe.sys_id\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: firstProcessExe.name,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst firstProcessExe = api.data.get_correlated_process_executions.output[0];\n\treturn {\n\t\troute: \"cost-model-setup\",\n\t\tfields: {\n\t\t\tcostModelSysId: api.state.selectedCostModel,\n\t\t},\n\t\tparams: {\n\t\t\tprocessExeSysId: firstProcessExe.sys_id\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: firstProcessExe.name,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                             "scriptSysId": null,
                                                                                                             "target": null
                                                                                                         },
@@ -6041,12 +6041,14 @@
                                                                                         "value": null
                                                                                     },
                                                                                     "label": {
-                                                                                        "type": "TRANSLATION_LITERAL",
-                                                                                        "value": {
-                                                                                            "code": null,
-                                                                                            "comment": "",
-                                                                                            "message": "Setup"
-                                                                                        }
+                                                                                        "script": {
+                                                                                            "apiVersion": "2.0.0",
+                                                                                            "controllerElementId": null,
+                                                                                            "inlineScript": null,
+                                                                                            "scriptSysId": "b2a8e8b61b674a50f8943112cd4bcb21",
+                                                                                            "target": null
+                                                                                        },
+                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
                                                                                     },
                                                                                     "size": {
                                                                                         "type": "JSON_LITERAL",
@@ -6355,27 +6357,27 @@
                                                                                                     "sourceEventSysId": null,
                                                                                                     "targets": [
                                                                                                         {
-                                                                                                            "broker": null,
-                                                                                                            "clientScript": null,
-                                                                                                            "conditional": null,
+                                                                                                            "targetId": "clyffxjqbddaaccddiiddbhhoiiyoueeiier",
+                                                                                                            "type": "EVENT",
                                                                                                             "declarativeAction": null,
                                                                                                             "event": {
-                                                                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                                                "sysId": "8aa30e2bc303021022c4d41d050131bf",
                                                                                                                 "payload": {
+                                                                                                                    "type": "CLIENT_TRANSFORM_SCRIPT",
                                                                                                                     "script": {
+                                                                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\n\treturn {\n\t\troute: 'mapping-rules',\n\t\tfields: {'modelId': costModel,'table':'x_prop_pocm_mapping_rule'},\t\t\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Mapping Rules',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                         "apiVersion": "1.0.0",
                                                                                                                         "controllerElementId": null,
-                                                                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\n\treturn {\n\t\troute: 'transaction-mapping-rules',\n\t\tfields: {'modelId': costModel,'table':'x_prop_pocm_mapping_rule'},\t\t\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Mapping Rules',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                         "scriptSysId": null,
                                                                                                                         "target": null
-                                                                                                                    },
-                                                                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                    }
                                                                                                                 },
-                                                                                                                "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182"
                                                                                                             },
                                                                                                             "operation": null,
-                                                                                                            "targetId": "clyffxjqbddaaccddiiddbhhoiiyoueeiier",
-                                                                                                            "type": "EVENT"
+                                                                                                            "clientScript": null,
+                                                                                                            "conditional": null,
+                                                                                                            "broker": null
                                                                                                         }
                                                                                                     ]
                                                                                                 }
@@ -6456,27 +6458,27 @@
                                                                                                     "sourceEventSysId": null,
                                                                                                     "targets": [
                                                                                                         {
-                                                                                                            "broker": null,
-                                                                                                            "clientScript": null,
-                                                                                                            "conditional": null,
+                                                                                                            "targetId": "clyffxkvwuaaccddxddbhhoqnijjbeme",
+                                                                                                            "type": "EVENT",
                                                                                                             "declarativeAction": null,
                                                                                                             "event": {
-                                                                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                                                "sysId": "8aa30e2bc303021022c4d41d050131bf",
                                                                                                                 "payload": {
+                                                                                                                    "type": "CLIENT_TRANSFORM_SCRIPT",
                                                                                                                     "script": {
+                                                                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\n\treturn {\n\t\troute: 'mapping-rules',\n\t\tfields: {'modelId': costModel,'table':'x_prop_enablement_category_mapping_rules'},\t\t\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Category Mapping Rules',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                         "apiVersion": "1.0.0",
                                                                                                                         "controllerElementId": null,
-                                                                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\n\treturn {\n\t\troute: 'transaction-mapping-rules',\n\t\tfields: {'modelId': costModel,'table':'x_prop_enablement_category_mapping_rules'},\t\t\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Category Mapping Rules',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                                         "scriptSysId": null,
                                                                                                                         "target": null
-                                                                                                                    },
-                                                                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                    }
                                                                                                                 },
-                                                                                                                "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182"
                                                                                                             },
                                                                                                             "operation": null,
-                                                                                                            "targetId": "clyffxkvwuaaccddxddbhhoqnijjbeme",
-                                                                                                            "type": "EVENT"
+                                                                                                            "clientScript": null,
+                                                                                                            "conditional": null,
+                                                                                                            "broker": null
                                                                                                         }
                                                                                                     ]
                                                                                                 }
@@ -11680,6 +11682,7 @@
 ]</data>
         <description/>
         <dispatched_events>6c4c54911b290a5089a011761a4bcbfc,7928685d1b290a5089a011761a4bcb39,8aa30e2bc303021022c4d41d050131bf</dispatched_events>
+        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -11857,9 +11860,6 @@
   "message" : "Set up table configuration and change settings using the ServiceNow platform",
   "comment" : ""
 }, {
-  "message" : "Setup",
-  "comment" : ""
-}, {
   "message" : "Transaction Categories",
   "comment" : ""
 }, {
@@ -11948,20 +11948,30 @@
         "name": "processExecutionFound",
         "shape": "",
         "valueType": "boolean"
+    },
+    {
+        "fieldType": "number",
+        "id": "",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": 0
+        },
+        "name": "processExPercent",
+        "shape": "",
+        "valueType": "number"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-02 14:52:36</sys_created_on>
         <sys_id>d4d3c9dfc347821022c4d41d05013182</sys_id>
-        <sys_mod_count>345</sys_mod_count>
+        <sys_mod_count>348</sys_mod_count>
         <sys_name>Admin Home</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d4d3c9dfc347821022c4d41d05013182</sys_update_name>
-        <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-11 15:44:17</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-07-31 14:35:38</sys_updated_on>
     </sys_ux_macroponent>
-    <sys_translated_text action="delete_multiple" query="documentkey=d4d3c9dfc347821022c4d41d05013182"/>
 </record_update>
