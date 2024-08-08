@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Cost Object Record">293c797bdbdf0e1047e2c58a13961902</macroponent>
+        <name>Build Update Fields Object</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+    var unsavedArr = api.data.record.unsavedChanges;
+    var fieldValArr = [];
+    for(var i =0; i < unsavedArr.length; i++){
+        var field = {};
+        field[unsavedArr[i].name] = unsavedArr[i].value;
+        fieldValArr.push(field);
+    }
+    api.setState("changedFields", fieldValArr);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2024-08-08 16:51:02</sys_created_on>
+        <sys_id>006e2f83dbb74a9047e2c58a13961982</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Build Update Fields Object</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_006e2f83dbb74a9047e2c58a13961982</sys_update_name>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2024-08-08 16:51:02</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>
