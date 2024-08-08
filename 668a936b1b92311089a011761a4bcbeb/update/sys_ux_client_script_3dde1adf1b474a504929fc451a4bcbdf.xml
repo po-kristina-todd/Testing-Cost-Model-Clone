@@ -23,8 +23,9 @@ function handler({
 }) {
     var mainObj = api.state.importRecordObj;
     var recordInfo = api.data.look_up_data_import_setup_record.result;
-
+    
     if (recordInfo.cost_model == undefined) {
+
         mainObj = {
             'cost_model': api.context.props.costModel || '',
             'conditions': '',
@@ -32,7 +33,7 @@ function handler({
             'data_owner': '',
             'from_cost_object': '',
             'import_file': '',
-            'selected_cost_object': '',
+            'select_from_cost_object': '',
             'source': '',
             'source_type': api.context.props.source || '',
             'source_table': api.context.props.sourceTable || '',
@@ -45,7 +46,9 @@ function handler({
             'interval_start_date': '',
             'allocation_method': api.context.props.allocationMethod || ''            
         };
+
     } else {
+
         mainObj = {
             'cost_model': recordInfo.cost_model.value,
             'conditions': recordInfo.conditions.value,
@@ -68,16 +71,56 @@ function handler({
         };
 
         api.setState('sysForAttachment', recordInfo._row_data.uniqueValue);
-
     }
 
+    //determines if the user has page access
+    var roleArr = api.context.session.user.roles;//api.state.rolesOfUser;
+    var adminCheck = roleArr.indexOf('x_prop_pocm.admin');
+    var blockAccess = false;
+    if(adminCheck == -1){
+        var user = api.context.session.user.sys_id; //api.state.userID;
+        if(user != mainObj.data_owner){
+            blockAccess = true;
+        }
+    }
+    api.setState('noAccess',blockAccess);
+
+    //sets the main record object to be used by the page
     api.setState('importRecordObj', mainObj);
+
+    //sets import type
     api.setState('importType', api.context.props.source);
 
     if (mainObj.source_table != '') {
         api.setState('sourceTable', mainObj.source_table);
     }
 
+    var query = 'nameSTARTSWITH' + mainObj.source_table + '^element!=NULL^';
+    api.setState('sourceMappingQuert', query);    
+
+    var mainTargetTable = mainObj.target;
+    api.setState('newMappingTargetTable', mainTargetTable);
+
+    if (mainTargetTable == 'x_prop_pocm_operational_data') {
+        api.setState('availableTargetTables', '{"targetTables":"x_prop_pocm_allocation_rule,x_prop_pocm_allocations,x_prop_pocm_operational_data"}');
+
+        // finds the sysId for the allocation Method if the name is passed in
+        var methods = api.data.allocation_methods.output;
+        
+        for (var i=0; i<methods.length;i++){
+            if(methods[i].label.toLowerCase() == mainObj.allocation_method.toLowerCase()){
+                mainObj.allocation_method = methods[i].id;
+            }
+        }
+    } else {
+        api.setState('availableTargetTables', '{"targetTables":"' + mainTargetTable + '"}');
+    }
+    
+    var allocationUnitQuery = 'allocation_methodology.sys_id='+mainObj.allocation_method +'^ORallocation_methodology.nameSTARTSWITH'+mainObj.allocation_method;
+    
+    api.setState('allocationUnitQuery', allocationUnitQuery);
+
+    //builds options for the monthly date value on the monthly schedule type
     var dateArr = [];
     for (var i = 1; i <= 31; i++) {
         var object = {
@@ -86,38 +129,27 @@ function handler({
         };
         dateArr.push(object);
     }
-    
-    var query = 'nameSTARTSWITH' + mainObj.source_table + '^element!=NULL^';
-    api.setState('sourceMappingQuert', query);
+
     api.setState('datesForMonthSelect', dateArr);
 
-    var mainTargetTable = recordInfo.target.value || api.context.props.table;
-    
-    api.setState('newMappingTargetTable', mainTargetTable);
+    //set the query for cost objects
+    api.setState('costObjectQuery','cost_model='+ mainObj.cost_model);
+    api.data.cost_object_dropdown.refresh();
 
-    if (mainTargetTable == 'x_prop_pocm_operational_data') {
-        api.setState('availableTargetTables', '{"targetTables":"x_prop_pocm_allocation_rule,x_prop_pocm_allocations,x_prop_pocm_operational_data"}');
-    } else {
-        api.setState('availableTargetTables', '{"targetTables":"' + mainTargetTable + '"}');
-    }
-
-    var allocationUnitQuery = 'allocation_methodology.nameSTARTSWITH'+recordInfo.allocation_method.displayValue;
-    console.log(allocationUnitQuery)
-    api.setState('allocationUnitQuery', allocationUnitQuery);
 }]]></script>
         <script_api_version>2.0.0</script_api_version>
         <sys_class_name>sys_ux_client_script</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 21:35:15</sys_created_on>
         <sys_id>3dde1adf1b474a504929fc451a4bcbdf</sys_id>
-        <sys_mod_count>101</sys_mod_count>
+        <sys_mod_count>157</sys_mod_count>
         <sys_name>setPageDefaults</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_3dde1adf1b474a504929fc451a4bcbdf</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-08-02 22:53:34</sys_updated_on>
+        <sys_updated_on>2024-08-08 21:55:56</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>
