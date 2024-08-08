@@ -1281,7 +1281,7 @@
                                                                                                 "broker": null
                                                                                             },
                                                                                             {
-                                                                                                "targetId": "clzlihojqaaffxgddffhhsvplltggiff",
+                                                                                                "targetId": "clzlpnbsbbaaccffeeddffhhseedckajjgs",
                                                                                                 "type": "CLIENT_SCRIPT",
                                                                                                 "declarativeAction": null,
                                                                                                 "event": null,
@@ -1294,63 +1294,6 @@
                                                                                                     }
                                                                                                 },
                                                                                                 "conditional": null,
-                                                                                                "broker": null
-                                                                                            },
-                                                                                            {
-                                                                                                "targetId": "clzlipbbhhhaaggaamddffhhshggnqhaxe",
-                                                                                                "type": "DATABROKER_OP",
-                                                                                                "declarativeAction": null,
-                                                                                                "event": null,
-                                                                                                "operation": {
-                                                                                                    "dataBrokerId": "fafcac301b66825089a011761a4bcbc4",
-                                                                                                    "payload": {
-                                                                                                        "type": "MAP_CONTAINER",
-                                                                                                        "container": {
-                                                                                                            "stateObj": {
-                                                                                                                "type": "STATE_BINDING",
-                                                                                                                "binding": {
-                                                                                                                    "address": [
-                                                                                                                        "changedFields"
-                                                                                                                    ]
-                                                                                                                }
-                                                                                                            },
-                                                                                                            "table": {
-                                                                                                                "type": "JSON_LITERAL",
-                                                                                                                "value": "x_prop_pocm_cost_object"
-                                                                                                            },
-                                                                                                            "sysID": {
-                                                                                                                "type": "CONTEXT_BINDING",
-                                                                                                                "binding": {
-                                                                                                                    "category": "props",
-                                                                                                                    "address": [
-                                                                                                                        "costObjectID"
-                                                                                                                    ]
-                                                                                                                }
-                                                                                                            }
-                                                                                                        }
-                                                                                                    },
-                                                                                                    "operationName": "EXECUTE",
-                                                                                                    "parentResourceId": "updaterecordpocm_1"
-                                                                                                },
-                                                                                                "clientScript": null,
-                                                                                                "conditional": {
-                                                                                                    "type": "BINARY",
-                                                                                                    "operation": {
-                                                                                                        "operator": "EQUAL",
-                                                                                                        "left": {
-                                                                                                            "type": "STATE_BINDING",
-                                                                                                            "binding": {
-                                                                                                                "address": [
-                                                                                                                    "currentTab"
-                                                                                                                ]
-                                                                                                            }
-                                                                                                        },
-                                                                                                        "right": {
-                                                                                                            "type": "JSON_LITERAL",
-                                                                                                            "value": 0
-                                                                                                        }
-                                                                                                    }
-                                                                                                },
                                                                                                 "broker": null
                                                                                             }
                                                                                         ],
@@ -1743,7 +1686,7 @@
                                             "container": {
                                                 "propName": {
                                                     "type": "JSON_LITERAL",
-                                                    "value": "currentTab"
+                                                    "value": "currentTabIndex"
                                                 },
                                                 "value": {
                                                     "type": "EVENT_PAYLOAD_BINDING",
@@ -3382,40 +3325,38 @@
     {
         "id": "",
         "initialValue": {
-            "binding": {
-                "address": [
-                    "selectedTabIndex"
-                ],
-                "category": "props"
-            },
-            "type": "CONTEXT_BINDING"
+            "type": "JSON_LITERAL",
+            "value": "0"
         },
-        "name": "currentTab",
+        "name": "currentTabIndex",
         "shape": "",
         "valueType": "string"
     },
     {
+        "fieldType": "json",
         "id": "",
         "initialValue": {
             "type": "JSON_LITERAL",
-            "value": null
+            "value": [
+                
+            ]
         },
         "name": "changedFields",
         "shape": "",
-        "valueType": "string"
+        "valueType": "json"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-07-16 18:31:39</sys_created_on>
         <sys_id>293c797bdbdf0e1047e2c58a13961902</sys_id>
-        <sys_mod_count>76</sys_mod_count>
+        <sys_mod_count>87</sys_mod_count>
         <sys_name>Cost Object Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_293c797bdbdf0e1047e2c58a13961902</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-08-08 16:55:49</sys_updated_on>
+        <sys_updated_on>2024-08-08 20:33:15</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
