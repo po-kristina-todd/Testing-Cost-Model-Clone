@@ -122,6 +122,44 @@
                                                             "broker": null,
                                                             "clientScript": null,
                                                             "conditional": {
+                                                                "binding": {
+                                                                    "address": [
+                                                                        "newRecord"
+                                                                    ]
+                                                                },
+                                                                "type": "STATE_BINDING"
+                                                            },
+                                                            "declarativeAction": null,
+                                                            "event": null,
+                                                            "operation": {
+                                                                "dataBrokerId": "2d4c35011b22c2504929fc451a4bcbf8",
+                                                                "operationName": "EXECUTE",
+                                                                "parentResourceId": "insertrecordpocm_1",
+                                                                "payload": {
+                                                                    "container": {
+                                                                        "stateObj": {
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "clientStateValues"
+                                                                                ]
+                                                                            },
+                                                                            "type": "STATE_BINDING"
+                                                                        },
+                                                                        "table": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "x_prop_enablement_data_translation_rule"
+                                                                        }
+                                                                    },
+                                                                    "type": "MAP_CONTAINER"
+                                                                }
+                                                            },
+                                                            "targetId": "clzhhgqjbiaabbxjddffhhruvowemsc",
+                                                            "type": "DATABROKER_OP"
+                                                        },
+                                                        {
+                                                            "broker": null,
+                                                            "clientScript": null,
+                                                            "conditional": {
                                                                 "operation": {
                                                                     "operand": {
                                                                         "binding": {
@@ -138,9 +176,9 @@
                                                             "declarativeAction": null,
                                                             "event": null,
                                                             "operation": {
-                                                                "dataBrokerId": "ecea0c401b0686d089a011761a4bcb8c",
+                                                                "dataBrokerId": "fafcac301b66825089a011761a4bcbc4",
                                                                 "operationName": "EXECUTE",
-                                                                "parentResourceId": "pocm_update_record_1",
+                                                                "parentResourceId": "updaterecordpocm_1",
                                                                 "payload": {
                                                                     "container": {
                                                                         "stateObj": {
@@ -168,45 +206,7 @@
                                                                     "type": "MAP_CONTAINER"
                                                                 }
                                                             },
-                                                            "targetId": "clvraanjkhhaabbxdddffhhzjaadddncki",
-                                                            "type": "DATABROKER_OP"
-                                                        },
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": null,
-                                                            "conditional": {
-                                                                "binding": {
-                                                                    "address": [
-                                                                        "newRecord"
-                                                                    ]
-                                                                },
-                                                                "type": "STATE_BINDING"
-                                                            },
-                                                            "declarativeAction": null,
-                                                            "event": null,
-                                                            "operation": {
-                                                                "dataBrokerId": "cb3151441b4a86d089a011761a4bcbc7",
-                                                                "operationName": "EXECUTE",
-                                                                "parentResourceId": "pocm_create_record_1",
-                                                                "payload": {
-                                                                    "container": {
-                                                                        "stateObj": {
-                                                                            "binding": {
-                                                                                "address": [
-                                                                                    "clientStateValues"
-                                                                                ]
-                                                                            },
-                                                                            "type": "STATE_BINDING"
-                                                                        },
-                                                                        "table": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": "x_prop_enablement_data_translation_rule"
-                                                                        }
-                                                                    },
-                                                                    "type": "MAP_CONTAINER"
-                                                                }
-                                                            },
-                                                            "targetId": "clwiaasaavbaabbwcddffhhvgtjjiaaeeei",
+                                                            "targetId": "clziitwgztaabbxccddffhhqcchywiitlo",
                                                             "type": "DATABROKER_OP"
                                                         }
                                                     ]
@@ -523,7 +523,7 @@
                                     "id": "8592cf18d86865b5e96975a1294ed7a4",
                                     "type": "MACROPONENT"
                                 },
-                                "elementId": "select_1",
+                                "elementId": "cost_model",
                                 "elementLabel": "Cost Model Selector",
                                 "eventMappings": [
                                     {
@@ -539,36 +539,6 @@
                                         },
                                         "sourceEventSysId": null,
                                         "targets": [
-                                            {
-                                                "broker": null,
-                                                "clientScript": null,
-                                                "conditional": null,
-                                                "declarativeAction": null,
-                                                "event": {
-                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
-                                                    "payload": {
-                                                        "container": {
-                                                            "propName": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": "costModelSelected"
-                                                            },
-                                                            "value": {
-                                                                "binding": {
-                                                                    "address": [
-                                                                        "value"
-                                                                    ]
-                                                                },
-                                                                "type": "EVENT_PAYLOAD_BINDING"
-                                                            }
-                                                        },
-                                                        "type": "MAP_CONTAINER"
-                                                    },
-                                                    "sysId": "32408b42ff7a10109046e490703bf176"
-                                                },
-                                                "operation": null,
-                                                "targetId": "clvpmiidyyaaddqzddffhhreeyhddyorcc",
-                                                "type": "EVENT"
-                                            },
                                             {
                                                 "broker": null,
                                                 "clientScript": {
@@ -744,7 +714,7 @@
                                 "children": null,
                                 "items": [
                                     {
-                                        "element_id": "select_1",
+                                        "element_id": "cost_model",
                                         "styles": {
                                             "width": "35%"
                                         }
@@ -853,7 +823,7 @@
                                                             "id": "8592cf18d86865b5e96975a1294ed7a4",
                                                             "type": "MACROPONENT"
                                                         },
-                                                        "elementId": "select_2",
+                                                        "elementId": "field",
                                                         "elementLabel": "Field Selector",
                                                         "eventMappings": [
                                                             {
@@ -869,36 +839,6 @@
                                                                 },
                                                                 "sourceEventSysId": null,
                                                                 "targets": [
-                                                                    {
-                                                                        "broker": null,
-                                                                        "clientScript": null,
-                                                                        "conditional": null,
-                                                                        "declarativeAction": null,
-                                                                        "event": {
-                                                                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
-                                                                            "payload": {
-                                                                                "container": {
-                                                                                    "propName": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": "fieldSelected"
-                                                                                    },
-                                                                                    "value": {
-                                                                                        "binding": {
-                                                                                            "address": [
-                                                                                                "value"
-                                                                                            ]
-                                                                                        },
-                                                                                        "type": "EVENT_PAYLOAD_BINDING"
-                                                                                    }
-                                                                                },
-                                                                                "type": "MAP_CONTAINER"
-                                                                            },
-                                                                            "sysId": "32408b42ff7a10109046e490703bf176"
-                                                                        },
-                                                                        "operation": null,
-                                                                        "targetId": "clvpmhhpwvaaddpxddffhhrhqffuaaggffj",
-                                                                        "type": "EVENT"
-                                                                    },
                                                                     {
                                                                         "broker": null,
                                                                         "clientScript": {
@@ -1063,7 +1003,7 @@
                                                         "children": null,
                                                         "items": [
                                                             {
-                                                                "element_id": "select_2",
+                                                                "element_id": "field",
                                                                 "styles": {
                                                                     "flex": "none",
                                                                     "width": "35%"
@@ -1349,7 +1289,7 @@
                                                             "id": "bb0f92e8d7eff1590624bfe69d316f23",
                                                             "type": "MACROPONENT"
                                                         },
-                                                        "elementId": "input_1",
+                                                        "elementId": "replace_with",
                                                         "elementLabel": "Replace With Input",
                                                         "eventMappings": [
                                                             {
@@ -1365,36 +1305,6 @@
                                                                 },
                                                                 "sourceEventSysId": null,
                                                                 "targets": [
-                                                                    {
-                                                                        "broker": null,
-                                                                        "clientScript": null,
-                                                                        "conditional": null,
-                                                                        "declarativeAction": null,
-                                                                        "event": {
-                                                                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
-                                                                            "payload": {
-                                                                                "container": {
-                                                                                    "propName": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": "replaceWithSelected"
-                                                                                    },
-                                                                                    "value": {
-                                                                                        "binding": {
-                                                                                            "address": [
-                                                                                                "value"
-                                                                                            ]
-                                                                                        },
-                                                                                        "type": "EVENT_PAYLOAD_BINDING"
-                                                                                    }
-                                                                                },
-                                                                                "type": "MAP_CONTAINER"
-                                                                            },
-                                                                            "sysId": "32408b42ff7a10109046e490703bf176"
-                                                                        },
-                                                                        "operation": null,
-                                                                        "targetId": "clvpnusffqaaffwcddffhhrpkeencfwd",
-                                                                        "type": "EVENT"
-                                                                    },
                                                                     {
                                                                         "broker": null,
                                                                         "clientScript": {
@@ -1649,7 +1559,7 @@
                                                         "children": null,
                                                         "items": [
                                                             {
-                                                                "element_id": "input_1",
+                                                                "element_id": "replace_with",
                                                                 "styles": {
                                                                     "width": "35%"
                                                                 }
@@ -1930,7 +1840,7 @@
                                     "id": "9954dccfd63d28785f1b8392b19a73a2",
                                     "type": "MACROPONENT"
                                 },
-                                "elementId": "condition_builder_1",
+                                "elementId": "conditions",
                                 "elementLabel": "Condition Builder 1",
                                 "eventMappings": [
                                     {
@@ -1946,36 +1856,6 @@
                                         },
                                         "sourceEventSysId": null,
                                         "targets": [
-                                            {
-                                                "broker": null,
-                                                "clientScript": null,
-                                                "conditional": null,
-                                                "declarativeAction": null,
-                                                "event": {
-                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
-                                                    "payload": {
-                                                        "container": {
-                                                            "propName": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": "conditionsSelected"
-                                                            },
-                                                            "value": {
-                                                                "binding": {
-                                                                    "address": [
-                                                                        "value"
-                                                                    ]
-                                                                },
-                                                                "type": "EVENT_PAYLOAD_BINDING"
-                                                            }
-                                                        },
-                                                        "type": "MAP_CONTAINER"
-                                                    },
-                                                    "sysId": "32408b42ff7a10109046e490703bf176"
-                                                },
-                                                "operation": null,
-                                                "targetId": "clvpmffgiitaaddnxddffhhrqibbskhkh",
-                                                "type": "EVENT"
-                                            },
                                             {
                                                 "broker": null,
                                                 "clientScript": {
@@ -2107,7 +1987,7 @@
                                         "styles": {}
                                     },
                                     {
-                                        "element_id": "condition_builder_1",
+                                        "element_id": "conditions",
                                         "styles": {}
                                     }
                                 ],
@@ -3605,15 +3485,115 @@
     },
     {
         "definition": {
-            "id": "ecea0c401b0686d089a011761a4bcb8c",
-            "type": "TRANSFORM"
+            "id": "00cd9b8353211010cbc2ddeeff7b1205",
+            "type": "GRAPHQL"
         },
         "dependencies": {},
-        "elementId": "pocm_update_record_1",
-        "elementLabel": "POCM Update Record 1",
+        "elementId": "delete_record_1",
+        "elementLabel": "Delete Record 1",
+        "eventMappings": [
+            
+        ],
+        "inputValues": {
+            "recordId": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            }
+        },
+        "readEvaluationMode": "EXPLICIT"
+    },
+    {
+        "definition": {
+            "id": "2d4c35011b22c2504929fc451a4bcbf8",
+            "type": "TRANSFORM"
+        },
+        "elementId": "insertrecordpocm_1",
+        "elementLabel": "insertRecordPOCM 1",
         "eventMappings": [
             {
-                "eventMappingId": "clvyhhybbhhbaaccccaddffhhzfgghhoiicaajj",
+                "eventMappingId": "clzhhhjjwldaaccaaaaddffhhrucmccglhn",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "x_prop_pocm.SCREEN_STATUS_CHANGED",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {
+                                    "status": "closed"
+                                }
+                            },
+                            "sysId": "8ea300371b3106d04929fc451a4bcb18"
+                        },
+                        "operation": null,
+                        "targetId": "clzhhhaaweaaccaaeddffhhrbbiixsgdvm",
+                        "type": "EVENT"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_880643af1b7d06d089a011761a4bcbc1",
+                            "payload": {
+                                "script": {
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar target = event.payload.data.output;\n\treturn {\n\t\troute: 'data-translation-record',\n\t\tfields: {'sysId': target},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                    "scriptSysId": null,
+                                    "target": null
+                                },
+                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                            },
+                            "sysId": "23639dc41b4a86d089a011761a4bcbb7"
+                        },
+                        "operation": null,
+                        "targetId": "clzhhiaagffddaabbwnddffhhqffwochggbz",
+                        "type": "EVENT"
+                    }
+                ]
+            }
+        ],
+        "inputValues": {
+            "stateObj": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            }
+        },
+        "readEvaluationMode": "EXPLICIT"
+    },
+    {
+        "definition": {
+            "id": "fafcac301b66825089a011761a4bcbc4",
+            "type": "TRANSFORM"
+        },
+        "elementId": "updaterecordpocm_1",
+        "elementLabel": "updateRecordPOCM 1",
+        "eventMappings": [
+            {
+                "eventMappingId": "clziityedgaaccaaeeddffhhqykieehhkme",
                 "isConfiguration": false,
                 "offRowStorageId": null,
                 "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
@@ -3648,7 +3628,7 @@
                             "sysId": "49fe7d575f983bb3f8eea3fa8d40694c"
                         },
                         "operation": null,
-                        "targetId": "clvyhhybbhhbaaccccbddffhhzmsffrkbyq",
+                        "targetId": "clziityedgaaccaaffddffhhqsjjshhcbba",
                         "type": "EVENT"
                     },
                     {
@@ -3670,13 +3650,13 @@
                             "sysId": "0404f68486f1baab1dc7ef2a27a3de50"
                         },
                         "operation": null,
-                        "targetId": "clwiaaxhziaabbzuddffhhvorhhasaddg",
+                        "targetId": "clziityycchhaacccceddffhhqnxlskahaa",
                         "type": "EVENT"
                     }
                 ]
             },
             {
-                "eventMappingId": "clyhoutgaaaaddtyddffhhrcanffkajjdd",
+                "eventMappingId": "clziitzffbffaaccccpddffhhqbbhcbbnbbzk",
                 "isConfiguration": false,
                 "offRowStorageId": null,
                 "sourceEventApiName": "sn_uxf.DATA_OP_INITIATED",
@@ -3699,7 +3679,7 @@
                                 "type": "JSON_LITERAL",
                                 "value": {
                                     "action": null,
-                                    "label": "Saving...",
+                                    "label": "Loading...",
                                     "loading": true,
                                     "nonBlocking": false
                                 }
@@ -3707,7 +3687,7 @@
                             "sysId": "0404f68486f1baab1dc7ef2a27a3de50"
                         },
                         "operation": null,
-                        "targetId": "clyhoutgaaaaddtzddffhhrsaoqwfiip",
+                        "targetId": "clziitzffbffaaccccqddffhhqtjddeejiikee",
                         "type": "EVENT"
                     }
                 ]
@@ -3719,107 +3699,6 @@
                 "value": ""
             },
             "sysID": {
-                "type": "JSON_LITERAL",
-                "value": ""
-            },
-            "table": {
-                "type": "JSON_LITERAL",
-                "value": ""
-            }
-        },
-        "readEvaluationMode": "EXPLICIT"
-    },
-    {
-        "definition": {
-            "id": "00cd9b8353211010cbc2ddeeff7b1205",
-            "type": "GRAPHQL"
-        },
-        "dependencies": {},
-        "elementId": "delete_record_1",
-        "elementLabel": "Delete Record 1",
-        "eventMappings": [
-            
-        ],
-        "inputValues": {
-            "recordId": {
-                "type": "JSON_LITERAL",
-                "value": ""
-            },
-            "table": {
-                "type": "JSON_LITERAL",
-                "value": ""
-            }
-        },
-        "readEvaluationMode": "EXPLICIT"
-    },
-    {
-        "definition": {
-            "id": "cb3151441b4a86d089a011761a4bcbc7",
-            "type": "TRANSFORM"
-        },
-        "elementId": "pocm_create_record_1",
-        "elementLabel": "POCM Create Record 1",
-        "eventMappings": [
-            {
-                "eventMappingId": "clyixyeeqhaaffkuddffhhqbbbbymqbbyg",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
-                "sourceEventCorrelationId": null,
-                "sourceEventDefinition": {
-                    "apiName": "sn_uxf.DATA_OP_SUCCEEDED",
-                    "id": null,
-                    "type": "UXEVENT"
-                },
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "broker": null,
-                        "clientScript": null,
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": {
-                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_880643af1b7d06d089a011761a4bcbc1",
-                            "payload": {
-                                "script": {
-                                    "apiVersion": "1.0.0",
-                                    "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar target = event.payload.data.output;\n\treturn {\n\t\troute: 'data-translation-record',\n\t\tfields: {'sysId': target},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
-                                    "scriptSysId": null,
-                                    "target": null
-                                },
-                                "type": "CLIENT_TRANSFORM_SCRIPT"
-                            },
-                            "sysId": "23639dc41b4a86d089a011761a4bcbb7"
-                        },
-                        "operation": null,
-                        "targetId": "clyiyaazmpaafflbbddffhhqzeebvlueeee",
-                        "type": "EVENT"
-                    },
-                    {
-                        "broker": null,
-                        "clientScript": null,
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": {
-                            "apiName": "x_prop_pocm.SCREEN_STATUS_CHANGED",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {
-                                    "status": "closed"
-                                }
-                            },
-                            "sysId": "8ea300371b3106d04929fc451a4bcb18"
-                        },
-                        "operation": null,
-                        "targetId": "clyrbeehsfaaczffddffhhqdxhhffcjjbee",
-                        "type": "EVENT"
-                    }
-                ]
-            }
-        ],
-        "inputValues": {
-            "stateObj": {
                 "type": "JSON_LITERAL",
                 "value": ""
             },
@@ -3890,6 +3769,22 @@
             },
             "targetId": "clyrncaadvaagmaddffhhqhzdiilkecc",
             "type": "DATABROKER_OP"
+        },
+        {
+            "broker": null,
+            "clientScript": {
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                },
+                "sysId": "90b9401b1b7f0e902bbfca292a4bcb61"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "clzlmfxiisaabbznddffhhrhhiglmbbpe",
+            "type": "CLIENT_SCRIPT"
         }
     ],
     "x_prop_pocm.ROUTE_TO_PAGE": [
@@ -4081,76 +3976,11 @@
         <schema_version>1.0.0</schema_version>
         <state_properties>[
     {
-        "initialValue": {
-            "binding": {
-                "address": [
-                    "look_up_a_single_record_1",
-                    "result",
-                    "field",
-                    "value"
-                ]
-            },
-            "type": "DATA_OUTPUT_BINDING"
-        },
-        "name": "fieldSelected",
-        "shape": "",
-        "valueType": "string"
-    },
-    {
-        "fieldType": "string",
-        "initialValue": {
-            "binding": {
-                "address": [
-                    "look_up_a_single_record_1",
-                    "result",
-                    "replace_with",
-                    "value"
-                ]
-            },
-            "type": "DATA_OUTPUT_BINDING"
-        },
-        "name": "replaceWithSelected",
-        "shape": "",
-        "valueType": "string"
-    },
-    {
-        "initialValue": {
-            "binding": {
-                "address": [
-                    "look_up_a_single_record_1",
-                    "result",
-                    "conditions",
-                    "value"
-                ]
-            },
-            "type": "DATA_OUTPUT_BINDING"
-        },
-        "name": "conditionsSelected",
-        "shape": "",
-        "valueType": "string"
-    },
-    {
         "fieldType": "boolean",
         "initialValue": null,
         "name": "newRecord",
         "shape": "",
         "valueType": "boolean"
-    },
-    {
-        "initialValue": {
-            "binding": {
-                "address": [
-                    "look_up_a_single_record_1",
-                    "result",
-                    "cost_model",
-                    "value"
-                ]
-            },
-            "type": "DATA_OUTPUT_BINDING"
-        },
-        "name": "costModelSelected",
-        "shape": "",
-        "valueType": "string"
     },
     {
         "fieldType": "boolean",
@@ -4167,9 +3997,7 @@
         "id": "",
         "initialValue": {
             "type": "JSON_LITERAL",
-            "value": [
-                
-            ]
+            "value": {}
         },
         "name": "clientStateValues",
         "shape": "",
@@ -4180,14 +4008,14 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-05-02 15:41:22</sys_created_on>
         <sys_id>880643af1b7d06d089a011761a4bcbc1</sys_id>
-        <sys_mod_count>190</sys_mod_count>
+        <sys_mod_count>203</sys_mod_count>
         <sys_name>Data Translation Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_880643af1b7d06d089a011761a4bcbc1</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-07-18 19:10:36</sys_updated_on>
+        <sys_updated_on>2024-08-08 18:46:34</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=880643af1b7d06d089a011761a4bcbc1"/>
 </record_update>
