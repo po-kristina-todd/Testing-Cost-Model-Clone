@@ -1217,6 +1217,24 @@
                                                                                     },
                                                                                     "targetId": "clydhxbbiibbaacciiaaddbhhpxhhxpaeja",
                                                                                     "type": "DATABROKER_OP"
+                                                                                },
+                                                                                {
+                                                                                    "broker": null,
+                                                                                    "clientScript": null,
+                                                                                    "conditional": null,
+                                                                                    "declarativeAction": null,
+                                                                                    "event": null,
+                                                                                    "operation": {
+                                                                                        "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                                                                                        "operationName": "REFRESH",
+                                                                                        "parentResourceId": "get_in_progress_cost_model_run",
+                                                                                        "payload": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": {}
+                                                                                        }
+                                                                                    },
+                                                                                    "targetId": "clzmzzcltaabbzvddbhhpziijjibbwqd",
+                                                                                    "type": "DATABROKER_OP"
                                                                                 }
                                                                             ]
                                                                         },
@@ -3193,12 +3211,14 @@
                                                                             "value": "h2"
                                                                         },
                                                                         "text": {
-                                                                            "type": "TRANSLATION_LITERAL",
-                                                                            "value": {
-                                                                                "code": null,
-                                                                                "comment": "",
-                                                                                "message": "Run Cost Model"
-                                                                            }
+                                                                            "script": {
+                                                                                "apiVersion": "2.0.0",
+                                                                                "controllerElementId": null,
+                                                                                "inlineScript": null,
+                                                                                "scriptSysId": "7aa45127c3fb82100ae9ffbc05013181",
+                                                                                "target": null
+                                                                            },
+                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
                                                                         }
                                                                     },
                                                                     "slot": null,
@@ -3289,7 +3309,7 @@
                                                         "isHidden": {
                                                             "binding": {
                                                                 "address": [
-                                                                    "selectedModelRunning"
+                                                                    "inProgressRun"
                                                                 ]
                                                             },
                                                             "type": "STATE_BINDING"
@@ -3960,13 +3980,31 @@
                                                                                                 },
                                                                                                 "targetId": "clydhffhhdjaaccggqddbhhptsfpcfqhh",
                                                                                                 "type": "DATABROKER_OP"
+                                                                                            },
+                                                                                            {
+                                                                                                "broker": null,
+                                                                                                "clientScript": null,
+                                                                                                "conditional": null,
+                                                                                                "declarativeAction": null,
+                                                                                                "event": null,
+                                                                                                "operation": {
+                                                                                                    "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                                                                                                    "operationName": "REFRESH",
+                                                                                                    "parentResourceId": "get_in_progress_cost_model_run",
+                                                                                                    "payload": {
+                                                                                                        "type": "JSON_LITERAL",
+                                                                                                        "value": {}
+                                                                                                    }
+                                                                                                },
+                                                                                                "targetId": "clzmzzjpddaabbzyddbhhphzrrgghhgn",
+                                                                                                "type": "DATABROKER_OP"
                                                                                             }
                                                                                         ]
                                                                                     }
                                                                                 ],
                                                                                 "isHidden": {
                                                                                     "type": "JSON_LITERAL",
-                                                                                    "value": null
+                                                                                    "value": true
                                                                                 },
                                                                                 "preset": null,
                                                                                 "propertyValues": {
@@ -4331,7 +4369,7 @@
                                                                                         "value": {
                                                                                             "code": null,
                                                                                             "comment": "",
-                                                                                            "message": "Run the selected cost model with the selected fiscal period"
+                                                                                            "message": ""
                                                                                         }
                                                                                     },
                                                                                     "variant": {
@@ -4358,7 +4396,7 @@
                                                                                         "element_id": "select_fiscal_periods",
                                                                                         "styles": {
                                                                                             "height": "",
-                                                                                            "max-height": "80px",
+                                                                                            "max-height": "100px",
                                                                                             "min-height": "",
                                                                                             "width": "200px"
                                                                                         }
@@ -4512,7 +4550,7 @@
                                                                 "operand": {
                                                                     "binding": {
                                                                         "address": [
-                                                                            "selectedModelRunning"
+                                                                            "inProgressRun"
                                                                         ]
                                                                     },
                                                                     "type": "STATE_BINDING"
@@ -12607,20 +12645,20 @@
     },
     {
         "definition": {
-            "id": "bba46ec077223010f5025df90f5a9920",
-            "type": "CLIENT_STATE"
+            "id": "b997a84053021010cbc2ddeeff7b1228",
+            "type": "COMPOSITE"
         },
-        "elementId": "current_cost_model_run_watcher",
-        "elementLabel": "Current Cost Model Run Watcher",
+        "elementId": "get_in_progress_cost_model_run",
+        "elementLabel": "Get In Progress Cost Model Run",
         "eventMappings": [
             {
-                "eventMappingId": "clzmxoehhpaacccchddbhhpvaaeerbbzdl",
+                "eventMappingId": "clzmzzziwaaccaadddbhhpeeddgddzfccu",
                 "isConfiguration": false,
                 "offRowStorageId": null,
-                "sourceEventApiName": "sn_record_watcher.RECORD_WATCHER#MESSAGE_RECEIVED",
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
                 "sourceEventCorrelationId": null,
                 "sourceEventDefinition": {
-                    "apiName": "sn_record_watcher.RECORD_WATCHER#MESSAGE_RECEIVED",
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
                     "id": null,
                     "type": "UXEVENT"
                 },
@@ -12628,149 +12666,32 @@
                 "targets": [
                     {
                         "broker": null,
-                        "clientScript": {
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            },
-                            "sysId": "fcd30513c387821022c4d41d0501318d"
-                        },
+                        "clientScript": null,
                         "conditional": null,
                         "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "targetId": "clzmxoehhpaacccciddbhhpatulqqaae",
-                        "type": "CLIENT_SCRIPT"
-                    }
-                ]
-            },
-            {
-                "eventMappingId": "clzmxpbbiuaaccccpddbhhpxiiiebbjha",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_record_watcher.RECORD_WATCHER#SUBSCRIPTION_STARTED",
-                "sourceEventCorrelationId": null,
-                "sourceEventDefinition": {
-                    "apiName": "sn_record_watcher.RECORD_WATCHER#SUBSCRIPTION_STARTED",
-                    "id": null,
-                    "type": "UXEVENT"
-                },
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "broker": null,
-                        "clientScript": {
+                        "event": {
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
                             "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
+                                "script": {
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet inProgressRun = \"\";\n\tconst getInProgressRunResults = api.data.get_in_progress_cost_model_run.results;\n\tif (getInProgressRunResults.length &gt; 0) inProgressRun = getInProgressRunResults[0].sys_id.displayValue;\n\treturn {\n\t\tpropName: \"inProgressRun\",\n\t\tvalue: inProgressRun\n\t};\n}",
+                                    "scriptSysId": null,
+                                    "target": null
+                                },
+                                "type": "CLIENT_TRANSFORM_SCRIPT"
                             },
-                            "sysId": "fcd30513c387821022c4d41d0501318d"
+                            "sysId": "32408b42ff7a10109046e490703bf176"
                         },
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": null,
                         "operation": null,
-                        "targetId": "clzmxpbbiuaaccccqddbhhpddwgeffsej",
-                        "type": "CLIENT_SCRIPT"
-                    }
-                ]
-            },
-            {
-                "eventMappingId": "clzmxpggscaaccccrddbhhphcjeegccddw",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_record_watcher.RECORD_WATCHER#SUBSCRIPTION_SUCCEEDED",
-                "sourceEventCorrelationId": null,
-                "sourceEventDefinition": {
-                    "apiName": "sn_record_watcher.RECORD_WATCHER#SUBSCRIPTION_SUCCEEDED",
-                    "id": null,
-                    "type": "UXEVENT"
-                },
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "broker": null,
-                        "clientScript": {
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            },
-                            "sysId": "fcd30513c387821022c4d41d0501318d"
-                        },
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "targetId": "clzmxpggscaaccccsddbhhpylaafflmdr",
-                        "type": "CLIENT_SCRIPT"
-                    }
-                ]
-            },
-            {
-                "eventMappingId": "clzmxpbrbbaacccctddbhhpihhgzwiibf",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_record_watcher.RECORD_WATCHER#SUBSCRIPTION_FAILED",
-                "sourceEventCorrelationId": null,
-                "sourceEventDefinition": {
-                    "apiName": "sn_record_watcher.RECORD_WATCHER#SUBSCRIPTION_FAILED",
-                    "id": null,
-                    "type": "UXEVENT"
-                },
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "broker": null,
-                        "clientScript": {
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            },
-                            "sysId": "fcd30513c387821022c4d41d0501318d"
-                        },
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "targetId": "clzmxpbrbbaaccccuddbhhpwffijeejjzw",
-                        "type": "CLIENT_SCRIPT"
-                    }
-                ]
-            },
-            {
-                "eventMappingId": "clzmxpifmaaccccvddbhhpehhsxycgii",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_record_watcher.RECORD_WATCHER#SUBSCRIPTION_UNSUBSCRIBED",
-                "sourceEventCorrelationId": null,
-                "sourceEventDefinition": {
-                    "apiName": "sn_record_watcher.RECORD_WATCHER#SUBSCRIPTION_UNSUBSCRIBED",
-                    "id": null,
-                    "type": "UXEVENT"
-                },
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "broker": null,
-                        "clientScript": {
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            },
-                            "sysId": "fcd30513c387821022c4d41d0501318d"
-                        },
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "targetId": "clzmxpifmaaccccwddbhhpffieeffqsmt",
-                        "type": "CLIENT_SCRIPT"
+                        "targetId": "clznaaiihccmaaccccxddbhhpddilwgccjja",
+                        "type": "EVENT"
                     }
                 ]
             }
         ],
         "inputValues": {
-            "filterConditions": {
+            "encodedQuery": {
                 "transform": {
                     "operands": {
                         "container": [
@@ -12779,16 +12700,30 @@
                                 "value": "cost_model="
                             },
                             {
-                                "binding": {
-                                    "address": [
-                                        "costModelToRun"
-                                    ]
+                                "operation": {
+                                    "left": {
+                                        "binding": {
+                                            "address": [
+                                                "costModelToRun"
+                                            ]
+                                        },
+                                        "type": "STATE_BINDING"
+                                    },
+                                    "operator": "OR",
+                                    "right": {
+                                        "binding": {
+                                            "address": [
+                                                "selectedCostModel"
+                                            ]
+                                        },
+                                        "type": "STATE_BINDING"
+                                    }
                                 },
-                                "type": "STATE_BINDING"
+                                "type": "BINARY"
                             },
                             {
                                 "type": "JSON_LITERAL",
-                                "value": "^date_ran_startISNOTEMPTY^date_ran_completeISEMPTY"
+                                "value": "^date_ran_startISNOTEMPTY^date_ran_completeISEMPTY^error_messageISEMPTY"
                             }
                         ],
                         "type": "LIST_CONTAINER"
@@ -12797,16 +12732,40 @@
                 },
                 "type": "CLIENT_TRANSFORM"
             },
-            "subscribe": {
+            "limit": {
                 "type": "JSON_LITERAL",
-                "value": true
+                "value": "1"
+            },
+            "offset": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "orderBy": {
+                "type": "JSON_LITERAL",
+                "value": "date_ran_start"
+            },
+            "queryCategory": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "returnFieldMetadata": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "returnFields": {
+                "type": "JSON_LITERAL",
+                "value": "sys_id"
+            },
+            "sortType": {
+                "type": "JSON_LITERAL",
+                "value": "desc"
             },
             "table": {
                 "type": "JSON_LITERAL",
                 "value": "x_prop_pocm_cost_model_run"
             }
         },
-        "readEvaluationMode": "EAGER"
+        "readEvaluationMode": "EXPLICIT"
     }
 ]</data>
         <description/>
@@ -12982,9 +12941,6 @@
   "message" : "Run Cost Model",
   "comment" : ""
 }, {
-  "message" : "Run the selected cost model with the selected fiscal period",
-  "comment" : ""
-}, {
   "message" : "Segments",
   "comment" : ""
 }, {
@@ -13116,15 +13072,12 @@
         "valueType": "number"
     },
     {
-        "fieldType": "boolean",
+        "fieldType": "string",
         "id": "",
-        "initialValue": {
-            "type": "JSON_LITERAL",
-            "value": false
-        },
-        "name": "selectedModelRunning",
+        "initialValue": null,
+        "name": "inProgressRun",
         "shape": "",
-        "valueType": "boolean"
+        "valueType": "string"
     },
     {
         "fieldType": "json",
@@ -13148,14 +13101,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-02 14:52:36</sys_created_on>
         <sys_id>d4d3c9dfc347821022c4d41d05013182</sys_id>
-        <sys_mod_count>415</sys_mod_count>
+        <sys_mod_count>432</sys_mod_count>
         <sys_name>Admin Home</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d4d3c9dfc347821022c4d41d05013182</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-09 17:27:36</sys_updated_on>
+        <sys_updated_on>2024-08-09 18:09:11</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d4d3c9dfc347821022c4d41d05013182"/>
 </record_update>
