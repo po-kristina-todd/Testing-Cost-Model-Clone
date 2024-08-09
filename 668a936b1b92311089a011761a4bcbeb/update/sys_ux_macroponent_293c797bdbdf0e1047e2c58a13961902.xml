@@ -1293,7 +1293,24 @@
                                                                                                         "value": {}
                                                                                                     }
                                                                                                 },
-                                                                                                "conditional": null,
+                                                                                                "conditional": {
+                                                                                                    "type": "BINARY",
+                                                                                                    "operation": {
+                                                                                                        "operator": "EQUAL",
+                                                                                                        "left": {
+                                                                                                            "type": "STATE_BINDING",
+                                                                                                            "binding": {
+                                                                                                                "address": [
+                                                                                                                    "currentTabIndex"
+                                                                                                                ]
+                                                                                                            }
+                                                                                                        },
+                                                                                                        "right": {
+                                                                                                            "type": "JSON_LITERAL",
+                                                                                                            "value": 0
+                                                                                                        }
+                                                                                                    }
+                                                                                                },
                                                                                                 "broker": null
                                                                                             }
                                                                                         ],
@@ -1333,7 +1350,7 @@
                                                                                         "type": "TRANSLATION_LITERAL",
                                                                                         "value": {
                                                                                             "code": null,
-                                                                                            "message": "Enter a label",
+                                                                                            "message": "Save",
                                                                                             "comment": ""
                                                                                         }
                                                                                     },
@@ -1358,7 +1375,70 @@
                                                                                 "preset": null,
                                                                                 "elementLabel": "Delete Button",
                                                                                 "eventMappings": [
-                                                                                    
+                                                                                    {
+                                                                                        "eventMappingId": "clzmqiiggziiaabbwlddffhhuxfrjeejjgy",
+                                                                                        "isConfiguration": false,
+                                                                                        "offRowStorageId": null,
+                                                                                        "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                                                        "sourceEventCorrelationId": null,
+                                                                                        "sourceEventSysId": null,
+                                                                                        "targets": [
+                                                                                            {
+                                                                                                "targetId": "clzmqiiggziiaabbwmddffhhukukffkyfp",
+                                                                                                "type": "DATABROKER_OP",
+                                                                                                "declarativeAction": null,
+                                                                                                "event": null,
+                                                                                                "operation": {
+                                                                                                    "dataBrokerId": "00cd9b8353211010cbc2ddeeff7b1205",
+                                                                                                    "payload": {
+                                                                                                        "type": "MAP_CONTAINER",
+                                                                                                        "container": {
+                                                                                                            "table": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "x_prop_pocm_cost_object"
+                                                                                                            },
+                                                                                                            "recordId": {
+                                                                                                                "type": "CONTEXT_BINDING",
+                                                                                                                "binding": {
+                                                                                                                    "category": "props",
+                                                                                                                    "address": [
+                                                                                                                        "costObjectID"
+                                                                                                                    ]
+                                                                                                                }
+                                                                                                            }
+                                                                                                        }
+                                                                                                    },
+                                                                                                    "operationName": "EXECUTE",
+                                                                                                    "parentResourceId": "delete_record_1"
+                                                                                                },
+                                                                                                "clientScript": null,
+                                                                                                "conditional": {
+                                                                                                    "type": "BINARY",
+                                                                                                    "operation": {
+                                                                                                        "operator": "EQUAL",
+                                                                                                        "left": {
+                                                                                                            "type": "STATE_BINDING",
+                                                                                                            "binding": {
+                                                                                                                "address": [
+                                                                                                                    "currentTabIndex"
+                                                                                                                ]
+                                                                                                            }
+                                                                                                        },
+                                                                                                        "right": {
+                                                                                                            "type": "JSON_LITERAL",
+                                                                                                            "value": 0
+                                                                                                        }
+                                                                                                    }
+                                                                                                },
+                                                                                                "broker": null
+                                                                                            }
+                                                                                        ],
+                                                                                        "sourceEventDefinition": {
+                                                                                            "id": null,
+                                                                                            "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                                                            "type": "UXEVENT"
+                                                                                        }
+                                                                                    }
                                                                                 ],
                                                                                 "propertyValues": {
                                                                                     "label": {
@@ -3073,6 +3153,28 @@
         "eventMappings": [
             
         ]
+    },
+    {
+        "elementId": "delete_record_1",
+        "elementLabel": "Delete Record 1",
+        "readEvaluationMode": "EXPLICIT",
+        "definition": {
+            "id": "00cd9b8353211010cbc2ddeeff7b1205",
+            "type": "GRAPHQL"
+        },
+        "inputValues": {
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "recordId": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            }
+        },
+        "eventMappings": [
+            
+        ]
     }
 ]</data>
         <description/>
@@ -3350,13 +3452,13 @@
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-07-16 18:31:39</sys_created_on>
         <sys_id>293c797bdbdf0e1047e2c58a13961902</sys_id>
-        <sys_mod_count>87</sys_mod_count>
+        <sys_mod_count>89</sys_mod_count>
         <sys_name>Cost Object Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_293c797bdbdf0e1047e2c58a13961902</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-08-08 20:33:15</sys_updated_on>
+        <sys_updated_on>2024-08-09 13:14:36</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
