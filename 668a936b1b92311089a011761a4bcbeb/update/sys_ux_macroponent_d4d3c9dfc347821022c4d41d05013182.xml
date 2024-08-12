@@ -1235,6 +1235,24 @@
                                                                                     },
                                                                                     "targetId": "clzmzzcltaabbzvddbhhpziijjibbwqd",
                                                                                     "type": "DATABROKER_OP"
+                                                                                },
+                                                                                {
+                                                                                    "broker": null,
+                                                                                    "clientScript": null,
+                                                                                    "conditional": null,
+                                                                                    "declarativeAction": null,
+                                                                                    "event": null,
+                                                                                    "operation": {
+                                                                                        "dataBrokerId": "bba46ec077223010f5025df90f5a9920",
+                                                                                        "operationName": "UNSUBSCRIBE",
+                                                                                        "parentResourceId": "in_progress_run_watcher",
+                                                                                        "payload": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": {}
+                                                                                        }
+                                                                                    },
+                                                                                    "targetId": "clzrggyhhqsaabbzfddbhhpbbirhhmbzf",
+                                                                                    "type": "DATABROKER_OP"
                                                                                 }
                                                                             ]
                                                                         },
@@ -4810,8 +4828,23 @@
                                                                                                 
                                                                                             ],
                                                                                             "isHidden": {
-                                                                                                "type": "JSON_LITERAL",
-                                                                                                "value": null
+                                                                                                "operation": {
+                                                                                                    "left": {
+                                                                                                        "binding": {
+                                                                                                            "address": [
+                                                                                                                "runStatusData",
+                                                                                                                "status"
+                                                                                                            ]
+                                                                                                        },
+                                                                                                        "type": "STATE_BINDING"
+                                                                                                    },
+                                                                                                    "operator": "EQUAL",
+                                                                                                    "right": {
+                                                                                                        "type": "JSON_LITERAL",
+                                                                                                        "value": "running"
+                                                                                                    }
+                                                                                                },
+                                                                                                "type": "BINARY"
                                                                                             },
                                                                                             "preset": null,
                                                                                             "propertyValues": {
@@ -4831,6 +4864,53 @@
                                                                                                 "size": {
                                                                                                     "type": "JSON_LITERAL",
                                                                                                     "value": "auto"
+                                                                                                }
+                                                                                            },
+                                                                                            "slot": null,
+                                                                                            "styles": null
+                                                                                        },
+                                                                                        {
+                                                                                            "definition": {
+                                                                                                "id": "dc87bcee22259d229390a8da7fb7b0b3",
+                                                                                                "type": "MACROPONENT"
+                                                                                            },
+                                                                                            "elementId": "progress_spinner",
+                                                                                            "elementLabel": "Progress Spinner",
+                                                                                            "eventMappings": [
+                                                                                                
+                                                                                            ],
+                                                                                            "isHidden": {
+                                                                                                "operation": {
+                                                                                                    "left": {
+                                                                                                        "binding": {
+                                                                                                            "address": [
+                                                                                                                "runStatusData",
+                                                                                                                "status"
+                                                                                                            ]
+                                                                                                        },
+                                                                                                        "type": "STATE_BINDING"
+                                                                                                    },
+                                                                                                    "operator": "NOT_EQUAL",
+                                                                                                    "right": {
+                                                                                                        "type": "JSON_LITERAL",
+                                                                                                        "value": "running"
+                                                                                                    }
+                                                                                                },
+                                                                                                "type": "BINARY"
+                                                                                            },
+                                                                                            "preset": null,
+                                                                                            "propertyValues": {
+                                                                                                "action": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": null
+                                                                                                },
+                                                                                                "label": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": null
+                                                                                                },
+                                                                                                "size": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "lg"
                                                                                                 }
                                                                                             },
                                                                                             "slot": null,
@@ -4885,6 +4965,16 @@
                                                                                                 {
                                                                                                     "element_id": "status_illustration",
                                                                                                     "styles": {}
+                                                                                                },
+                                                                                                {
+                                                                                                    "element_id": "progress_spinner",
+                                                                                                    "styles": {
+                                                                                                        "margin": "var(--now-scalable-space--sm)",
+                                                                                                        "margin-bottom": "var(--now-scalable-space--sm)",
+                                                                                                        "margin-left": "var(--now-scalable-space--sm)",
+                                                                                                        "margin-right": "var(--now-scalable-space--sm)",
+                                                                                                        "margin-top": "var(--now-scalable-space--sm)"
+                                                                                                    }
                                                                                                 },
                                                                                                 {
                                                                                                     "element_id": "status_message",
@@ -4955,26 +5045,118 @@
                                                                                     
                                                                                 ],
                                                                                 "isHidden": {
-                                                                                    "operation": {
-                                                                                        "left": {
-                                                                                            "binding": {
-                                                                                                "address": [
-                                                                                                    "runStatusData",
-                                                                                                    "status"
-                                                                                                ]
-                                                                                            },
-                                                                                            "type": "STATE_BINDING"
-                                                                                        },
-                                                                                        "operator": "NOT_EQUAL",
-                                                                                        "right": {
-                                                                                            "type": "JSON_LITERAL",
-                                                                                            "value": "complete"
-                                                                                        }
-                                                                                    },
-                                                                                    "type": "BINARY"
+                                                                                    "type": "JSON_LITERAL"
                                                                                 },
                                                                                 "overrides": {
                                                                                     "composition": [
+                                                                                        {
+                                                                                            "definition": {
+                                                                                                "id": "d37ce8abca89d02905fed903c8e34d8e",
+                                                                                                "type": "MACROPONENT"
+                                                                                            },
+                                                                                            "elementId": "view_run_record_button",
+                                                                                            "elementLabel": "View Run Record Button",
+                                                                                            "eventMappings": [
+                                                                                                {
+                                                                                                    "eventMappingId": "clzmvqddhhyaabbxffddbhhpggdafykho",
+                                                                                                    "isConfiguration": false,
+                                                                                                    "offRowStorageId": null,
+                                                                                                    "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                                                                    "sourceEventCorrelationId": null,
+                                                                                                    "sourceEventDefinition": {
+                                                                                                        "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                                                                        "id": null,
+                                                                                                        "type": "UXEVENT"
+                                                                                                    },
+                                                                                                    "sourceEventSysId": null,
+                                                                                                    "targets": [
+                                                                                                        {
+                                                                                                            "broker": null,
+                                                                                                            "clientScript": null,
+                                                                                                            "conditional": null,
+                                                                                                            "declarativeAction": null,
+                                                                                                            "event": {
+                                                                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                                                "payload": {
+                                                                                                                    "script": {
+                                                                                                                        "apiVersion": "1.0.0",
+                                                                                                                        "controllerElementId": null,
+                                                                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst inProgressRunSysId = api.state.inProgressRun;\n\treturn {\n\t\troute: 'standard-record',\n\t\tfields: {\n\t\t\t'table': 'x_prop_pocm_cost_model_run', \n\t\t\t'sysId': inProgressRunSysId\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                        "scriptSysId": null,
+                                                                                                                        "target": null
+                                                                                                                    },
+                                                                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                },
+                                                                                                                "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                                            },
+                                                                                                            "operation": null,
+                                                                                                            "targetId": "clzmvqddhhyaabbxggddbhhpccxhhccjjjjts",
+                                                                                                            "type": "EVENT"
+                                                                                                        }
+                                                                                                    ]
+                                                                                                }
+                                                                                            ],
+                                                                                            "isHidden": {
+                                                                                                "operation": {
+                                                                                                    "left": {
+                                                                                                        "binding": {
+                                                                                                            "address": [
+                                                                                                                "runStatusData",
+                                                                                                                "status"
+                                                                                                            ]
+                                                                                                        },
+                                                                                                        "type": "STATE_BINDING"
+                                                                                                    },
+                                                                                                    "operator": "NOT_EQUAL",
+                                                                                                    "right": {
+                                                                                                        "type": "JSON_LITERAL",
+                                                                                                        "value": "running"
+                                                                                                    }
+                                                                                                },
+                                                                                                "type": "BINARY"
+                                                                                            },
+                                                                                            "preset": null,
+                                                                                            "propertyValues": {
+                                                                                                "configAria": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": {}
+                                                                                                },
+                                                                                                "disabled": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": false
+                                                                                                },
+                                                                                                "icon": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": null
+                                                                                                },
+                                                                                                "label": {
+                                                                                                    "type": "TRANSLATION_LITERAL",
+                                                                                                    "value": {
+                                                                                                        "code": null,
+                                                                                                        "comment": "",
+                                                                                                        "message": "View Run Record"
+                                                                                                    }
+                                                                                                },
+                                                                                                "size": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "sm"
+                                                                                                },
+                                                                                                "tooltipContent": {
+                                                                                                    "type": "TRANSLATION_LITERAL",
+                                                                                                    "value": {
+                                                                                                        "code": null,
+                                                                                                        "comment": "",
+                                                                                                        "message": "View the output of your cost model run"
+                                                                                                    }
+                                                                                                },
+                                                                                                "variant": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "primary"
+                                                                                                }
+                                                                                            },
+                                                                                            "slot": null,
+                                                                                            "styles": null
+                                                                                        },
                                                                                         {
                                                                                             "definition": {
                                                                                                 "id": "d37ce8abca89d02905fed903c8e34d8e",
@@ -5067,8 +5249,23 @@
                                                                                                 }
                                                                                             ],
                                                                                             "isHidden": {
-                                                                                                "type": "JSON_LITERAL",
-                                                                                                "value": null
+                                                                                                "operation": {
+                                                                                                    "left": {
+                                                                                                        "binding": {
+                                                                                                            "address": [
+                                                                                                                "runStatusData",
+                                                                                                                "status"
+                                                                                                            ]
+                                                                                                        },
+                                                                                                        "type": "STATE_BINDING"
+                                                                                                    },
+                                                                                                    "operator": "NOT_EQUAL",
+                                                                                                    "right": {
+                                                                                                        "type": "JSON_LITERAL",
+                                                                                                        "value": "complete"
+                                                                                                    }
+                                                                                                },
+                                                                                                "type": "BINARY"
                                                                                             },
                                                                                             "preset": null,
                                                                                             "propertyValues": {
@@ -5165,8 +5362,23 @@
                                                                                                 }
                                                                                             ],
                                                                                             "isHidden": {
-                                                                                                "type": "JSON_LITERAL",
-                                                                                                "value": null
+                                                                                                "operation": {
+                                                                                                    "left": {
+                                                                                                        "binding": {
+                                                                                                            "address": [
+                                                                                                                "runStatusData",
+                                                                                                                "status"
+                                                                                                            ]
+                                                                                                        },
+                                                                                                        "type": "STATE_BINDING"
+                                                                                                    },
+                                                                                                    "operator": "NOT_EQUAL",
+                                                                                                    "right": {
+                                                                                                        "type": "JSON_LITERAL",
+                                                                                                        "value": "complete"
+                                                                                                    }
+                                                                                                },
+                                                                                                "type": "BINARY"
                                                                                             },
                                                                                             "preset": null,
                                                                                             "propertyValues": {
@@ -5215,6 +5427,12 @@
                                                                                         "default": {
                                                                                             "children": null,
                                                                                             "items": [
+                                                                                                {
+                                                                                                    "element_id": "view_run_record_button",
+                                                                                                    "styles": {
+                                                                                                        "width": "110px"
+                                                                                                    }
+                                                                                                },
                                                                                                 {
                                                                                                     "element_id": "view_reports_button",
                                                                                                     "styles": {
@@ -12479,44 +12697,7 @@
         "elementId": "create_cost_model_run",
         "elementLabel": "Create Cost Model Run",
         "eventMappings": [
-            {
-                "eventMappingId": "clyeiiijjqaabbyrddbhhpmjjkaecuii",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
-                "sourceEventCorrelationId": null,
-                "sourceEventDefinition": {
-                    "apiName": "sn_uxf.DATA_OP_SUCCEEDED",
-                    "id": null,
-                    "type": "UXEVENT"
-                },
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "broker": null,
-                        "clientScript": null,
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": {
-                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
-                            "payload": {
-                                "script": {
-                                    "apiVersion": "1.0.0",
-                                    "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst createdCostModelRunSysId = event.payload.data.output;\n\treturn {\n\t\troute: 'standard-record',\n\t\tfields: {\n\t\t\t'table': 'x_prop_pocm_cost_model_run', \n\t\t\t'sysId': createdCostModelRunSysId\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
-                                    "scriptSysId": null,
-                                    "target": null
-                                },
-                                "type": "CLIENT_TRANSFORM_SCRIPT"
-                            },
-                            "sysId": "8aa30e2bc303021022c4d41d050131bf"
-                        },
-                        "operation": null,
-                        "targetId": "clyeiiijjqaabbysddbhhphhiiudiiscf",
-                        "type": "EVENT"
-                    }
-                ]
-            }
+            
         ],
         "inputValues": {
             "stateObj": {
@@ -12686,6 +12867,53 @@
                         "operation": null,
                         "targetId": "clznaaiihccmaaccccxddbhhpddilwgccjja",
                         "type": "EVENT"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": {
+                            "dataBrokerId": "bba46ec077223010f5025df90f5a9920",
+                            "operationName": "SUBSCRIBE",
+                            "parentResourceId": "in_progress_run_watcher",
+                            "payload": {
+                                "script": {
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet inProgressRun = \"\";\n\tconst getInProgressRunResults = api.data.get_in_progress_cost_model_run.results;\n\tif (getInProgressRunResults.length &gt; 0) inProgressRun = getInProgressRunResults[0].sys_id.displayValue;\n\tif (inProgressRun) {\n\t\treturn {\n\t\t\ttable: \"x_prop_pocm_cost_model_run\",\n\t\t\tfilterConditions: `sys_id=${inProgressRun}`\n\t\t};\n\t}\n}",
+                                    "scriptSysId": null,
+                                    "target": null
+                                },
+                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                            }
+                        },
+                        "targetId": "clzrggwyccuaabbybddbhhpcaaaeezvgg",
+                        "type": "DATABROKER_OP"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                            "payload": {
+                                "script": {
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet inProgressRun = \"\";\n\tconst getInProgressRunResults = api.data.get_in_progress_cost_model_run.results;\n\tif (getInProgressRunResults.length &gt; 0) inProgressRun = getInProgressRunResults[0].sys_id.displayValue;\n\n\tif (!inProgressRun) return;\n\n\tconst runStatusData = {...api.state.runStatusData};\n\n\tconst mappingPercent = api.data.get_in_progress_cost_model_run.results[0].mapping_status_percent.value; \n\tconst allocatingPercent = api.data.get_in_progress_cost_model_run.results[0].allocating_status_percent.value; \n\n\trunStatusData.mappingExpensesProgress = mappingPercent;\n\trunStatusData.allocationProgress = allocatingPercent;\n\n\tif (mappingPercent == 100 &amp;&amp; allocatingPercent == 100) {\n\t\trunStatusData.status = \"complete\";\n\t\trunStatusData.illustration = \"completed-tasks\";\n\t\trunStatusData.message = \"Cost Model Run Complete\";\n\t} else {\n\t\trunStatusData.status = \"running\";\n\t\trunStatusData.illustration = \"unconfigured\";\n\t\trunStatusData.message = \"Running...\";\n\t}\n\t\n\treturn {\n\t\tpropName: \"runStatusData\",\n\t\tvalue: runStatusData\n\t};\n}",
+                                    "scriptSysId": null,
+                                    "target": null
+                                },
+                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                            },
+                            "sysId": "32408b42ff7a10109046e490703bf176"
+                        },
+                        "operation": null,
+                        "targetId": "clzriimcygaabbyeeddbhhqzeehlggcggdd",
+                        "type": "EVENT"
                     }
                 ]
             }
@@ -12754,7 +12982,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "sys_id"
+                "value": "sys_id,allocating_status_percent,mapping_status_percent"
             },
             "sortType": {
                 "type": "JSON_LITERAL",
@@ -12766,6 +12994,88 @@
             }
         },
         "readEvaluationMode": "EXPLICIT"
+    },
+    {
+        "definition": {
+            "id": "bba46ec077223010f5025df90f5a9920",
+            "type": "CLIENT_STATE"
+        },
+        "elementId": "in_progress_run_watcher",
+        "elementLabel": "In Progress Run Watcher",
+        "eventMappings": [
+            {
+                "eventMappingId": "clzrggyvzcaabbzjddbhhpvaqffblbbp",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_record_watcher.RECORD_WATCHER#MESSAGE_RECEIVED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_record_watcher.RECORD_WATCHER#MESSAGE_RECEIVED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                            "payload": {
+                                "script": {
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst changedFields = event.payload.data.changes;\n\tconst runStatusData = {...api.state.runStatusData};\n\tlet newMappingPercent, newAllocatingPercent;\n\tif (changedFields.includes(\"mapping_status_percent\")) {\n\t\tnewMappingPercent = event.payload.data.record.mapping_status_percent.value;\n\t\trunStatusData.mappingExpensesProgress = newMappingPercent;\n\t}\n\n\tif (changedFields.includes(\"allocating_status_percent\")) {\n\t\tnewAllocatingPercent = event.payload.data.record.allocating_status_percent.value;\n\t\trunStatusData.allocationProgress = newAllocatingPercent;\n\t}\n\n\tif (newMappingPercent == 100 &amp;&amp; newAllocatingPercent == 100) {\n\t\trunStatusData.status = \"complete\";\n\t\trunStatusData.illustration = \"completed-tasks\";\n\t\trunStatusData.message = \"Cost Model Run Complete\";\n\t}\n\n\tif (changedFields.includes(\"error_message\")) {\n\t\tconst errorMessage = event.payload.data.record.error_message.value;\n\t\trunStatusData.status = \"error\";\n\t\trunStatusData.illustration = \"error\";\n\t\trunStatusData.message = `Error while running cost model: ${errorMessage}`;\n\t}\n\n\treturn {\n\t\tpropName: \"runStatusData\",\n\t\tvalue: runStatusData\n\t};\n}",
+                                    "scriptSysId": null,
+                                    "target": null
+                                },
+                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                            },
+                            "sysId": "32408b42ff7a10109046e490703bf176"
+                        },
+                        "operation": null,
+                        "targetId": "clzrhhuffhhyaaccffyddbhhpljjcczffsffs",
+                        "type": "EVENT"
+                    }
+                ]
+            }
+        ],
+        "inputValues": {
+            "filterConditions": {
+                "transform": {
+                    "operands": {
+                        "container": [
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "sys_id="
+                            },
+                            {
+                                "binding": {
+                                    "address": [
+                                        "inProgressRun"
+                                    ]
+                                },
+                                "type": "STATE_BINDING"
+                            }
+                        ],
+                        "type": "LIST_CONTAINER"
+                    },
+                    "operator": "CONCAT"
+                },
+                "type": "CLIENT_TRANSFORM"
+            },
+            "subscribe": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_pocm_cost_model_run"
+            }
+        },
+        "readEvaluationMode": "EAGER"
     }
 ]</data>
         <description/>
@@ -12977,6 +13287,9 @@
   "message" : "View Reports",
   "comment" : ""
 }, {
+  "message" : "View Run Record",
+  "comment" : ""
+}, {
   "message" : "View a list of fiscal periods ",
   "comment" : ""
 }, {
@@ -13101,14 +13414,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-02 14:52:36</sys_created_on>
         <sys_id>d4d3c9dfc347821022c4d41d05013182</sys_id>
-        <sys_mod_count>432</sys_mod_count>
+        <sys_mod_count>458</sys_mod_count>
         <sys_name>Admin Home</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d4d3c9dfc347821022c4d41d05013182</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-09 18:09:11</sys_updated_on>
+        <sys_updated_on>2024-08-12 17:31:13</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d4d3c9dfc347821022c4d41d05013182"/>
 </record_update>
