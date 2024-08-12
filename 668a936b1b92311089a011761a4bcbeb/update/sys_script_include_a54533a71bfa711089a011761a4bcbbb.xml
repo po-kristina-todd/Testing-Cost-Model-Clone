@@ -194,6 +194,7 @@ transactionMappingUtil.prototype = {
         transactionsGa.addNotNullQuery('amount');
         transactionsGa.addNotNullQuery('transaction_mapping');
         transactionsGa.groupBy('transaction_mapping');
+        transactionsGa.groupBy('transaction_category');
         transactionsGa.groupBy('fiscal_period');
         transactionsGa.addAggregate('SUM','amount');
         transactionsGa.query();
@@ -217,6 +218,7 @@ transactionMappingUtil.prototype = {
                 aggGr.setValue('cost_model',costModel);
                 aggGr.setValue('amount',amount);
                 aggGr.setValue('transaction_mapping_rule',map);
+                aggGr.setValue('transaction_category',transactionsGa.transaction_category);
                 aggGr.insert();
             }
 
@@ -297,13 +299,13 @@ transactionMappingUtil.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2023-12-05 15:59:49</sys_created_on>
         <sys_id>a54533a71bfa711089a011761a4bcbbb</sys_id>
-        <sys_mod_count>66</sys_mod_count>
+        <sys_mod_count>67</sys_mod_count>
         <sys_name>transactionMappingUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_a54533a71bfa711089a011761a4bcbbb</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-04-02 16:09:54</sys_updated_on>
+        <sys_updated_on>2024-07-16 22:54:33</sys_updated_on>
     </sys_script_include>
 </record_update>
