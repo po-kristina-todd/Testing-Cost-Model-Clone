@@ -2,8 +2,8 @@
     <sys_ux_client_script action="INSERT_OR_UPDATE">
         <controller_preset/>
         <includes/>
-        <macroponent display_value="Data Translation Rules">12a6ecbe1b39ce904929fc451a4bcb76</macroponent>
-        <name>dropdown_2/selectedItems</name>
+        <macroponent display_value="Dashboard">93c43f381be1c65089a011761a4bcbe8</macroponent>
+        <name>segment_select_segment/helperContent</name>
         <preset/>
         <required_translations>[
     
@@ -14,26 +14,24 @@
   * @param {TransformApiHelpers} params.helpers
   */
 function evaluateProperty({api, helpers}) {
- 
-  if(api.context.props.costModel){
-     console.log('#### ' + api.context.props.costModel);
-    return [api.context.props.costModel];
+  if (!api.state.selectedModel) {
+    return "Select a Cost Model in order to choose a Segment";
   }
-	
+	return 'Filters the dashboard by the selected Segment';
 }]]></script>
         <script_api_version>2.0.0</script_api_version>
         <sys_class_name>sys_ux_client_script</sys_class_name>
-        <sys_created_by>kristina.todd</sys_created_by>
-        <sys_created_on>2024-05-15 14:11:39</sys_created_on>
-        <sys_id>f5ad21f71b8a46144929fc451a4bcbf2</sys_id>
-        <sys_mod_count>13</sys_mod_count>
-        <sys_name>dropdown_2/selectedItems</sys_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-07-30 20:57:53</sys_created_on>
+        <sys_id>f4d02650c37346500ae9ffbc0501315a</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>segment_select_segment/helperContent</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
-        <sys_update_name>sys_ux_client_script_f5ad21f71b8a46144929fc451a4bcbf2</sys_update_name>
-        <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-05-15 14:26:54</sys_updated_on>
+        <sys_update_name>sys_ux_client_script_f4d02650c37346500ae9ffbc0501315a</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-07-30 20:59:52</sys_updated_on>
         <target>macroponent</target>
         <type>transform</type>
     </sys_ux_client_script>
