@@ -301,6 +301,21 @@
                     },
                     "items": [
                         {
+                            "conditional": {
+                                "operation": {
+                                    "operand": {
+                                        "binding": {
+                                            "address": [
+                                                "processExeSysId"
+                                            ],
+                                            "category": "props"
+                                        },
+                                        "type": "CONTEXT_BINDING"
+                                    },
+                                    "operator": "NOT"
+                                },
+                                "type": "UNARY"
+                            },
                             "icon": "",
                             "id": "guided_setup",
                             "label": {
@@ -311,18 +326,32 @@
                                     "message": "Guided Setup"
                                 }
                             },
-                            "order": 100,
+                            "order": 0,
                             "type": "local"
                         },
                         {
                             "icon": null,
-                            "id": "cost_model_runs",
+                            "id": "segments",
                             "label": {
                                 "type": "TRANSLATION_LITERAL",
                                 "value": {
                                     "code": null,
                                     "comment": "",
-                                    "message": "Cost Model Runs"
+                                    "message": "Segments"
+                                }
+                            },
+                            "order": 100,
+                            "type": "local"
+                        },
+                        {
+                            "icon": null,
+                            "id": "cost_objects",
+                            "label": {
+                                "type": "TRANSLATION_LITERAL",
+                                "value": {
+                                    "code": null,
+                                    "comment": "",
+                                    "message": "Cost Objects"
                                 }
                             },
                             "order": 200,
@@ -354,6 +383,20 @@
                                 }
                             },
                             "order": 400,
+                            "type": "local"
+                        },
+                        {
+                            "icon": null,
+                            "id": "cost_model_runs",
+                            "label": {
+                                "type": "TRANSLATION_LITERAL",
+                                "value": {
+                                    "code": null,
+                                    "comment": "",
+                                    "message": "Cost Model Runs"
+                                }
+                            },
+                            "order": 500,
                             "type": "local"
                         }
                     ],
@@ -475,8 +518,8 @@
                                     "id": "d356d14b6e293a3020a244b63d278d8f",
                                     "type": "MACROPONENT"
                                 },
-                                "elementId": "cost_model_runs",
-                                "elementLabel": "Cost Model Runs",
+                                "elementId": "segments",
+                                "elementLabel": "Segments",
                                 "eventMappings": [
                                     
                                 ],
@@ -484,16 +527,48 @@
                                     "type": "JSON_LITERAL",
                                     "value": null
                                 },
-                                "name": "Cost Model Runs",
+                                "name": "Segments",
                                 "overrides": {
                                     "composition": [
-                                        
+                                        {
+                                            "definition": {
+                                                "id": "MACROPONENT_VIEWPORT_HEADLESS",
+                                                "type": "MACROPONENT_VIEWPORT_HEADLESS"
+                                            },
+                                            "elementId": "viewport_2",
+                                            "elementLabel": "Segment Viewport",
+                                            "eventMappings": [
+                                                
+                                            ],
+                                            "extensionPoints": [
+                                                {
+                                                    "name": "Proven Optics Cost Model",
+                                                    "sysId": "b4d414e3c37a461022c4d41d0501314f"
+                                                }
+                                            ],
+                                            "isHidden": {
+                                                "type": "JSON_LITERAL",
+                                                "value": null
+                                            },
+                                            "preset": null,
+                                            "propertyValues": {
+                                                "pageCollectionMode": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": true
+                                                }
+                                            },
+                                            "slot": null,
+                                            "styles": null
+                                        }
                                     ],
                                     "layout": {
                                         "default": {
                                             "children": null,
                                             "items": [
-                                                
+                                                {
+                                                    "element_id": "viewport_2",
+                                                    "styles": {}
+                                                }
                                             ],
                                             "root": null,
                                             "rules": null,
@@ -543,7 +618,115 @@
                                         "value": "section"
                                     }
                                 },
-                                "slot": "cost_model_runs",
+                                "slot": "segments",
+                                "styles": null
+                            },
+                            {
+                                "definition": {
+                                    "id": "d356d14b6e293a3020a244b63d278d8f",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "cost_objects",
+                                "elementLabel": "Cost Objects",
+                                "eventMappings": [
+                                    
+                                ],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "name": "Cost Objects",
+                                "overrides": {
+                                    "composition": [
+                                        {
+                                            "definition": {
+                                                "id": "MACROPONENT_VIEWPORT_HEADLESS",
+                                                "type": "MACROPONENT_VIEWPORT_HEADLESS"
+                                            },
+                                            "elementId": "viewport_3",
+                                            "elementLabel": "Cost Object Viewport",
+                                            "eventMappings": [
+                                                
+                                            ],
+                                            "extensionPoints": [
+                                                {
+                                                    "name": "Proven Optics Cost Model",
+                                                    "sysId": "b4d414e3c37a461022c4d41d0501314f"
+                                                }
+                                            ],
+                                            "isHidden": {
+                                                "type": "JSON_LITERAL",
+                                                "value": null
+                                            },
+                                            "preset": null,
+                                            "propertyValues": {
+                                                "pageCollectionMode": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": true
+                                                }
+                                            },
+                                            "slot": null,
+                                            "styles": null
+                                        }
+                                    ],
+                                    "layout": {
+                                        "default": {
+                                            "children": null,
+                                            "items": [
+                                                {
+                                                    "element_id": "viewport_3",
+                                                    "styles": {}
+                                                }
+                                            ],
+                                            "root": null,
+                                            "rules": null,
+                                            "styles": {
+                                                "flex-direction": "column",
+                                                "min-height": "300px",
+                                                "width": "100%"
+                                            },
+                                            "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                            "type": "flex"
+                                        },
+                                        "version": "3.0.0"
+                                    }
+                                },
+                                "preset": null,
+                                "propertyValues": {
+                                    "ariaRegionHeadingLevel": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "1"
+                                    },
+                                    "ariaRegionName": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": ""
+                                        }
+                                    },
+                                    "ariaRole": {
+                                        "type": "JSON_LITERAL",
+                                        "value": ""
+                                    },
+                                    "hideEmptyStateUi": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "includeAriaHeading": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "slotWrapperBehavior": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "fullheight"
+                                    },
+                                    "type": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "section"
+                                    }
+                                },
+                                "slot": "cost_objects",
                                 "styles": null
                             },
                             {
@@ -563,13 +746,45 @@
                                 "name": "Mapping Rules",
                                 "overrides": {
                                     "composition": [
-                                        
+                                        {
+                                            "definition": {
+                                                "id": "MACROPONENT_VIEWPORT_HEADLESS",
+                                                "type": "MACROPONENT_VIEWPORT_HEADLESS"
+                                            },
+                                            "elementId": "viewport_4",
+                                            "elementLabel": "Mapping Rules Viewport",
+                                            "eventMappings": [
+                                                
+                                            ],
+                                            "extensionPoints": [
+                                                {
+                                                    "name": "Proven Optics Cost Model",
+                                                    "sysId": "b4d414e3c37a461022c4d41d0501314f"
+                                                }
+                                            ],
+                                            "isHidden": {
+                                                "type": "JSON_LITERAL",
+                                                "value": null
+                                            },
+                                            "preset": null,
+                                            "propertyValues": {
+                                                "pageCollectionMode": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": true
+                                                }
+                                            },
+                                            "slot": null,
+                                            "styles": null
+                                        }
                                     ],
                                     "layout": {
                                         "default": {
                                             "children": null,
                                             "items": [
-                                                
+                                                {
+                                                    "element_id": "viewport_4",
+                                                    "styles": {}
+                                                }
                                             ],
                                             "root": null,
                                             "rules": null,
@@ -639,13 +854,45 @@
                                 "name": "Allocation Rules",
                                 "overrides": {
                                     "composition": [
-                                        
+                                        {
+                                            "definition": {
+                                                "id": "MACROPONENT_VIEWPORT_HEADLESS",
+                                                "type": "MACROPONENT_VIEWPORT_HEADLESS"
+                                            },
+                                            "elementId": "viewport_5",
+                                            "elementLabel": "Allocation Rules Viewport",
+                                            "eventMappings": [
+                                                
+                                            ],
+                                            "extensionPoints": [
+                                                {
+                                                    "name": "Proven Optics Cost Model",
+                                                    "sysId": "b4d414e3c37a461022c4d41d0501314f"
+                                                }
+                                            ],
+                                            "isHidden": {
+                                                "type": "JSON_LITERAL",
+                                                "value": null
+                                            },
+                                            "preset": null,
+                                            "propertyValues": {
+                                                "pageCollectionMode": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": true
+                                                }
+                                            },
+                                            "slot": null,
+                                            "styles": null
+                                        }
                                     ],
                                     "layout": {
                                         "default": {
                                             "children": null,
                                             "items": [
-                                                
+                                                {
+                                                    "element_id": "viewport_5",
+                                                    "styles": {}
+                                                }
                                             ],
                                             "root": null,
                                             "rules": null,
@@ -697,6 +944,114 @@
                                 },
                                 "slot": "allocation_rules",
                                 "styles": null
+                            },
+                            {
+                                "definition": {
+                                    "id": "d356d14b6e293a3020a244b63d278d8f",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "cost_model_runs",
+                                "elementLabel": "Cost Model Runs",
+                                "eventMappings": [
+                                    
+                                ],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "name": "Cost Model Runs",
+                                "overrides": {
+                                    "composition": [
+                                        {
+                                            "definition": {
+                                                "id": "MACROPONENT_VIEWPORT_HEADLESS",
+                                                "type": "MACROPONENT_VIEWPORT_HEADLESS"
+                                            },
+                                            "elementId": "viewport_6",
+                                            "elementLabel": "Cost Model Runs Viewport",
+                                            "eventMappings": [
+                                                
+                                            ],
+                                            "extensionPoints": [
+                                                {
+                                                    "name": "Proven Optics Cost Model",
+                                                    "sysId": "b4d414e3c37a461022c4d41d0501314f"
+                                                }
+                                            ],
+                                            "isHidden": {
+                                                "type": "JSON_LITERAL",
+                                                "value": null
+                                            },
+                                            "preset": null,
+                                            "propertyValues": {
+                                                "pageCollectionMode": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": true
+                                                }
+                                            },
+                                            "slot": null,
+                                            "styles": null
+                                        }
+                                    ],
+                                    "layout": {
+                                        "default": {
+                                            "children": null,
+                                            "items": [
+                                                {
+                                                    "element_id": "viewport_6",
+                                                    "styles": {}
+                                                }
+                                            ],
+                                            "root": null,
+                                            "rules": null,
+                                            "styles": {
+                                                "flex-direction": "column",
+                                                "min-height": "300px",
+                                                "width": "100%"
+                                            },
+                                            "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                            "type": "flex"
+                                        },
+                                        "version": "3.0.0"
+                                    }
+                                },
+                                "preset": null,
+                                "propertyValues": {
+                                    "ariaRegionHeadingLevel": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "1"
+                                    },
+                                    "ariaRegionName": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": ""
+                                        }
+                                    },
+                                    "ariaRole": {
+                                        "type": "JSON_LITERAL",
+                                        "value": ""
+                                    },
+                                    "hideEmptyStateUi": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "includeAriaHeading": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "slotWrapperBehavior": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "fullheight"
+                                    },
+                                    "type": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "section"
+                                    }
+                                },
+                                "slot": "cost_model_runs",
+                                "styles": null
                             }
                         ],
                         "layout": null
@@ -705,16 +1060,16 @@
                     "propertyValues": {
                         "activeRoute": {
                             "icon": null,
-                            "id": "allocation_rules",
+                            "id": "cost_objects",
                             "label": {
                                 "type": "TRANSLATION_LITERAL",
                                 "value": {
                                     "code": null,
                                     "comment": "",
-                                    "message": "Allocation Rules"
+                                    "message": "Cost Objects"
                                 }
                             },
-                            "order": 400,
+                            "order": 600,
                             "type": "local"
                         },
                         "ariaLabel": {
@@ -909,6 +1264,56 @@
             }
         },
         "readEvaluationMode": "EAGER"
+    },
+    {
+        "definition": {
+            "id": "b997a84053021010cbc2ddeeff7b1228",
+            "type": "COMPOSITE"
+        },
+        "elementId": "look_up_multiple_records_1",
+        "elementLabel": "Look up multiple records 1",
+        "eventMappings": [
+            
+        ],
+        "inputValues": {
+            "encodedQuery": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "limit": {
+                "type": "JSON_LITERAL",
+                "value": "1000"
+            },
+            "offset": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "orderBy": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "queryCategory": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "returnFieldMetadata": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "returnFields": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "sortType": {
+                "type": "JSON_LITERAL",
+                "value": "asc"
+            },
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            }
+        },
+        "readEvaluationMode": "EAGER"
     }
 ]</data>
         <description/>
@@ -932,7 +1337,7 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: \"viewport_1\",\n\t\troute: \"guided-setup\",\n\t\tfields: {\n\t\t\t\"processExecutionSysId\": api.context.props.processExeSysId\n\t\t},\n\t\tparams: null\n\t};\n}",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: \"viewport_1\",\n\t\troute: \"guided-setup\",\n\t\tfields: {\n\t\t\t\"processExecutionSysId\": api.context.props.processExeSysId,\n\t\t\t\"correlatedRecordSysId\": api.context.props.costModelSysId\n\t\t},\n\t\tparams: null\n\t};\n}",
                         "scriptSysId": null,
                         "target": null
                     },
@@ -943,6 +1348,137 @@
             "operation": null,
             "targetId": "clxnpjggvgaabbvyddbhhpeiivbraaddg",
             "type": "EVENT"
+        },
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
+                "payload": {
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "controllerElementId": null,
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_2\",\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_segment'\n\t\t},\n\t\tparams: {\n\t\t\t\"query\": query\n\t\t},\n\t};\n}",
+                        "scriptSysId": null,
+                        "target": null
+                    },
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                },
+                "sysId": "f49aa75023071010b1e3c50947bf65de"
+            },
+            "operation": null,
+            "targetId": "clyzwhggtcaajjffggddffhhqaadhhdveegs",
+            "type": "EVENT"
+        },
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
+                "payload": {
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "controllerElementId": null,
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_3\",\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_cost_object'\n\t\t},\n\t\tparams: {\n\t\t\t\"query\": query\n\t\t},\n\t};\n}",
+                        "scriptSysId": null,
+                        "target": null
+                    },
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                },
+                "sysId": "f49aa75023071010b1e3c50947bf65de"
+            },
+            "operation": null,
+            "targetId": "clyzwmerqaajjggbbddffhhqjjlcctnyaii",
+            "type": "EVENT"
+        },
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
+                "payload": {
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "controllerElementId": null,
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_4\",\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_mapping_rule'\n\t\t},\n\t\tparams: {\n\t\t\t\"query\": query\n\t\t},\n\t};\n}",
+                        "scriptSysId": null,
+                        "target": null
+                    },
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                },
+                "sysId": "f49aa75023071010b1e3c50947bf65de"
+            },
+            "operation": null,
+            "targetId": "clyzwqjeeaaajjggdddffhhqvggbliitjjq",
+            "type": "EVENT"
+        },
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
+                "payload": {
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "controllerElementId": null,
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_5\",\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_allocation_rule'\n\t\t},\n\t\tparams: {\n\t\t\t\"query\": query\n\t\t},\n\t};\n}",
+                        "scriptSysId": null,
+                        "target": null
+                    },
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                },
+                "sysId": "f49aa75023071010b1e3c50947bf65de"
+            },
+            "operation": null,
+            "targetId": "clyzwrwddzaajjggqddffhhqeeypwocwn",
+            "type": "EVENT"
+        },
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
+                "payload": {
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "controllerElementId": null,
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_6\",\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_cost_model_run'\n\t\t},\n\t\tparams: {\n\t\t\t\"query\": query\n\t\t},\n\t};\n}",
+                        "scriptSysId": null,
+                        "target": null
+                    },
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                },
+                "sysId": "f49aa75023071010b1e3c50947bf65de"
+            },
+            "operation": null,
+            "targetId": "clyzwsfliiaajjggvddffhhqxeevfccgggt",
+            "type": "EVENT"
+        },
+        {
+            "broker": null,
+            "clientScript": {
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                },
+                "sysId": "c8a837261ba34a50f8943112cd4bcb76"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "clzbbnfhhqgaahhdjddffhhrhhbjjfmmggj",
+            "type": "CLIENT_SCRIPT"
         }
     ]
 }</internal_event_mappings>
@@ -966,7 +1502,7 @@
     "version": "3.0.0"
 }</layout>
         <macroponent_dependencies/>
-        <name>Cost Model Setup</name>
+        <name>Cost Model Record</name>
         <output_prop_mapping/>
         <props>[
     {
@@ -1001,29 +1537,43 @@
   "message" : "Cost Model Runs",
   "comment" : ""
 }, {
+  "message" : "Cost Objects",
+  "comment" : ""
+}, {
   "message" : "Guided Setup",
   "comment" : ""
 }, {
   "message" : "Mapping Rules",
+  "comment" : ""
+}, {
+  "message" : "Segments",
   "comment" : ""
 } ]</required_translations>
         <root_component/>
         <root_component_config/>
         <root_component_definition/>
         <schema_version>1.0.0</schema_version>
-        <state_properties/>
+        <state_properties>[
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "newClientStateParam1",
+        "shape": "",
+        "valueType": "string"
+    }
+]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-06-20 20:18:49</sys_created_on>
         <sys_id>f96b10a3c3ba461022c4d41d050131a9</sys_id>
-        <sys_mod_count>29</sys_mod_count>
-        <sys_name>Cost Model Setup</sys_name>
+        <sys_mod_count>42</sys_mod_count>
+        <sys_name>Cost Model Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_f96b10a3c3ba461022c4d41d050131a9</sys_update_name>
-        <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-06-28 19:33:32</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-07-26 13:48:50</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=f96b10a3c3ba461022c4d41d050131a9"/>
 </record_update>

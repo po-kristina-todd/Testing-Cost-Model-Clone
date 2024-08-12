@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Dashboard">93c43f381be1c65089a011761a4bcbe8</macroponent>
+        <name>Match Filters to Tab</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({ api, event, helpers, imports }) {
+    // Helper function to move filters between lists
+    function moveFilters(filtersToMove, fromList, toList) {
+        filtersToMove.forEach(filterId => {
+            const index = fromList.findIndex(filter => filter.filterId == filterId);
+            if (index !== -1) {
+                toList.push(fromList[index]);
+                fromList.splice(index, 1);
+            }
+        });
+    }
+
+    // Modifies lists in place
+    function updateFilters(tab, activeFilters, inactiveFilters) {
+        // Define the filter IDs
+        const costModelFilterId = "1i2rpoug83ornqh0qc3";
+        const fiscalPeriodFilterId = "1i2u0tgr4n6ngcmst63g";
+        const segmentFilterIdSegment = "segment_select_segment";
+        const segmentFilterIdCostObject = "segment_select_cost_object";
+        const costObjectFilterId = "cost_object_select_cost_object";
+
+        switch (tab) {
+            case 'id=overview':
+                moveFilters([fiscalPeriodFilterId, segmentFilterIdSegment, segmentFilterIdCostObject, costObjectFilterId], activeFilters, inactiveFilters);
+                break;
+            case 'id=cost_model':
+                moveFilters([segmentFilterIdSegment, segmentFilterIdCostObject, costObjectFilterId], activeFilters, inactiveFilters);
+                moveFilters([costModelFilterId, fiscalPeriodFilterId], inactiveFilters, activeFilters);
+                break;
+            case 'id=segment':
+                moveFilters([segmentFilterIdCostObject, costObjectFilterId], activeFilters, inactiveFilters);
+                moveFilters([costModelFilterId, fiscalPeriodFilterId, segmentFilterIdSegment], inactiveFilters, activeFilters);
+                break;
+            case 'id=cost_object':
+                moveFilters([segmentFilterIdSegment], activeFilters, inactiveFilters);
+                moveFilters([costModelFilterId, fiscalPeriodFilterId, segmentFilterIdCostObject, costObjectFilterId], inactiveFilters, activeFilters);
+                break;
+            default:
+                console.warn('Unknown tab:', tab);
+        }
+    }
+
+    const selectedTab = event.payload.selectedTab;
+    let activeFilters = [...api.state.parFilters];
+    let inactiveFilters = [...api.state.inactiveFilters];
+
+    updateFilters(selectedTab, activeFilters, inactiveFilters);
+
+    // Make sure the filters in each object have a unique order
+    activeFilters.forEach((filterObj, i) => {
+        filterObj.order = i;
+    });
+
+    inactiveFilters.forEach((filterObj, j) => {
+        filterObj.order = j;
+    });
+
+    api.setState("parFilters", activeFilters);
+    api.setState("inactiveFilters", inactiveFilters);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-07-22 15:16:25</sys_created_on>
+        <sys_id>fbf888b5c3a342100ae9ffbc050131e0</sys_id>
+        <sys_mod_count>83</sys_mod_count>
+        <sys_name>Match Filters to Tab</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_fbf888b5c3a342100ae9ffbc050131e0</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-07-29 22:21:43</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>
