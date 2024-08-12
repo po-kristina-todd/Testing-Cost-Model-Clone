@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Admin Home (Rework)">d4d3c9dfc347821022c4d41d05013182</macroponent>
+        <name>progress_graph/dataPassthrough</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+function evaluateProperty({api, helpers}) {
+  const processExecutions = api.data.get_correlated_process_executions.output;
+  let completeStepCount = 0;
+  let totalStepCount = 0;
+  for (const processExe of processExecutions) {
+    totalStepCount += processExe.steps.length;
+    for (const stepExe of processExe.steps) {
+      if (stepExe.state == "Complete") completeStepCount++;
+    }
+  }
+
+  if (!totalStepCount) totalStepCount = 1;
+  let completePercent = ((completeStepCount / totalStepCount) * 100).toFixed(0); 
+	return [
+    {
+      "data": [
+          {
+              "change": "0",
+              "changePercent": "0",
+              "value": completePercent
+          }
+      ],
+      "metadata": {
+          "aggregate": {
+              "fieldType": "decimal"
+          },
+          "dataSourceLabel": "Percentage of complete steps",
+      }
+    }
+  ];
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-07-09 15:46:07</sys_created_on>
+        <sys_id>0d6b8129c353021022c4d41d05013137</sys_id>
+        <sys_mod_count>11</sys_mod_count>
+        <sys_name>progress_graph/dataPassthrough</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_0d6b8129c353021022c4d41d05013137</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-07-09 16:14:49</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>
