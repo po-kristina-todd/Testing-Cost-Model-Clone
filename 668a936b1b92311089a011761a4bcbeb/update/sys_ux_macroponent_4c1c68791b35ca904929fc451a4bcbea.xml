@@ -948,53 +948,13 @@
                                                                         "event": {
                                                                             "sysId": "033225811bae82504929fc451a4bcb39",
                                                                             "payload": {
-                                                                                "type": "MAP_CONTAINER",
-                                                                                "container": {
-                                                                                    "route": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": "list-view"
-                                                                                    },
-                                                                                    "fields": {
-                                                                                        "type": "MAP_CONTAINER",
-                                                                                        "container": {
-                                                                                            "table": {
-                                                                                                "type": "JSON_LITERAL",
-                                                                                                "value": "x_prop_pocm_cost_object"
-                                                                                            }
-                                                                                        }
-                                                                                    },
-                                                                                    "params": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "redirect": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "passiveNavigation": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "title": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "multiInstField": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "targetRoute": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "external": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "navigationOptions": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    }
+                                                                                "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                                "script": {
+                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: 'import-results',\n\t\tfields: {'importSys': api.context.props.sys},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                    "apiVersion": "1.0.0",
+                                                                                    "controllerElementId": null,
+                                                                                    "scriptSysId": null,
+                                                                                    "target": null
                                                                                 }
                                                                             },
                                                                             "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_4c1c68791b35ca904929fc451a4bcbea"
@@ -8256,7 +8216,7 @@
                             "payload": {
                                 "type": "CLIENT_TRANSFORM_SCRIPT",
                                 "script": {
-                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({ api, event }) {\n  var target =\n    event.payload.data.output.data.GlideRecord_Mutation\n      .insert_x_prop_enablement_data_import_definition.sys_id.value;\n  // api.setState('newDataImportSetupID', target);\n  // console.log(\"target: \" + target + \" newDataImportSetup \" + api.state.newDataImportSetupID);\n  return {\n    route: \"data-import-set-up\",\n    fields: { table: \"x_prop_enablement_data_import_definition\" },\n    params: { sys: target, tarTable: \"x_prop_pocm_cost_object\" },\n    redirect: null,\n    passiveNavigation: null,\n    title: null,\n    multiInstField: null,\n    targetRoute: null,\n    external: null,\n    navigationOptions: null,\n  };\n}",
+                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({ api, event }) {\n  var target =\n    event.payload.data.output.data.GlideRecord_Mutation\n      .insert_x_prop_enablement_data_import_definition.sys_id.value;\n  // api.setState('newDataImportSetupID', target);\n  // console.log(\"target: \" + target + \" newDataImportSetup \" + api.state.newDataImportSetupID);\n  return {\n    route: \"data-import-set-up\",\n    fields: { table: \"x_prop_pocm_cost_object\" },\n    params: { sys: target, tarTable: \"x_prop_pocm_cost_object\" },\n    redirect: null,\n    passiveNavigation: null,\n    title: null,\n    multiInstField: null,\n    targetRoute: null,\n    external: null,\n    navigationOptions: null,\n  };\n}",
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
                                     "scriptSysId": null,
@@ -9122,6 +9082,58 @@
         "readOnly": false,
         "selectable": false,
         "inherited": false
+    },
+    {
+        "id": "clzrizzggpaaddpddddffhhvzuszgpvff",
+        "name": "source",
+        "label": "source",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
+    },
+    {
+        "id": "clzrizzggpaaddpeeddffhhvjeewejjipc",
+        "name": "sourceTable",
+        "label": "sourceTable",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
+    },
+    {
+        "id": "clzrizzggpaaddpffddffhhvyuxsiggsr",
+        "name": "costModel",
+        "label": "costModel",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
+    },
+    {
+        "id": "clzrizzggpaaddpggddffhhvjaffnvggzee",
+        "name": "allocationMethod",
+        "label": "allocationMethod",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
     }
 ]</props>
         <required_translations>[ {
@@ -9458,13 +9470,13 @@
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-04-26 17:59:27</sys_created_on>
         <sys_id>4c1c68791b35ca904929fc451a4bcbea</sys_id>
-        <sys_mod_count>759</sys_mod_count>
+        <sys_mod_count>764</sys_mod_count>
         <sys_name>Data Import Set up</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_4c1c68791b35ca904929fc451a4bcbea</sys_update_name>
-        <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-08-12 17:10:10</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-08-12 22:19:09</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
