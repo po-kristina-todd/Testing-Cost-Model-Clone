@@ -2500,7 +2500,7 @@
                                                                                                         "script": {
                                                                                                             "apiVersion": "1.0.0",
                                                                                                             "controllerElementId": null,
-                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.seletedCostModel;\n\tvar queryParam = null;\n\tconsole.log('cost model: ' +costModel);\n\t\n\tif(costModel != null){\n\t\tvar query = 'cost_model=' +costModel;\n\t\tqueryParam = {'query': query};\n\t}\n\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_enablement_data_import_definition'},\n\t\t\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Data Sources',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet route = \"list-view\";\n\tconst table = \"x_prop_enablement_data_import_definition\";\n\tconst title = \"Data Sources\";\n\tconst costModel = api.state.selectedCostModel;\n\tconst requiredFields = {\n\t\ttable: table\n\t};\n\t\n\tif(costModel) {\n\t\troute = \"filtered-list-view\";\n\t\trequiredFields.query = `cost_model=${costModel}`;\n\t}\n\n\treturn {\n\t\troute: route,\n\t\tfields: requiredFields,\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: title,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                             "scriptSysId": null,
                                                                                                             "target": null
                                                                                                         },
@@ -3732,7 +3732,7 @@
                                                                                                         "script": {
                                                                                                             "apiVersion": "1.0.0",
                                                                                                             "controllerElementId": null,
-                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.costModelToRun || api.state.seletedCostModel;\n\tvar queryParam = null;\n\t\n\tif(costModel !=null){\n\t\tvar query = 'cost_model=' +costModel;\n\t\tqueryParam = {'query': query};\n\t}\n\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_pocm_cost_model_run'},\n\t\t\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Cost Model Runs',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet route = \"list-view\";\n\tconst table = \"x_prop_pocm_cost_model_run\";\n\tconst title = \"Cost Model Runs\";\n\tconst costModel = api.state.costModelToRun || api.state.seletedCostModel;\n\tconst requiredFields = {\n\t\ttable: table\n\t};\n\t\n\tif(costModel) {\n\t\troute = \"filtered-list-view\";\n\t\trequiredFields.query = `cost_model=${costModel}`;\n\t}\n\n\treturn {\n\t\troute: route,\n\t\tfields: requiredFields,\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: title,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                             "scriptSysId": null,
                                                                                                             "target": null
                                                                                                         },
@@ -6357,27 +6357,27 @@
                                                                                                     "sourceEventSysId": null,
                                                                                                     "targets": [
                                                                                                         {
-                                                                                                            "targetId": "clyffxjqbddaaccddiiddbhhoiiyoueeiier",
-                                                                                                            "type": "EVENT",
-                                                                                                            "declarativeAction": null,
-                                                                                                            "event": {
-                                                                                                                "sysId": "8aa30e2bc303021022c4d41d050131bf",
-                                                                                                                "payload": {
-                                                                                                                    "type": "CLIENT_TRANSFORM_SCRIPT",
-                                                                                                                    "script": {
-                                                                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\n\treturn {\n\t\troute: 'mapping-rules',\n\t\tfields: {'modelId': costModel,'table':'x_prop_pocm_mapping_rule'},\t\t\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Mapping Rules',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
-                                                                                                                        "apiVersion": "1.0.0",
-                                                                                                                        "controllerElementId": null,
-                                                                                                                        "scriptSysId": null,
-                                                                                                                        "target": null
-                                                                                                                    }
-                                                                                                                },
-                                                                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182"
-                                                                                                            },
-                                                                                                            "operation": null,
+                                                                                                            "broker": null,
                                                                                                             "clientScript": null,
                                                                                                             "conditional": null,
-                                                                                                            "broker": null
+                                                                                                            "declarativeAction": null,
+                                                                                                            "event": {
+                                                                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                                                "payload": {
+                                                                                                                    "script": {
+                                                                                                                        "apiVersion": "1.0.0",
+                                                                                                                        "controllerElementId": null,
+                                                                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\n\treturn {\n\t\troute: 'mapping-rules',\n\t\tfields: {'modelId': costModel,'table':'x_prop_pocm_mapping_rule'},\t\t\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Mapping Rules',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                        "scriptSysId": null,
+                                                                                                                        "target": null
+                                                                                                                    },
+                                                                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                },
+                                                                                                                "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                                            },
+                                                                                                            "operation": null,
+                                                                                                            "targetId": "clyffxjqbddaaccddiiddbhhoiiyoueeiier",
+                                                                                                            "type": "EVENT"
                                                                                                         }
                                                                                                     ]
                                                                                                 }
@@ -6458,27 +6458,27 @@
                                                                                                     "sourceEventSysId": null,
                                                                                                     "targets": [
                                                                                                         {
-                                                                                                            "targetId": "clyffxkvwuaaccddxddbhhoqnijjbeme",
-                                                                                                            "type": "EVENT",
-                                                                                                            "declarativeAction": null,
-                                                                                                            "event": {
-                                                                                                                "sysId": "8aa30e2bc303021022c4d41d050131bf",
-                                                                                                                "payload": {
-                                                                                                                    "type": "CLIENT_TRANSFORM_SCRIPT",
-                                                                                                                    "script": {
-                                                                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\n\treturn {\n\t\troute: 'mapping-rules',\n\t\tfields: {'modelId': costModel,'table':'x_prop_enablement_category_mapping_rules'},\t\t\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Category Mapping Rules',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
-                                                                                                                        "apiVersion": "1.0.0",
-                                                                                                                        "controllerElementId": null,
-                                                                                                                        "scriptSysId": null,
-                                                                                                                        "target": null
-                                                                                                                    }
-                                                                                                                },
-                                                                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182"
-                                                                                                            },
-                                                                                                            "operation": null,
+                                                                                                            "broker": null,
                                                                                                             "clientScript": null,
                                                                                                             "conditional": null,
-                                                                                                            "broker": null
+                                                                                                            "declarativeAction": null,
+                                                                                                            "event": {
+                                                                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                                                "payload": {
+                                                                                                                    "script": {
+                                                                                                                        "apiVersion": "1.0.0",
+                                                                                                                        "controllerElementId": null,
+                                                                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\n\treturn {\n\t\troute: 'mapping-rules',\n\t\tfields: {'modelId': costModel,'table':'x_prop_enablement_category_mapping_rules'},\t\t\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Category Mapping Rules',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                        "scriptSysId": null,
+                                                                                                                        "target": null
+                                                                                                                    },
+                                                                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                                },
+                                                                                                                "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                                                                            },
+                                                                                                            "operation": null,
+                                                                                                            "targetId": "clyffxkvwuaaccddxddbhhoqnijjbeme",
+                                                                                                            "type": "EVENT"
                                                                                                         }
                                                                                                     ]
                                                                                                 }
@@ -7395,7 +7395,7 @@
                                                                                                         "script": {
                                                                                                             "apiVersion": "1.0.0",
                                                                                                             "controllerElementId": null,
-                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\t\n\tvar queryParam = null;\n\tif(costModel){\n\t\tvar query = 'cost_model=' +costModel;\n\t\tqueryParam = {'query': query};\n\t}\n\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_pocm_segment'},\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Segment',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet route = \"list-view\";\n\tconst table = \"x_prop_pocm_segment\";\n\tconst title = \"Segments\";\n\tconst costModel = api.state.selectedCostModel;\n\tconst requiredFields = {\n\t\ttable: table\n\t};\n\t\n\tif(costModel) {\n\t\troute = \"filtered-list-view\";\n\t\trequiredFields.query = `cost_model=${costModel}`;\n\t}\n\n\treturn {\n\t\troute: route,\n\t\tfields: requiredFields,\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: title,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                             "scriptSysId": null,
                                                                                                             "target": null
                                                                                                         },
@@ -7496,7 +7496,7 @@
                                                                                                         "script": {
                                                                                                             "apiVersion": "1.0.0",
                                                                                                             "controllerElementId": null,
-                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\t\n\tvar queryParam = null;\n\tif(costModel){\n\t\tvar query = 'cost_model=' +costModel;\n\t\tqueryParam = {'query': query};\n\t}\n\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_pocm_cost_object'},\n\t\t\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Cost Object',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet route = \"list-view\";\n\tconst table = \"x_prop_pocm_cost_object\";\n\tconst title = \"Cost Objects\";\n\tconst costModel = api.state.selectedCostModel;\n\tconst requiredFields = {\n\t\ttable: table\n\t};\n\t\n\tif(costModel) {\n\t\troute = \"filtered-list-view\";\n\t\trequiredFields.query = `cost_model=${costModel}`;\n\t}\n\n\treturn {\n\t\troute: route,\n\t\tfields: requiredFields,\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: title,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                             "scriptSysId": null,
                                                                                                             "target": null
                                                                                                         },
@@ -7698,7 +7698,7 @@
                                                                                                         "script": {
                                                                                                             "apiVersion": "1.0.0",
                                                                                                             "controllerElementId": null,
-                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\tvar queryParam = null;\n\t\n\tif(costModel){\n\t\tvar query = 'cost_model=' +costModel;\n\t\tqueryParam = {'query': query};\n\t}\n\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_enablement_financial_transaction'},\n\t\t\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Financial Transaction',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet route = \"list-view\";\n\tconst table = \"x_prop_enablement_financial_transaction\";\n\tconst title = \"Financial Transactions\";\n\tconst costModel = api.state.selectedCostModel;\n\tconst requiredFields = {\n\t\ttable: table\n\t};\n\t\n\tif(costModel) {\n\t\troute = \"filtered-list-view\";\n\t\trequiredFields.query = `cost_model=${costModel}`;\n\t}\n\n\treturn {\n\t\troute: route,\n\t\tfields: requiredFields,\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: title,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                             "scriptSysId": null,
                                                                                                             "target": null
                                                                                                         },
@@ -7900,7 +7900,7 @@
                                                                                                         "script": {
                                                                                                             "apiVersion": "1.0.0",
                                                                                                             "controllerElementId": null,
-                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar costModel = api.state.selectedCostModel;\n\tvar queryParam = null;\n\t\n\tif(costModel){\n\t\tvar query = 'cost_model=' +costModel;\n\t\tqueryParam = {'query': query};\n\t}\n\n\treturn {\n\t\troute: 'list-view',\n\t\tfields: {'table': 'x_prop_pocm_operational_data'},\t\t\n\t\tparams: queryParam,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: 'Operational Data',\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet route = \"list-view\";\n\tconst table = \"x_prop_pocm_operational_data\";\n\tconst title = \"Operational Data\";\n\tconst costModel = api.state.selectedCostModel;\n\tconst requiredFields = {\n\t\ttable: table\n\t};\n\t\n\tif(costModel) {\n\t\troute = \"filtered-list-view\";\n\t\trequiredFields.query = `cost_model=${costModel}`;\n\t}\n\n\treturn {\n\t\troute: route,\n\t\tfields: requiredFields,\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: title,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                                                             "scriptSysId": null,
                                                                                                             "target": null
                                                                                                         },
@@ -11682,7 +11682,6 @@
 ]</data>
         <description/>
         <dispatched_events>6c4c54911b290a5089a011761a4bcbfc,7928685d1b290a5089a011761a4bcb39,8aa30e2bc303021022c4d41d050131bf</dispatched_events>
-        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -11965,13 +11964,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-02 14:52:36</sys_created_on>
         <sys_id>d4d3c9dfc347821022c4d41d05013182</sys_id>
-        <sys_mod_count>348</sys_mod_count>
+        <sys_mod_count>351</sys_mod_count>
         <sys_name>Admin Home</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d4d3c9dfc347821022c4d41d05013182</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-07-31 14:35:38</sys_updated_on>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-08-05 16:09:30</sys_updated_on>
     </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=d4d3c9dfc347821022c4d41d05013182"/>
 </record_update>
