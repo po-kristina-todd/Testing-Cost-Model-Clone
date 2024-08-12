@@ -379,7 +379,7 @@
                         "id": "22c67d9a1e515fef66442e1469bed3a2",
                         "type": "MACROPONENT"
                     },
-                    "elementId": "dropdown_1",
+                    "elementId": "field_dropdown",
                     "elementLabel": "Field Dropdown",
                     "eventMappings": [
                         {
@@ -539,7 +539,7 @@
                         "id": "22c67d9a1e515fef66442e1469bed3a2",
                         "type": "MACROPONENT"
                     },
-                    "elementId": "dropdown_2",
+                    "elementId": "cost_model_dropdown",
                     "elementLabel": "Cost Model Dropdown",
                     "eventMappings": [
                         {
@@ -667,14 +667,14 @@
                         },
                         "select": {
                             "type": "JSON_LITERAL",
-                            "value": "multi"
+                            "value": "single"
                         },
                         "selectedItems": {
                             "script": {
                                 "apiVersion": "2.0.0",
                                 "controllerElementId": null,
                                 "inlineScript": null,
-                                "scriptSysId": "f5ad21f71b8a46144929fc451a4bcbf2",
+                                "scriptSysId": "3cb073731be3ce502bbfca292a4bcb49",
                                 "target": null
                             },
                             "type": "CLIENT_TRANSFORM_SCRIPT"
@@ -709,7 +709,7 @@
                             "styles": {}
                         },
                         {
-                            "element_id": "dropdown_1",
+                            "element_id": "field_dropdown",
                             "styles": {
                                 "margin": "0",
                                 "margin-bottom": "0",
@@ -719,7 +719,7 @@
                             }
                         },
                         {
-                            "element_id": "dropdown_2",
+                            "element_id": "cost_model_dropdown",
                             "styles": {
                                 "margin-bottom": "0"
                             }
@@ -1784,25 +1784,6 @@
                                                                                                 "operation": null,
                                                                                                 "targetId": "clyhodiwwaabbwpddffhhraacxlovccjj",
                                                                                                 "type": "EVENT"
-                                                                                            },
-                                                                                            {
-                                                                                                "broker": null,
-                                                                                                "clientScript": null,
-                                                                                                "conditional": null,
-                                                                                                "declarativeAction": null,
-                                                                                                "event": {
-                                                                                                    "apiName": "x_prop_pocm.SCREEN_STATUS_CHANGED",
-                                                                                                    "payload": {
-                                                                                                        "type": "JSON_LITERAL",
-                                                                                                        "value": {
-                                                                                                            "status": "closed"
-                                                                                                        }
-                                                                                                    },
-                                                                                                    "sysId": "8ea300371b3106d04929fc451a4bcb18"
-                                                                                                },
-                                                                                                "operation": null,
-                                                                                                "targetId": "clypwaauddqaaffkqddffhhqbobkleeyhh",
-                                                                                                "type": "EVENT"
                                                                                             }
                                                                                         ]
                                                                                     }
@@ -2675,13 +2656,10 @@
                                                                 "value": null
                                                             },
                                                             "fields": {
-                                                                "container": {
-                                                                    "sysId": {
-                                                                        "type": "JSON_LITERAL",
-                                                                        "value": "-1"
-                                                                    }
-                                                                },
-                                                                "type": "MAP_CONTAINER"
+                                                                "type": "JSON_LITERAL",
+                                                                "value": {
+                                                                    "sysId": "-1"
+                                                                }
                                                             },
                                                             "multiInstField": {
                                                                 "type": "JSON_LITERAL",
@@ -2692,8 +2670,18 @@
                                                                 "value": null
                                                             },
                                                             "params": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": null
+                                                                "container": {
+                                                                    "costModel": {
+                                                                        "binding": {
+                                                                            "address": [
+                                                                                "costModel"
+                                                                            ],
+                                                                            "category": "props"
+                                                                        },
+                                                                        "type": "CONTEXT_BINDING"
+                                                                    }
+                                                                },
+                                                                "type": "MAP_CONTAINER"
                                                             },
                                                             "passiveNavigation": {
                                                                 "type": "JSON_LITERAL",
@@ -3831,7 +3819,39 @@
         "elementId": "look_up_multiple_records_1",
         "elementLabel": "Data Translation Rules Lookup",
         "eventMappings": [
-            
+            {
+                "eventMappingId": "clzhhaamexeeaaddrdddffhhqffcchhhlcag",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": {
+                            "dataBrokerId": "6b3085a81b1a02104929fc451a4bcb2a",
+                            "operationName": "REFRESH",
+                            "parentResourceId": "get_table_record_count_1",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "targetId": "clzhhaamexeeaaddreddffhhqsjnctiipcc",
+                        "type": "DATABROKER_OP"
+                    }
+                ]
+            }
         ],
         "inputValues": {
             "encodedQuery": {
@@ -4163,7 +4183,15 @@
         "valueType": "json"
     },
     {
-        "initialValue": null,
+        "initialValue": {
+            "binding": {
+                "address": [
+                    "costModel"
+                ],
+                "category": "props"
+            },
+            "type": "CONTEXT_BINDING"
+        },
         "name": "filterModel",
         "shape": "",
         "valueType": "string"
@@ -4213,14 +4241,14 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-04-29 20:09:46</sys_created_on>
         <sys_id>12a6ecbe1b39ce904929fc451a4bcb76</sys_id>
-        <sys_mod_count>201</sys_mod_count>
+        <sys_mod_count>210</sys_mod_count>
         <sys_name>Data Translation Rules</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_12a6ecbe1b39ce904929fc451a4bcb76</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-07-26 14:13:48</sys_updated_on>
+        <sys_updated_on>2024-07-30 14:04:36</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=12a6ecbe1b39ce904929fc451a4bcb76"/>
 </record_update>
