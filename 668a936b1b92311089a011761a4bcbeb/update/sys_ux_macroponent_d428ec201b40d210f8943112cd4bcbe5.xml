@@ -78,7 +78,7 @@
                                                     "value": {
                                                         "code": null,
                                                         "comment": "",
-                                                        "message": "Create or Edit a Transaction Mapping Rule"
+                                                        "message": "Create or Edit an Allocation Rule"
                                                     }
                                                 },
                                                 "level": {
@@ -1337,216 +1337,6 @@
                             },
                             {
                                 "definition": {
-                                    "id": "8592cf18d86865b5e96975a1294ed7a4",
-                                    "type": "MACROPONENT"
-                                },
-                                "elementId": "priority_select",
-                                "elementLabel": "Priority",
-                                "eventMappings": [
-                                    {
-                                        "eventMappingId": "clwzgeeqfoaacccchhddffhhwxbbddlhhxup",
-                                        "isConfiguration": false,
-                                        "offRowStorageId": null,
-                                        "sourceEventApiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
-                                        "sourceEventCorrelationId": null,
-                                        "sourceEventDefinition": {
-                                            "apiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
-                                            "id": null,
-                                            "type": "UXEVENT"
-                                        },
-                                        "sourceEventSysId": null,
-                                        "targets": [
-                                            {
-                                                "broker": null,
-                                                "clientScript": {
-                                                    "payload": {
-                                                        "type": "JSON_LITERAL",
-                                                        "value": {}
-                                                    },
-                                                    "sysId": "f828e0601b40d210f8943112cd4bcb78"
-                                                },
-                                                "conditional": null,
-                                                "declarativeAction": null,
-                                                "event": null,
-                                                "operation": null,
-                                                "targetId": "clwzgeeqfoaacccciiddffhhwhhwddivbdd",
-                                                "type": "CLIENT_SCRIPT"
-                                            }
-                                        ]
-                                    }
-                                ],
-                                "isHidden": {
-                                    "type": "JSON_LITERAL",
-                                    "value": null
-                                },
-                                "preset": null,
-                                "propertyValues": {
-                                    "autofocus": {
-                                        "type": "JSON_LITERAL",
-                                        "value": null
-                                    },
-                                    "configAria": {
-                                        "type": "JSON_LITERAL",
-                                        "value": null
-                                    },
-                                    "disabled": {
-                                        "type": "JSON_LITERAL",
-                                        "value": null
-                                    },
-                                    "fieldLayout": {
-                                        "type": "JSON_LITERAL",
-                                        "value": {
-                                            "layout": "vertical"
-                                        }
-                                    },
-                                    "helperContent": {
-                                        "type": "TRANSLATION_LITERAL",
-                                        "value": {
-                                            "code": null,
-                                            "comment": "",
-                                            "message": "Choose from first, second, third, or fourth. This will determine a general order in which the rule is evaluated. Very specific rules would be priority “first” while broad catch-all type rules would be priority “fourth” "
-                                        }
-                                    },
-                                    "hideRequiredIndicator": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
-                                    },
-                                    "invalid": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
-                                    },
-                                    "items": {
-                                        "container": [
-                                            {
-                                                "container": {
-                                                    "id": {
-                                                        "type": "JSON_LITERAL",
-                                                        "value": "1"
-                                                    },
-                                                    "label": {
-                                                        "type": "TRANSLATION_LITERAL",
-                                                        "value": {
-                                                            "code": null,
-                                                            "comment": "",
-                                                            "message": "First"
-                                                        }
-                                                    }
-                                                },
-                                                "type": "MAP_CONTAINER"
-                                            },
-                                            {
-                                                "container": {
-                                                    "id": {
-                                                        "type": "JSON_LITERAL",
-                                                        "value": "2"
-                                                    },
-                                                    "label": {
-                                                        "type": "TRANSLATION_LITERAL",
-                                                        "value": {
-                                                            "code": null,
-                                                            "comment": "",
-                                                            "message": "Second"
-                                                        }
-                                                    }
-                                                },
-                                                "type": "MAP_CONTAINER"
-                                            },
-                                            {
-                                                "container": {
-                                                    "id": {
-                                                        "type": "JSON_LITERAL",
-                                                        "value": "3"
-                                                    },
-                                                    "label": {
-                                                        "type": "TRANSLATION_LITERAL",
-                                                        "value": {
-                                                            "code": null,
-                                                            "comment": "",
-                                                            "message": "Third"
-                                                        }
-                                                    }
-                                                },
-                                                "type": "MAP_CONTAINER"
-                                            },
-                                            {
-                                                "container": {
-                                                    "id": {
-                                                        "type": "JSON_LITERAL",
-                                                        "value": "4"
-                                                    },
-                                                    "label": {
-                                                        "type": "TRANSLATION_LITERAL",
-                                                        "value": {
-                                                            "code": null,
-                                                            "comment": "",
-                                                            "message": "Fourth"
-                                                        }
-                                                    }
-                                                },
-                                                "type": "MAP_CONTAINER"
-                                            }
-                                        ],
-                                        "type": "LIST_CONTAINER"
-                                    },
-                                    "itemsListConstrain": {
-                                        "type": "JSON_LITERAL",
-                                        "value": {}
-                                    },
-                                    "label": {
-                                        "type": "TRANSLATION_LITERAL",
-                                        "value": {
-                                            "code": null,
-                                            "comment": "",
-                                            "message": "Priority"
-                                        }
-                                    },
-                                    "messages": {
-                                        "type": "JSON_LITERAL",
-                                        "value": [
-                                            
-                                        ]
-                                    },
-                                    "optional": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
-                                    },
-                                    "readonly": {
-                                        "binding": {
-                                            "address": [
-                                                "isApproved"
-                                            ]
-                                        },
-                                        "type": "STATE_BINDING"
-                                    },
-                                    "required": {
-                                        "type": "JSON_LITERAL",
-                                        "value": true
-                                    },
-                                    "search": {
-                                        "type": "JSON_LITERAL",
-                                        "value": "none"
-                                    },
-                                    "selectedItem": {
-                                        "binding": {
-                                            "address": [
-                                                "look_up_a_single_record_1",
-                                                "items",
-                                                "2",
-                                                "id"
-                                            ]
-                                        },
-                                        "type": "DATA_OUTPUT_BINDING"
-                                    },
-                                    "size": {
-                                        "type": "JSON_LITERAL",
-                                        "value": "md"
-                                    }
-                                },
-                                "slot": null,
-                                "styles": null
-                            },
-                            {
-                                "definition": {
                                     "id": "bb0f92e8d7eff1590624bfe69d316f23",
                                     "type": "MACROPONENT"
                                 },
@@ -1709,8 +1499,8 @@
                                         "binding": {
                                             "address": [
                                                 "look_up_a_single_record_1",
-                                                "items",
-                                                "6",
+                                                "result",
+                                                "short_description",
                                                 "value"
                                             ]
                                         },
@@ -1843,12 +1633,6 @@
                                         }
                                     },
                                     {
-                                        "element_id": "priority_select",
-                                        "styles": {
-                                            "width": "35%"
-                                        }
-                                    },
-                                    {
                                         "element_id": "description_input",
                                         "styles": {
                                             "width": "35%"
@@ -1924,582 +1708,6 @@
                     "items": [
                         {
                             "element_id": "__clwuvicjjvaaddqwddffhhvmxzbbbaand__column_1",
-                            "styles": {
-                                "display": "contents",
-                                "width": "100%"
-                            }
-                        }
-                    ],
-                    "root": null,
-                    "rules": null,
-                    "styles": {
-                        "box-sizing": "border-box",
-                        "grid-template-columns": "100fr",
-                        "grid-template-rows": "1fr",
-                        "width": "auto"
-                    },
-                    "type": "grid"
-                },
-                "queries": [
-                    {
-                        "layout": {
-                            "children": null,
-                            "isInline": null,
-                            "items": [
-                                
-                            ],
-                            "root": null,
-                            "rules": null,
-                            "styles": {
-                                "box-sizing": "border-box",
-                                "grid-template-columns": "1fr",
-                                "grid-template-rows": "1fr",
-                                "height": "fit-content",
-                                "max-height": "max-content",
-                                "min-height": "min-content",
-                                "width": "auto"
-                            },
-                            "type": "grid"
-                        },
-                        "query": {
-                            "max-width": 640
-                        }
-                    }
-                ],
-                "version": "3.0.0"
-            }
-        },
-        "preset": null,
-        "propertyValues": {
-            "hideEmptyStateUi": {
-                "type": "JSON_LITERAL",
-                "value": true
-            },
-            "slotWrapperBehavior": {
-                "type": "JSON_LITERAL",
-                "value": "contents"
-            }
-        },
-        "scratchPad": {
-            "uib": {
-                "layout": {
-                    "columnSection": {
-                        "breakpoints": [
-                            {
-                                "behavior": "stack",
-                                "max-width": 640,
-                                "styles": {
-                                    "box-sizing": "border-box",
-                                    "grid-template-columns": "1fr",
-                                    "grid-template-rows": "1fr",
-                                    "height": "fit-content",
-                                    "max-height": "max-content",
-                                    "min-height": "min-content",
-                                    "width": "auto"
-                                }
-                            }
-                        ],
-                        "children": [
-                            {
-                                "columnNumber": 1,
-                                "unit": "%",
-                                "width": 100
-                            }
-                        ],
-                        "id": "UIB_COLUMN_SECTION_SINGLE_COLUMN_SECTION",
-                        "styleConfig": {
-                            "external": {
-                                "display": "contents",
-                                "width": "100%"
-                            },
-                            "internal": {
-                                "box-sizing": "border-box",
-                                "grid-template-rows": "1fr",
-                                "width": "auto"
-                            }
-                        }
-                    },
-                    "type": "columnSection"
-                },
-                "version": "1.0.0"
-            }
-        },
-        "slot": null,
-        "styles": null
-    },
-    {
-        "definition": {
-            "id": "d356d14b6e293a3020a244b63d278d8f",
-            "type": "MACROPONENT"
-        },
-        "elementId": "container_3",
-        "elementLabel": "Container 3",
-        "eventMappings": [
-            
-        ],
-        "isHidden": {
-            "type": "JSON_LITERAL",
-            "value": null
-        },
-        "overrides": {
-            "composition": [
-                {
-                    "definition": {
-                        "id": "2d56f06d55f46bbd4e79b5e624beb940",
-                        "type": "MACROPONENT"
-                    },
-                    "elementId": "rich_text_2",
-                    "elementLabel": "Rich text 2",
-                    "eventMappings": [
-                        
-                    ],
-                    "isHidden": {
-                        "type": "JSON_LITERAL",
-                        "value": null
-                    },
-                    "preset": null,
-                    "propertyValues": {
-                        "html": {
-                            "type": "JSON_LITERAL",
-                            "value": "&lt;p&gt;&lt;span style=\"font-size: 12pt;\"&gt;&lt;strong&gt;Conditions&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;"
-                        }
-                    },
-                    "slot": null,
-                    "styles": null
-                },
-                {
-                    "definition": {
-                        "id": "844d56291d91b330f2269558e3f47701",
-                        "type": "MACROPONENT"
-                    },
-                    "elementId": "button_iconic_1",
-                    "elementLabel": "Button iconic 1",
-                    "eventMappings": [
-                        
-                    ],
-                    "isHidden": {
-                        "type": "JSON_LITERAL",
-                        "value": null
-                    },
-                    "preset": null,
-                    "propertyValues": {
-                        "bare": {
-                            "type": "JSON_LITERAL",
-                            "value": true
-                        },
-                        "configAria": {
-                            "type": "JSON_LITERAL",
-                            "value": {
-                                "aria-label": "Search"
-                            }
-                        },
-                        "disabled": {
-                            "type": "JSON_LITERAL",
-                            "value": false
-                        },
-                        "hidePadding": {
-                            "type": "JSON_LITERAL",
-                            "value": false
-                        },
-                        "highContrast": {
-                            "type": "JSON_LITERAL",
-                            "value": false
-                        },
-                        "icon": {
-                            "type": "JSON_LITERAL",
-                            "value": "circle-info-outline"
-                        },
-                        "size": {
-                            "type": "JSON_LITERAL",
-                            "value": "sm"
-                        },
-                        "tooltipContent": {
-                            "type": "TRANSLATION_LITERAL",
-                            "value": {
-                                "code": null,
-                                "comment": "",
-                                "message": "Build the conditions for when you want the rule to apply"
-                            }
-                        },
-                        "variant": {
-                            "type": "JSON_LITERAL",
-                            "value": "tertiary"
-                        }
-                    },
-                    "slot": null,
-                    "styles": null
-                }
-            ],
-            "layout": {
-                "default": {
-                    "children": null,
-                    "items": [
-                        {
-                            "element_id": "rich_text_2",
-                            "styles": {}
-                        },
-                        {
-                            "element_id": "button_iconic_1",
-                            "styles": {
-                                "align-self": "center"
-                            }
-                        }
-                    ],
-                    "root": null,
-                    "rules": null,
-                    "styles": {
-                        "flex-direction": "row"
-                    },
-                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
-                    "type": "flex"
-                },
-                "version": "3.0.0"
-            }
-        },
-        "preset": null,
-        "propertyValues": {
-            "ariaRegionHeadingLevel": {
-                "type": "JSON_LITERAL",
-                "value": "1"
-            },
-            "ariaRegionName": {
-                "type": "TRANSLATION_LITERAL",
-                "value": {
-                    "code": null,
-                    "comment": "",
-                    "message": ""
-                }
-            },
-            "ariaRole": {
-                "type": "JSON_LITERAL",
-                "value": ""
-            },
-            "hideEmptyStateUi": {
-                "type": "JSON_LITERAL",
-                "value": true
-            },
-            "includeAriaHeading": {
-                "type": "JSON_LITERAL",
-                "value": false
-            },
-            "slotWrapperBehavior": {
-                "type": "JSON_LITERAL",
-                "value": "fullheight"
-            },
-            "type": {
-                "type": "JSON_LITERAL",
-                "value": "section"
-            }
-        },
-        "slot": null,
-        "styles": null
-    },
-    {
-        "definition": {
-            "id": "d356d14b6e293a3020a244b63d278d8f",
-            "type": "MACROPONENT"
-        },
-        "elementId": "column_layout_3",
-        "elementLabel": "Column layout 3",
-        "eventMappings": [
-            
-        ],
-        "isHidden": {
-            "type": "JSON_LITERAL",
-            "value": null
-        },
-        "overrides": {
-            "composition": [
-                {
-                    "definition": {
-                        "id": "d356d14b6e293a3020a244b63d278d8f",
-                        "type": "MACROPONENT"
-                    },
-                    "elementId": "__clwuwmccifaaeeffjddffhhvpibbfsnjx__column_1",
-                    "elementLabel": "Column 1",
-                    "eventMappings": [
-                        
-                    ],
-                    "isHidden": {
-                        "type": "JSON_LITERAL",
-                        "value": null
-                    },
-                    "overrides": {
-                        "composition": [
-                            {
-                                "definition": {
-                                    "id": "9954dccfd63d28785f1b8392b19a73a2",
-                                    "type": "MACROPONENT"
-                                },
-                                "elementId": "condition_builder",
-                                "elementLabel": "Condition Builder 1",
-                                "eventMappings": [
-                                    {
-                                        "eventMappingId": "clwzgkosiiaabbwdddffhhvcccccggsacc",
-                                        "isConfiguration": false,
-                                        "offRowStorageId": null,
-                                        "sourceEventApiName": "now-condition-buil.NOW_CONDITION_BUILDER#ENCODED_QUERY_SET",
-                                        "sourceEventCorrelationId": null,
-                                        "sourceEventDefinition": {
-                                            "apiName": "now-condition-buil.NOW_CONDITION_BUILDER#ENCODED_QUERY_SET",
-                                            "id": null,
-                                            "type": "UXEVENT"
-                                        },
-                                        "sourceEventSysId": null,
-                                        "targets": [
-                                            {
-                                                "broker": null,
-                                                "clientScript": {
-                                                    "payload": {
-                                                        "type": "JSON_LITERAL",
-                                                        "value": {}
-                                                    },
-                                                    "sysId": "f828e0601b40d210f8943112cd4bcb78"
-                                                },
-                                                "conditional": null,
-                                                "declarativeAction": null,
-                                                "event": null,
-                                                "operation": null,
-                                                "targetId": "clwzgkosiiaabbweddffhhviitpphhvxp",
-                                                "type": "CLIENT_SCRIPT"
-                                            }
-                                        ]
-                                    }
-                                ],
-                                "isHidden": {
-                                    "binding": {
-                                        "address": [
-                                            "isApproved"
-                                        ]
-                                    },
-                                    "type": "STATE_BINDING"
-                                },
-                                "preset": null,
-                                "propertyValues": {
-                                    "encodedQuery": {
-                                        "binding": {
-                                            "address": [
-                                                "look_up_a_single_record_1",
-                                                "items",
-                                                "3",
-                                                "id"
-                                            ]
-                                        },
-                                        "type": "DATA_OUTPUT_BINDING"
-                                    },
-                                    "fieldExclusionList": {
-                                        "type": "JSON_LITERAL",
-                                        "value": [
-                                            
-                                        ]
-                                    },
-                                    "fieldInclusionList": {
-                                        "type": "JSON_LITERAL",
-                                        "value": [
-                                            
-                                        ]
-                                    },
-                                    "hideActionBar": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
-                                    },
-                                    "hideDotWalking": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
-                                    },
-                                    "hideEditorDescription": {
-                                        "type": "JSON_LITERAL",
-                                        "value": true
-                                    },
-                                    "hideErrors": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
-                                    },
-                                    "hideFilterOverview": {
-                                        "type": "JSON_LITERAL",
-                                        "value": true
-                                    },
-                                    "hideLoadFilter": {
-                                        "type": "JSON_LITERAL",
-                                        "value": true
-                                    },
-                                    "hideRecordCount": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
-                                    },
-                                    "hideRelatedListQueryConditions": {
-                                        "type": "JSON_LITERAL",
-                                        "value": true
-                                    },
-                                    "hideSaveFilter": {
-                                        "type": "JSON_LITERAL",
-                                        "value": true
-                                    },
-                                    "hideSets": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
-                                    },
-                                    "hideSortBy": {
-                                        "type": "JSON_LITERAL",
-                                        "value": true
-                                    },
-                                    "hideSortByDescription": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
-                                    },
-                                    "tableName": {
-                                        "type": "JSON_LITERAL",
-                                        "value": "x_prop_enablement_financial_transaction"
-                                    }
-                                },
-                                "slot": null,
-                                "styles": null
-                            },
-                            {
-                                "definition": {
-                                    "id": "4335ba6dca80378f7ba7a67cd6667bec",
-                                    "type": "MACROPONENT"
-                                },
-                                "elementId": "stylized_text_7",
-                                "elementLabel": "Stylized text 7",
-                                "eventMappings": [
-                                    
-                                ],
-                                "isHidden": {
-                                    "transform": {
-                                        "operands": {
-                                            "container": [
-                                                {
-                                                    "binding": {
-                                                        "address": [
-                                                            "isApproved"
-                                                        ]
-                                                    },
-                                                    "type": "STATE_BINDING"
-                                                },
-                                                {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": true
-                                                }
-                                            ],
-                                            "type": "LIST_CONTAINER"
-                                        },
-                                        "operator": "IF"
-                                    },
-                                    "type": "CLIENT_TRANSFORM"
-                                },
-                                "preset": null,
-                                "propertyValues": {
-                                    "configAria": {
-                                        "type": "JSON_LITERAL",
-                                        "value": {}
-                                    },
-                                    "css": {
-                                        "type": "JSON_LITERAL",
-                                        "value": "* { }"
-                                    },
-                                    "tag": {
-                                        "type": "JSON_LITERAL",
-                                        "value": "h3"
-                                    },
-                                    "text": {
-                                        "binding": {
-                                            "address": [
-                                                "look_up_a_single_record_1",
-                                                "result",
-                                                "conditions",
-                                                "displayValue"
-                                            ]
-                                        },
-                                        "type": "DATA_OUTPUT_BINDING"
-                                    }
-                                },
-                                "slot": null,
-                                "styles": null
-                            }
-                        ],
-                        "layout": {
-                            "default": {
-                                "children": null,
-                                "items": [
-                                    {
-                                        "element_id": "condition_builder",
-                                        "styles": {}
-                                    },
-                                    {
-                                        "element_id": "stylized_text_7",
-                                        "styles": {}
-                                    }
-                                ],
-                                "root": null,
-                                "rules": {
-                                    "flex-direction": "row"
-                                },
-                                "styles": {
-                                    "align-items": "stretch",
-                                    "box-sizing": "border-box",
-                                    "flex-direction": "column",
-                                    "height": "100%",
-                                    "justify-content": "flex-start",
-                                    "overflow": "auto"
-                                },
-                                "type": "flex"
-                            },
-                            "version": "3.0.0"
-                        }
-                    },
-                    "preset": null,
-                    "propertyValues": {
-                        "hideEmptyStateUi": {
-                            "type": "JSON_LITERAL",
-                            "value": true
-                        },
-                        "slotWrapperBehavior": {
-                            "type": "JSON_LITERAL",
-                            "value": "contents"
-                        }
-                    },
-                    "scratchPad": {
-                        "uib": {
-                            "layout": {
-                                "column": {
-                                    "columnNumber": 0,
-                                    "id": "default",
-                                    "styleConfig": {
-                                        "external": {
-                                            "display": "contents",
-                                            "width": "100%"
-                                        },
-                                        "internal": {
-                                            "align-items": "stretch",
-                                            "box-sizing": "border-box",
-                                            "flex-direction": "column",
-                                            "height": "100%",
-                                            "justify-content": "flex-start",
-                                            "overflow": "auto"
-                                        }
-                                    }
-                                },
-                                "type": "column"
-                            },
-                            "version": "1.0.0"
-                        }
-                    },
-                    "slot": null,
-                    "styles": null
-                }
-            ],
-            "layout": {
-                "default": {
-                    "children": null,
-                    "isInline": null,
-                    "items": [
-                        {
-                            "element_id": "__clwuwmccifaaeeffjddffhhvpibbfsnjx__column_1",
                             "styles": {
                                 "display": "contents",
                                 "width": "100%"
@@ -5403,7 +4611,7 @@
                                         "value": {
                                             "code": null,
                                             "comment": "",
-                                            "message": "Approve Mapping Rule"
+                                            "message": "Approve Allocation Rule"
                                         }
                                     },
                                     "level": {
@@ -5530,7 +4738,7 @@
                                         "value": {
                                             "code": null,
                                             "comment": "",
-                                            "message": "This Mapping Rule cannot be edited once it's approved"
+                                            "message": "This Allocation Rule cannot be edited once it's approved"
                                         }
                                     }
                                 },
@@ -6003,7 +5211,7 @@
             "type": "COMPOSITE"
         },
         "elementId": "look_up_a_single_record_1",
-        "elementLabel": "Look up a single record 1",
+        "elementLabel": "Look up Allocation Rule",
         "eventMappings": [
             {
                 "eventMappingId": "clwzcxqloaaccddhhddffhhwggekeexlwi",
@@ -6076,7 +5284,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "cost_model,priority,conditions,sys_id,table,short_description,state,active"
+                "value": "active_from,active_to,active,allocation_methodology,allocation_unit,from_cost_object,percent_allocated,short_description,cost_model,state"
             },
             "returnTableMetadata": {
                 "type": "JSON_LITERAL",
@@ -6084,7 +5292,7 @@
             },
             "table": {
                 "type": "JSON_LITERAL",
-                "value": "x_prop_pocm_mapping_rule"
+                "value": "x_prop_pocm_allocation_rule"
             }
         },
         "readEvaluationMode": "EAGER"
@@ -6095,7 +5303,7 @@
             "type": "TRANSFORM"
         },
         "elementId": "get_options_for_dropdown_1",
-        "elementLabel": "Get Options for dropdown 1",
+        "elementLabel": "Get Options for cost model dropdown",
         "eventMappings": [
             
         ],
@@ -6129,7 +5337,7 @@
             "type": "COMPOSITE"
         },
         "elementId": "look_up_multiple_records_1",
-        "elementLabel": "Look up multiple records 1",
+        "elementLabel": "Look up Allocations",
         "eventMappings": [
             {
                 "eventMappingId": "clwveelccpzaaccccxddffhhvohesuccct",
@@ -6187,12 +5395,28 @@
         ],
         "inputValues": {
             "encodedQuery": {
-                "binding": {
-                    "address": [
-                        "mappingQuery"
-                    ]
+                "transform": {
+                    "operands": {
+                        "container": [
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "allocation_rule="
+                            },
+                            {
+                                "binding": {
+                                    "address": [
+                                        "sysId"
+                                    ],
+                                    "category": "props"
+                                },
+                                "type": "CONTEXT_BINDING"
+                            }
+                        ],
+                        "type": "LIST_CONTAINER"
+                    },
+                    "operator": "CONCAT"
                 },
-                "type": "STATE_BINDING"
+                "type": "CLIENT_TRANSFORM"
             },
             "limit": {
                 "type": "JSON_LITERAL",
@@ -6203,8 +5427,7 @@
                 "value": null
             },
             "orderBy": {
-                "type": "JSON_LITERAL",
-                "value": "sys_created_on"
+                "type": "JSON_LITERAL"
             },
             "queryCategory": {
                 "type": "JSON_LITERAL",
@@ -6216,7 +5439,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "cost_object,sys_id,percentage,transaction_mapping_rule,sys_created_on"
+                "value": "allocation_rule,operational_data,to_cost_object,percentage"
             },
             "sortType": {
                 "type": "JSON_LITERAL",
@@ -6224,7 +5447,7 @@
             },
             "table": {
                 "type": "JSON_LITERAL",
-                "value": "x_prop_pocm_transaction_mapping_allocation"
+                "value": "x_prop_pocm_allocations"
             }
         },
         "readEvaluationMode": "EXPLICIT"
@@ -6235,7 +5458,7 @@
             "type": "TRANSFORM"
         },
         "elementId": "get_options_for_dropdown_2",
-        "elementLabel": "Get Options for dropdown 2",
+        "elementLabel": "Get Options for Cost Object dropdown",
         "eventMappings": [
             
         ],
@@ -6653,19 +5876,6 @@
                 }
             },
             {
-                "element_id": "container_3",
-                "styles": {
-                    "width": "100%"
-                }
-            },
-            {
-                "element_id": "column_layout_3",
-                "styles": {
-                    "display": "contents",
-                    "width": "100%"
-                }
-            },
-            {
                 "element_id": "container_4",
                 "styles": {
                     "width": "100%"
@@ -6758,7 +5968,7 @@
   "message" : "Approve",
   "comment" : ""
 }, {
-  "message" : "Approve Mapping Rule",
+  "message" : "Approve Allocation Rule",
   "comment" : ""
 }, {
   "message" : "Are you sure you want to delete?",
@@ -6770,13 +5980,7 @@
   "message" : "Assignment",
   "comment" : ""
 }, {
-  "message" : "Build the conditions for when you want the rule to apply",
-  "comment" : ""
-}, {
   "message" : "Cancel",
-  "comment" : ""
-}, {
-  "message" : "Choose from first, second, third, or fourth. This will determine a general order in which the rule is evaluated. Very specific rules would be priority “first” while broad catch-all type rules would be priority “fourth” ",
   "comment" : ""
 }, {
   "message" : "Choose the cost model you want to rule to apply to",
@@ -6788,7 +5992,7 @@
   "message" : "Cost Model",
   "comment" : ""
 }, {
-  "message" : "Create or Edit a Transaction Mapping Rule",
+  "message" : "Create or Edit an Allocation Rule",
   "comment" : ""
 }, {
   "message" : "Delete",
@@ -6806,25 +6010,10 @@
   "message" : "Fill in or edit the fields below:",
   "comment" : ""
 }, {
-  "message" : "First",
-  "comment" : ""
-}, {
-  "message" : "Fourth",
-  "comment" : ""
-}, {
   "message" : "No, keep rule",
   "comment" : ""
 }, {
-  "message" : "Priority",
-  "comment" : ""
-}, {
-  "message" : "Second",
-  "comment" : ""
-}, {
-  "message" : "Third",
-  "comment" : ""
-}, {
-  "message" : "This Mapping Rule cannot be edited once it's approved",
+  "message" : "This Allocation Rule cannot be edited once it's approved",
   "comment" : ""
 }, {
   "message" : "To ",
@@ -6952,14 +6141,14 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-12 16:51:07</sys_created_on>
         <sys_id>d428ec201b40d210f8943112cd4bcbe5</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>10</sys_mod_count>
         <sys_name>Allocation Rule Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d428ec201b40d210f8943112cd4bcbe5</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-08-12 16:51:12</sys_updated_on>
+        <sys_updated_on>2024-08-12 20:21:35</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d428ec201b40d210f8943112cd4bcbe5"/>
 </record_update>
