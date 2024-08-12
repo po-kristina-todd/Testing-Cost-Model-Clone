@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.Insert and Start New Cost Model Run</api_name>
+        <description>Inserts a new cost model run record and queues the event to start the cost model run</description>
+        <mutates_server_data>true</mutates_server_data>
+        <name>Insert and Start New Cost Model Run</name>
+        <output_schema/>
+        <private>false</private>
+        <props>[&#13;
+    {&#13;
+        "name": "costModelSysId",&#13;
+        "label": "Cost Model sys_id",&#13;
+        "description": "The sys_id of the Cost Model to run",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    },&#13;
+    {&#13;
+        "name": "fiscalPeriods",&#13;
+        "label": "Fiscal Periods",&#13;
+        "description": "A comma separated list of fical period sys_ids to run the cost model for",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    }&#13;
+]</props>
+        <required_translations>[ {
+  "message" : "A comma separated list of fical period sys_ids to run the cost model for",
+  "comment" : ""
+}, {
+  "message" : "Cost Model sys_id",
+  "comment" : ""
+}, {
+  "message" : "Fiscal Periods",
+  "comment" : ""
+}, {
+  "message" : "The sys_id of the Cost Model to run",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(inputs) {
+	try{ 
+		const costModelSysId = inputs.costModelSysId;
+		const fiscalPeriods = inputs.fiscalPeriods + "";
+		const newCostModelRunGR = new GlideRecord("x_prop_pocm_cost_model_run");
+		newCostModelRunGR.cost_model = costModelSysId;
+		newCostModelRunGR.fiscal_period = fiscalPeriods;
+		newCostModelRunGR.date_ran_start = new GlideDateTime();
+		newCostModelRunGR.insert();
+
+		gs.eventQueue('x_prop_pocm.run_cost_model',newCostModelRunGR);
+		return newCostModelRunGR.getValue("sys_id");
+	} catch (e) {
+		gs.error(`Error in the 'Insert and Start New Cost Model Run' Data Broker ${e}`);
+	}
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-08-12 17:56:53</sys_created_on>
+        <sys_id>d3f5b464c3c412100ae9ffbc05013105</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Insert and Start New Cost Model Run</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_d3f5b464c3c412100ae9ffbc05013105</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-08-12 18:01:39</sys_updated_on>
+    </sys_ux_data_broker_transform>
+    <sys_translated_text action="delete_multiple" query="documentkey=d3f5b464c3c412100ae9ffbc05013105"/>
+</record_update>

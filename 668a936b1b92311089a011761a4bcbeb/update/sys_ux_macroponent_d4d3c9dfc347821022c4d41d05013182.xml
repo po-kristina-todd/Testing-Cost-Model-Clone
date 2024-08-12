@@ -3627,6 +3627,66 @@
                                                                                                         },
                                                                                                         "slot": null,
                                                                                                         "styles": null
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "definition": {
+                                                                                                            "id": "7fdccde954f753ae89139c6c24551be5",
+                                                                                                            "type": "MACROPONENT"
+                                                                                                        },
+                                                                                                        "elementId": "highlighted_value_1",
+                                                                                                        "elementLabel": "Highlighted value",
+                                                                                                        "eventMappings": [
+                                                                                                            
+                                                                                                        ],
+                                                                                                        "isHidden": {
+                                                                                                            "operation": {
+                                                                                                                "operand": {
+                                                                                                                    "binding": {
+                                                                                                                        "address": [
+                                                                                                                            "data",
+                                                                                                                            "highlightedValue"
+                                                                                                                        ],
+                                                                                                                        "category": "value"
+                                                                                                                    },
+                                                                                                                    "type": "REPEATER_ITEM_BINDING"
+                                                                                                                },
+                                                                                                                "operator": "NOT"
+                                                                                                            },
+                                                                                                            "type": "UNARY"
+                                                                                                        },
+                                                                                                        "preset": null,
+                                                                                                        "propertyValues": {
+                                                                                                            "color": {
+                                                                                                                "binding": {
+                                                                                                                    "address": [
+                                                                                                                        "data",
+                                                                                                                        "highlightColor"
+                                                                                                                    ],
+                                                                                                                    "category": "value"
+                                                                                                                },
+                                                                                                                "type": "REPEATER_ITEM_BINDING"
+                                                                                                            },
+                                                                                                            "icon": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "presence-fill"
+                                                                                                            },
+                                                                                                            "label": {
+                                                                                                                "binding": {
+                                                                                                                    "address": [
+                                                                                                                        "data",
+                                                                                                                        "highlightedValue"
+                                                                                                                    ],
+                                                                                                                    "category": "value"
+                                                                                                                },
+                                                                                                                "type": "REPEATER_ITEM_BINDING"
+                                                                                                            },
+                                                                                                            "variant": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "tertiary"
+                                                                                                            }
+                                                                                                        },
+                                                                                                        "slot": null,
+                                                                                                        "styles": null
                                                                                                     }
                                                                                                 ],
                                                                                                 "layout": {
@@ -3647,6 +3707,10 @@
                                                                                                             },
                                                                                                             {
                                                                                                                 "element_id": "value_link_1",
+                                                                                                                "styles": {}
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "element_id": "highlighted_value_1",
                                                                                                                 "styles": {}
                                                                                                             }
                                                                                                         ],
@@ -4308,30 +4372,6 @@
                                                                                                 "declarativeAction": null,
                                                                                                 "event": null,
                                                                                                 "operation": {
-                                                                                                    "dataBrokerId": "cb3151441b4a86d089a011761a4bcbc7",
-                                                                                                    "operationName": "EXECUTE",
-                                                                                                    "parentResourceId": "create_cost_model_run",
-                                                                                                    "payload": {
-                                                                                                        "script": {
-                                                                                                            "apiVersion": "1.0.0",
-                                                                                                            "controllerElementId": null,
-                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconsole.log(`fiscal periods at run creation ${api.state.fiscalPeriods + \"\"}`);\n\treturn {\n\t\tstateObj: [\n\t\t\t{field: \"cost_model\", value: api.state.costModelToRun}, \n\t\t\t{field: \"fiscal_period\", value: api.state.fiscalPeriods + \"\"}\n\t\t],\n\t\ttable: \"x_prop_pocm_cost_model_run\"\n\t};\n}",
-                                                                                                            "scriptSysId": null,
-                                                                                                            "target": null
-                                                                                                        },
-                                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
-                                                                                                    }
-                                                                                                },
-                                                                                                "targetId": "clydgilcjjaabbzaaddbhhpchhlbbreefft",
-                                                                                                "type": "DATABROKER_OP"
-                                                                                            },
-                                                                                            {
-                                                                                                "broker": null,
-                                                                                                "clientScript": null,
-                                                                                                "conditional": null,
-                                                                                                "declarativeAction": null,
-                                                                                                "event": null,
-                                                                                                "operation": {
                                                                                                     "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
                                                                                                     "operationName": "REFRESH",
                                                                                                     "parentResourceId": "get_last_cost_model_run",
@@ -4341,6 +4381,41 @@
                                                                                                     }
                                                                                                 },
                                                                                                 "targetId": "clydheekjzaaccggmddbhhperpaalxwe",
+                                                                                                "type": "DATABROKER_OP"
+                                                                                            },
+                                                                                            {
+                                                                                                "broker": null,
+                                                                                                "clientScript": null,
+                                                                                                "conditional": null,
+                                                                                                "declarativeAction": null,
+                                                                                                "event": null,
+                                                                                                "operation": {
+                                                                                                    "dataBrokerId": "d3f5b464c3c412100ae9ffbc05013105",
+                                                                                                    "operationName": "EXECUTE",
+                                                                                                    "parentResourceId": "insert_and_start_new_cost_model_run",
+                                                                                                    "payload": {
+                                                                                                        "container": {
+                                                                                                            "costModelSysId": {
+                                                                                                                "binding": {
+                                                                                                                    "address": [
+                                                                                                                        "costModelToRun"
+                                                                                                                    ]
+                                                                                                                },
+                                                                                                                "type": "STATE_BINDING"
+                                                                                                            },
+                                                                                                            "fiscalPeriods": {
+                                                                                                                "binding": {
+                                                                                                                    "address": [
+                                                                                                                        "fiscalPeriods"
+                                                                                                                    ]
+                                                                                                                },
+                                                                                                                "type": "STATE_BINDING"
+                                                                                                            }
+                                                                                                        },
+                                                                                                        "type": "MAP_CONTAINER"
+                                                                                                    }
+                                                                                                },
+                                                                                                "targetId": "clzraspuxaaccbbdddbhhqqyncxcujj",
                                                                                                 "type": "DATABROKER_OP"
                                                                                             }
                                                                                         ]
@@ -4616,12 +4691,14 @@
                                                                                         "value": {}
                                                                                     },
                                                                                     "label": {
-                                                                                        "type": "TRANSLATION_LITERAL",
-                                                                                        "value": {
-                                                                                            "code": null,
-                                                                                            "comment": "",
-                                                                                            "message": "Mapping Expenses"
-                                                                                        }
+                                                                                        "script": {
+                                                                                            "apiVersion": "2.0.0",
+                                                                                            "controllerElementId": null,
+                                                                                            "inlineScript": null,
+                                                                                            "scriptSysId": "2f295520c30c12100ae9ffbc050131af",
+                                                                                            "target": null
+                                                                                        },
+                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
                                                                                     },
                                                                                     "labelPosition": {
                                                                                         "type": "JSON_LITERAL",
@@ -4679,12 +4756,14 @@
                                                                                         "value": {}
                                                                                     },
                                                                                     "label": {
-                                                                                        "type": "TRANSLATION_LITERAL",
-                                                                                        "value": {
-                                                                                            "code": null,
-                                                                                            "comment": "",
-                                                                                            "message": "Allocating"
-                                                                                        }
+                                                                                        "script": {
+                                                                                            "apiVersion": "2.0.0",
+                                                                                            "controllerElementId": null,
+                                                                                            "inlineScript": null,
+                                                                                            "scriptSysId": "6f295520c30c12100ae9ffbc050131af",
+                                                                                            "target": null
+                                                                                        },
+                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
                                                                                     },
                                                                                     "labelPosition": {
                                                                                         "type": "JSON_LITERAL",
@@ -12630,7 +12709,7 @@
             },
             "orderBy": {
                 "type": "JSON_LITERAL",
-                "value": "date_ran_complete"
+                "value": "date_ran_start"
             },
             "queryCategory": {
                 "type": "JSON_LITERAL",
@@ -12642,7 +12721,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "number,date_ran_complete,sys_id,date_ran_start"
+                "value": "number,date_ran_complete,sys_id,date_ran_start,error_message,allocating_status,allocating_status_percent,mapping_status,mapping_status_percent"
             },
             "sortType": {
                 "type": "JSON_LITERAL",
@@ -12688,28 +12767,6 @@
             }
         },
         "readEvaluationMode": "EAGER"
-    },
-    {
-        "definition": {
-            "id": "cb3151441b4a86d089a011761a4bcbc7",
-            "type": "TRANSFORM"
-        },
-        "elementId": "create_cost_model_run",
-        "elementLabel": "Create Cost Model Run",
-        "eventMappings": [
-            
-        ],
-        "inputValues": {
-            "stateObj": {
-                "type": "JSON_LITERAL",
-                "value": ""
-            },
-            "table": {
-                "type": "JSON_LITERAL",
-                "value": ""
-            }
-        },
-        "readEvaluationMode": "EXPLICIT"
     },
     {
         "definition": {
@@ -12903,7 +12960,7 @@
                                 "script": {
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet inProgressRun = \"\";\n\tconst getInProgressRunResults = api.data.get_in_progress_cost_model_run.results;\n\tif (getInProgressRunResults.length &gt; 0) inProgressRun = getInProgressRunResults[0].sys_id.displayValue;\n\n\tif (!inProgressRun) return;\n\n\tconst runStatusData = {...api.state.runStatusData};\n\n\tconst mappingPercent = api.data.get_in_progress_cost_model_run.results[0].mapping_status_percent.value; \n\tconst allocatingPercent = api.data.get_in_progress_cost_model_run.results[0].allocating_status_percent.value; \n\n\trunStatusData.mappingExpensesProgress = mappingPercent;\n\trunStatusData.allocationProgress = allocatingPercent;\n\n\tif (mappingPercent == 100 &amp;&amp; allocatingPercent == 100) {\n\t\trunStatusData.status = \"complete\";\n\t\trunStatusData.illustration = \"completed-tasks\";\n\t\trunStatusData.message = \"Cost Model Run Complete\";\n\t} else {\n\t\trunStatusData.status = \"running\";\n\t\trunStatusData.illustration = \"unconfigured\";\n\t\trunStatusData.message = \"Running...\";\n\t}\n\t\n\treturn {\n\t\tpropName: \"runStatusData\",\n\t\tvalue: runStatusData\n\t};\n}",
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet inProgressRun = \"\";\n\tconst getInProgressRunResults = api.data.get_in_progress_cost_model_run.results;\n\tif (getInProgressRunResults.length &gt; 0) inProgressRun = getInProgressRunResults[0].sys_id.displayValue;\n\n\tif (!inProgressRun) return;\n\n\tconst runStatusData = {...api.state.runStatusData};\n\n\tconst mappingPercent = api.data.get_in_progress_cost_model_run.results[0].mapping_status_percent.value; \n\tconst allocatingPercent = api.data.get_in_progress_cost_model_run.results[0].allocating_status_percent.value;\n\n\trunStatusData.mappingExpensesProgress = mappingPercent;\n\trunStatusData.allocationProgress = allocatingPercent;\n\n\tif (mappingPercent == 100 &amp;&amp; allocatingPercent == 100) {\n\t\trunStatusData.status = \"complete\";\n\t\trunStatusData.illustration = \"completed-tasks\";\n\t\trunStatusData.message = \"Cost Model Run Complete\";\n\t} else {\n\t\trunStatusData.status = \"running\";\n\t\trunStatusData.illustration = \"unconfigured\";\n\t\trunStatusData.message = \"Running...\";\n\t}\n\t\n\treturn {\n\t\tpropName: \"runStatusData\",\n\t\tvalue: runStatusData\n\t};\n}",
                                     "scriptSysId": null,
                                     "target": null
                                 },
@@ -13027,7 +13084,7 @@
                                 "script": {
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst changedFields = event.payload.data.changes;\n\tconst runStatusData = {...api.state.runStatusData};\n\tlet newMappingPercent, newAllocatingPercent;\n\tif (changedFields.includes(\"mapping_status_percent\")) {\n\t\tnewMappingPercent = event.payload.data.record.mapping_status_percent.value;\n\t\trunStatusData.mappingExpensesProgress = newMappingPercent;\n\t}\n\n\tif (changedFields.includes(\"allocating_status_percent\")) {\n\t\tnewAllocatingPercent = event.payload.data.record.allocating_status_percent.value;\n\t\trunStatusData.allocationProgress = newAllocatingPercent;\n\t}\n\n\tif (newMappingPercent == 100 &amp;&amp; newAllocatingPercent == 100) {\n\t\trunStatusData.status = \"complete\";\n\t\trunStatusData.illustration = \"completed-tasks\";\n\t\trunStatusData.message = \"Cost Model Run Complete\";\n\t}\n\n\tif (changedFields.includes(\"error_message\")) {\n\t\tconst errorMessage = event.payload.data.record.error_message.value;\n\t\trunStatusData.status = \"error\";\n\t\trunStatusData.illustration = \"error\";\n\t\trunStatusData.message = `Error while running cost model: ${errorMessage}`;\n\t}\n\n\treturn {\n\t\tpropName: \"runStatusData\",\n\t\tvalue: runStatusData\n\t};\n}",
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst changedFields = event.payload.data.changes;\n\tconst runStatusData = {...api.state.runStatusData};\n\tif (changedFields.includes(\"mapping_status_percent\")) {\n\t\tconst newMappingPercent = event.payload.data.record.mapping_status_percent.value;\n\t\trunStatusData.mappingExpensesProgress = newMappingPercent;\n\t}\n\n\tif (changedFields.includes(\"allocating_status_percent\")) {\n\t\tconst newAllocatingPercent = event.payload.data.record.allocating_status_percent.value;\n\t\trunStatusData.allocationProgress = newAllocatingPercent;\n\t}\n\n\tif (runStatusData.mappingExpensesProgress == 100 &amp;&amp; runStatusData.allocationProgress == 100) {\n\t\trunStatusData.status = \"complete\";\n\t\trunStatusData.illustration = \"completed-tasks\";\n\t\trunStatusData.message = \"Cost Model Run Complete\";\n\t}\n\n\tif (changedFields.includes(\"error_message\")) {\n\t\tconst errorMessage = event.payload.data.record.error_message.value;\n\t\trunStatusData.status = \"error\";\n\t\trunStatusData.illustration = \"error\";\n\t\trunStatusData.message = `Error while running cost model: ${errorMessage}`;\n\t}\n\n\treturn {\n\t\tpropName: \"runStatusData\",\n\t\tvalue: runStatusData\n\t};\n}",
                                     "scriptSysId": null,
                                     "target": null
                                 },
@@ -13076,6 +13133,60 @@
             }
         },
         "readEvaluationMode": "EAGER"
+    },
+    {
+        "definition": {
+            "id": "d3f5b464c3c412100ae9ffbc05013105",
+            "type": "TRANSFORM"
+        },
+        "elementId": "insert_and_start_new_cost_model_run",
+        "elementLabel": "Insert and Start New Cost Model Run",
+        "eventMappings": [
+            {
+                "eventMappingId": "clzratkvxaaccccbddbhhqccaaffjjpwwgg",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": {
+                            "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                            "operationName": "REFRESH",
+                            "parentResourceId": "get_in_progress_cost_model_run",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "targetId": "clzratkvxaacccccddbhhqiipffcjjdbv",
+                        "type": "DATABROKER_OP"
+                    }
+                ]
+            }
+        ],
+        "inputValues": {
+            "costModelSysId": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "fiscalPeriods": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            }
+        },
+        "readEvaluationMode": "EXPLICIT"
     }
 ]</data>
         <description/>
@@ -13167,9 +13278,6 @@
   "message" : "All tables and pages will be pre-filtered to this cost model. If you’d like to look at a different cost model, please close any tabs open and select a new cost model",
   "comment" : ""
 }, {
-  "message" : "Allocating",
-  "comment" : ""
-}, {
   "message" : "Allocation Rules",
   "comment" : ""
 }, {
@@ -13228,9 +13336,6 @@
   "comment" : ""
 }, {
   "message" : "Learn more about the app and get helpful tips for setting up and running your model",
-  "comment" : ""
-}, {
-  "message" : "Mapping Expenses",
   "comment" : ""
 }, {
   "message" : "No data available.",
@@ -13414,14 +13519,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-02 14:52:36</sys_created_on>
         <sys_id>d4d3c9dfc347821022c4d41d05013182</sys_id>
-        <sys_mod_count>458</sys_mod_count>
+        <sys_mod_count>467</sys_mod_count>
         <sys_name>Admin Home</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d4d3c9dfc347821022c4d41d05013182</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-12 17:31:13</sys_updated_on>
+        <sys_updated_on>2024-08-12 20:49:14</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d4d3c9dfc347821022c4d41d05013182"/>
 </record_update>
