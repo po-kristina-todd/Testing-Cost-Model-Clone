@@ -524,7 +524,7 @@
                                                     "type": "TRANSLATION_LITERAL",
                                                     "value": {
                                                         "code": null,
-                                                        "message": "Set up a Cost Object Data Source",
+                                                        "message": "Set up a Cost Object Data Source(D)",
                                                         "comment": ""
                                                     }
                                                 },
@@ -8216,7 +8216,7 @@
                             "payload": {
                                 "type": "CLIENT_TRANSFORM_SCRIPT",
                                 "script": {
-                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({ api, event }) {\n  var target =\n    event.payload.data.output.data.GlideRecord_Mutation\n      .insert_x_prop_enablement_data_import_definition.sys_id.value;\n  // api.setState('newDataImportSetupID', target);\n  // console.log(\"target: \" + target + \" newDataImportSetup \" + api.state.newDataImportSetupID);\n  return {\n    route: \"data-import-set-up\",\n    fields: { table: \"x_prop_pocm_cost_object\" },\n    params: { sys: target, tarTable: \"x_prop_pocm_cost_object\" },\n    redirect: null,\n    passiveNavigation: null,\n    title: null,\n    multiInstField: null,\n    targetRoute: null,\n    external: null,\n    navigationOptions: null,\n  };\n}",
+                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({ api, event }) {\n  var target =\n    event.payload.data.output.data.GlideRecord_Mutation\n      .insert_x_prop_enablement_data_import_definition.sys_id.value;\n  // api.setState('newDataImportSetupID', target);\n  // console.log(\"target: \" + target + \" newDataImportSetup \" + api.state.newDataImportSetupID);\n  return {\n    route: \"data-import-set-up\",\n    fields: { table: \"x_prop_pocm_cost_object\", source:\"external\" },\n    params: { sys: target, tarTable: \"x_prop_pocm_cost_object\" },\n    redirect: null,\n    passiveNavigation: null,\n    title: null,\n    multiInstField: null,\n    targetRoute: null,\n    external: null,\n    navigationOptions: null,\n  };\n}",
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
                                     "scriptSysId": null,
@@ -9134,6 +9134,19 @@
         "readOnly": false,
         "selectable": false,
         "inherited": false
+    },
+    {
+        "id": "clzsfhvaamaaddpbbddffhhvpjprddzegg",
+        "name": "sources",
+        "label": "sources",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
     }
 ]</props>
         <required_translations>[ {
@@ -9191,7 +9204,7 @@
   "message" : "Saving...",
   "comment" : ""
 }, {
-  "message" : "Set up a Cost Object Data Source",
+  "message" : "Set up a Cost Object Data Source(D)",
   "comment" : ""
 }, {
   "message" : "Source Field",
@@ -9470,13 +9483,13 @@
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-04-26 17:59:27</sys_created_on>
         <sys_id>4c1c68791b35ca904929fc451a4bcbea</sys_id>
-        <sys_mod_count>764</sys_mod_count>
+        <sys_mod_count>767</sys_mod_count>
         <sys_name>Data Import Set up</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_4c1c68791b35ca904929fc451a4bcbea</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-08-12 22:19:09</sys_updated_on>
+        <sys_updated_on>2024-08-13 13:04:04</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
