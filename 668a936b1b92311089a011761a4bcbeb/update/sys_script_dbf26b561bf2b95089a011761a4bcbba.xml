@@ -21,7 +21,7 @@
         </filter_condition>
         <is_rest>false</is_rest>
         <message/>
-        <name>preventDuplicateAllocation</name>
+        <name>Prevent Duplicate Allocation</name>
         <order>100</order>
         <priority>100</priority>
         <rest_method/>
@@ -31,39 +31,85 @@
         <rest_variables/>
         <role_conditions/>
         <script><![CDATA[(function executeRule(current, previous /*null when async*/ ) {
-    var queryStr = "";
-    if (current.active_from != '') {
-        var start = new GlideDateTime();
-        start.setValue(current.active_from.fiscal_start_date_time);
-        var startDate = start.getDate();
-        var startTime = start.getTime();
-        var startString = "javascript:gs.dateGenerate('" + startDate + "','" + startTime.getByFormat('hh:mm:ss') + "')";
-		
-    }
+    try {
+        //this cost model, this from cost object, but not this record
+        var queryStr = "cost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id;
 
-    if (current.active_to != '') {
-        var end = new GlideDateTime();
-        end.setValue(current.active_to.fiscal_end_date_time);
-        var endDate = end.getDate();
-        var endTime = end.getTime();
-        var endString = "javascript:gs.dateGenerate('" + endDate + "','" + endTime.getByFormat('hh:mm:ss') + "')";
-		
-    }
+        var isConflicted = false;
 
-    if (startString && endString) {
-        queryStr = "^cost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id + "^active_from.fiscal_start_date_timeBETWEEN" + startString + "@" + endString + "^NQcost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id + "^active_to.fiscal_end_date_timeBETWEEN" + startString + "@" + endString + "^NQcost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id + "^active_fromISEMPTY^active_toISEMPTY^ORactive_to=NULL^active_from=NULL^NQcost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id + "^active_from.fiscal_start_date_time<=" + endString + "^active_toISEMPTY^ORactive_to=NULL^NQcost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id + "^active_from.fiscal_start_date_time<=" + startString + "^active_to.fiscal_end_date_time>=" + endString + "^EQ";
-    } else {
-        queryStr = "active_fromISEMPTY^active_toISEMPTY^ORactive_to=NULL^cost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id + "^NQactive_fromISNOTEMPTY^active_toISEMPTY^ORactive_to=NULL^cost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id+ "^NQactive_fromISNOTEMPTY^active_to.fiscal_end_date_time>=" + startString + "^cost_model=" + current.cost_model + "^from_cost_object=" + current.from_cost_object + "^sys_id!=" + current.sys_id;
-    }
-	
-    var checkGr = new GlideRecord(current.getTableName());
-    checkGr.addEncodedQuery(queryStr);
-    checkGr.query();
-    if (checkGr.next()) {
-        var number = checkGr.number;
-        gs.addInfoMessage('This cost object already has an allocation rule defined: <a href="/x_prop_pocm_allocation_rule.do?sys_id=' + checkGr.sys_id + '">' + number + '</a>');
-        //action.setRedirectURL(current);
-        current.setAbortAction(true);
+        var checkGr = new GlideRecord(current.getTableName());
+        checkGr.addEncodedQuery(queryStr);
+        checkGr.query();
+        while (checkGr.next() && !isConflicted) { //once a conflict is found end
+		
+            if ((!current.active_from && !current.active_to) || (!checkGr.active_from && !checkGr.active_to) || (!current.active_to && !checkGr.active_to)) {
+                /*
+				found a record but the current one doesn't have any active dates set
+			    OR the found record has no active dates set 
+				OR the found record and the current record have no end dates
+				*/
+                isConflicted = true;
+            } else {
+                var existingStart = new GlideDateTime();
+                existingStart.setValue(checkGr.active_from.fiscal_start_date_time);
+
+                var currentStart = new GlideDateTime();
+                currentStart.setValue(current.active_from.fiscal_start_date_time);
+
+                if (checkGr.active_to) { //if there's an end date set it to a GDT
+                    var existingEnd = new GlideDateTime();
+                    existingEnd.setValue(checkGr.active_to.fiscal_end_date_time);
+                }
+
+                if (current.active_to) { //if there's an end date set it to a GDT
+                    var currentEnd = new GlideDateTime();
+                    currentEnd.setValue(current.active_to.fiscal_end_date_time);
+                }
+
+                if (existingEnd && currentEnd) {
+                    //if the current record starts between the start and end dates of an existing record
+                    if (currentStart.onOrAfter(existingStart) && currentStart.onOrBefore(existingEnd)) {
+                        isConflicted = true;
+                    }
+                    //if the current record ends between the start and end dates of an existing record
+                    if (currentEnd.onOrAfter(existingStart) && currentEnd.onOrBefore(existingEnd)) {
+                        isConflicted = true;
+                    }
+                    //if the existing record starts between the start and end dates of an current record
+                    if (existingStart.onOrAfter(currentStart) && existingStart.onOrBefore(currentEnd)) {
+                        isConflicted = true;
+                    }
+                    //if the existing record ends between the start and end dates of the current record
+                    if (existingEnd.onOrAfter(currentStart) && existingEnd.onOrBefore(currentEnd)) {
+                        isConflicted = true;
+                    }
+                } else if (!currentEnd) {
+                    //if the current record has no end date and starts before the existing record starts or ends
+                    if (currentStart.onOrBefore(existingStart) || currentStart.onOrBefore(existingEnd)) {
+                        isConflicted = true;
+                    }
+
+                } else if (!existingEnd) {
+                    //if the existing record starts before the current record starts but the existing record doesn't have an end date defined
+                    if (existingStart.onOrBefore(currentStart) || existingStart.onOrBefore(currentEnd)) {
+                        isConflicted = true;
+                    }
+
+                }
+
+            }
+
+            if (isConflicted) {
+                var number = checkGr.number;
+                gs.addInfoMessage('This cost object already has an allocation rule defined: <a href="/x_prop_pocm_allocation_rule.do?sys_id=' + checkGr.sys_id + '">' + number + '</a>');
+                //action.setRedirectURL(current);
+                current.setAbortAction(true);
+            }
+
+        }
+
+    } catch (e) {
+        gs.error(`Error in BR 'Prevent Duplicate Allocation ' ${e}`);
     }
 
 })(current, previous);]]></script>
@@ -73,15 +119,15 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>dbf26b561bf2b95089a011761a4bcbba</sys_id>
-        <sys_mod_count>40</sys_mod_count>
-        <sys_name>preventDuplicateAllocation</sys_name>
+        <sys_mod_count>79</sys_mod_count>
+        <sys_name>Prevent Duplicate Allocation</sys_name>
         <sys_overrides/>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_dbf26b561bf2b95089a011761a4bcbba</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-02-02 20:18:17</sys_updated_on>
+        <sys_updated_on>2024-08-07 21:06:04</sys_updated_on>
         <template/>
         <when>before</when>
     </sys_script>
