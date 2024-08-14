@@ -15250,22 +15250,6 @@
                                         "targets": [
                                             {
                                                 "broker": null,
-                                                "clientScript": {
-                                                    "payload": {
-                                                        "type": "JSON_LITERAL",
-                                                        "value": {}
-                                                    },
-                                                    "sysId": "fcd30513c387821022c4d41d0501318d"
-                                                },
-                                                "conditional": null,
-                                                "declarativeAction": null,
-                                                "event": null,
-                                                "operation": null,
-                                                "targetId": "clzuaaeddtaabbwpddbhhpezabbbbzaad",
-                                                "type": "CLIENT_SCRIPT"
-                                            },
-                                            {
-                                                "broker": null,
                                                 "clientScript": null,
                                                 "conditional": null,
                                                 "declarativeAction": null,
@@ -15663,7 +15647,7 @@
                                                         "script": {
                                                             "apiVersion": "1.0.0",
                                                             "controllerElementId": null,
-                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tstateObj: {\n\t\t\tlast_run: new Date(),\n\t\t\timport_status: \"1\",\n\t\t\timpoert_status_complete: 0\n\t\t},\n\t\tsysID: api.state.updateExistingData.dataSourceSysId,\n\t\ttable: \"x_prop_enablement_data_import_definition\"\n\t};\n}",
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst jsDate = new Date();\n\tconst formattedDate = jsDate.getFullYear() + '-' +\n\t\t('0' + (jsDate.getMonth() + 1)).slice(-2) + '-' +\n\t\t('0' + jsDate.getDate()).slice(-2) + ' ' +\n\t\t('0' + jsDate.getHours()).slice(-2) + ':' +\n\t\t('0' + jsDate.getMinutes()).slice(-2) + ':' +\n\t\t('0' + jsDate.getSeconds()).slice(-2);\n\treturn {\n\t\tstateObj: {\n\t\t\tlast_run: formattedDate,\n\t\t\timport_status: \"1\",\n\t\t\timport_status_complete: 0\n\t\t},\n\t\tsysID: api.state.updateExistingData.dataSourceSysId,\n\t\ttable: \"x_prop_enablement_data_import_definition\"\n\t};\n}",
                                                             "scriptSysId": null,
                                                             "target": null
                                                         },
@@ -15928,7 +15912,98 @@
         "elementId": "get_last_data_run",
         "elementLabel": "Get Last Data Run",
         "eventMappings": [
-            
+            {
+                "eventMappingId": "clzuavgjjeeaabbwccddbhhoeellcffoge",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_INITIATED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_FETCH_INITIATED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": {
+                            "dataBrokerId": "bba46ec077223010f5025df90f5a9920",
+                            "operationName": "UNSUBSCRIBE",
+                            "parentResourceId": "data_source_record_watcher",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "targetId": "clzuavgjjffaabbwddddbhhogpiibbdduhhh",
+                        "type": "DATABROKER_OP"
+                    }
+                ]
+            },
+            {
+                "eventMappingId": "clzuavobbcaabbweeddbhhowxbomkgp",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": {
+                            "dataBrokerId": "bba46ec077223010f5025df90f5a9920",
+                            "operationName": "SUBSCRIBE",
+                            "parentResourceId": "data_source_record_watcher",
+                            "payload": {
+                                "script": {
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\ttable: \"x_prop_enablement_data_import_definition\",\n\t\tfilterConditions: `sys_id=${api.data.get_last_data_run.results[0].sys_id.value}`\n\t};\n}",
+                                    "scriptSysId": null,
+                                    "target": null
+                                },
+                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                            }
+                        },
+                        "targetId": "clzuavobbcaabbwffddbhhofcceezddiin",
+                        "type": "DATABROKER_OP"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {
+                                    "propName": "lastDataRunStatus",
+                                    "value": null
+                                }
+                            },
+                            "sysId": "32408b42ff7a10109046e490703bf176"
+                        },
+                        "operation": null,
+                        "targetId": "clzubheeeeaabbzoddbhhogggrgjpia",
+                        "type": "EVENT"
+                    }
+                ]
+            }
         ],
         "inputValues": {
             "encodedQuery": {
@@ -16717,22 +16792,6 @@
                 "targets": [
                     {
                         "broker": null,
-                        "clientScript": {
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            },
-                            "sysId": "fcd30513c387821022c4d41d0501318d"
-                        },
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "targetId": "clzuiinusvaabbxiiddbhhqshhitccwohh",
-                        "type": "CLIENT_SCRIPT"
-                    },
-                    {
-                        "broker": null,
                         "clientScript": null,
                         "conditional": null,
                         "declarativeAction": null,
@@ -16757,68 +16816,6 @@
                         "operation": null,
                         "targetId": "clzuiioehoaabbxfddbhhqplkmaiddj",
                         "type": "EVENT"
-                    }
-                ]
-            },
-            {
-                "eventMappingId": "clzuiioddvnaabbxbddbhhqiiovffeowg",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf.DATA_OP_INITIATED",
-                "sourceEventCorrelationId": null,
-                "sourceEventDefinition": {
-                    "apiName": "sn_uxf.DATA_OP_INITIATED",
-                    "id": null,
-                    "type": "UXEVENT"
-                },
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "broker": null,
-                        "clientScript": {
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            },
-                            "sysId": "fcd30513c387821022c4d41d0501318d"
-                        },
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "targetId": "clzuiioddvnaabbxcddbhhqghhaashhhhffaa",
-                        "type": "CLIENT_SCRIPT"
-                    }
-                ]
-            },
-            {
-                "eventMappingId": "clzuiiojjhhxaabbxdddbhhqjjfccqmhhbhh",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf.DATA_OP_FAILED",
-                "sourceEventCorrelationId": null,
-                "sourceEventDefinition": {
-                    "apiName": "sn_uxf.DATA_OP_FAILED",
-                    "id": null,
-                    "type": "UXEVENT"
-                },
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "broker": null,
-                        "clientScript": {
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            },
-                            "sysId": "fcd30513c387821022c4d41d0501318d"
-                        },
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "targetId": "clzuiiojjhhxaabbxeddbhhqfcpjjscchhk",
-                        "type": "CLIENT_SCRIPT"
                     }
                 ]
             }
@@ -16933,6 +16930,68 @@
             "table": {
                 "type": "JSON_LITERAL",
                 "value": "x_prop_pocm_allocation_methodology"
+            }
+        },
+        "readEvaluationMode": "EAGER"
+    },
+    {
+        "definition": {
+            "id": "bba46ec077223010f5025df90f5a9920",
+            "type": "CLIENT_STATE"
+        },
+        "elementId": "data_source_record_watcher",
+        "elementLabel": "Data Source Record Watcher",
+        "eventMappings": [
+            {
+                "eventMappingId": "clzubccabzaabbyfddbhholbbybjjeeer",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_record_watcher.RECORD_WATCHER#MESSAGE_RECEIVED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_record_watcher.RECORD_WATCHER#MESSAGE_RECEIVED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                            "payload": {
+                                "script": {
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst changedFields = event.payload.data.changes;\n\tlet lastDataRunStatus = api.state.lastDataRunStatus;\n\tif (changedFields.includes(\"import_status\")) {\n\t\tlastDataRunStatus = event.payload.data.record.import_status.display_value;\n\t}\n\n\treturn {\n\t\tpropName: \"lastDataRunStatus\",\n\t\tvalue: lastDataRunStatus\n\t};\n}",
+                                    "scriptSysId": null,
+                                    "target": null
+                                },
+                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                            },
+                            "sysId": "32408b42ff7a10109046e490703bf176"
+                        },
+                        "operation": null,
+                        "targetId": "clzubccabzaabbygddbhhombbiiqrmoo",
+                        "type": "EVENT"
+                    }
+                ]
+            }
+        ],
+        "inputValues": {
+            "filterConditions": {
+                "type": "JSON_LITERAL"
+            },
+            "subscribe": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_enablement_data_import_definition"
             }
         },
         "readEvaluationMode": "EAGER"
@@ -17354,20 +17413,27 @@
         "name": "updateExistingData",
         "shape": "",
         "valueType": "json"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "lastDataRunStatus",
+        "shape": "",
+        "valueType": "string"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-02 14:52:36</sys_created_on>
         <sys_id>d4d3c9dfc347821022c4d41d05013182</sys_id>
-        <sys_mod_count>622</sys_mod_count>
+        <sys_mod_count>636</sys_mod_count>
         <sys_name>Admin Home</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d4d3c9dfc347821022c4d41d05013182</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-14 20:13:48</sys_updated_on>
+        <sys_updated_on>2024-08-14 20:53:54</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d4d3c9dfc347821022c4d41d05013182"/>
 </record_update>
