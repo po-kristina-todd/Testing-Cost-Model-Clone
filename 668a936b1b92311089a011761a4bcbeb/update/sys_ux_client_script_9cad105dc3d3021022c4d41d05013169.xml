@@ -2,54 +2,124 @@
     <sys_ux_client_script action="INSERT_OR_UPDATE">
         <controller_preset/>
         <includes/>
-        <macroponent display_value="Admin Home (Rework)">d4d3c9dfc347821022c4d41d05013182</macroponent>
+        <macroponent display_value="Admin Home">d4d3c9dfc347821022c4d41d05013182</macroponent>
         <name>run_model_data_repeater/repeatWith</name>
         <preset/>
         <required_translations>[
     
 ]</required_translations>
         <script><![CDATA[/**
-  * @param {params} params
-  * @param {api} params.api
-  * @param {TransformApiHelpers} params.helpers
-  */
-function evaluateProperty({api, helpers}) {
-  const lastCostModelRun = api.data.get_last_cost_model_run.results[0];
-  const repeaterData = [
-    {
-        "data": {
-            "type": "link",
-            "url": "",
-            "value": lastCostModelRun ? lastCostModelRun.number.displayValue || "None" : "None"
-        },
-        "icon": "chart-funnel-outline",
-        "label": "Last Cost Model Run"
-    },
-    {
-        "data": {
-            "type": "text",
-            "value": lastCostModelRun ? lastCostModelRun.date_ran_start.displayValue || lastCostModelRun.date_ran_complete.displayValue ||"dd/mm/yyyy" : "dd/mm/yyyy" 
-        },
-        "icon": "clock-outline",
-        "label": "Date"
-    }
-  ];
+ * @param {params} params
+ * @param {api} params.api
+ * @param {TransformApiHelpers} params.helpers
+ */
+function evaluateProperty({
+    api,
+    helpers
+}) {
+    let repeaterData = [];
 
-	return repeaterData;
+    const lastCostModelRun = api.data.get_last_cost_model_run.results[0];
+    if (lastCostModelRun) {
+        // Populate the cost model number
+        repeaterData.push({
+            "data": {
+                "type": "link",
+                "url": "",
+                "value": lastCostModelRun.number.displayValue
+            },
+            "icon": "chart-funnel-outline",
+            "label": "Last Cost Model Run"
+        });
+
+        // Determine the status of the cost model run
+        const mappingsComplete = lastCostModelRun.mapping_status.value == "complete";
+        const allocationsComplete = lastCostModelRun.allocating_status.value == "complete";
+        const errorMessage = lastCostModelRun.error_message.value;
+        const status = mappingsComplete && allocationsComplete && !errorMessage ? "Complete" : "Failed";
+
+        // Populate the status
+        repeaterData.push({
+            "data": {
+                "type": "text",
+                "value": "",
+                "highlightedValue": status,
+                "highlightColor": status == "Complete" ? "green": "critical"
+            },
+            "icon": "heartbeat-outline",
+            "label": "Status"
+        });
+
+        // Determine how many days ago the cost model run was
+        const date = lastCostModelRun ? lastCostModelRun.date_ran_complete|| lastCostModelRun.date_ran_start : "";
+        const now = new Date();
+        let daysAgo = Math.floor((now - new Date(date.displayValue)) / (1000 * 60 * 60 * 24));
+        
+        let recentTagMessage = "";
+        if (daysAgo == 0) recentTagMessage = "Earlier Today";
+        else if (daysAgo == 1) recentTagMessage = `Yesterday`;
+        else if (daysAgo > 1 && daysAgo <= 7) recentTagMessage = `${daysAgo} days ago`;
+
+        // Populate the date
+        repeaterData.push({
+            "data": {
+                "type": "text",
+                "value": date.displayValue,
+                "highlightedValue": recentTagMessage,
+                "highlightColor": "info"
+            },
+            "icon": "clock-outline",
+            "label": "Date"
+        });
+    } else {
+      // If no cost model run then return a stock object
+        repeaterData = [{
+                "data": {
+                    "type": "link",
+                    "url": "",
+                    "value": "None"
+                },
+                "icon": "chart-funnel-outline",
+                "label": "Last Cost Model Run"
+            },
+            {
+                "data": {
+                    "type": "text",
+                    "value": "None",
+                    "highlightedValue": "",
+                    "highlightColor": ""
+                },
+                "icon": "heartbeat-outline",
+                "label": "Status"
+            },
+            {
+                "data": {
+                    "type": "text",
+                    "value": "None",
+                    "highlightedValue": "",
+                    "highlightColor": ""
+                },
+                "icon": "clock-outline",
+                "label": "Date"
+            }
+        ];
+    }
+
+    return repeaterData;
 }]]></script>
         <script_api_version>2.0.0</script_api_version>
         <sys_class_name>sys_ux_client_script</sys_class_name>
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-08 17:47:12</sys_created_on>
         <sys_id>9cad105dc3d3021022c4d41d05013169</sys_id>
-        <sys_mod_count>11</sys_mod_count>
+        <sys_mod_count>57</sys_mod_count>
         <sys_name>run_model_data_repeater/repeatWith</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_9cad105dc3d3021022c4d41d05013169</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-08 21:49:22</sys_updated_on>
+        <sys_updated_on>2024-08-12 21:23:36</sys_updated_on>
         <target>macroponent</target>
         <type>transform</type>
     </sys_ux_client_script>
