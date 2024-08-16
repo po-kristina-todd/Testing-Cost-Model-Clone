@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_fix">
     <sys_script_fix action="INSERT_OR_UPDATE">
         <before>false</before>
-        <description>This fix script finds all existing cost models that don't have process execution records and inserts the first process execution record that they need. The enablement app has a business rule in it (Process Exe Inserted, Create Exe Stack) that will auto-generate the other necessary process execution records for the cost model setp process. The logic in both places should avoid duplicate process execution records from being inserted. This same business rule also generates each process executions need stage and step execution records.</description>
+        <description>This fix script finds all existing cost models that don't have process execution records and inserts the first process execution record that they need for the guided setup. The enablement app has a business rule in it (Process Exe Inserted, Create Exe Stack) that will auto-generate the other necessary process execution records for the cost model setp process. The logic in both places should avoid duplicate process execution records from being inserted. This same business rule also generates all the stage and step execution records for each process execution.</description>
         <name>Create Setup Exe Stack for Cost Models</name>
         <record_for_rollback>true</record_for_rollback>
         <script><![CDATA[(function(){
@@ -52,14 +52,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-08-16 15:08:43</sys_created_on>
         <sys_id>91903831c3009a100ae9ffbc05013177</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_mod_count>4</sys_mod_count>
         <sys_name>Create Setup Exe Stack for Cost Models</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_fix_91903831c3009a100ae9ffbc05013177</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-16 15:23:48</sys_updated_on>
+        <sys_updated_on>2024-08-16 15:55:30</sys_updated_on>
         <unloadable>false</unloadable>
     </sys_script_fix>
 </record_update>
