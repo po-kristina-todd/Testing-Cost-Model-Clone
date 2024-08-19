@@ -499,37 +499,13 @@
                                                                 "value": "md"
                                                             },
                                                             "disabled": {
-                                                                "type": "BINARY",
-                                                                "operation": {
-                                                                    "operator": "AND",
-                                                                    "left": {
-                                                                        "type": "UNARY",
-                                                                        "operation": {
-                                                                            "operator": "NOT",
-                                                                            "operand": {
-                                                                                "type": "STATE_BINDING",
-                                                                                "binding": {
-                                                                                    "address": [
-                                                                                        "importNotReady"
-                                                                                    ]
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                    },
-                                                                    "right": {
-                                                                        "type": "UNARY",
-                                                                        "operation": {
-                                                                            "operator": "NOT",
-                                                                            "operand": {
-                                                                                "type": "STATE_BINDING",
-                                                                                "binding": {
-                                                                                    "address": [
-                                                                                        "canSave"
-                                                                                    ]
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                    }
+                                                                "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                "script": {
+                                                                    "apiVersion": "2.0.0",
+                                                                    "controllerElementId": null,
+                                                                    "inlineScript": null,
+                                                                    "scriptSysId": "7e7982f51b085a1089a011761a4bcb6f",
+                                                                    "target": null
                                                                 }
                                                             },
                                                             "icon": {
@@ -2954,187 +2930,6 @@
                                                                 "version": "3.0.0"
                                                             }
                                                         }
-                                                    },
-                                                    {
-                                                        "elementId": "stylized_text_4",
-                                                        "definition": {
-                                                            "id": "4335ba6dca80378f7ba7a67cd6667bec",
-                                                            "type": "MACROPONENT"
-                                                        },
-                                                        "preset": null,
-                                                        "elementLabel": "Stylized text 4",
-                                                        "eventMappings": [
-                                                            
-                                                        ],
-                                                        "propertyValues": {
-                                                            "text": {
-                                                                "type": "CLIENT_TRANSFORM_SCRIPT",
-                                                                "script": {
-                                                                    "apiVersion": "2.0.0",
-                                                                    "controllerElementId": null,
-                                                                    "inlineScript": null,
-                                                                    "scriptSysId": "ea7ec1d01b9f4e504929fc451a4bcb11",
-                                                                    "target": null
-                                                                }
-                                                            },
-                                                            "tag": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": "p"
-                                                            },
-                                                            "css": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": "* { }"
-                                                            },
-                                                            "configAria": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": {}
-                                                            }
-                                                        },
-                                                        "isHidden": {
-                                                            "type": "BINARY",
-                                                            "operation": {
-                                                                "operator": "NOT_EQUAL",
-                                                                "left": {
-                                                                    "type": "STATE_BINDING",
-                                                                    "binding": {
-                                                                        "address": [
-                                                                            "newDataImportSetupID"
-                                                                        ]
-                                                                    }
-                                                                },
-                                                                "right": {
-                                                                    "type": "JSON_LITERAL",
-                                                                    "value": "-1"
-                                                                }
-                                                            }
-                                                        },
-                                                        "slot": null,
-                                                        "styles": null
-                                                    },
-                                                    {
-                                                        "elementId": "continue_button",
-                                                        "definition": {
-                                                            "id": "d37ce8abca89d02905fed903c8e34d8e",
-                                                            "type": "MACROPONENT"
-                                                        },
-                                                        "preset": null,
-                                                        "elementLabel": "Continue Button",
-                                                        "eventMappings": [
-                                                            {
-                                                                "eventMappingId": "clwgghjjdcsaabbxkddffhhttoddhggxgx",
-                                                                "isConfiguration": false,
-                                                                "offRowStorageId": null,
-                                                                "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
-                                                                "sourceEventCorrelationId": null,
-                                                                "sourceEventSysId": null,
-                                                                "targets": [
-                                                                    {
-                                                                        "targetId": "clyjjggaahhwtaabbyhddffhhwtxpjjmffwz",
-                                                                        "type": "CLIENT_SCRIPT",
-                                                                        "declarativeAction": null,
-                                                                        "event": null,
-                                                                        "operation": null,
-                                                                        "clientScript": {
-                                                                            "sysId": "7bc0e5981bdf4e504929fc451a4bcb71",
-                                                                            "payload": {
-                                                                                "type": "JSON_LITERAL",
-                                                                                "value": {}
-                                                                            }
-                                                                        },
-                                                                        "conditional": null,
-                                                                        "broker": null
-                                                                    }
-                                                                ],
-                                                                "sourceEventDefinition": {
-                                                                    "id": null,
-                                                                    "apiName": "sn_button.NOW_BUTTON#CLICKED",
-                                                                    "type": "UXEVENT"
-                                                                }
-                                                            }
-                                                        ],
-                                                        "propertyValues": {
-                                                            "label": {
-                                                                "type": "CLIENT_TRANSFORM_SCRIPT",
-                                                                "script": {
-                                                                    "apiVersion": "2.0.0",
-                                                                    "controllerElementId": null,
-                                                                    "inlineScript": null,
-                                                                    "scriptSysId": "3a3001501b5f4e504929fc451a4bcbf8",
-                                                                    "target": null
-                                                                }
-                                                            },
-                                                            "variant": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": "primary"
-                                                            },
-                                                            "size": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": "md"
-                                                            },
-                                                            "disabled": {
-                                                                "type": "CLIENT_TRANSFORM",
-                                                                "transform": {
-                                                                    "operator": "IF",
-                                                                    "operands": {
-                                                                        "type": "LIST_CONTAINER",
-                                                                        "container": [
-                                                                            {
-                                                                                "type": "STATE_BINDING",
-                                                                                "binding": {
-                                                                                    "address": [
-                                                                                        "canSave"
-                                                                                    ]
-                                                                                }
-                                                                            },
-                                                                            {
-                                                                                "type": "JSON_LITERAL",
-                                                                                "value": false
-                                                                            },
-                                                                            {
-                                                                                "type": "JSON_LITERAL",
-                                                                                "value": true
-                                                                            }
-                                                                        ]
-                                                                    }
-                                                                }
-                                                            },
-                                                            "icon": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": null
-                                                            },
-                                                            "tooltipContent": {
-                                                                "type": "TRANSLATION_LITERAL",
-                                                                "value": {
-                                                                    "code": null,
-                                                                    "message": "Attach and Continue",
-                                                                    "comment": ""
-                                                                }
-                                                            },
-                                                            "configAria": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": {}
-                                                            }
-                                                        },
-                                                        "isHidden": {
-                                                            "type": "BINARY",
-                                                            "operation": {
-                                                                "operator": "NOT_EQUAL",
-                                                                "left": {
-                                                                    "type": "STATE_BINDING",
-                                                                    "binding": {
-                                                                        "address": [
-                                                                            "newDataImportSetupID"
-                                                                        ]
-                                                                    }
-                                                                },
-                                                                "right": {
-                                                                    "type": "JSON_LITERAL",
-                                                                    "value": "-1"
-                                                                }
-                                                            }
-                                                        },
-                                                        "slot": null,
-                                                        "styles": null
                                                     }
                                                 ],
                                                 "layout": {
@@ -3175,17 +2970,6 @@
                                                                 "element_id": "external_source",
                                                                 "styles": {
                                                                     "width": "100%"
-                                                                }
-                                                            },
-                                                            {
-                                                                "element_id": "stylized_text_4",
-                                                                "styles": {}
-                                                            },
-                                                            {
-                                                                "element_id": "continue_button",
-                                                                "styles": {
-                                                                    "padding-bottom": "var(--now-scalable-space--xl)",
-                                                                    "padding-top": "0"
                                                                 }
                                                             }
                                                         ],
@@ -5763,6 +5547,187 @@
                     }
                 },
                 {
+                    "elementId": "stylized_text_4",
+                    "definition": {
+                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                        "type": "MACROPONENT"
+                    },
+                    "preset": null,
+                    "elementLabel": "Stylized text 4",
+                    "eventMappings": [
+                        
+                    ],
+                    "propertyValues": {
+                        "text": {
+                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                            "script": {
+                                "apiVersion": "2.0.0",
+                                "controllerElementId": null,
+                                "inlineScript": null,
+                                "scriptSysId": "ea7ec1d01b9f4e504929fc451a4bcb11",
+                                "target": null
+                            }
+                        },
+                        "tag": {
+                            "type": "JSON_LITERAL",
+                            "value": "p"
+                        },
+                        "css": {
+                            "type": "JSON_LITERAL",
+                            "value": "* { }"
+                        },
+                        "configAria": {
+                            "type": "JSON_LITERAL",
+                            "value": {}
+                        }
+                    },
+                    "isHidden": {
+                        "type": "BINARY",
+                        "operation": {
+                            "operator": "NOT_EQUAL",
+                            "left": {
+                                "type": "STATE_BINDING",
+                                "binding": {
+                                    "address": [
+                                        "newDataImportSetupID"
+                                    ]
+                                }
+                            },
+                            "right": {
+                                "type": "JSON_LITERAL",
+                                "value": "-1"
+                            }
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                },
+                {
+                    "elementId": "continue_button",
+                    "definition": {
+                        "id": "d37ce8abca89d02905fed903c8e34d8e",
+                        "type": "MACROPONENT"
+                    },
+                    "preset": null,
+                    "elementLabel": "Continue Button",
+                    "eventMappings": [
+                        {
+                            "eventMappingId": "clwgghjjdcsaabbxkddffhhttoddhggxgx",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "targetId": "clyjjggaahhwtaabbyhddffhhwtxpjjmffwz",
+                                    "type": "CLIENT_SCRIPT",
+                                    "declarativeAction": null,
+                                    "event": null,
+                                    "operation": null,
+                                    "clientScript": {
+                                        "sysId": "7bc0e5981bdf4e504929fc451a4bcb71",
+                                        "payload": {
+                                            "type": "JSON_LITERAL",
+                                            "value": {}
+                                        }
+                                    },
+                                    "conditional": null,
+                                    "broker": null
+                                }
+                            ],
+                            "sourceEventDefinition": {
+                                "id": null,
+                                "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                "type": "UXEVENT"
+                            }
+                        }
+                    ],
+                    "propertyValues": {
+                        "label": {
+                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                            "script": {
+                                "apiVersion": "2.0.0",
+                                "controllerElementId": null,
+                                "inlineScript": null,
+                                "scriptSysId": "3a3001501b5f4e504929fc451a4bcbf8",
+                                "target": null
+                            }
+                        },
+                        "variant": {
+                            "type": "JSON_LITERAL",
+                            "value": "primary"
+                        },
+                        "size": {
+                            "type": "JSON_LITERAL",
+                            "value": "md"
+                        },
+                        "disabled": {
+                            "type": "CLIENT_TRANSFORM",
+                            "transform": {
+                                "operator": "IF",
+                                "operands": {
+                                    "type": "LIST_CONTAINER",
+                                    "container": [
+                                        {
+                                            "type": "STATE_BINDING",
+                                            "binding": {
+                                                "address": [
+                                                    "canSave"
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "type": "JSON_LITERAL",
+                                            "value": false
+                                        },
+                                        {
+                                            "type": "JSON_LITERAL",
+                                            "value": true
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        "icon": {
+                            "type": "JSON_LITERAL",
+                            "value": null
+                        },
+                        "tooltipContent": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "message": "Attach and Continue",
+                                "comment": ""
+                            }
+                        },
+                        "configAria": {
+                            "type": "JSON_LITERAL",
+                            "value": {}
+                        }
+                    },
+                    "isHidden": {
+                        "type": "BINARY",
+                        "operation": {
+                            "operator": "NOT_EQUAL",
+                            "left": {
+                                "type": "STATE_BINDING",
+                                "binding": {
+                                    "address": [
+                                        "newDataImportSetupID"
+                                    ]
+                                }
+                            },
+                            "right": {
+                                "type": "JSON_LITERAL",
+                                "value": "-1"
+                            }
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                },
+                {
                     "elementId": "field_mapping_section",
                     "definition": {
                         "id": "d356d14b6e293a3020a244b63d278d8f",
@@ -7630,6 +7595,17 @@
                             }
                         },
                         {
+                            "element_id": "stylized_text_4",
+                            "styles": {}
+                        },
+                        {
+                            "element_id": "continue_button",
+                            "styles": {
+                                "padding-bottom": "var(--now-scalable-space--xl)",
+                                "padding-top": "0"
+                            }
+                        },
+                        {
                             "element_id": "field_mapping_section",
                             "styles": {
                                 "width": "100%"
@@ -9324,8 +9300,12 @@
                                                                 "value": null
                                                             },
                                                             "selectedItem": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": null
+                                                                "type": "STATE_BINDING",
+                                                                "binding": {
+                                                                    "address": [
+                                                                        "newMappingTargetField"
+                                                                    ]
+                                                                }
                                                             },
                                                             "messages": {
                                                                 "type": "JSON_LITERAL",
@@ -12768,13 +12748,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 15:21:42</sys_created_on>
         <sys_id>b67a815b1b8b861089a011761a4bcb71</sys_id>
-        <sys_mod_count>382</sys_mod_count>
+        <sys_mod_count>385</sys_mod_count>
         <sys_name>Import-Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_b67a815b1b8b861089a011761a4bcb71</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-08-13 13:15:09</sys_updated_on>
+        <sys_updated_on>2024-08-16 21:56:42</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
