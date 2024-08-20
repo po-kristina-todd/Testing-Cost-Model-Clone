@@ -955,17 +955,23 @@
                                                                                         "value": "list-view"
                                                                                     },
                                                                                     "fields": {
-                                                                                        "type": "MAP_CONTAINER",
-                                                                                        "container": {
-                                                                                            "table": {
-                                                                                                "type": "JSON_LITERAL",
-                                                                                                "value": "x_prop_pocm_cost_object"
-                                                                                            }
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": {
+                                                                                            "table": "x_prop_pocm_cost_object"
                                                                                         }
                                                                                     },
                                                                                     "params": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
+                                                                                        "type": "MAP_CONTAINER",
+                                                                                        "container": {
+                                                                                            "query": {
+                                                                                                "type": "STATE_BINDING",
+                                                                                                "binding": {
+                                                                                                    "address": [
+                                                                                                        "listQuery"
+                                                                                                    ]
+                                                                                                }
+                                                                                            }
+                                                                                        }
                                                                                     },
                                                                                     "redirect": {
                                                                                         "type": "JSON_LITERAL",
@@ -1812,7 +1818,7 @@
                                                                         },
                                                                         "maxlength": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": null
+                                                                            "value": 40
                                                                         },
                                                                         "multiple": {
                                                                             "type": "JSON_LITERAL",
@@ -9057,6 +9063,22 @@
                         },
                         "conditional": null,
                         "broker": null
+                    },
+                    {
+                        "targetId": "cmaaccwkrjjyaaccbbeddffhhsaibdggtk",
+                        "type": "CLIENT_SCRIPT",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "clientScript": {
+                            "sysId": "4439aa03db48161047e2c58a1396196c",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "conditional": null,
+                        "broker": null
                     }
                 ],
                 "sourceEventDefinition": {
@@ -9754,19 +9776,26 @@
         "name": "rolesOfUser",
         "shape": "",
         "valueType": "string"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "listQuery",
+        "shape": "",
+        "valueType": "string"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-04-26 17:59:27</sys_created_on>
         <sys_id>4c1c68791b35ca904929fc451a4bcbea</sys_id>
-        <sys_mod_count>772</sys_mod_count>
+        <sys_mod_count>776</sys_mod_count>
         <sys_name>Data Import Set up</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_4c1c68791b35ca904929fc451a4bcbea</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-08-16 20:45:25</sys_updated_on>
+        <sys_updated_on>2024-08-20 20:56:01</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
