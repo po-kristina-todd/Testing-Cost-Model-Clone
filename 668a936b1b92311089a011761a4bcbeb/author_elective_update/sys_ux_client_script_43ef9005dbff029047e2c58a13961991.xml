@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Data Import Set up">4c1c68791b35ca904929fc451a4bcbea</macroponent>
+        <name>Set Initial show field mapping value</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+    console.log("running set initial show field mapping value")
+    var importID = api.context.props.sys;
+    if(importID == '-1'){
+        api.setState('hideFieldMappings', true);
+        api.setState('fileAttached', false);
+    } else {
+        console.log('DEW::: in else statement importID ' + importID);
+        api.setState('hideFieldMappings', false);
+        api.setState('sysForAttachment', importID); 
+        // if (api.data.look_up_data_import_setup_record.result.import_file.value){
+        //     console.log("DEW::: import file found, file attached true");
+        //     api.setState('fileAttached', true);
+        // }  
+        if(api.state.attachmentFileName == null){
+            api.setState("fileAttached", true);
+        }
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2024-08-02 16:23:41</sys_created_on>
+        <sys_id>43ef9005dbff029047e2c58a13961991</sys_id>
+        <sys_mod_count>19</sys_mod_count>
+        <sys_name>Set Initial show field mapping value</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_43ef9005dbff029047e2c58a13961991</sys_update_name>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2024-08-06 14:38:33</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>7919eef4db87589c9a4dcac5059619cc</instance_id>
+        <instance_name>ven03996</instance_name>
+        <name>sys_ux_client_script_43ef9005dbff029047e2c58a13961991</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;&lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;&lt;controller_preset/&gt;&lt;includes/&gt;&lt;macroponent display_value="Data Import Set up"&gt;4c1c68791b35ca904929fc451a4bcbea&lt;/macroponent&gt;&lt;name&gt;Set Initial show field mapping value&lt;/name&gt;&lt;preset/&gt;&lt;required_translations&gt;[
+    
+]&lt;/required_translations&gt;&lt;script&gt;&lt;![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+    console.log("running set initial show field mapping value")
+    var importID = api.context.props.sys;
+    if(importID == '-1'){
+        api.setState('hideFieldMappings', true);
+        api.setState('fileAttached', false);
+    } else {
+        console.log('DEW::: in else statement importID ' + importID);
+        api.setState('hideFieldMappings', false);
+        api.setState('sysForAttachment', importID); 
+        // if (api.data.look_up_data_import_setup_record.result.import_file.value){
+        //     console.log("DEW::: import file found, file attached true");
+        //     api.setState('fileAttached', true);
+        // }  
+        if(api.state.attachmentFileName == null){
+            api.setState("fileAttached", true);
+        }
+    }
+}]]&gt;&lt;/script&gt;&lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;&lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;Dana.Weiland&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2024-08-02 16:23:41&lt;/sys_created_on&gt;&lt;sys_id&gt;43ef9005dbff029047e2c58a13961991&lt;/sys_id&gt;&lt;sys_mod_count&gt;19&lt;/sys_mod_count&gt;&lt;sys_name&gt;Set Initial show field mapping value&lt;/sys_name&gt;&lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ux_client_script_43ef9005dbff029047e2c58a13961991&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;Dana.Weiland&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2024-08-06 14:38:33&lt;/sys_updated_on&gt;&lt;target&gt;macroponent&lt;/target&gt;&lt;type&gt;default&lt;/type&gt;&lt;/sys_ux_client_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1851278670</payload_hash>
+        <record_name>Set Initial show field mapping value</record_name>
+        <reverted_from/>
+        <source>e524a987db6b4a5047e2c58a13961996</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2024-08-06 14:38:33</sys_created_on>
+        <sys_id>7b30556edb7f869047e2c58a139619e6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1912820a4070000001</sys_recorded_at>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2024-08-06 14:38:33</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>7f30556ef37f86902354b8d5443f89e5</update_guid>
+        <update_guid_history>7f30556ef37f86902354b8d5443f89e5:1851278670,db7b892a4a7f869091d9b0bedaff3acb:-708771527,8605115a1dbf4690152ff751a7a2d15a:-2056152496,84349dd6e2bf469000af9b0ef338e4b4:-867845993,e90395967bbf46908e0f6b255561ae00:-2041425683,4d6059d230bf4690f127c8062a1cdfcb:-1045081633,1f3f49920ebf46903a51880e72fb69f6:2015494387,3ae10956457f46903cf3c74ffa5f5fdc:-135763383,716d4119467382906a68ecc442388ade:247305322,b0f1cd1d38338290950240a0c49113de:-253934966</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2024-08-06 17:45:09</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>35008d29c5c24a108e9bdf3754d42900</sys_id>
+        <sys_metadata>43ef9005dbff029047e2c58a13961991</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Set Initial show field mapping value</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_43ef9005dbff029047e2c58a13961991</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_43ef9005dbff029047e2c58a13961991">7b30556edb7f869047e2c58a139619e6</sys_update_version>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2024-08-06 17:45:09</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

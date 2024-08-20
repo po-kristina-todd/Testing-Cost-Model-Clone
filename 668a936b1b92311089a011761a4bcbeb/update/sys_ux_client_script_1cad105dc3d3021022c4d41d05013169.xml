@@ -2,7 +2,7 @@
     <sys_ux_client_script action="INSERT_OR_UPDATE">
         <controller_preset/>
         <includes/>
-        <macroponent display_value="Admin Home (Rework)">d4d3c9dfc347821022c4d41d05013182</macroponent>
+        <macroponent display_value="Admin Home">d4d3c9dfc347821022c4d41d05013182</macroponent>
         <name>run_cost_model_button/disabled</name>
         <preset/>
         <required_translations>[
@@ -14,21 +14,21 @@
   * @param {TransformApiHelpers} params.helpers
   */
 function evaluateProperty({api, helpers}) {
-	return !api.state.costModelToRun || !api.state.selectedFiscalPeriod;
+	return !api.state.costModelToRun || !api.state.fiscalPeriods || api.state.fiscalPeriods.length == 0;
 }]]></script>
         <script_api_version>2.0.0</script_api_version>
         <sys_class_name>sys_ux_client_script</sys_class_name>
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-08 17:26:52</sys_created_on>
         <sys_id>1cad105dc3d3021022c4d41d05013169</sys_id>
-        <sys_mod_count>5</sys_mod_count>
+        <sys_mod_count>11</sys_mod_count>
         <sys_name>run_cost_model_button/disabled</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_1cad105dc3d3021022c4d41d05013169</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-07-08 21:09:22</sys_updated_on>
+        <sys_updated_on>2024-08-12 18:21:40</sys_updated_on>
         <target>macroponent</target>
         <type>transform</type>
     </sys_ux_client_script>
