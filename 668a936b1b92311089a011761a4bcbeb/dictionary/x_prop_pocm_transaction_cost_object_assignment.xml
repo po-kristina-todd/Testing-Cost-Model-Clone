@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="312f8d5e1bf379104929fc451a4bcb3b" label="Transaction Cost Object Assignment" max_length="40" name="x_prop_pocm_transaction_cost_object_assignment" type="collection">
-        <element label="Amount" mandatory="true" max_length="40" name="amount" read_only="true" type="float"/>
         <element attributes="readonly_clickthrough=true" label="Cost Model" mandatory="true" max_length="32" name="cost_model" read_only="true" reference="x_prop_pocm_cost_model" type="reference"/>
         <element label="Fiscal Period" mandatory="true" max_length="32" name="fiscal_period" read_only="true" reference="fiscal_period" type="reference"/>
-        <element attributes="readonly_clickthrough=true" label="To Cost Object" mandatory="true" max_length="32" name="to_cost_object" read_only="true" reference="x_prop_pocm_cost_object" reference_qual="javascript:'segment.cost_model=' + current.cost_model + '^ORcost_model=' + current.cost_model" type="reference" use_reference_qualifier="advanced"/>
+        <element label="Transaction Category" max_length="32" name="transaction_category" read_only="true" reference="x_prop_enablement_transaction_category" type="reference"/>
         <element attributes="readonly_clickthrough=true" label="Transaction Mapping Rule" mandatory="true" max_length="32" name="transaction_mapping_rule" read_only="true" reference="x_prop_pocm_mapping_rule" type="reference"/>
+        <element label="Amount" mandatory="true" max_length="40" name="amount" read_only="true" type="float"/>
+        <element attributes="readonly_clickthrough=true" label="To Cost Object" mandatory="true" max_length="32" name="to_cost_object" read_only="true" reference="x_prop_pocm_cost_object" reference_qual="javascript:'segment.cost_model=' + current.cost_model + '^ORcost_model=' + current.cost_model" type="reference" use_reference_qualifier="advanced"/>
         <index name="index">
             <element name="cost_model"/>
         </index>
@@ -15,6 +16,9 @@
             <element name="to_cost_object"/>
         </index>
         <index name="index4">
+            <element name="transaction_category"/>
+        </index>
+        <index name="index5">
             <element name="transaction_mapping_rule"/>
         </index>
     </element>
