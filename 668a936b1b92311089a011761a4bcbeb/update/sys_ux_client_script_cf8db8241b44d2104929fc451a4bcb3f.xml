@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Allocation Rules">e4b5a4e41bc0d2104929fc451a4bcb1f</macroponent>
+        <name>stylized_text_14/text</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {TransformApiHelpers} params.helpers
+ */
+function evaluateProperty({
+    api,
+    helpers
+}) {
+    var activeString = '';
+    var activeFrom = api.item.value.active_from.displayValue;
+    var activeTo = api.item.value.active_to.displayValue;
+
+    if (activeFrom != null){
+        activeString = activeFrom + ' - ';
+        console.log(activeTo)
+        if(activeTo != null){
+            activeString = activeString + activeTo;
+        }
+    }
+
+    return activeString;
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-08-12 18:25:58</sys_created_on>
+        <sys_id>cf8db8241b44d2104929fc451a4bcb3f</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_name>stylized_text_14/text</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_cf8db8241b44d2104929fc451a4bcb3f</sys_update_name>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-08-12 18:37:56</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>
