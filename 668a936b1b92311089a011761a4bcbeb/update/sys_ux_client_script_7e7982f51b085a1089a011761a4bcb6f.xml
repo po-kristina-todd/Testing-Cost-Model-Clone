@@ -16,6 +16,7 @@
 function evaluateProperty({api, helpers}) {
   var canSave = api.state.canSave;
   var importNotReady = api.state.importNotReady;
+  var hasAttachment = api.state.hasAttachment;
   var disable = false;
   
   if (!canSave){
@@ -24,8 +25,13 @@ function evaluateProperty({api, helpers}) {
   if (importNotReady){
     disable = true;
   }
+
+  if (!hasAttachment){
+    disable = true;
+  }
   console.log('CanSave ' + canSave)
   console.log('notReady ' + importNotReady)
+  console.log('hasAttachment ' + hasAttachment)
 
 	return disable;
 }]]></script>
@@ -34,14 +40,14 @@ function evaluateProperty({api, helpers}) {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-08-16 21:17:11</sys_created_on>
         <sys_id>7e7982f51b085a1089a011761a4bcb6f</sys_id>
-        <sys_mod_count>5</sys_mod_count>
+        <sys_mod_count>7</sys_mod_count>
         <sys_name>start_import_button/disabled</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_7e7982f51b085a1089a011761a4bcb6f</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-08-16 21:21:53</sys_updated_on>
+        <sys_updated_on>2024-08-19 21:22:37</sys_updated_on>
         <target>macroponent</target>
         <type>transform</type>
     </sys_ux_client_script>

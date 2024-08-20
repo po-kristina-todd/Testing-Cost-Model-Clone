@@ -2930,6 +2930,207 @@
                                                                 "version": "3.0.0"
                                                             }
                                                         }
+                                                    },
+                                                    {
+                                                        "definition": {
+                                                            "id": "d55a7d371eb1cb0b10c4be0e368a6352",
+                                                            "type": "MACROPONENT"
+                                                        },
+                                                        "elementLabel": "Date-Time 2",
+                                                        "elementId": "date_time_2",
+                                                        "eventMappings": [
+                                                            
+                                                        ],
+                                                        "propertyValues": {
+                                                            "size": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "md"
+                                                            },
+                                                            "type": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "date"
+                                                            },
+                                                            "disabled": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "readonly": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": true
+                                                            },
+                                                            "autofocus": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "value": {
+                                                                "type": "DATA_OUTPUT_BINDING",
+                                                                "binding": {
+                                                                    "address": [
+                                                                        "look_up_data_import_setup_record",
+                                                                        "result",
+                                                                        "last_run",
+                                                                        "value"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "name": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": null
+                                                            },
+                                                            "label": {
+                                                                "type": "TRANSLATION_LITERAL",
+                                                                "value": {
+                                                                    "code": null,
+                                                                    "message": "Last Imported Date",
+                                                                    "comment": ""
+                                                                }
+                                                            },
+                                                            "required": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "hideRequiredIndicator": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "optional": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "helperContent": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": null
+                                                            },
+                                                            "invalid": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "messages": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": [
+                                                                    
+                                                                ]
+                                                            },
+                                                            "format": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "yyyy-MM-dd"
+                                                            },
+                                                            "opened": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "footerActions": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": [
+                                                                    
+                                                                ]
+                                                            },
+                                                            "showDefaultFooterActions": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "hideFooter": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "hideAdjacentDates": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "panelFitProps": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": {}
+                                                            },
+                                                            "weekdayHeadings": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "narrow"
+                                                            },
+                                                            "firstDayOfWeek": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "0"
+                                                            },
+                                                            "disableWeekends": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "weekendDays": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "[6,0]"
+                                                            },
+                                                            "disabledItems": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": [
+                                                                    
+                                                                ]
+                                                            },
+                                                            "configAria": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": {}
+                                                            },
+                                                            "initialTime": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": null
+                                                            }
+                                                        },
+                                                        "isHidden": {
+                                                            "type": "CLIENT_TRANSFORM",
+                                                            "transform": {
+                                                                "operator": "IF",
+                                                                "operands": {
+                                                                    "type": "LIST_CONTAINER",
+                                                                    "container": [
+                                                                        {
+                                                                            "type": "BINARY",
+                                                                            "operation": {
+                                                                                "operator": "AND",
+                                                                                "left": {
+                                                                                    "type": "DATA_OUTPUT_BINDING",
+                                                                                    "binding": {
+                                                                                        "address": [
+                                                                                            "look_up_data_import_setup_record",
+                                                                                            "result",
+                                                                                            "last_run"
+                                                                                        ]
+                                                                                    }
+                                                                                },
+                                                                                "right": {
+                                                                                    "type": "BINARY",
+                                                                                    "operation": {
+                                                                                        "operator": "NOT_EQUAL",
+                                                                                        "left": {
+                                                                                            "type": "DATA_OUTPUT_BINDING",
+                                                                                            "binding": {
+                                                                                                "address": [
+                                                                                                    "look_up_data_import_setup_record",
+                                                                                                    "result",
+                                                                                                    "last_run",
+                                                                                                    "value"
+                                                                                                ]
+                                                                                            }
+                                                                                        },
+                                                                                        "right": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": ""
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": true
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            }
+                                                        },
+                                                        "preset": null,
+                                                        "slot": null,
+                                                        "styles": null
                                                     }
                                                 ],
                                                 "layout": {
@@ -2971,6 +3172,10 @@
                                                                 "styles": {
                                                                     "width": "100%"
                                                                 }
+                                                            },
+                                                            {
+                                                                "element_id": "date_time_2",
+                                                                "styles": {}
                                                             }
                                                         ],
                                                         "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
@@ -4628,7 +4833,7 @@
                                                                                     },
                                                                                     "required": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": false
+                                                                                        "value": true
                                                                                     },
                                                                                     "hideRequiredIndicator": {
                                                                                         "type": "JSON_LITERAL",
@@ -4774,9 +4979,39 @@
                                                                                     "type": "MACROPONENT"
                                                                                 },
                                                                                 "elementLabel": "Date-Time 1",
-                                                                                "elementId": "date_time_1",
+                                                                                "elementId": "interval_start_date",
                                                                                 "eventMappings": [
-                                                                                    
+                                                                                    {
+                                                                                        "eventMappingId": "cmaabbkccojjjaaccggxddffhhxddxeeaaqlry",
+                                                                                        "isConfiguration": false,
+                                                                                        "offRowStorageId": null,
+                                                                                        "sourceEventApiName": "sn_date_time.NOW_DATE_TIME#VALUE_SET",
+                                                                                        "sourceEventCorrelationId": null,
+                                                                                        "sourceEventSysId": null,
+                                                                                        "targets": [
+                                                                                            {
+                                                                                                "targetId": "cmaabbkccojjjaaccggyddffhhxuzmyctce",
+                                                                                                "type": "CLIENT_SCRIPT",
+                                                                                                "declarativeAction": null,
+                                                                                                "event": null,
+                                                                                                "operation": null,
+                                                                                                "clientScript": {
+                                                                                                    "sysId": "babd31171bc34a504929fc451a4bcbba",
+                                                                                                    "payload": {
+                                                                                                        "type": "JSON_LITERAL",
+                                                                                                        "value": {}
+                                                                                                    }
+                                                                                                },
+                                                                                                "conditional": null,
+                                                                                                "broker": null
+                                                                                            }
+                                                                                        ],
+                                                                                        "sourceEventDefinition": {
+                                                                                            "id": null,
+                                                                                            "apiName": "sn_date_time.NOW_DATE_TIME#VALUE_SET",
+                                                                                            "type": "UXEVENT"
+                                                                                        }
+                                                                                    }
                                                                                 ],
                                                                                 "propertyValues": {
                                                                                     "size": {
@@ -4822,7 +5057,7 @@
                                                                                     },
                                                                                     "required": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": false
+                                                                                        "value": true
                                                                                     },
                                                                                     "hideRequiredIndicator": {
                                                                                         "type": "JSON_LITERAL",
@@ -5028,7 +5263,7 @@
                                                                                     },
                                                                                     "required": {
                                                                                         "type": "JSON_LITERAL",
-                                                                                        "value": false
+                                                                                        "value": true
                                                                                     },
                                                                                     "hideRequiredIndicator": {
                                                                                         "type": "JSON_LITERAL",
@@ -5092,7 +5327,7 @@
                                                                                 },
                                                                                 "items": [
                                                                                     {
-                                                                                        "element_id": "date_time_1",
+                                                                                        "element_id": "interval_start_date",
                                                                                         "styles": {}
                                                                                     },
                                                                                     {
@@ -10677,6 +10912,76 @@
                                                 "clientScript": null,
                                                 "conditional": null,
                                                 "broker": null
+                                            },
+                                            {
+                                                "targetId": "cmaabbhtvlyaabbwnddffhhxamddkaaujq",
+                                                "type": "CLIENT_SCRIPT",
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": null,
+                                                "clientScript": {
+                                                    "sysId": "7bc0e5981bdf4e504929fc451a4bcb71",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {}
+                                                    }
+                                                },
+                                                "conditional": {
+                                                    "type": "BINARY",
+                                                    "operation": {
+                                                        "operator": "EQUAL",
+                                                        "left": {
+                                                            "type": "STATE_BINDING",
+                                                            "binding": {
+                                                                "address": [
+                                                                    "tableToDelete"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "right": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": "sys_attachment"
+                                                        }
+                                                    }
+                                                },
+                                                "broker": null
+                                            },
+                                            {
+                                                "targetId": "cmaabbijicczaaccggccddffhhxpaaggecnddf",
+                                                "type": "EVENT",
+                                                "declarativeAction": null,
+                                                "event": {
+                                                    "sysId": "32408b42ff7a10109046e490703bf176",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {
+                                                            "propName": "hasAttachment",
+                                                            "value": false
+                                                        }
+                                                    },
+                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                                                },
+                                                "operation": null,
+                                                "clientScript": null,
+                                                "conditional": {
+                                                    "type": "BINARY",
+                                                    "operation": {
+                                                        "operator": "EQUAL",
+                                                        "left": {
+                                                            "type": "STATE_BINDING",
+                                                            "binding": {
+                                                                "address": [
+                                                                    "tableToDelete"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "right": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": "sys_attachment"
+                                                        }
+                                                    }
+                                                },
+                                                "broker": null
                                             }
                                         ],
                                         "sourceEventDefinition": {
@@ -11280,7 +11585,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "cost_model,data_owner,source,import_file,allocation_unit,allocation_method,from_cost_object,conditions,select_from_cost_object,source_type,source_table,target,frequency,day_of_month,day_of_week,schedule_automatic_imports,days_interval,interval_start_date"
+                "value": "cost_model,data_owner,source,import_file,allocation_unit,allocation_method,from_cost_object,conditions,select_from_cost_object,source_type,source_table,target,frequency,day_of_month,day_of_week,schedule_automatic_imports,days_interval,interval_start_date,last_run"
             },
             "returnTableMetadata": {
                 "type": "JSON_LITERAL",
@@ -12392,6 +12697,9 @@
   "message" : "Interval Start Date",
   "comment" : ""
 }, {
+  "message" : "Last Imported Date",
+  "comment" : ""
+}, {
   "message" : "Monday",
   "comment" : ""
 }, {
@@ -12742,19 +13050,30 @@
         "name": "noAccess",
         "shape": "",
         "valueType": "boolean"
+    },
+    {
+        "fieldType": "boolean",
+        "id": "",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": false
+        },
+        "name": "hasAttachment",
+        "shape": "",
+        "valueType": "boolean"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 15:21:42</sys_created_on>
         <sys_id>b67a815b1b8b861089a011761a4bcb71</sys_id>
-        <sys_mod_count>385</sys_mod_count>
+        <sys_mod_count>396</sys_mod_count>
         <sys_name>Import-Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_b67a815b1b8b861089a011761a4bcb71</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-08-16 21:56:42</sys_updated_on>
+        <sys_updated_on>2024-08-19 22:16:41</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
