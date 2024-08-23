@@ -7,6 +7,93 @@
         <composition>[
     {
         "definition": {
+            "id": "553e398f150099fe18ece6938b5bea46",
+            "type": "MACROPONENT"
+        },
+        "elementId": "alert_1",
+        "elementLabel": "Alert 1",
+        "eventMappings": [
+            
+        ],
+        "isHidden": {
+            "binding": {
+                "address": [
+                    "noConflict"
+                ]
+            },
+            "type": "STATE_BINDING"
+        },
+        "preset": null,
+        "propertyValues": {
+            "action": {
+                "container": {
+                    "label": {
+                        "type": "TRANSLATION_LITERAL",
+                        "value": {
+                            "code": null,
+                            "comment": "",
+                            "message": "Dismiss"
+                        }
+                    },
+                    "type": {
+                        "type": "JSON_LITERAL",
+                        "value": "acknowledge"
+                    }
+                },
+                "type": "MAP_CONTAINER"
+            },
+            "configAria": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "content": {
+                "script": {
+                    "apiVersion": "2.0.0",
+                    "controllerElementId": null,
+                    "inlineScript": null,
+                    "scriptSysId": "6e0028fb1b8c12502bbfca292a4bcbee",
+                    "target": null
+                },
+                "type": "CLIENT_TRANSFORM_SCRIPT"
+            },
+            "enableFocus": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "expanded": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "header": {
+                "type": "TRANSLATION_LITERAL",
+                "value": {
+                    "code": null,
+                    "comment": "",
+                    "message": "Invalid Rule:"
+                }
+            },
+            "icon": {
+                "type": "JSON_LITERAL",
+                "value": "exclamation-triangle-outline"
+            },
+            "maxHeight": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "status": {
+                "type": "JSON_LITERAL",
+                "value": "critical"
+            },
+            "textLinkProps": {
+                "container": {},
+                "type": "MAP_CONTAINER"
+            }
+        },
+        "slot": null,
+        "styles": null
+    },
+    {
+        "definition": {
             "id": "d356d14b6e293a3020a244b63d278d8f",
             "type": "MACROPONENT"
         },
@@ -5879,7 +5966,7 @@
                                 "elementLabel": "Continue",
                                 "eventMappings": [
                                     {
-                                        "eventMappingId": "cmaaccqibmdaabbxpddffhhrmjqcueelo",
+                                        "eventMappingId": "cmaaeecbddiiuaabbwnddffhhqiifoeiyhhr",
                                         "isConfiguration": false,
                                         "offRowStorageId": null,
                                         "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
@@ -5900,13 +5987,13 @@
                                                 "operation": {
                                                     "dataBrokerId": "09a919b21b441e10f8943112cd4bcb4a",
                                                     "operationName": "REFRESH",
-                                                    "parentResourceId": "check_valid_allocation_rule_1",
+                                                    "parentResourceId": "check_valid_record",
                                                     "payload": {
                                                         "type": "JSON_LITERAL",
                                                         "value": {}
                                                     }
                                                 },
-                                                "targetId": "cmaaccqibmdaabbxqddffhhrsteeiiiprd",
+                                                "targetId": "cmaaeecbddiiuaabbwoddffhhqffvqiiikucc",
                                                 "type": "DATABROKER_OP"
                                             }
                                         ]
@@ -9349,11 +9436,11 @@
             "id": "09a919b21b441e10f8943112cd4bcb4a",
             "type": "TRANSFORM"
         },
-        "elementId": "check_valid_allocation_rule_1",
-        "elementLabel": "Check Valid Allocation Rule 1",
+        "elementId": "check_valid_record",
+        "elementLabel": "Check Valid Allocation Rule",
         "eventMappings": [
             {
-                "eventMappingId": "cmaaccqcaknaabbwbddffhhruoffbbktak",
+                "eventMappingId": "cmaaeebiuzjjaabbwffddffhhqccjjlvplmq",
                 "isConfiguration": false,
                 "offRowStorageId": null,
                 "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
@@ -9367,29 +9454,6 @@
                 "targets": [
                     {
                         "broker": null,
-                        "clientScript": null,
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": {
-                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
-                            "payload": {
-                                "script": {
-                                    "apiVersion": "1.0.0",
-                                    "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar conflict = event.payload;\n\treturn {\n\t\tpropName: 'conflict',\n\t\tvalue: conflict\n\t};\n}",
-                                    "scriptSysId": null,
-                                    "target": null
-                                },
-                                "type": "CLIENT_TRANSFORM_SCRIPT"
-                            },
-                            "sysId": "32408b42ff7a10109046e490703bf176"
-                        },
-                        "operation": null,
-                        "targetId": "cmaaccqcaknaabbwcddffhhrnvcejgoee",
-                        "type": "EVENT"
-                    },
-                    {
-                        "broker": null,
                         "clientScript": {
                             "payload": {
                                 "type": "JSON_LITERAL",
@@ -9401,72 +9465,37 @@
                         "declarativeAction": null,
                         "event": null,
                         "operation": null,
-                        "targetId": "cmaaccqdinffaabbxddddffhhrwacjjhvgh",
+                        "targetId": "cmaaeebiuzjjaabbwggddffhhqixhkteeccl",
                         "type": "CLIENT_SCRIPT"
                     },
                     {
                         "broker": null,
-                        "clientScript": null,
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": {
-                            "apiName": "sn_uxf_page.NOW_UXF_PAGE#SET_LOADING_STATE",
+                        "clientScript": {
                             "payload": {
                                 "type": "JSON_LITERAL",
-                                "value": {
-                                    "action": null,
-                                    "label": null,
-                                    "loading": false,
-                                    "nonBlocking": false
-                                }
+                                "value": {}
                             },
-                            "sysId": "0404f68486f1baab1dc7ef2a27a3de50"
+                            "sysId": "2882ffdb1b88de102bbfca292a4bcbd0"
                         },
-                        "operation": null,
-                        "targetId": "cmaaccqlwelaabbyhhddffhhrsfjjijjsar",
-                        "type": "EVENT"
-                    }
-                ]
-            },
-            {
-                "eventMappingId": "cmaaccqljtaaabbxsddffhhrbwkpkfeet",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf.DATA_FETCH_INITIATED",
-                "sourceEventCorrelationId": null,
-                "sourceEventDefinition": {
-                    "apiName": "sn_uxf.DATA_FETCH_INITIATED",
-                    "id": null,
-                    "type": "UXEVENT"
-                },
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "broker": null,
-                        "clientScript": null,
                         "conditional": null,
                         "declarativeAction": null,
-                        "event": {
-                            "apiName": "sn_uxf_page.NOW_UXF_PAGE#SET_LOADING_STATE",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {
-                                    "action": null,
-                                    "label": null,
-                                    "loading": true,
-                                    "nonBlocking": false
-                                }
-                            },
-                            "sysId": "0404f68486f1baab1dc7ef2a27a3de50"
-                        },
+                        "event": null,
                         "operation": null,
-                        "targetId": "cmaaccqljtaaabbxtddffhhrmfhhdvtbbo",
-                        "type": "EVENT"
+                        "targetId": "cmaaeecbacmaabbwpddffhhquxccrohhaaj",
+                        "type": "CLIENT_SCRIPT"
                     }
                 ]
             }
         ],
         "inputValues": {
+            "canSave": {
+                "binding": {
+                    "address": [
+                        "canSave"
+                    ]
+                },
+                "type": "STATE_BINDING"
+            },
             "fullRecord": {
                 "binding": {
                     "address": [
@@ -9480,11 +9509,11 @@
     }
 ]</data>
         <description/>
-        <dispatched_events>a9367b751bea86504929fc451a4bcbb1,8411219a1b260a504929fc451a4bcb7f,f63319e61b130a1089a011761a4bcb6c,28889e781b4c16102bbfca292a4bcb56,0fd84a451b4c56102bbfca292a4bcb8a</dispatched_events>
+        <dispatched_events>a9367b751bea86504929fc451a4bcbb1,8411219a1b260a504929fc451a4bcb7f,28889e781b4c16102bbfca292a4bcb56,0fd84a451b4c56102bbfca292a4bcb8a</dispatched_events>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
-        <handled_events>8ea300371b3106d04929fc451a4bcb18</handled_events>
+        <handled_events>8ea300371b3106d04929fc451a4bcb18,fe3245041b545250f8943112cd4bcb42</handled_events>
         <interactions/>
         <interfaces/>
         <internal_event_mappings>{}</internal_event_mappings>
@@ -9492,6 +9521,10 @@
     "default": {
         "children": null,
         "items": [
+            {
+                "element_id": "alert_1",
+                "styles": {}
+            },
             {
                 "element_id": "column_layout_1",
                 "styles": {
@@ -9677,6 +9710,9 @@
   "message" : "Description",
   "comment" : ""
 }, {
+  "message" : "Dismiss",
+  "comment" : ""
+}, {
   "message" : "Enter a label",
   "comment" : ""
 }, {
@@ -9684,6 +9720,9 @@
   "comment" : ""
 }, {
   "message" : "If you need to modify this script or use a scripted Allocation Unit that is not listed, please contact your System Administrator.",
+  "comment" : ""
+}, {
+  "message" : "Invalid Rule:",
   "comment" : ""
 }, {
   "message" : "No, keep rule",
@@ -9933,29 +9972,29 @@
         "valueType": "string"
     },
     {
-        "fieldType": "json",
+        "fieldType": "boolean",
         "id": "",
         "initialValue": {
             "type": "JSON_LITERAL",
-            "value": {}
+            "value": true
         },
-        "name": "conflict",
+        "name": "noConflict",
         "shape": "",
-        "valueType": "json"
+        "valueType": "boolean"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-12 16:51:07</sys_created_on>
         <sys_id>d428ec201b40d210f8943112cd4bcbe5</sys_id>
-        <sys_mod_count>140</sys_mod_count>
+        <sys_mod_count>159</sys_mod_count>
         <sys_name>Allocation Rule Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d428ec201b40d210f8943112cd4bcbe5</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-08-20 18:10:05</sys_updated_on>
+        <sys_updated_on>2024-08-23 16:01:22</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d428ec201b40d210f8943112cd4bcbe5"/>
 </record_update>

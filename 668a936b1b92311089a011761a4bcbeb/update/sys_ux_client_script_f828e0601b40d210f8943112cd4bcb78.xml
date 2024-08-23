@@ -34,6 +34,7 @@ function handler({
     if (element == 'from_object_select') {
         mainRecord['from_cost_object'] = value;
         updated = true;
+        api.setState('noConflict', true);
     }
 
     if (element == 'description_input') {
@@ -81,22 +82,18 @@ function handler({
     }
     if ((mainRecord['allocation_unit'] == '' || !mainRecord['allocation_unit']) && mainRecord['allocation_methodology'] == '6dcffc231b62fd1089a011761a4bcb7d') {
         cantSave = true;
-        console.log('### in unit= ', mainRecord);
     }
 
     if (mainRecord['allocation_methodology'] == '' || !mainRecord['allocation_methodology']) {
         cantSave = true;
-        console.log('### in method1= ', mainRecord);
     }
     //method is proxy or usage and no op data selected
     if ((mainRecord['allocation_methodology'] == '8ebf34631b62fd1089a011761a4bcb23' || mainRecord['allocation_methodology'] == '80cf382f1b22fd1089a011761a4bcb7b') && api.state.selectedOpData == '') {
         cantSave = true;
-        console.log('### in method2= ', mainRecord);
     }
 
     if (mainRecord['active_from'] == '' && mainRecord['active_to'] != '') {
         cantSave = true;
-        console.log('### in active ', mainRecord);
     }
 
     if (api.state.totalPercent > 100) {
@@ -111,14 +108,14 @@ function handler({
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-12 16:51:09</sys_created_on>
         <sys_id>f828e0601b40d210f8943112cd4bcb78</sys_id>
-        <sys_mod_count>39</sys_mod_count>
+        <sys_mod_count>43</sys_mod_count>
         <sys_name>updateMainRecordValue</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_f828e0601b40d210f8943112cd4bcb78</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-08-20 16:49:36</sys_updated_on>
+        <sys_updated_on>2024-08-23 16:07:44</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>
