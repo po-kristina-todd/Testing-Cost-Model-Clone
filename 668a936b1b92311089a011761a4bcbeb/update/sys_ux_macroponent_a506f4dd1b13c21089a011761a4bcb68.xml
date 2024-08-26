@@ -61,7 +61,7 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: 'viewport_1',\n\t\troute: 'standard-record',\n\t\tfields: {\n\t\t\ttable: \"x_prop_pocm_cost_model\",\n\t\t\tsysId: \"99aa9644db670250cb0e6ebcd3961904\"\n\t\t}\n\t};\n}",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar ec = \"from_cost_object=\" + \"a5ee9c7c1b9d061091d465f1604bcb7d\";\n\treturn {\n\t\tviewportElementId: \"viewport_1\",\n\t\troute: \"list-view\",\n\t\tfields: {\"table\" : \"x_prop_pocm_allocation_rule\"},\n\t\tparams: {\"query\" : ec }\n\t};\n}",
                         "scriptSysId": null,
                         "target": null
                     },
@@ -116,7 +116,7 @@
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_a506f4dd1b13c21089a011761a4bcb68</sys_update_name>
-        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
         <sys_updated_on>2024-08-15 20:06:54</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=a506f4dd1b13c21089a011761a4bcb68"/>
