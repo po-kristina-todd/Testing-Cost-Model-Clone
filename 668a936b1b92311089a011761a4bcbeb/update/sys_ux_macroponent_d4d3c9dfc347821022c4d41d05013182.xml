@@ -2859,8 +2859,18 @@
                                                                                         "value": {}
                                                                                     },
                                                                                     "disabled": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": false
+                                                                                        "operation": {
+                                                                                            "operand": {
+                                                                                                "binding": {
+                                                                                                    "address": [
+                                                                                                        "selectedCostModel"
+                                                                                                    ]
+                                                                                                },
+                                                                                                "type": "STATE_BINDING"
+                                                                                            },
+                                                                                            "operator": "NOT"
+                                                                                        },
+                                                                                        "type": "UNARY"
                                                                                     },
                                                                                     "icon": {
                                                                                         "type": "JSON_LITERAL",
@@ -13002,7 +13012,7 @@
                                                                     "script": {
                                                                         "apiVersion": "1.0.0",
                                                                         "controllerElementId": null,
-                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst addNewData = {...api.state.addNewData};\n\taddNewData.destination = \"x_prop_pocm_operational_data\";\n\treturn {\n\t\tpropName: \"addNewData\",\n\t\tvalue: addNewData\n\t};\n}",
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst addNewData = {...api.state.addNewData};\n\taddNewData.destination = \"x_prop_pocm_cost_object\";\n\treturn {\n\t\tpropName: \"addNewData\",\n\t\tvalue: addNewData\n\t};\n}",
                                                                         "scriptSysId": null,
                                                                         "target": null
                                                                     },
@@ -13768,29 +13778,6 @@
                                                             "conditional": null,
                                                             "declarativeAction": null,
                                                             "event": {
-                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
-                                                                "payload": {
-                                                                    "script": {
-                                                                        "apiVersion": "1.0.0",
-                                                                        "controllerElementId": null,
-                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst targetTable = api.state.addNewData.destination;\n\tconst sourceType = api.state.addNewData.source;\n\tconst allocationMethod = api.state.addNewData.type;\n\n\tconst routeData = {\n\t\troute: \"data-import-set-up\",\n\t\tfields: {\n\t\t\ttable: targetTable,\n\t\t\tsource: \"internal\"\n\t\t},\n\t\tparams: {\n\t\t\tsys: \"-1\"\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n\n\tif (allocationMethod) routeData.params.allocationMethod = allocationMethod;\n\tconsole.log(`routeData ${JSON.stringify(routeData, null, 2)}`);\n\t// return routeData;\n}",
-                                                                        "scriptSysId": null,
-                                                                        "target": null
-                                                                    },
-                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
-                                                                },
-                                                                "sysId": "8aa30e2bc303021022c4d41d050131bf"
-                                                            },
-                                                            "operation": null,
-                                                            "targetId": "clzujjhhjrvaabbxqddbhhpwqzbbjjrwm",
-                                                            "type": "EVENT"
-                                                        },
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": null,
-                                                            "conditional": null,
-                                                            "declarativeAction": null,
-                                                            "event": {
                                                                 "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
                                                                 "payload": {
                                                                     "type": "JSON_LITERAL",
@@ -13810,6 +13797,29 @@
                                                             },
                                                             "operation": null,
                                                             "targetId": "clzujjetyzaabbzmddbhhpkhbbfaahhccc",
+                                                            "type": "EVENT"
+                                                        },
+                                                        {
+                                                            "broker": null,
+                                                            "clientScript": null,
+                                                            "conditional": null,
+                                                            "declarativeAction": null,
+                                                            "event": {
+                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                "payload": {
+                                                                    "script": {
+                                                                        "apiVersion": "1.0.0",
+                                                                        "controllerElementId": null,
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst targetTable = api.state.addNewData.destination;\n\tconst sourceType = api.state.addNewData.source;\n\tconst allocationMethod = api.state.addNewData.type;\n\n\treturn {\n\t\troute: \"data-import-set-up\",\n\t\tfields: {\n\t\t\ttable: targetTable,\n\t\t\tsource: \"internal\"\n\t\t},\n\t\tparams: {\n\t\t\tsys: \"-1\",\n\t\t\tcostModel: api.state.selectedCostModel,\n\t\t\tallocationMethod: allocationMethod\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                        "scriptSysId": null,
+                                                                        "target": null
+                                                                    },
+                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                },
+                                                                "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                            },
+                                                            "operation": null,
+                                                            "targetId": "cmaahhbbnhhkiaabbyvddbhhpqnxfgldcc",
                                                             "type": "EVENT"
                                                         }
                                                     ]
@@ -13911,29 +13921,6 @@
                                                             "conditional": null,
                                                             "declarativeAction": null,
                                                             "event": {
-                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
-                                                                "payload": {
-                                                                    "script": {
-                                                                        "apiVersion": "1.0.0",
-                                                                        "controllerElementId": null,
-                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst targetTable = api.state.addNewData.destination;\n\tconst sourceType = api.state.addNewData.source;\n\tconst allocationMethod = api.state.addNewData.type;\n\n\tconst routeData = {\n\t\troute: \"data-import-set-up\",\n\t\tfields: {\n\t\t\ttable: targetTable,\n\t\t\tsource: \"external\"\n\t\t},\n\t\tparams: {\n\t\t\tsys: \"-1\"\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n\n\tif (allocationMethod) routeData.params.allocationMethod = allocationMethod;\n\tconsole.log(`routeData ${JSON.stringify(routeData, null, 2)}`);\n\t// return routeData;\n}",
-                                                                        "scriptSysId": null,
-                                                                        "target": null
-                                                                    },
-                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
-                                                                },
-                                                                "sysId": "8aa30e2bc303021022c4d41d050131bf"
-                                                            },
-                                                            "operation": null,
-                                                            "targetId": "clzujjcyqxaabbyoddbhhpqljjdviacc",
-                                                            "type": "EVENT"
-                                                        },
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": null,
-                                                            "conditional": null,
-                                                            "declarativeAction": null,
-                                                            "event": {
                                                                 "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
                                                                 "payload": {
                                                                     "type": "JSON_LITERAL",
@@ -13953,6 +13940,29 @@
                                                             },
                                                             "operation": null,
                                                             "targetId": "clzujjelmtaabbzeeddbhhpieshhmeewcc",
+                                                            "type": "EVENT"
+                                                        },
+                                                        {
+                                                            "broker": null,
+                                                            "clientScript": null,
+                                                            "conditional": null,
+                                                            "declarativeAction": null,
+                                                            "event": {
+                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                "payload": {
+                                                                    "script": {
+                                                                        "apiVersion": "1.0.0",
+                                                                        "controllerElementId": null,
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst targetTable = api.state.addNewData.destination;\n\tconst sourceType = api.state.addNewData.source;\n\tconst allocationMethod = api.state.addNewData.type;\n\n\treturn {\n\t\troute: \"data-import-set-up\",\n\t\tfields: {\n\t\t\ttable: targetTable,\n\t\t\tsource: \"external\"\n\t\t},\n\t\tparams: {\n\t\t\tsys: \"-1\",\n\t\t\tcostModel: api.state.selectedCostModel,\n\t\t\tallocationMethod: allocationMethod\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                        "scriptSysId": null,
+                                                                        "target": null
+                                                                    },
+                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                },
+                                                                "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                                                            },
+                                                            "operation": null,
+                                                            "targetId": "cmaahhbbmvjjdaabbyfddbhhpbfzfoffujj",
                                                             "type": "EVENT"
                                                         }
                                                     ]
@@ -14317,166 +14327,6 @@
                                                 "id": "8592cf18d86865b5e96975a1294ed7a4",
                                                 "type": "MACROPONENT"
                                             },
-                                            "elementId": "select_1",
-                                            "elementLabel": "Select Cost Model",
-                                            "eventMappings": [
-                                                {
-                                                    "eventMappingId": "clztzmkjccaabbxffddbhhofhhczqccy",
-                                                    "isConfiguration": false,
-                                                    "offRowStorageId": null,
-                                                    "sourceEventApiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
-                                                    "sourceEventCorrelationId": null,
-                                                    "sourceEventDefinition": {
-                                                        "apiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
-                                                        "id": null,
-                                                        "type": "UXEVENT"
-                                                    },
-                                                    "sourceEventSysId": null,
-                                                    "targets": [
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": null,
-                                                            "conditional": null,
-                                                            "declarativeAction": null,
-                                                            "event": {
-                                                                "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
-                                                                "payload": {
-                                                                    "script": {
-                                                                        "apiVersion": "1.0.0",
-                                                                        "controllerElementId": null,
-                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst updateExistingData = {...api.state.updateExistingData};\n\tupdateExistingData.costModelSysId = event.payload.value;\n\treturn {\n\t\tpropName: \"updateExistingData\",\n\t\tvalue: updateExistingData\n\t};\n}",
-                                                                        "scriptSysId": null,
-                                                                        "target": null
-                                                                    },
-                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
-                                                                },
-                                                                "sysId": "32408b42ff7a10109046e490703bf176"
-                                                            },
-                                                            "operation": null,
-                                                            "targetId": "clztzmkjccaabbxggddbhhopmiibbihfu",
-                                                            "type": "EVENT"
-                                                        },
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": null,
-                                                            "conditional": null,
-                                                            "declarativeAction": null,
-                                                            "event": null,
-                                                            "operation": {
-                                                                "dataBrokerId": "86cab34c1b9e4a1489a011761a4bcb20",
-                                                                "operationName": "REFRESH",
-                                                                "parentResourceId": "get_data_source_selector_options",
-                                                                "payload": {
-                                                                    "type": "JSON_LITERAL",
-                                                                    "value": {}
-                                                                }
-                                                            },
-                                                            "targetId": "clzuaaaahbjaaccbbpddbhhobblddbwwbaa",
-                                                            "type": "DATABROKER_OP"
-                                                        }
-                                                    ]
-                                                }
-                                            ],
-                                            "isHidden": {
-                                                "type": "JSON_LITERAL",
-                                                "value": null
-                                            },
-                                            "preset": null,
-                                            "propertyValues": {
-                                                "autofocus": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": true
-                                                },
-                                                "configAria": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": null
-                                                },
-                                                "disabled": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": null
-                                                },
-                                                "fieldLayout": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": {
-                                                        "layout": "vertical"
-                                                    }
-                                                },
-                                                "helperContent": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": null
-                                                },
-                                                "hideRequiredIndicator": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "invalid": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "items": {
-                                                    "binding": {
-                                                        "address": [
-                                                            "get_cost_model_selector_options",
-                                                            "output"
-                                                        ]
-                                                    },
-                                                    "type": "DATA_OUTPUT_BINDING"
-                                                },
-                                                "itemsListConstrain": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": {}
-                                                },
-                                                "label": {
-                                                    "type": "TRANSLATION_LITERAL",
-                                                    "value": {
-                                                        "code": null,
-                                                        "comment": "",
-                                                        "message": "Cost Model"
-                                                    }
-                                                },
-                                                "messages": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": [
-                                                        
-                                                    ]
-                                                },
-                                                "optional": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "readonly": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "required": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": true
-                                                },
-                                                "search": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": "contains"
-                                                },
-                                                "selectedItem": {
-                                                    "binding": {
-                                                        "address": [
-                                                            "selectedCostModel"
-                                                        ]
-                                                    },
-                                                    "type": "STATE_BINDING"
-                                                },
-                                                "size": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": "md"
-                                                }
-                                            },
-                                            "slot": null,
-                                            "styles": null
-                                        },
-                                        {
-                                            "definition": {
-                                                "id": "8592cf18d86865b5e96975a1294ed7a4",
-                                                "type": "MACROPONENT"
-                                            },
                                             "elementId": "select_data_source",
                                             "elementLabel": "Select Data Source",
                                             "eventMappings": [
@@ -14552,19 +14402,7 @@
                                                     "value": null
                                                 },
                                                 "disabled": {
-                                                    "operation": {
-                                                        "operand": {
-                                                            "binding": {
-                                                                "address": [
-                                                                    "updateExistingData",
-                                                                    "costModelSysId"
-                                                                ]
-                                                            },
-                                                            "type": "STATE_BINDING"
-                                                        },
-                                                        "operator": "NOT"
-                                                    },
-                                                    "type": "UNARY"
+                                                    "type": "JSON_LITERAL"
                                                 },
                                                 "fieldLayout": {
                                                     "type": "JSON_LITERAL",
@@ -14645,10 +14483,6 @@
                                             "children": null,
                                             "items": [
                                                 {
-                                                    "element_id": "select_1",
-                                                    "styles": {}
-                                                },
-                                                {
                                                     "element_id": "select_data_source",
                                                     "styles": {}
                                                 }
@@ -14715,8 +14549,19 @@
                                     
                                 ],
                                 "isHidden": {
-                                    "type": "JSON_LITERAL",
-                                    "value": null
+                                    "operation": {
+                                        "operand": {
+                                            "binding": {
+                                                "address": [
+                                                    "updateExistingData",
+                                                    "dataSourceSysId"
+                                                ]
+                                            },
+                                            "type": "STATE_BINDING"
+                                        },
+                                        "operator": "NOT"
+                                    },
+                                    "type": "UNARY"
                                 },
                                 "overrides": {
                                     "composition": [
@@ -14815,7 +14660,7 @@
                                                                     "script": {
                                                                         "apiVersion": "1.0.0",
                                                                         "controllerElementId": null,
-                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst dataSourceSysId = api.state.updateExistingData.dataSourceSysId;\n\tconst targetTable = api.data.get_data_source_target.results[0].target.value;\n\tconst sourceType = api.data.get_data_source_target.results[0].source_type.value;\n\tconsole.log(`datasource ${dataSourceSysId} targetTable ${targetTable} sourceType ${sourceType}`);\n\n\t// return {\n\t// \troute: \"data-import-set-up\",\n\t// \tfields: {\n\t// \t\ttable: targetTable,\n\t// \t\tsource: sourceType\n\t// \t},\n\t// \tparams: {\n\t// \t\tsys: dataSourceSysId\n\t// \t},\n\t// \tredirect: null,\n\t// \tpassiveNavigation: null,\n\t// \ttitle: null,\n\t// \tmultiInstField: null,\n\t// \ttargetRoute: null,\n\t// \texternal: null,\n\t// \tnavigationOptions: null\n\t// };\n}",
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst dataSourceSysId = api.state.updateExistingData.dataSourceSysId;\n\tconst targetTable = api.data.get_data_source_target.results[0].target.value;\n\tconst sourceType = api.data.get_data_source_target.results[0].source_type.value;\n\tconsole.log(`datasource ${dataSourceSysId} targetTable ${targetTable} sourceType ${sourceType}`);\n\n\treturn {\n\t\troute: \"data-import-set-up\",\n\t\tfields: {\n\t\t\ttable: targetTable,\n\t\t\tsource: sourceType\n\t\t},\n\t\tparams: {\n\t\t\tsys: dataSourceSysId\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                         "scriptSysId": null,
                                                                         "target": null
                                                                     },
@@ -14868,40 +14713,8 @@
                                                     "value": {}
                                                 },
                                                 "disabled": {
-                                                    "operation": {
-                                                        "left": {
-                                                            "operation": {
-                                                                "operand": {
-                                                                    "binding": {
-                                                                        "address": [
-                                                                            "updateExistingData",
-                                                                            "costModelSysId"
-                                                                        ]
-                                                                    },
-                                                                    "type": "STATE_BINDING"
-                                                                },
-                                                                "operator": "NOT"
-                                                            },
-                                                            "type": "UNARY"
-                                                        },
-                                                        "operator": "OR",
-                                                        "right": {
-                                                            "operation": {
-                                                                "operand": {
-                                                                    "binding": {
-                                                                        "address": [
-                                                                            "updateExistingData",
-                                                                            "dataSourceSysId"
-                                                                        ]
-                                                                    },
-                                                                    "type": "STATE_BINDING"
-                                                                },
-                                                                "operator": "NOT"
-                                                            },
-                                                            "type": "UNARY"
-                                                        }
-                                                    },
-                                                    "type": "BINARY"
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
                                                 },
                                                 "icon": {
                                                     "type": "JSON_LITERAL",
@@ -14993,40 +14806,8 @@
                                                     "value": {}
                                                 },
                                                 "disabled": {
-                                                    "operation": {
-                                                        "left": {
-                                                            "operation": {
-                                                                "operand": {
-                                                                    "binding": {
-                                                                        "address": [
-                                                                            "updateExistingData",
-                                                                            "costModelSysId"
-                                                                        ]
-                                                                    },
-                                                                    "type": "STATE_BINDING"
-                                                                },
-                                                                "operator": "NOT"
-                                                            },
-                                                            "type": "UNARY"
-                                                        },
-                                                        "operator": "OR",
-                                                        "right": {
-                                                            "operation": {
-                                                                "operand": {
-                                                                    "binding": {
-                                                                        "address": [
-                                                                            "updateExistingData",
-                                                                            "dataSourceSysId"
-                                                                        ]
-                                                                    },
-                                                                    "type": "STATE_BINDING"
-                                                                },
-                                                                "operator": "NOT"
-                                                            },
-                                                            "type": "UNARY"
-                                                        }
-                                                    },
-                                                    "type": "BINARY"
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
                                                 },
                                                 "icon": {
                                                     "type": "JSON_LITERAL",
@@ -15159,7 +14940,7 @@
                                 "styles": {
                                     "align-items": "center",
                                     "flex-direction": "column",
-                                    "gap": "var(--now-scalable-space--lg)"
+                                    "gap": "0"
                                 },
                                 "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
                                 "type": "flex"
@@ -15373,6 +15154,46 @@
                             },
                             {
                                 "definition": {
+                                    "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "remove_old_attachment_message",
+                                "elementLabel": "Remove Old Attachment Message",
+                                "eventMappings": [
+                                    
+                                ],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "preset": null,
+                                "propertyValues": {
+                                    "configAria": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {}
+                                    },
+                                    "css": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "* { \n    margin: 0;\n}"
+                                    },
+                                    "tag": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "h4"
+                                    },
+                                    "text": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": "* If an old attachment is present then remove it and upload a new one"
+                                        }
+                                    }
+                                },
+                                "slot": null,
+                                "styles": null
+                            },
+                            {
+                                "definition": {
                                     "id": "d37ce8abca89d02905fed903c8e34d8e",
                                     "type": "MACROPONENT"
                                 },
@@ -15491,6 +15312,10 @@
                                 "items": [
                                     {
                                         "element_id": "attachment",
+                                        "styles": {}
+                                    },
+                                    {
+                                        "element_id": "remove_old_attachment_message",
                                         "styles": {}
                                     },
                                     {
@@ -17071,6 +16896,9 @@
     }
 ]</props>
         <required_translations>[ {
+  "message" : "* If an old attachment is present then remove it and upload a new one",
+  "comment" : ""
+}, {
   "message" : "Access the Knowledge Base",
   "comment" : ""
 }, {
@@ -17405,7 +17233,6 @@
             "value": {
                 "attachmentProcessed": null,
                 "attachmentSysId": "",
-                "costModelSysId": "",
                 "dataSourceSysId": "",
                 "fieldsChanged": null
             }
@@ -17426,14 +17253,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-02 14:52:36</sys_created_on>
         <sys_id>d4d3c9dfc347821022c4d41d05013182</sys_id>
-        <sys_mod_count>638</sys_mod_count>
+        <sys_mod_count>653</sys_mod_count>
         <sys_name>Admin Home</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d4d3c9dfc347821022c4d41d05013182</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-14 21:15:16</sys_updated_on>
+        <sys_updated_on>2024-08-26 16:01:35</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d4d3c9dfc347821022c4d41d05013182"/>
 </record_update>
