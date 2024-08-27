@@ -42,7 +42,7 @@
 } ]</required_translations>
         <schema_version>1.0.0</schema_version>
         <script><![CDATA[function transform(input) {
-    if (input.canSave) {
+  //  if (input.canSave) {
         var costModel = input.fullRecord.cost_model;
         var costObject = input.fullRecord.from_cost_object;
         var sysID = input.fullRecord.sys_id;
@@ -63,27 +63,28 @@
             }
         }
 
-        return returnArr;
-    } else {
+      //  return JSON.stringify(returnArr);
+	  return returnArr;
+ /*   } else {
         return {
             dontSave: true
         };
     }
-
+*/
 
 }]]></script>
         <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-19 20:19:11</sys_created_on>
         <sys_id>09a919b21b441e10f8943112cd4bcb4a</sys_id>
-        <sys_mod_count>33</sys_mod_count>
+        <sys_mod_count>36</sys_mod_count>
         <sys_name>Check Valid Allocation Rule</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_09a919b21b441e10f8943112cd4bcb4a</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-08-23 16:04:09</sys_updated_on>
+        <sys_updated_on>2024-08-26 16:54:40</sys_updated_on>
     </sys_ux_data_broker_transform>
     <sys_translated_text action="delete_multiple" query="documentkey=09a919b21b441e10f8943112cd4bcb4a"/>
 </record_update>

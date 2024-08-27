@@ -1406,6 +1406,107 @@
                                     "id": "8592cf18d86865b5e96975a1294ed7a4",
                                     "type": "MACROPONENT"
                                 },
+                                "elementId": "select_9",
+                                "elementLabel": "Select 9",
+                                "eventMappings": [
+                                    
+                                ],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "preset": null,
+                                "propertyValues": {
+                                    "autofocus": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "configAria": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "disabled": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "fieldLayout": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {
+                                            "layout": "vertical"
+                                        }
+                                    },
+                                    "helperContent": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "hideRequiredIndicator": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "invalid": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "items": {
+                                        "binding": {
+                                            "address": [
+                                                "get_options_for_segment",
+                                                "output"
+                                            ]
+                                        },
+                                        "type": "DATA_OUTPUT_BINDING"
+                                    },
+                                    "itemsListConstrain": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {}
+                                    },
+                                    "label": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": "Segment"
+                                        }
+                                    },
+                                    "messages": {
+                                        "type": "JSON_LITERAL",
+                                        "value": [
+                                            
+                                        ]
+                                    },
+                                    "optional": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "readonly": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "required": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "search": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "none"
+                                    },
+                                    "selectedItem": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "size": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "md"
+                                    }
+                                },
+                                "slot": null,
+                                "styles": null
+                            },
+                            {
+                                "definition": {
+                                    "id": "8592cf18d86865b5e96975a1294ed7a4",
+                                    "type": "MACROPONENT"
+                                },
                                 "elementId": "from_object_select",
                                 "elementLabel": "From Object Select",
                                 "eventMappings": [
@@ -1809,6 +1910,12 @@
                                 "items": [
                                     {
                                         "element_id": "cost_model_select",
+                                        "styles": {
+                                            "width": "35%"
+                                        }
+                                    },
+                                    {
+                                        "element_id": "select_9",
                                         "styles": {
                                             "width": "35%"
                                         }
@@ -5966,7 +6073,7 @@
                                 "elementLabel": "Continue",
                                 "eventMappings": [
                                     {
-                                        "eventMappingId": "cmaaeecbddiiuaabbwnddffhhqiifoeiyhhr",
+                                        "eventMappingId": "cmaabiipkaaaaabbxtddffhhrqhjwsvkr",
                                         "isConfiguration": false,
                                         "offRowStorageId": null,
                                         "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
@@ -5980,21 +6087,19 @@
                                         "targets": [
                                             {
                                                 "broker": null,
-                                                "clientScript": null,
-                                                "conditional": null,
-                                                "declarativeAction": null,
-                                                "event": null,
-                                                "operation": {
-                                                    "dataBrokerId": "09a919b21b441e10f8943112cd4bcb4a",
-                                                    "operationName": "REFRESH",
-                                                    "parentResourceId": "check_valid_record",
+                                                "clientScript": {
                                                     "payload": {
                                                         "type": "JSON_LITERAL",
                                                         "value": {}
-                                                    }
+                                                    },
+                                                    "sysId": "6c28e0601b40d210f8943112cd4bcb48"
                                                 },
-                                                "targetId": "cmaaeecbddiiuaabbwoddffhhqffvqiiikucc",
-                                                "type": "DATABROKER_OP"
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": null,
+                                                "targetId": "cmaabiipkaaaaabbxuddffhhrjjqknepjl",
+                                                "type": "CLIENT_SCRIPT"
                                             }
                                         ]
                                     }
@@ -9506,6 +9611,44 @@
             }
         },
         "readEvaluationMode": "EXPLICIT"
+    },
+    {
+        "definition": {
+            "id": "86cab34c1b9e4a1489a011761a4bcb20",
+            "type": "TRANSFORM"
+        },
+        "elementId": "get_options_for_segment",
+        "elementLabel": "Get Options for Main Segment Dropdown",
+        "eventMappings": [
+            
+        ],
+        "inputValues": {
+            "idField": {
+                "type": "JSON_LITERAL",
+                "value": "sys_id"
+            },
+            "includeEmpty": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "labelField": {
+                "type": "JSON_LITERAL",
+                "value": "name"
+            },
+            "query": {
+                "binding": {
+                    "address": [
+                        "mainSegmentQuery"
+                    ]
+                },
+                "type": "STATE_BINDING"
+            },
+            "tableName": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_pocm_segment"
+            }
+        },
+        "readEvaluationMode": "EAGER"
     }
 ]</data>
         <description/>
@@ -9726,6 +9869,9 @@
   "comment" : ""
 }, {
   "message" : "No, keep rule",
+  "comment" : ""
+}, {
+  "message" : "Segment",
   "comment" : ""
 }, {
   "message" : "Select Active Dates",
@@ -9981,20 +10127,34 @@
         "name": "noConflict",
         "shape": "",
         "valueType": "boolean"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "mainSegmentQuery",
+        "shape": "",
+        "valueType": "string"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "spreadSegmentQuery",
+        "shape": "",
+        "valueType": "string"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-12 16:51:07</sys_created_on>
         <sys_id>d428ec201b40d210f8943112cd4bcbe5</sys_id>
-        <sys_mod_count>159</sys_mod_count>
+        <sys_mod_count>164</sys_mod_count>
         <sys_name>Allocation Rule Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d428ec201b40d210f8943112cd4bcbe5</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-08-23 16:01:22</sys_updated_on>
+        <sys_updated_on>2024-08-27 17:30:58</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d428ec201b40d210f8943112cd4bcbe5"/>
 </record_update>
