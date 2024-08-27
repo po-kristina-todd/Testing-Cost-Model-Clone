@@ -23,9 +23,9 @@ function handler({
 }) {
     var mainObj = api.state.importRecordObj;
     var recordInfo = api.data.look_up_data_import_setup_record.result;
+    var sys = api.context.props.sys;
     
-    if (recordInfo.cost_model == undefined) {
-
+    if (sys == '-1') {
         mainObj = {
             'cost_model': api.context.props.costModel || '',
             'conditions': '',
@@ -40,7 +40,6 @@ function handler({
             'target': api.context.props.table || '',
             'schedule_automatic_imports': false,
             'frequency': '',
-            'day_of_week': '',
             'day_of_month': '',
             'days_interval': '',
             'interval_start_date': '',
@@ -48,7 +47,6 @@ function handler({
         };
 
     } else {
-
         mainObj = {
             'cost_model': recordInfo.cost_model.value,
             'conditions': recordInfo.conditions.value,
@@ -63,7 +61,7 @@ function handler({
             'target': recordInfo.target.value,
             'schedule_automatic_imports': recordInfo.schedule_automatic_imports.value,
             'frequency': recordInfo.frequency.value,
-            'day_of_week': recordInfo.day_of_week.value,
+            'week_day': recordInfo.week_day.value,
             'day_of_month': recordInfo.day_of_month.value,
             'days_interval': recordInfo.days_interval.value,
             'interval_start_date': recordInfo.interval_start_date.value,
@@ -73,6 +71,8 @@ function handler({
         api.setState('sysForAttachment', recordInfo._row_data.uniqueValue);
     }
 
+//sets the main record object to be used by the page
+    api.setState('importRecordObj', mainObj);
     //determines if the user has page access
     var roleArr = api.context.session.user.roles;//api.state.rolesOfUser;
     var adminCheck = roleArr.indexOf('x_prop_pocm.admin');
@@ -85,8 +85,7 @@ function handler({
     }
     api.setState('noAccess',blockAccess);
 
-    //sets the main record object to be used by the page
-    api.setState('importRecordObj', mainObj);
+    
 
     //sets import type
     api.setState('importType', api.context.props.source);
@@ -141,7 +140,7 @@ function handler({
 
     });
 
-    console.log('dkajkdlfjkd' , mainObj);
+
     if (mainObj.import_file != '' && mainObj.import_file != null) {
         api.setState('hasAttachment',true);
     }
@@ -151,14 +150,14 @@ function handler({
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 21:35:15</sys_created_on>
         <sys_id>3dde1adf1b474a504929fc451a4bcbdf</sys_id>
-        <sys_mod_count>169</sys_mod_count>
+        <sys_mod_count>185</sys_mod_count>
         <sys_name>setPageDefaults</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_3dde1adf1b474a504929fc451a4bcbdf</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-08-19 21:28:43</sys_updated_on>
+        <sys_updated_on>2024-08-27 20:12:42</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>

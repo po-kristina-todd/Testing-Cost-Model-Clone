@@ -1260,7 +1260,7 @@
                                                                         },
                                                                         "maxlength": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": null
+                                                                            "value": 40
                                                                         },
                                                                         "multiple": {
                                                                             "type": "JSON_LITERAL",
@@ -3578,7 +3578,43 @@
                                                                                 "value": {}
                                                                             }
                                                                         },
-                                                                        "conditional": null,
+                                                                        "conditional": {
+                                                                            "type": "CLIENT_TRANSFORM",
+                                                                            "transform": {
+                                                                                "operator": "IF",
+                                                                                "operands": {
+                                                                                    "type": "LIST_CONTAINER",
+                                                                                    "container": [
+                                                                                        {
+                                                                                            "type": "BINARY",
+                                                                                            "operation": {
+                                                                                                "operator": "EQUAL",
+                                                                                                "left": {
+                                                                                                    "type": "STATE_BINDING",
+                                                                                                    "binding": {
+                                                                                                        "address": [
+                                                                                                            "newDataImportSetupID"
+                                                                                                        ]
+                                                                                                    }
+                                                                                                },
+                                                                                                "right": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "-1"
+                                                                                                }
+                                                                                            }
+                                                                                        },
+                                                                                        {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": false
+                                                                                        },
+                                                                                        {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": true
+                                                                                        }
+                                                                                    ]
+                                                                                }
+                                                                            }
+                                                                        },
                                                                         "broker": null
                                                                     }
                                                                 ],
@@ -3669,30 +3705,13 @@
                                                             }
                                                         },
                                                         "isHidden": {
-                                                            "type": "CLIENT_TRANSFORM",
-                                                            "transform": {
-                                                                "operator": "IF",
-                                                                "operands": {
-                                                                    "type": "LIST_CONTAINER",
-                                                                    "container": [
-                                                                        {
-                                                                            "type": "STATE_BINDING",
-                                                                            "binding": {
-                                                                                "address": [
-                                                                                    "sourceTable"
-                                                                                ]
-                                                                            }
-                                                                        },
-                                                                        {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": false
-                                                                        },
-                                                                        {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": true
-                                                                        }
-                                                                    ]
-                                                                }
+                                                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                            "script": {
+                                                                "apiVersion": "2.0.0",
+                                                                "controllerElementId": null,
+                                                                "inlineScript": null,
+                                                                "scriptSysId": "18a268851b9cd61089a011761a4bcbcd",
+                                                                "target": null
                                                             }
                                                         },
                                                         "slot": null,
@@ -3989,7 +4008,10 @@
                                                                     "items": [
                                                                         {
                                                                             "element_id": "container_7",
-                                                                            "styles": {}
+                                                                            "styles": {
+                                                                                "height": "",
+                                                                                "min-height": "50px"
+                                                                            }
                                                                         }
                                                                     ]
                                                                 },
@@ -4405,7 +4427,7 @@
                                                                                     "type": "MACROPONENT"
                                                                                 },
                                                                                 "elementLabel": "Day Selector",
-                                                                                "elementId": "day_of_week",
+                                                                                "elementId": "week_day",
                                                                                 "eventMappings": [
                                                                                     {
                                                                                         "eventMappingId": "clzaabyasoaabbykddffhhwiipftjjldb",
@@ -4662,7 +4684,7 @@
                                                                                 },
                                                                                 "items": [
                                                                                     {
-                                                                                        "element_id": "day_of_week",
+                                                                                        "element_id": "week_day",
                                                                                         "styles": {}
                                                                                     }
                                                                                 ],
@@ -7021,7 +7043,7 @@
                                                                         },
                                                                         "search": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": "none"
+                                                                            "value": "contains"
                                                                         },
                                                                         "label": {
                                                                             "type": "TRANSLATION_LITERAL",
@@ -11585,7 +11607,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "cost_model,data_owner,source,import_file,allocation_unit,allocation_method,from_cost_object,conditions,select_from_cost_object,source_type,source_table,target,frequency,day_of_month,day_of_week,schedule_automatic_imports,days_interval,interval_start_date,last_run"
+                "value": "cost_model,data_owner,source,import_file,allocation_unit,allocation_method,from_cost_object,conditions,select_from_cost_object,source_type,source_table,target,frequency,day_of_month,schedule_automatic_imports,days_interval,interval_start_date,last_run,week_day"
             },
             "returnTableMetadata": {
                 "type": "JSON_LITERAL",
@@ -11671,6 +11693,37 @@
                 "sourceEventDefinition": {
                     "id": null,
                     "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "type": "UXEVENT"
+                }
+            },
+            {
+                "eventMappingId": "cmaacjzeaataajjdvddffhhvbbdwhbrjja",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_FAILED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "cmaacjzeaataajjdwddffhhvhheexhhhalt",
+                        "type": "CLIENT_SCRIPT",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "clientScript": {
+                            "sysId": "8f7ac15b1b8b861089a011761a4bcb76",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_FETCH_FAILED",
                     "type": "UXEVENT"
                 }
             }
@@ -12235,6 +12288,24 @@
                         "clientScript": null,
                         "conditional": null,
                         "broker": null
+                    },
+                    {
+                        "targetId": "cmaaclddddsaajjgdddffhhvxkmfffbbbh",
+                        "type": "DATABROKER_OP",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": {
+                            "dataBrokerId": "9664d48053461010cbc2ddeeff7b128e",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            },
+                            "operationName": "REFRESH",
+                            "parentResourceId": "look_up_data_import_setup_record"
+                        },
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
                     }
                 ],
                 "sourceEventDefinition": {
@@ -12414,7 +12485,7 @@
     {
         "elementId": "get_all_fields_for_source",
         "elementLabel": "Get Source dropdown with parent fields",
-        "readEvaluationMode": "EAGER",
+        "readEvaluationMode": "EXPLICIT",
         "definition": {
             "id": "ca3df8a41bf2c29089a011761a4bcbd7",
             "type": "TRANSFORM"
@@ -12442,37 +12513,7 @@
             }
         },
         "eventMappings": [
-            {
-                "eventMappingId": "cmaaeefflwaazaabbzhhddffhhvggtpbnhccee",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
-                "sourceEventCorrelationId": null,
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "targetId": "cmaaeefflwaazaabbziiddffhhvaaefbnvwbb",
-                        "type": "CLIENT_SCRIPT",
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "clientScript": {
-                            "sysId": "9f7ac15b1b8b861089a011761a4bcb7f",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            }
-                        },
-                        "conditional": null,
-                        "broker": null
-                    }
-                ],
-                "sourceEventDefinition": {
-                    "id": null,
-                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
-                    "type": "UXEVENT"
-                }
-            }
+            
         ]
     }
 ]</data>
@@ -13016,7 +13057,10 @@
     },
     {
         "id": "",
-        "initialValue": null,
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": ""
+        },
         "name": "sourceTable",
         "shape": "",
         "valueType": "string"
@@ -13131,13 +13175,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 15:21:42</sys_created_on>
         <sys_id>b67a815b1b8b861089a011761a4bcb71</sys_id>
-        <sys_mod_count>400</sys_mod_count>
+        <sys_mod_count>423</sys_mod_count>
         <sys_name>Import-Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_b67a815b1b8b861089a011761a4bcb71</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-08-21 18:02:20</sys_updated_on>
+        <sys_updated_on>2024-08-27 20:16:19</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
