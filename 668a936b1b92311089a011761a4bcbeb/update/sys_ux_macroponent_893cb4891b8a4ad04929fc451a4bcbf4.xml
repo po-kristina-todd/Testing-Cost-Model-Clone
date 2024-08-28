@@ -5798,7 +5798,7 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconsole.log(`route at time of viewport load ${api.state.customRecordRoute}`);\n\tconst requiredFields = {\n\t\ttable: api.context.props.table,\n\t\tsysId: api.context.props.sysId\n\t};\n\t\n\n\treturn {\n\t\tviewportElementId: \"viewport_1\",\n\t\troute: api.state.customRecordRoute,\n\t\tfields: requiredFields,\n\t\tparams: null\n\t};\n}",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\treturn {\n\t\tviewportElementId: \"viewport_1\",\n\t\troute: api.state.customRecordRoute,\n\t\tfields: api.state.requiredFields,\n\t\tparams: api.state.optionalParams\n\t};\n}",
                         "scriptSysId": null,
                         "target": null
                     },
@@ -6091,20 +6091,42 @@
         "name": "customRecordRoute",
         "shape": "",
         "valueType": "string"
+    },
+    {
+        "fieldType": "json",
+        "id": "",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": {}
+        },
+        "name": "requiredFields",
+        "shape": "",
+        "valueType": "json"
+    },
+    {
+        "fieldType": "json",
+        "id": "",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": {}
+        },
+        "name": "optionalParams",
+        "shape": "",
+        "valueType": "json"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-05-06 21:30:13</sys_created_on>
         <sys_id>893cb4891b8a4ad04929fc451a4bcbf4</sys_id>
-        <sys_mod_count>17</sys_mod_count>
+        <sys_mod_count>18</sys_mod_count>
         <sys_name>Default</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_893cb4891b8a4ad04929fc451a4bcbf4</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-05 19:24:57</sys_updated_on>
+        <sys_updated_on>2024-08-15 17:37:44</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=893cb4891b8a4ad04929fc451a4bcbf4"/>
 </record_update>
