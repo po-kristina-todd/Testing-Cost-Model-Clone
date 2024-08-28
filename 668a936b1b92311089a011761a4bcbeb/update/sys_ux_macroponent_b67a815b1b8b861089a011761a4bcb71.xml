@@ -388,6 +388,92 @@
                                                             "id": "d37ce8abca89d02905fed903c8e34d8e",
                                                             "type": "MACROPONENT"
                                                         },
+                                                        "elementLabel": "Button 3",
+                                                        "elementId": "button_3",
+                                                        "eventMappings": [
+                                                            {
+                                                                "eventMappingId": "cmaaeggeecyddaaddyjjddffhhvlscaanyfhh",
+                                                                "isConfiguration": false,
+                                                                "offRowStorageId": null,
+                                                                "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                                "sourceEventCorrelationId": null,
+                                                                "sourceEventSysId": null,
+                                                                "targets": [
+                                                                    {
+                                                                        "targetId": "cmaaeggeecyddaaddyaddffhhvyzccalyrgg",
+                                                                        "type": "CLIENT_SCRIPT",
+                                                                        "declarativeAction": null,
+                                                                        "event": null,
+                                                                        "operation": null,
+                                                                        "clientScript": {
+                                                                            "sysId": "3dde1adf1b474a504929fc451a4bcbdf",
+                                                                            "payload": {
+                                                                                "type": "JSON_LITERAL",
+                                                                                "value": {}
+                                                                            }
+                                                                        },
+                                                                        "conditional": null,
+                                                                        "broker": null
+                                                                    }
+                                                                ],
+                                                                "sourceEventDefinition": {
+                                                                    "id": null,
+                                                                    "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                                    "type": "UXEVENT"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "propertyValues": {
+                                                            "label": {
+                                                                "type": "TRANSLATION_LITERAL",
+                                                                "value": {
+                                                                    "code": null,
+                                                                    "message": "Reload",
+                                                                    "comment": ""
+                                                                }
+                                                            },
+                                                            "variant": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "secondary"
+                                                            },
+                                                            "size": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "md"
+                                                            },
+                                                            "disabled": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "icon": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": null
+                                                            },
+                                                            "tooltipContent": {
+                                                                "type": "TRANSLATION_LITERAL",
+                                                                "value": {
+                                                                    "code": null,
+                                                                    "message": "Enter a label",
+                                                                    "comment": ""
+                                                                }
+                                                            },
+                                                            "configAria": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": {}
+                                                            }
+                                                        },
+                                                        "isHidden": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": null
+                                                        },
+                                                        "preset": null,
+                                                        "slot": null,
+                                                        "styles": null
+                                                    },
+                                                    {
+                                                        "definition": {
+                                                            "id": "d37ce8abca89d02905fed903c8e34d8e",
+                                                            "type": "MACROPONENT"
+                                                        },
                                                         "elementLabel": "Start Import Button",
                                                         "elementId": "start_import_button",
                                                         "eventMappings": [
@@ -552,6 +638,13 @@
                                                                 "element_id": "save_button",
                                                                 "styles": {
                                                                     "align-self": "flex-end"
+                                                                }
+                                                            },
+                                                            {
+                                                                "element_id": "button_3",
+                                                                "styles": {
+                                                                    "align-self": "flex-end",
+                                                                    "width": ""
                                                                 }
                                                             },
                                                             {
@@ -5550,7 +5643,7 @@
                                                             "box-sizing": "border-box",
                                                             "column-gap": "var(--now-scalable-space--sm)",
                                                             "padding-bottom": "var(--now-scalable-space--md)",
-                                                            "grid-template-columns": "20.000180383650306fr 19.99974976280834fr 60.00006985354135fr"
+                                                            "grid-template-columns": "27.000315652438196fr 12.999614494020449fr 60.00006985354135fr"
                                                         },
                                                         "type": "grid"
                                                     },
@@ -5609,12 +5702,12 @@
                                                             ],
                                                             "children": [
                                                                 {
-                                                                    "width": 20.000180383650306,
+                                                                    "width": 27.000315652438196,
                                                                     "unit": "%",
                                                                     "columnNumber": 1
                                                                 },
                                                                 {
-                                                                    "width": 19.99974976280834,
+                                                                    "width": 12.999614494020449,
                                                                     "unit": "%",
                                                                     "columnNumber": 2
                                                                 },
@@ -12826,6 +12919,9 @@
   "message" : "Record must be saved with all required fields before you can start the import",
   "comment" : ""
 }, {
+  "message" : "Reload",
+  "comment" : ""
+}, {
   "message" : "Saturday",
   "comment" : ""
 }, {
@@ -13016,9 +13112,7 @@
         "id": "",
         "initialValue": {
             "type": "JSON_LITERAL",
-            "value": {
-                "target": "x_prop_pocm_operational_data"
-            }
+            "value": {}
         },
         "name": "importRecordObj",
         "shape": "",
@@ -13175,13 +13269,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 15:21:42</sys_created_on>
         <sys_id>b67a815b1b8b861089a011761a4bcb71</sys_id>
-        <sys_mod_count>423</sys_mod_count>
+        <sys_mod_count>429</sys_mod_count>
         <sys_name>Import-Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_b67a815b1b8b861089a011761a4bcb71</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-08-27 20:16:19</sys_updated_on>
+        <sys_updated_on>2024-08-28 19:13:13</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
