@@ -22,18 +22,22 @@ function handler({
     imports
 }) {
 
+    var recLookup = api.data.look_up_data_import_setup_record.result;
     var roleArr = api.context.session.user.roles; 
     var adminCheck = roleArr.indexOf('x_prop_pocm.admin');
-    var canView = true;
+    var canView = "yes";
     if (api.context.props.sys != '-1') {
-        var user = api.context.session.user.sys_id; 
-        var dataOwner = api.data.look_up_data_import_setup_record.result.data_owner.value;
+        var user = api.context.session.user.sys_id;
+        var dataOwner = '';
+        if(recLookup.data_owner){
+        dataOwner = recLookup.data_owner.value;
+        } 
         if ((adminCheck == -1) && (user != dataOwner)) {
-            canView = false;
+            canView = "no";
         }
     } else {
         if(adminCheck == -1){
-            canView = false;
+            canView = "no";
         }
     }
     api.setState('canView', canView);
@@ -43,14 +47,14 @@ function handler({
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-08-07 13:17:37</sys_created_on>
         <sys_id>6bd4d162dbbf869047e2c58a13961940</sys_id>
-        <sys_mod_count>37</sys_mod_count>
+        <sys_mod_count>73</sys_mod_count>
         <sys_name>Is User Data Owner</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_6bd4d162dbbf869047e2c58a13961940</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-08-12 17:17:56</sys_updated_on>
+        <sys_updated_on>2024-08-28 18:11:27</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>
