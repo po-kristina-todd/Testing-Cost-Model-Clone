@@ -23,15 +23,10 @@ function handler({
 }) {
     var mainObj = {...api.state.importRecordObj};
 
-    // if (Object.keys(mainObj).length > 0){
-    //     console.log('++++++++++++++++++super not empty');
-    //     return;
-    // } 
-    console.log('++++++++++++++++++super empty');
     var recordInfo = api.data.look_up_data_import_setup_record.result;
-    console.log('++++++++++rec info ' , recordInfo);
+
     var sys = api.context.props.sys;
-    console.log('++++++++++++++++++set defaults'+sys , mainObj);
+
     if (sys == '-1') {
         mainObj = {
             'cost_model': api.context.props.costModel || '',
@@ -58,7 +53,7 @@ function handler({
             'cost_model': recordInfo.cost_model.value,
             'conditions': recordInfo.conditions.value,
             'allocation_unit': recordInfo.allocation_unit.value,
-            'data_owner': recordInfo.data_owner.value,
+            'data_owner': recordInfo.data_owner.value || '',
             'from_cost_object': recordInfo.from_cost_object.value,
             'import_file': recordInfo.import_file.value,
             'select_from_cost_object': recordInfo.select_from_cost_object.value,
@@ -77,7 +72,6 @@ function handler({
 
         api.setState('sysForAttachment', recordInfo._row_data.uniqueValue);
     }
-    console.log('++++++++++++++++++after defaults',mainObj);
 
     //sets the main record object to be used by the page
     api.setState('importRecordObj', mainObj);
@@ -85,6 +79,7 @@ function handler({
     var roleArr = api.context.session.user.roles;//api.state.rolesOfUser;
     var adminCheck = roleArr.indexOf('x_prop_pocm.admin');
     var blockAccess = false;
+
     if(adminCheck == -1){
         var user = api.context.session.user.sys_id; //api.state.userID;
         if(user != mainObj.data_owner){
@@ -121,9 +116,10 @@ function handler({
         api.setState('availableTargetTables', '{"targetTables":"' + mainTargetTable + '"}');
     }
     
-    var allocationUnitQuery = 'allocation_methodology.sys_id='+mainObj.allocation_method +'^ORallocation_methodology.nameSTARTSWITH'+mainObj.allocation_method;
+    var allocationUnitQuery = 'allocation_methodology=80cf382f1b22fd1089a011761a4bcb7b'//allocation_methodology='+mainObj.allocation_method;
     
     api.setState('allocationUnitQuery', allocationUnitQuery);
+    api.data.allocation_methods.refresh();
 
     //builds options for the monthly date value on the monthly schedule type
     var dateArr = [];
@@ -147,21 +143,20 @@ function handler({
     if (mainObj.import_file != '' && mainObj.import_file != null) {
         api.setState('hasAttachment',true);
     }
-    console.log('+++++++++++++++++++++ to the finish and beyond');
 }]]></script>
         <script_api_version>2.0.0</script_api_version>
         <sys_class_name>sys_ux_client_script</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 21:35:15</sys_created_on>
         <sys_id>3dde1adf1b474a504929fc451a4bcbdf</sys_id>
-        <sys_mod_count>209</sys_mod_count>
+        <sys_mod_count>215</sys_mod_count>
         <sys_name>setPageDefaults</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_3dde1adf1b474a504929fc451a4bcbdf</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-08-29 15:45:53</sys_updated_on>
+        <sys_updated_on>2024-08-29 16:42:08</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>
