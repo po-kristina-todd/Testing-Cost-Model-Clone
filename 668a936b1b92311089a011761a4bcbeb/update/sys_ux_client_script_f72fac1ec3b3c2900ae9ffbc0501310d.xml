@@ -16,34 +16,52 @@
 * @param {ApiHelpers} params.helpers
 */
 function handler({api, event, helpers, imports}) {
-    let customRecordRoute = "";
     const table = api.context.props.table;
-    
+    const recordSysId = api.context.props.sysId;
+
+    let customRecordRoute = "";
+    let requiredFields = {};
+    let optionalParams = {};
     switch(table) {
         case "x_prop_pocm_cost_model":
-        customRecordRoute = "cost-model-record";
-        break;
+            customRecordRoute = "cost-model-record";
+            requiredFields = {costModelSysId: recordSysId};
+            optionalParams = {processExeSysId: ""};
+            break;
         case "x_prop_pocm_cost_object":
-        customRecordRoute = "cost-object-record";
-        break;
+            customRecordRoute = "cost-object-record";
+            requiredFields = {costObjectID: recordSysId};
+            break;
         case "x_prop_enablement_data_import_definition":
-        customRecordRoute = "data-import-record";
-        break;
+            customRecordRoute = "data-import-record";
+            requiredFields = {table: table};
+            optionalParams = {sys: recordSysId};
+            break;
         case "x_prop_enablement_data_translation_rule":
-        customRecordRoute = "data-translation-record";
-        break;
+            customRecordRoute = "data-translation-record";
+            requiredFields = {sysId: recordSysId};
+            optionalParams = {costModel: ""};
+            break;
         case "x_prop_enablement_category_mapping_rules":
-        customRecordRoute = "category-mapping-rule-record";
-        break;
+            customRecordRoute = "category-mapping-rule-record";
+            requiredFields = {table: table, sysId: recordSysId};
+            optionalParams = {costModel: ""};
+            break;
         case "x_prop_pocm_mapping_rule":
-        customRecordRoute = "transaction-mapping-rule-record";
-        break;
+            customRecordRoute = "transaction-mapping-rule-record";
+            requiredFields = {table: table, sysId: recordSysId};
+            optionalParams = {costModel: ""};
+            break;
         case "x_prop_pocm_allocation_rule":
-        customRecordRoute = "allocation-rule-record";
-        break;
+            customRecordRoute = "allocation-rule-record";
+            requiredFields = {table: table, sysId: recordSysId};
+            optionalParams = {costModel: ""};
+            break;
     }
 
     api.setState("customRecordRoute", customRecordRoute);
+    api.setState("requiredFields", requiredFields);
+    api.setState("optionalParams", optionalParams);
     api.viewports.isRouteInitializationCompleted(true);
 }]]></script>
         <script_api_version>2.0.0</script_api_version>
@@ -51,14 +69,14 @@ function handler({api, event, helpers, imports}) {
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-08-05 18:50:38</sys_created_on>
         <sys_id>f72fac1ec3b3c2900ae9ffbc0501310d</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_mod_count>13</sys_mod_count>
         <sys_name>Determine Custom Record Route</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_f72fac1ec3b3c2900ae9ffbc0501310d</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-05 19:31:48</sys_updated_on>
+        <sys_updated_on>2024-08-15 18:05:58</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>
