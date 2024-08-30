@@ -13990,7 +13990,7 @@
                                                                     "script": {
                                                                         "apiVersion": "1.0.0",
                                                                         "controllerElementId": null,
-                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst targetTable = api.state.addNewData.destination;\n\tconst sourceType = api.state.addNewData.source;\n\tconst allocationMethod = api.state.addNewData.type;\n\n\treturn {\n\t\troute: \"data-import-set-up\",\n\t\tfields: {\n\t\t\ttable: targetTable,\n\t\t\tsource: \"external\"\n\t\t},\n\t\tparams: {\n\t\t\tsys: \"-1\",\n\t\t\tcostModel: api.state.selectedCostModel,\n\t\t\tallocationMethod: allocationMethod\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst targetTable = api.state.addNewData.destination;\n\tconst sourceType = api.state.addNewData.source;\n\tconst allocationMethod = api.state.addNewData.type;\n\n\treturn {\n\t\troute: \"data-import-set-up\",\n\t\tfields: {\n\t\t\ttable: targetTable,\n\t\t\tsource: \"external\"\n\t\t},\n\t\tparams: {\n\t\t\tsys: \"-1\",\n\t\t\tcostModel: api.state.selectedCostModel,\n\t\t\tallocationMethod: allocationMethod,\n\t\t\tsourceTable: `${targetTable}_import`\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                         "scriptSysId": null,
                                                                         "target": null
                                                                     },
@@ -16715,6 +16715,45 @@
                         "operation": null,
                         "targetId": "clzuiioehoaabbxfddbhhqplkmaiddj",
                         "type": "EVENT"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                            "payload": {
+                                "script": {
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: 'standard-record',\n\t\tfields: {\n\t\t\t'table': 'x_prop_enablement_data_import_definition', \n\t\t\t'sysId': api.data.get_last_data_run.results[0].sys_id.value\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: api.data.get_last_data_run.results[0].source.displayValue,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                    "scriptSysId": null,
+                                    "target": null
+                                },
+                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                            },
+                            "sysId": "8aa30e2bc303021022c4d41d050131bf"
+                        },
+                        "operation": null,
+                        "targetId": "cmaagtovufaabbxfddbhhqdffriiaargw",
+                        "type": "EVENT"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": {
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            },
+                            "sysId": "fcd30513c387821022c4d41d0501318d"
+                        },
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "targetId": "cmaagtpohvaabbxuddbhhqztbbbbtrsq",
+                        "type": "CLIENT_SCRIPT"
                     }
                 ]
             }
@@ -17327,14 +17366,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-02 14:52:36</sys_created_on>
         <sys_id>d4d3c9dfc347821022c4d41d05013182</sys_id>
-        <sys_mod_count>661</sys_mod_count>
+        <sys_mod_count>663</sys_mod_count>
         <sys_name>Admin Home</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d4d3c9dfc347821022c4d41d05013182</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-29 20:38:02</sys_updated_on>
+        <sys_updated_on>2024-08-30 14:43:05</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d4d3c9dfc347821022c4d41d05013182"/>
 </record_update>
