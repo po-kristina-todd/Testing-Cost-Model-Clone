@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.Check for read access</api_name>
+        <description>checks to see if you have read access to the record</description>
+        <mutates_server_data>false</mutates_server_data>
+        <name>Check for read access</name>
+        <output_schema/>
+        <private>false</private>
+        <props>[&#13;
+{&#13;
+        "name": "tableName",&#13;
+        "label": "Table Name",&#13;
+        "description": "Table we are retrieving info from",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    },&#13;
+    {&#13;
+        "name": "sys",&#13;
+        "label": "Sys",&#13;
+        "description": "Sys ID of record",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    }&#13;
+]</props>
+        <required_translations>[ {
+  "message" : "Sys",
+  "comment" : ""
+}, {
+  "message" : "Sys ID of record",
+  "comment" : ""
+}, {
+  "message" : "Table Name",
+  "comment" : ""
+}, {
+  "message" : "Table we are retrieving info from",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(input){
+	let canRead = false;
+	const sys = input.sys;
+	const table = input.tableName;
+
+	var gr = new GlideRecord(table);
+	if (gr.get(sys)){
+		canRead = gr.canRead();
+	}
+	gs.info(canRead);
+	return canRead;
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-09-03 17:47:58</sys_created_on>
+        <sys_id>14e60e2b1bd412904929fc451a4bcbc0</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Check for read access</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_14e60e2b1bd412904929fc451a4bcbc0</sys_update_name>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-09-03 18:09:33</sys_updated_on>
+    </sys_ux_data_broker_transform>
+</record_update>
