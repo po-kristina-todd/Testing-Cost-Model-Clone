@@ -1274,6 +1274,36 @@
                                                             "clientScript": null,
                                                             "conditional": null,
                                                             "broker": null
+                                                        },
+                                                        {
+                                                            "targetId": "cmaamsflphaaccccoddffhhtggghhksbwaa",
+                                                            "type": "EVENT",
+                                                            "declarativeAction": null,
+                                                            "event": {
+                                                                "sysId": "32408b42ff7a10109046e490703bf176",
+                                                                "payload": {
+                                                                    "type": "MAP_CONTAINER",
+                                                                    "container": {
+                                                                        "propName": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "costModelToRun"
+                                                                        },
+                                                                        "value": {
+                                                                            "type": "EVENT_PAYLOAD_BINDING",
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "value"
+                                                                                ]
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                },
+                                                                "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                                                            },
+                                                            "operation": null,
+                                                            "clientScript": null,
+                                                            "conditional": null,
+                                                            "broker": null
                                                         }
                                                     ],
                                                     "sourceEventDefinition": {
@@ -2425,7 +2455,71 @@
                                                                                 "preset": null,
                                                                                 "elementLabel": "Button 2",
                                                                                 "eventMappings": [
-                                                                                    
+                                                                                    {
+                                                                                        "eventMappingId": "cmaamsiiffdhaaccccaaddffhhtonlusjjib",
+                                                                                        "isConfiguration": false,
+                                                                                        "offRowStorageId": null,
+                                                                                        "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                                                        "sourceEventCorrelationId": null,
+                                                                                        "sourceEventSysId": null,
+                                                                                        "targets": [
+                                                                                            {
+                                                                                                "targetId": "cmaamsiiffdhaaccccbbddffhhtpddffffhwcc",
+                                                                                                "type": "EVENT",
+                                                                                                "declarativeAction": null,
+                                                                                                "event": {
+                                                                                                    "sysId": "057d23471be102904929fc451a4bcb44",
+                                                                                                    "payload": {
+                                                                                                        "type": "JSON_LITERAL",
+                                                                                                        "value": {
+                                                                                                            "modalId": "[component-id$='custom_2']",
+                                                                                                            "headerLabel": null,
+                                                                                                            "showModal": true,
+                                                                                                            "displayOptions": null,
+                                                                                                            "bare": false,
+                                                                                                            "viewportElementId": null,
+                                                                                                            "viewportRoute": null,
+                                                                                                            "viewportFields": null,
+                                                                                                            "viewportParams": null
+                                                                                                        }
+                                                                                                    },
+                                                                                                    "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_fa8606f61ba98e504929fc451a4bcb1d"
+                                                                                                },
+                                                                                                "operation": null,
+                                                                                                "clientScript": null,
+                                                                                                "conditional": null,
+                                                                                                "broker": null
+                                                                                            },
+                                                                                            {
+                                                                                                "targetId": "cmaamsimgzaaccddiddffhhthdkffyaiiz",
+                                                                                                "type": "EVENT",
+                                                                                                "declarativeAction": null,
+                                                                                                "event": {
+                                                                                                    "sysId": "32408b42ff7a10109046e490703bf176",
+                                                                                                    "payload": {
+                                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                                                        "script": {
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tpropName: \"updateExistingData\",\n\t\tvalue: {\n\t\t\t\"costModelSysId\": api.state.selectedCostModel,\n\t\t\t\"dataSourceSysId\": \"\",\n\t\t\t\"fieldsChanged\": null,\n\t\t\t\"attachmentSysId\": \"\",\n\t\t\t\"attachmentProcessed\": null\n\t\t}\n\t};\n}",
+                                                                                                            "apiVersion": "1.0.0",
+                                                                                                            "controllerElementId": null,
+                                                                                                            "scriptSysId": null,
+                                                                                                            "target": null
+                                                                                                        }
+                                                                                                    },
+                                                                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                                                                                                },
+                                                                                                "operation": null,
+                                                                                                "clientScript": null,
+                                                                                                "conditional": null,
+                                                                                                "broker": null
+                                                                                            }
+                                                                                        ],
+                                                                                        "sourceEventDefinition": {
+                                                                                            "id": null,
+                                                                                            "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                                                            "type": "UXEVENT"
+                                                                                        }
+                                                                                    }
                                                                                 ],
                                                                                 "propertyValues": {
                                                                                     "label": {
@@ -4142,7 +4236,94 @@
                                             "preset": null,
                                             "elementLabel": "Button Yes",
                                             "eventMappings": [
-                                                
+                                                {
+                                                    "eventMappingId": "cmaamvrffataacceemddffhhtnozlbiina",
+                                                    "isConfiguration": false,
+                                                    "offRowStorageId": null,
+                                                    "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                    "sourceEventCorrelationId": null,
+                                                    "sourceEventSysId": null,
+                                                    "targets": [
+                                                        {
+                                                            "targetId": "cmaamvrffataacceenddffhhtlbbztiiceeii",
+                                                            "type": "EVENT",
+                                                            "declarativeAction": null,
+                                                            "event": {
+                                                                "sysId": "32408b42ff7a10109046e490703bf176",
+                                                                "payload": {
+                                                                    "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                    "script": {
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst updateExistingData = {...api.state.updateExistingData};\n\tupdateExistingData.fieldsChanged = true;\n\treturn {\n\t\tpropName: \"updateExistingData\",\n\t\tvalue: updateExistingData\n\t};\n}",
+                                                                        "apiVersion": "1.0.0",
+                                                                        "controllerElementId": null,
+                                                                        "scriptSysId": null,
+                                                                        "target": null
+                                                                    }
+                                                                },
+                                                                "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                                                            },
+                                                            "operation": null,
+                                                            "clientScript": null,
+                                                            "conditional": null,
+                                                            "broker": null
+                                                        },
+                                                        {
+                                                            "targetId": "cmaamvsccpeeaacceewddffhhtkniinbbhwf",
+                                                            "type": "EVENT",
+                                                            "declarativeAction": null,
+                                                            "event": {
+                                                                "sysId": "d0b94fd01bb546904929fc451a4bcbd9",
+                                                                "payload": {
+                                                                    "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                    "script": {
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst dataSourceSysId = api.state.updateExistingData.dataSourceSysId;\n\tconst targetTable = api.data.get_data_source_target.results[0].target.value;\n\tconst sourceType = api.data.get_data_source_target.results[0].source_type.value;\n\tconsole.log(`datasource ${dataSourceSysId} targetTable ${targetTable} sourceType ${sourceType}`);\n\n\treturn {\n\t\troute: \"data-import-set-up\",\n\t\tfields: {\n\t\t\ttable: targetTable,\n\t\t\tsource: sourceType\n\t\t},\n\t\tparams: {\n\t\t\tsys: dataSourceSysId\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                        "apiVersion": "1.0.0",
+                                                                        "controllerElementId": null,
+                                                                        "scriptSysId": null,
+                                                                        "target": null
+                                                                    }
+                                                                },
+                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_fa8606f61ba98e504929fc451a4bcb1d"
+                                                            },
+                                                            "operation": null,
+                                                            "clientScript": null,
+                                                            "conditional": null,
+                                                            "broker": null
+                                                        },
+                                                        {
+                                                            "targetId": "cmaamvtaahhkaaccffhhddffhhtaasnpbmsbb",
+                                                            "type": "EVENT",
+                                                            "declarativeAction": null,
+                                                            "event": {
+                                                                "sysId": "057d23471be102904929fc451a4bcb44",
+                                                                "payload": {
+                                                                    "type": "JSON_LITERAL",
+                                                                    "value": {
+                                                                        "modalId": "[component-id$='custom_2']",
+                                                                        "headerLabel": null,
+                                                                        "showModal": null,
+                                                                        "displayOptions": null,
+                                                                        "bare": false,
+                                                                        "viewportElementId": null,
+                                                                        "viewportRoute": null,
+                                                                        "viewportFields": null,
+                                                                        "viewportParams": null
+                                                                    }
+                                                                },
+                                                                "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_fa8606f61ba98e504929fc451a4bcb1d"
+                                                            },
+                                                            "operation": null,
+                                                            "clientScript": null,
+                                                            "conditional": null,
+                                                            "broker": null
+                                                        }
+                                                    ],
+                                                    "sourceEventDefinition": {
+                                                        "id": null,
+                                                        "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                        "type": "UXEVENT"
+                                                    }
+                                                }
                                             ],
                                             "propertyValues": {
                                                 "label": {
@@ -4198,7 +4379,44 @@
                                             "preset": null,
                                             "elementLabel": "Button No",
                                             "eventMappings": [
-                                                
+                                                {
+                                                    "eventMappingId": "cmaamwaafreaaccffkddffhhtbbfbjjoddjii",
+                                                    "isConfiguration": false,
+                                                    "offRowStorageId": null,
+                                                    "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                    "sourceEventCorrelationId": null,
+                                                    "sourceEventSysId": null,
+                                                    "targets": [
+                                                        {
+                                                            "targetId": "cmaamwaafreaaccfflddffhhtixstxdwq",
+                                                            "type": "EVENT",
+                                                            "declarativeAction": null,
+                                                            "event": {
+                                                                "sysId": "32408b42ff7a10109046e490703bf176",
+                                                                "payload": {
+                                                                    "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                    "script": {
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst updateExistingData = {...api.state.updateExistingData};\n\tupdateExistingData.fieldsChanged = false;\n\treturn {\n\t\tpropName: \"updateExistingData\",\n\t\tvalue: updateExistingData\n\t};\n}",
+                                                                        "apiVersion": "1.0.0",
+                                                                        "controllerElementId": null,
+                                                                        "scriptSysId": null,
+                                                                        "target": null
+                                                                    }
+                                                                },
+                                                                "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                                                            },
+                                                            "operation": null,
+                                                            "clientScript": null,
+                                                            "conditional": null,
+                                                            "broker": null
+                                                        }
+                                                    ],
+                                                    "sourceEventDefinition": {
+                                                        "id": null,
+                                                        "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                                        "type": "UXEVENT"
+                                                    }
+                                                }
                                             ],
                                             "propertyValues": {
                                                 "label": {
@@ -4493,7 +4711,53 @@
                                 "preset": null,
                                 "elementLabel": "Submit",
                                 "eventMappings": [
-                                    
+                                    {
+                                        "eventMappingId": "cmaamwjjkxbaaccffuddffhhtddzypdduz",
+                                        "isConfiguration": false,
+                                        "offRowStorageId": null,
+                                        "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                                        "sourceEventCorrelationId": null,
+                                        "sourceEventSysId": null,
+                                        "targets": [
+                                            {
+                                                "targetId": "cmaamwjjkxbaaccffvddffhhtjsozgghhmgg",
+                                                "type": "DATABROKER_OP",
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": {
+                                                    "dataBrokerId": "6d1096821b9286104929fc451a4bcb74",
+                                                    "payload": {
+                                                        "type": "MAP_CONTAINER",
+                                                        "container": {
+                                                            "tableName": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "x_prop_enablement_data_import_definition"
+                                                            },
+                                                            "sysID": {
+                                                                "type": "STATE_BINDING",
+                                                                "binding": {
+                                                                    "address": [
+                                                                        "updateExistingData",
+                                                                        "dataSourceSysId"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "operationName": "EXECUTE",
+                                                    "parentResourceId": "copy_attachment_to_attachment_field_1"
+                                                },
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "broker": null
+                                            }
+                                        ],
+                                        "sourceEventDefinition": {
+                                            "id": null,
+                                            "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                            "type": "UXEVENT"
+                                        }
+                                    }
                                 ],
                                 "propertyValues": {
                                     "label": {
@@ -4628,8 +4892,14 @@
                         }
                     },
                     "isHidden": {
-                        "type": "JSON_LITERAL",
-                        "value": null
+                        "type": "CLIENT_TRANSFORM_SCRIPT",
+                        "script": {
+                            "apiVersion": "2.0.0",
+                            "controllerElementId": null,
+                            "inlineScript": null,
+                            "scriptSysId": "f604d1abdb58965047e2c58a139619ff",
+                            "target": null
+                        }
                     },
                     "preset": null,
                     "slot": null,
@@ -4685,7 +4955,63 @@
                                 "preset": null,
                                 "elementLabel": "Start Import Button",
                                 "eventMappings": [
-                                    
+                                    {
+                                        "eventMappingId": "cmaamwdguzaaccggkddffhhtjjytiilzddii",
+                                        "isConfiguration": false,
+                                        "offRowStorageId": null,
+                                        "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                                        "sourceEventCorrelationId": null,
+                                        "sourceEventSysId": null,
+                                        "targets": [
+                                            {
+                                                "targetId": "cmaamwdguzaaccgglddffhhtwhlwsddig",
+                                                "type": "DATABROKER_OP",
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": {
+                                                    "dataBrokerId": "fafcac301b66825089a011761a4bcbc4",
+                                                    "payload": {
+                                                        "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                        "script": {
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst jsDate = new Date();\n\tconst formattedDate = jsDate.getFullYear() + '-' +\n\t\t('0' + (jsDate.getMonth() + 1)).slice(-2) + '-' +\n\t\t('0' + jsDate.getDate()).slice(-2) + ' ' +\n\t\t('0' + jsDate.getHours()).slice(-2) + ':' +\n\t\t('0' + jsDate.getMinutes()).slice(-2) + ':' +\n\t\t('0' + jsDate.getSeconds()).slice(-2);\n\treturn {\n\t\tstateObj: {\n\t\t\tlast_run: formattedDate,\n\t\t\timport_status: \"1\",\n\t\t\timport_status_complete: 0\n\t\t},\n\t\tsysID: api.state.updateExistingData.dataSourceSysId,\n\t\ttable: \"x_prop_enablement_data_import_definition\"\n\t};\n}",
+                                                            "apiVersion": "1.0.0",
+                                                            "controllerElementId": null,
+                                                            "scriptSysId": null,
+                                                            "target": null
+                                                        }
+                                                    },
+                                                    "operationName": "EXECUTE",
+                                                    "parentResourceId": "start_import"
+                                                },
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "broker": null
+                                            },
+                                            {
+                                                "targetId": "cmaamwenddffaaccggyddffhhtuniiqvddjb",
+                                                "type": "DATABROKER_OP",
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": {
+                                                    "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {}
+                                                    },
+                                                    "operationName": "REFRESH",
+                                                    "parentResourceId": "get_last_data_run"
+                                                },
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "broker": null
+                                            }
+                                        ],
+                                        "sourceEventDefinition": {
+                                            "id": null,
+                                            "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                            "type": "UXEVENT"
+                                        }
+                                    }
                                 ],
                                 "propertyValues": {
                                     "label": {
@@ -5036,6 +5362,54 @@
         "eventMappings": [
             
         ]
+    },
+    {
+        "elementId": "copy_attachment_to_attachment_field_1",
+        "elementLabel": "Copy attachment to attachment field 1",
+        "readEvaluationMode": "EXPLICIT",
+        "definition": {
+            "id": "6d1096821b9286104929fc451a4bcb74",
+            "type": "TRANSFORM"
+        },
+        "inputValues": {
+            "tableName": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "sysID": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            }
+        },
+        "eventMappings": [
+            
+        ]
+    },
+    {
+        "elementId": "start_import",
+        "elementLabel": "Start Import",
+        "readEvaluationMode": "EXPLICIT",
+        "definition": {
+            "id": "fafcac301b66825089a011761a4bcbc4",
+            "type": "TRANSFORM"
+        },
+        "inputValues": {
+            "stateObj": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "sysID": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            }
+        },
+        "eventMappings": [
+            
+        ]
     }
 ]</data>
         <description/>
@@ -5044,7 +5418,7 @@
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
-        <handled_events>a4b17155db9c1e1047e2c58a139619aa</handled_events>
+        <handled_events>a4b17155db9c1e1047e2c58a139619aa,b604d1abdb58965047e2c58a139619ff</handled_events>
         <interactions/>
         <interfaces/>
         <internal_event_mappings>{}</internal_event_mappings>
@@ -5359,13 +5733,13 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-04-17 16:53:00</sys_created_on>
         <sys_id>fa8606f61ba98e504929fc451a4bcb1d</sys_id>
-        <sys_mod_count>188</sys_mod_count>
+        <sys_mod_count>197</sys_mod_count>
         <sys_name>Data Owner Home</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_fa8606f61ba98e504929fc451a4bcb1d</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-09-03 15:13:23</sys_updated_on>
+        <sys_updated_on>2024-09-03 20:45:04</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
