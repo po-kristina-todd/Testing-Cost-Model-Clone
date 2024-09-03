@@ -3704,7 +3704,7 @@
         "propertyValues": {
             "size": {
                 "type": "JSON_LITERAL",
-                "value": "md"
+                "value": "lg"
             },
             "bare": {
                 "type": "JSON_LITERAL",
@@ -3797,8 +3797,14 @@
                         }
                     },
                     "isHidden": {
-                        "type": "JSON_LITERAL",
-                        "value": null
+                        "type": "CLIENT_TRANSFORM_SCRIPT",
+                        "script": {
+                            "apiVersion": "2.0.0",
+                            "controllerElementId": null,
+                            "inlineScript": null,
+                            "scriptSysId": "3604d1abdb58965047e2c58a139619ff",
+                            "target": null
+                        }
                     },
                     "preset": null,
                     "slot": null,
@@ -3821,7 +3827,7 @@
                                         "type": "TRANSLATION_LITERAL",
                                         "value": {
                                             "code": null,
-                                            "message": "Choose an existing Data Source to update.",
+                                            "message": "Choose an existing data source to update.",
                                             "comment": ""
                                         }
                                     },
@@ -4008,7 +4014,8 @@
                                             "rules": null,
                                             "styles": {
                                                 "flex-direction": "column",
-                                                "width": "100%"
+                                                "width": "100%",
+                                                "align-items": "stretch"
                                             },
                                             "items": [
                                                 {
@@ -4068,8 +4075,19 @@
                                     }
                                 },
                                 "isHidden": {
-                                    "type": "JSON_LITERAL",
-                                    "value": null
+                                    "type": "UNARY",
+                                    "operation": {
+                                        "operator": "NOT",
+                                        "operand": {
+                                            "type": "STATE_BINDING",
+                                            "binding": {
+                                                "address": [
+                                                    "updateExistingData",
+                                                    "dataSourceSysId"
+                                                ]
+                                            }
+                                        }
+                                    }
                                 },
                                 "slot": null,
                                 "styles": null,
@@ -4235,9 +4253,10 @@
                                             "children": null,
                                             "rules": null,
                                             "styles": {
+                                                "align-items": "center",
                                                 "flex-direction": "row",
-                                                "width": "100%",
-                                                "align-items": "center"
+                                                "gap": "var(--now-scalable-space--md)",
+                                                "display": "flex"
                                             },
                                             "items": [
                                                 {
@@ -4272,15 +4291,23 @@
                                 "items": [
                                     {
                                         "element_id": "stylized_text_12",
-                                        "styles": {}
+                                        "styles": {
+                                            "align-self": "center"
+                                        }
                                     },
                                     {
                                         "element_id": "container_23",
-                                        "styles": {}
+                                        "styles": {
+                                            "width": "250px",
+                                            "align-self": "center"
+                                        }
                                     },
                                     {
                                         "element_id": "container_24",
-                                        "styles": {}
+                                        "styles": {
+                                            "align-self": "center",
+                                            "width": "auto"
+                                        }
                                     }
                                 ],
                                 "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
@@ -4334,8 +4361,14 @@
                         }
                     },
                     "isHidden": {
-                        "type": "JSON_LITERAL",
-                        "value": null
+                        "type": "CLIENT_TRANSFORM_SCRIPT",
+                        "script": {
+                            "apiVersion": "2.0.0",
+                            "controllerElementId": null,
+                            "inlineScript": null,
+                            "scriptSysId": "7604d1abdb58965047e2c58a139619ff",
+                            "target": null
+                        }
                     },
                     "preset": null,
                     "slot": null,
@@ -4359,8 +4392,13 @@
                                         "value": "x_prop_enablement_data_import_definition"
                                     },
                                     "sysId": {
-                                        "type": "JSON_LITERAL",
-                                        "value": "02c1f085db33429047e2c58a1396192a"
+                                        "type": "STATE_BINDING",
+                                        "binding": {
+                                            "address": [
+                                                "updateExistingData",
+                                                "dataSourceSysId"
+                                            ]
+                                        }
                                     },
                                     "view": {
                                         "type": "JSON_LITERAL",
@@ -4432,7 +4470,7 @@
                                     },
                                     "css": {
                                         "type": "JSON_LITERAL",
-                                        "value": "* { }"
+                                        "value": "* { \r\n    margin: 0px\r\n}"
                                     },
                                     "configAria": {
                                         "type": "JSON_LITERAL",
@@ -4463,6 +4501,198 @@
                                         "value": {
                                             "code": null,
                                             "message": "Submit",
+                                            "comment": ""
+                                        }
+                                    },
+                                    "variant": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "primary"
+                                    },
+                                    "size": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "md"
+                                    },
+                                    "disabled": {
+                                        "type": "UNARY",
+                                        "operation": {
+                                            "operator": "NOT",
+                                            "operand": {
+                                                "type": "STATE_BINDING",
+                                                "binding": {
+                                                    "address": [
+                                                        "updateExistingData",
+                                                        "attachmentSysId"
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "icon": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "tooltipContent": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "message": "Enter a label",
+                                            "comment": ""
+                                        }
+                                    },
+                                    "configAria": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {}
+                                    }
+                                },
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "slot": null,
+                                "styles": null
+                            }
+                        ],
+                        "layout": {
+                            "default": {
+                                "type": "flex",
+                                "root": null,
+                                "children": null,
+                                "rules": null,
+                                "styles": {
+                                    "flex-direction": "column"
+                                },
+                                "items": [
+                                    {
+                                        "element_id": "attachments_1",
+                                        "styles": {}
+                                    },
+                                    {
+                                        "element_id": "stylized_text_14",
+                                        "styles": {}
+                                    },
+                                    {
+                                        "element_id": "button_5",
+                                        "styles": {
+                                            "align-self": "flex-end"
+                                        }
+                                    }
+                                ],
+                                "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
+                            },
+                            "version": "3.0.0"
+                        }
+                    }
+                },
+                {
+                    "definition": {
+                        "id": "d356d14b6e293a3020a244b63d278d8f",
+                        "type": "MACROPONENT"
+                    },
+                    "elementLabel": "Start Import Container",
+                    "elementId": "footer_1",
+                    "eventMappings": [
+                        
+                    ],
+                    "propertyValues": {
+                        "ariaRegionName": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "message": "",
+                                "comment": ""
+                            }
+                        },
+                        "includeAriaHeading": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "ariaRegionHeadingLevel": {
+                            "type": "JSON_LITERAL",
+                            "value": "1"
+                        },
+                        "type": {
+                            "type": "JSON_LITERAL",
+                            "value": "section"
+                        },
+                        "ariaRole": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "hideEmptyStateUi": {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        },
+                        "slotWrapperBehavior": {
+                            "type": "JSON_LITERAL",
+                            "value": "fullheight"
+                        }
+                    },
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "preset": null,
+                    "slot": null,
+                    "styles": null,
+                    "overrides": {
+                        "composition": [
+                            {
+                                "elementId": "stylized_text_15",
+                                "definition": {
+                                    "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                                    "type": "MACROPONENT"
+                                },
+                                "preset": null,
+                                "elementLabel": "Start import text",
+                                "eventMappings": [
+                                    
+                                ],
+                                "propertyValues": {
+                                    "text": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "message": "Click the button below to trigger an import from ServiceNow",
+                                            "comment": ""
+                                        }
+                                    },
+                                    "tag": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "h3"
+                                    },
+                                    "css": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "* { \r\n    margin: 0px;\r\n}"
+                                    },
+                                    "configAria": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {}
+                                    }
+                                },
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "slot": null,
+                                "styles": null
+                            },
+                            {
+                                "elementId": "button_6",
+                                "definition": {
+                                    "id": "d37ce8abca89d02905fed903c8e34d8e",
+                                    "type": "MACROPONENT"
+                                },
+                                "preset": null,
+                                "elementLabel": "Start Import Button",
+                                "eventMappings": [
+                                    
+                                ],
+                                "propertyValues": {
+                                    "label": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "message": "Start Import",
                                             "comment": ""
                                         }
                                     },
@@ -4514,90 +4744,15 @@
                                 },
                                 "items": [
                                     {
-                                        "element_id": "attachments_1",
+                                        "element_id": "stylized_text_15",
                                         "styles": {}
                                     },
                                     {
-                                        "element_id": "stylized_text_14",
-                                        "styles": {}
-                                    },
-                                    {
-                                        "element_id": "button_5",
-                                        "styles": {}
+                                        "element_id": "button_6",
+                                        "styles": {
+                                            "align-self": "center"
+                                        }
                                     }
-                                ],
-                                "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
-                            },
-                            "version": "3.0.0"
-                        }
-                    }
-                },
-                {
-                    "definition": {
-                        "id": "d356d14b6e293a3020a244b63d278d8f",
-                        "type": "MACROPONENT"
-                    },
-                    "elementLabel": "Footer 1",
-                    "elementId": "footer_1",
-                    "eventMappings": [
-                        
-                    ],
-                    "propertyValues": {
-                        "ariaRegionName": {
-                            "type": "TRANSLATION_LITERAL",
-                            "value": {
-                                "code": null,
-                                "message": "",
-                                "comment": ""
-                            }
-                        },
-                        "includeAriaHeading": {
-                            "type": "JSON_LITERAL",
-                            "value": false
-                        },
-                        "ariaRegionHeadingLevel": {
-                            "type": "JSON_LITERAL",
-                            "value": "1"
-                        },
-                        "type": {
-                            "type": "JSON_LITERAL",
-                            "value": "section"
-                        },
-                        "ariaRole": {
-                            "type": "JSON_LITERAL",
-                            "value": ""
-                        },
-                        "hideEmptyStateUi": {
-                            "type": "JSON_LITERAL",
-                            "value": true
-                        },
-                        "slotWrapperBehavior": {
-                            "type": "JSON_LITERAL",
-                            "value": "fullheight"
-                        }
-                    },
-                    "isHidden": {
-                        "type": "JSON_LITERAL",
-                        "value": null
-                    },
-                    "preset": null,
-                    "slot": null,
-                    "styles": null,
-                    "overrides": {
-                        "composition": [
-                            
-                        ],
-                        "layout": {
-                            "default": {
-                                "type": "flex",
-                                "root": null,
-                                "children": null,
-                                "rules": null,
-                                "styles": {
-                                    "flex-direction": "column"
-                                },
-                                "items": [
-                                    
                                 ],
                                 "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
                             },
@@ -4631,7 +4786,9 @@
                         },
                         {
                             "element_id": "footer_1",
-                            "styles": {}
+                            "styles": {
+                                "align-self": "center"
+                            }
                         }
                     ],
                     "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
@@ -5094,7 +5251,10 @@
   "message" : "Ask my Admin",
   "comment" : ""
 }, {
-  "message" : "Choose an existing Data Source to update.",
+  "message" : "Choose an existing data source to update.",
+  "comment" : ""
+}, {
+  "message" : "Click the button below to trigger an import from ServiceNow",
   "comment" : ""
 }, {
   "message" : "Data Source",
@@ -5116,6 +5276,9 @@
   "comment" : ""
 }, {
   "message" : "No",
+  "comment" : ""
+}, {
+  "message" : "Start Import",
   "comment" : ""
 }, {
   "message" : "Submit",
@@ -5174,19 +5337,35 @@
         "name": "costModelToRun",
         "shape": "",
         "valueType": "string"
+    },
+    {
+        "fieldType": "json",
+        "id": "",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": {
+                "attachmentProcessed": null,
+                "attachmentSysId": null,
+                "dataSourceSysId": null,
+                "fieldsChanged": null
+            }
+        },
+        "name": "updateExistingData",
+        "shape": "",
+        "valueType": "json"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-04-17 16:53:00</sys_created_on>
         <sys_id>fa8606f61ba98e504929fc451a4bcb1d</sys_id>
-        <sys_mod_count>174</sys_mod_count>
+        <sys_mod_count>188</sys_mod_count>
         <sys_name>Data Owner Home</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_fa8606f61ba98e504929fc451a4bcb1d</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-08-30 20:51:45</sys_updated_on>
+        <sys_updated_on>2024-09-03 15:13:23</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
