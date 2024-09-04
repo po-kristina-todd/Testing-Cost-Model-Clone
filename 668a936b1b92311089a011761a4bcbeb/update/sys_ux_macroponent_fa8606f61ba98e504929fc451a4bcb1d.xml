@@ -4007,7 +4007,62 @@
                                             "preset": null,
                                             "elementLabel": "Select Data Source",
                                             "eventMappings": [
-                                                
+                                                {
+                                                    "eventMappingId": "cmaanwekukaaccjjpddffhhtgaamaaffggubb",
+                                                    "isConfiguration": false,
+                                                    "offRowStorageId": null,
+                                                    "sourceEventApiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
+                                                    "sourceEventCorrelationId": null,
+                                                    "sourceEventSysId": null,
+                                                    "targets": [
+                                                        {
+                                                            "targetId": "cmaanwekukaaccjjqddffhhtczvubccwdd",
+                                                            "type": "EVENT",
+                                                            "declarativeAction": null,
+                                                            "event": {
+                                                                "sysId": "32408b42ff7a10109046e490703bf176",
+                                                                "payload": {
+                                                                    "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                    "script": {
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst updateExistingData = {...api.state.updateExistingData};\n\tupdateExistingData.dataSourceSysId = event.payload.value;\n\treturn {\n\t\tpropName: \"updateExistingData\",\n\t\tvalue: updateExistingData\n\t};\n}",
+                                                                        "apiVersion": "1.0.0",
+                                                                        "controllerElementId": null,
+                                                                        "scriptSysId": null,
+                                                                        "target": null
+                                                                    }
+                                                                },
+                                                                "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                                                            },
+                                                            "operation": null,
+                                                            "clientScript": null,
+                                                            "conditional": null,
+                                                            "broker": null
+                                                        },
+                                                        {
+                                                            "targetId": "cmaanwljggjjaacccjjddffhhtibbkijfwm",
+                                                            "type": "DATABROKER_OP",
+                                                            "declarativeAction": null,
+                                                            "event": null,
+                                                            "operation": {
+                                                                "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                                                                "payload": {
+                                                                    "type": "JSON_LITERAL",
+                                                                    "value": {}
+                                                                },
+                                                                "operationName": "REFRESH",
+                                                                "parentResourceId": "get_data_source_target"
+                                                            },
+                                                            "clientScript": null,
+                                                            "conditional": null,
+                                                            "broker": null
+                                                        }
+                                                    ],
+                                                    "sourceEventDefinition": {
+                                                        "id": null,
+                                                        "apiName": "sn_select.NOW_SELECT#SELECTED_ITEM_SET",
+                                                        "type": "UXEVENT"
+                                                    }
+                                                }
                                             ],
                                             "propertyValues": {
                                                 "size": {
@@ -5457,6 +5512,75 @@
             },
             "includeEmpty": {
                 "type": "JSON_LITERAL",
+                "value": true
+            }
+        },
+        "eventMappings": [
+            
+        ]
+    },
+    {
+        "elementId": "get_data_source_target",
+        "elementLabel": "Get data source target",
+        "readEvaluationMode": "EAGER",
+        "definition": {
+            "id": "b997a84053021010cbc2ddeeff7b1228",
+            "type": "COMPOSITE"
+        },
+        "inputValues": {
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_enablement_data_import_definition"
+            },
+            "encodedQuery": {
+                "type": "CLIENT_TRANSFORM",
+                "transform": {
+                    "operator": "CONCAT",
+                    "operands": {
+                        "type": "LIST_CONTAINER",
+                        "container": [
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "sys_id="
+                            },
+                            {
+                                "type": "STATE_BINDING",
+                                "binding": {
+                                    "address": [
+                                        "updateExistingData",
+                                        "dataSourceSysId"
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            "returnFields": {
+                "type": "JSON_LITERAL",
+                "value": "target,source_type"
+            },
+            "orderBy": {
+                "type": "JSON_LITERAL"
+            },
+            "sortType": {
+                "type": "JSON_LITERAL",
+                "value": "asc"
+            },
+            "limit": {
+                "type": "JSON_LITERAL",
+                "value": "1"
+            },
+            "offset": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "queryCategory": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "returnFieldMetadata": {
+                "type": "JSON_LITERAL",
                 "value": false
             }
         },
@@ -5753,7 +5877,15 @@
     },
     {
         "id": "",
-        "initialValue": null,
+        "initialValue": {
+            "binding": {
+                "address": [
+                    "selectedCostModel"
+                ],
+                "category": "props"
+            },
+            "type": "CONTEXT_BINDING"
+        },
         "name": "selectedCostModel",
         "shape": "",
         "valueType": "string"
@@ -5786,13 +5918,13 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-04-17 16:53:00</sys_created_on>
         <sys_id>fa8606f61ba98e504929fc451a4bcb1d</sys_id>
-        <sys_mod_count>199</sys_mod_count>
+        <sys_mod_count>202</sys_mod_count>
         <sys_name>Data Owner Home</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_fa8606f61ba98e504929fc451a4bcb1d</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-09-03 21:17:33</sys_updated_on>
+        <sys_updated_on>2024-09-04 13:38:15</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
