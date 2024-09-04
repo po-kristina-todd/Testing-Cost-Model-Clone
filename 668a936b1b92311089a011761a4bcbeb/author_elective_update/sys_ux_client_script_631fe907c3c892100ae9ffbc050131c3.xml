@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes>e75113c0c3302010de10a0f89d40dd0e</includes>
+        <macroponent display_value="Filtered List View (Reparent)">131fa507c3c892100ae9ffbc05013133</macroponent>
+        <name>simpleListUserPrefState</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ */
+function handler({api, event, helpers, imports}) {
+    // event name
+    const eventName = event.name;
+    
+    // import the getUserPreference method from userPreferenceUtils script includes
+    const {
+        getUserPreference
+    } = imports["sn_record_page.userPreferenceUtils"](api.context.props.userPrefs);
+
+    /**
+     * setWrapListText - toggle the srap list text behavior
+     */
+    const setWrapListText = () => {
+        // show preference name constant
+        const WRAP_LIST_TEXT_PREF_NAME = "workspace.wrapListText";
+
+        // fetch the user's wrap list text preference value
+        const pref = getUserPreference(WRAP_LIST_TEXT_PREF_NAME);
+
+        api.setState('wrapListText', pref);
+    };
+
+    // handle the wrap list text collapsed state based on the macroponent ready & 
+    // macroponent property change events
+    switch(eventName) {
+        case 'MACROPONENT_READY':
+            setWrapListText();
+            break;
+
+        case 'MACROPONENT_PROPERTY_CHANGED':
+            if(event.payload.name === 'userPrefs') 
+                setWrapListText();    
+
+            break;
+
+        default:
+            break;
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-08-20 16:26:05</sys_created_on>
+        <sys_id>631fe907c3c892100ae9ffbc050131c3</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>simpleListUserPrefState</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_631fe907c3c892100ae9ffbc050131c3</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-08-20 16:26:05</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>cf19ae38db479c9ce03ad7c8f4961998</instance_id>
+        <instance_name>ven03997</instance_name>
+        <name>sys_ux_client_script_631fe907c3c892100ae9ffbc050131c3</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;
+    &lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;
+        &lt;controller_preset/&gt;
+        &lt;includes&gt;e75113c0c3302010de10a0f89d40dd0e&lt;/includes&gt;
+        &lt;macroponent display_value="Filtered List View (Reparent)"&gt;131fa507c3c892100ae9ffbc05013133&lt;/macroponent&gt;
+        &lt;name&gt;simpleListUserPrefState&lt;/name&gt;
+        &lt;preset/&gt;
+        &lt;required_translations&gt;[
+    
+]&lt;/required_translations&gt;
+        &lt;script&gt;&lt;![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ */
+function handler({api, event, helpers, imports}) {
+    // event name
+    const eventName = event.name;
+    
+    // import the getUserPreference method from userPreferenceUtils script includes
+    const {
+        getUserPreference
+    } = imports["sn_record_page.userPreferenceUtils"](api.context.props.userPrefs);
+
+    /**
+     * setWrapListText - toggle the srap list text behavior
+     */
+    const setWrapListText = () =&gt; {
+        // show preference name constant
+        const WRAP_LIST_TEXT_PREF_NAME = "workspace.wrapListText";
+
+        // fetch the user's wrap list text preference value
+        const pref = getUserPreference(WRAP_LIST_TEXT_PREF_NAME);
+
+        api.setState('wrapListText', pref);
+    };
+
+    // handle the wrap list text collapsed state based on the macroponent ready &amp; 
+    // macroponent property change events
+    switch(eventName) {
+        case 'MACROPONENT_READY':
+            setWrapListText();
+            break;
+
+        case 'MACROPONENT_PROPERTY_CHANGED':
+            if(event.payload.name === 'userPrefs') 
+                setWrapListText();    
+
+            break;
+
+        default:
+            break;
+    }
+}]]&gt;&lt;/script&gt;
+        &lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;
+        &lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;reece.poulsen&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2024-08-20 16:26:05&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;631fe907c3c892100ae9ffbc050131c3&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;simpleListUserPrefState&lt;/sys_name&gt;
+        &lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_ux_client_script_631fe907c3c892100ae9ffbc050131c3&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;reece.poulsen&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2024-08-20 16:26:05&lt;/sys_updated_on&gt;
+        &lt;target&gt;macroponent&lt;/target&gt;
+        &lt;type&gt;default&lt;/type&gt;
+    &lt;/sys_ux_client_script&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>-642806172</payload_hash>
+        <record_name>simpleListUserPrefState</record_name>
+        <reverted_from/>
+        <source>207bc10e1bdcda1089a011761a4bcb6b</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-08-29 21:32:26</sys_created_on>
+        <sys_id>f28b090e1bdcda1089a011761a4bcb22</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>191a00dd2190000001</sys_recorded_at>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-08-29 21:32:26</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>be8b090ea4dcda10c5ad05e5036bc021</update_guid>
+        <update_guid_history>be8b090ea4dcda10c5ad05e5036bc021:0,303164423a5cda103778353a85b18993:-1777647894,3cf02802fe5cda102a2778dcfa0b2aeb:0,51fafb398098da10fea62d52cf4d585f:-1777647894,31a33ffd1858da10f3fc73a2f353f5f2:0,656babb55358da1064f8c2e86de7c5e5:-1777647894,577a08b933d89a106a10e26b6cdf82dc:0,68980f2de09c9650ceb0f4e668184863:-1777647894,72847ea1ab5c9650130223b01c002f37:0,3bb0a0058f9cd6109e94c9b493985638:-1777647894,70b24ec012d0de108a55477129f05365:-642806172</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-09-04 20:57:03</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>08543511704d4ee0a4a11bd5090fd7a1</sys_id>
+        <sys_metadata>631fe907c3c892100ae9ffbc050131c3</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>simpleListUserPrefState</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_631fe907c3c892100ae9ffbc050131c3</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_631fe907c3c892100ae9ffbc050131c3">f28b090e1bdcda1089a011761a4bcb22</sys_update_version>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-09-04 20:57:03</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
