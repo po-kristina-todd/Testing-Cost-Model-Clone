@@ -3290,7 +3290,7 @@
         "propertyValues": {
             "size": {
                 "type": "JSON_LITERAL",
-                "value": "md"
+                "value": "lg"
             },
             "bare": {
                 "type": "JSON_LITERAL",
@@ -3841,19 +3841,53 @@
     "x_prop_pocm.SIMPLE_LIST#OPEN_DATA_IMPORT": [
         {
             "broker": null,
-            "clientScript": {
-                "payload": {
-                    "type": "JSON_LITERAL",
-                    "value": {}
-                },
-                "sysId": "d97ccd8c1b8646d04929fc451a4bcbcd"
-            },
+            "clientScript": null,
             "conditional": null,
             "declarativeAction": null,
-            "event": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
+                "payload": {
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "controllerElementId": null,
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: 'viewport_2',\n\t\troute: 'data-import-selector-modal',\n\t\tfields: {},\n\t\tparams: {modelId : api.state.selectedCostModel}\n\t};\n}",
+                        "scriptSysId": null,
+                        "target": null
+                    },
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                },
+                "sysId": "f49aa75023071010b1e3c50947bf65de"
+            },
             "operation": null,
-            "targetId": "cmaahaahytiiaabbwqddffhhveetyeehhoaah",
-            "type": "CLIENT_SCRIPT"
+            "targetId": "cmaamzrddhhcaabbwccddffhhwkggzdgwffcc",
+            "type": "EVENT"
+        },
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_47e6786b1b6942904929fc451a4bcbbc",
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {
+                        "bare": false,
+                        "displayOptions": null,
+                        "headerLabel": null,
+                        "modalId": "[component-id$='basic_form_modal_viewport']",
+                        "showModal": true,
+                        "viewportElementId": "viewport_2",
+                        "viewportFields": null,
+                        "viewportParams": null,
+                        "viewportRoute": "allocation-rule-record"
+                    }
+                },
+                "sysId": "1d7ccd8c1b8646d04929fc451a4bcbcd"
+            },
+            "operation": null,
+            "targetId": "cmaamzucghhaabbxgddffhhwlwjvwddvu",
+            "type": "EVENT"
         }
     ],
     "x_prop_pocm.SIMPLE_LIST#OPEN_IMPORT_MODAL": [
@@ -4263,13 +4297,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-04-19 19:00:34</sys_created_on>
         <sys_id>47e6786b1b6942904929fc451a4bcbbc</sys_id>
-        <sys_mod_count>215</sys_mod_count>
+        <sys_mod_count>224</sys_mod_count>
         <sys_name>List View</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_47e6786b1b6942904929fc451a4bcbbc</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-08-30 17:53:11</sys_updated_on>
+        <sys_updated_on>2024-09-04 16:09:52</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
