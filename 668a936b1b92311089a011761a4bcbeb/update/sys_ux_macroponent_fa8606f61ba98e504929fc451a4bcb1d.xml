@@ -4030,7 +4030,7 @@
                                                     "type": "DATA_OUTPUT_BINDING",
                                                     "binding": {
                                                         "address": [
-                                                            "get_cost_model_selector_options",
+                                                            "get_data_source_selector_options",
                                                             "output"
                                                         ]
                                                     }
@@ -5410,6 +5410,59 @@
         "eventMappings": [
             
         ]
+    },
+    {
+        "elementId": "get_data_source_selector_options",
+        "elementLabel": "Get Data Source Selector Options",
+        "readEvaluationMode": "EAGER",
+        "definition": {
+            "id": "86cab34c1b9e4a1489a011761a4bcb20",
+            "type": "TRANSFORM"
+        },
+        "inputValues": {
+            "tableName": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_enablement_data_source_definition"
+            },
+            "query": {
+                "type": "CLIENT_TRANSFORM",
+                "transform": {
+                    "operator": "CONCAT",
+                    "operands": {
+                        "type": "LIST_CONTAINER",
+                        "container": [
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "cost_model="
+                            },
+                            {
+                                "type": "STATE_BINDING",
+                                "binding": {
+                                    "address": [
+                                        "selectedCostModel"
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            "labelField": {
+                "type": "JSON_LITERAL",
+                "value": "source"
+            },
+            "idField": {
+                "type": "JSON_LITERAL",
+                "value": "sys_id"
+            },
+            "includeEmpty": {
+                "type": "JSON_LITERAL",
+                "value": false
+            }
+        },
+        "eventMappings": [
+            
+        ]
     }
 ]</data>
         <description/>
@@ -5733,13 +5786,13 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-04-17 16:53:00</sys_created_on>
         <sys_id>fa8606f61ba98e504929fc451a4bcb1d</sys_id>
-        <sys_mod_count>197</sys_mod_count>
+        <sys_mod_count>199</sys_mod_count>
         <sys_name>Data Owner Home</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_fa8606f61ba98e504929fc451a4bcb1d</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-09-03 20:45:04</sys_updated_on>
+        <sys_updated_on>2024-09-03 21:17:33</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
