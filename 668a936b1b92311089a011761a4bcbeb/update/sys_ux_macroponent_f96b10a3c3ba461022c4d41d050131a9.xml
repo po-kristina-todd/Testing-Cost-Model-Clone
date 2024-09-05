@@ -75,7 +75,7 @@
                                                 },
                                                 "css": {
                                                     "type": "JSON_LITERAL",
-                                                    "value": "* { \n    margin-top: 10px;\n    margin-bottom: 0;\n}"
+                                                    "value": "* { \n    margin-top: 0;\n    margin-bottom: 0;\n}"
                                                 },
                                                 "tag": {
                                                     "type": "JSON_LITERAL",
@@ -163,14 +163,16 @@
                                                 },
                                                 {
                                                     "element_id": "cost_model_description",
-                                                    "styles": {}
+                                                    "styles": {
+                                                        "flex-grow": "1"
+                                                    }
                                                 }
                                             ],
                                             "root": null,
                                             "rules": null,
                                             "styles": {
-                                                "flex-direction": "column",
-                                                "gap": "var(--now-scalable-space--sm)",
+                                                "flex-direction": "row",
+                                                "gap": "var(--now-scalable-space--xl)",
                                                 "width": "100%"
                                             },
                                             "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
@@ -232,10 +234,10 @@
                                 "styles": {
                                     "flex-direction": "column",
                                     "margin": "var(--now-scalable-space--md)",
-                                    "margin-bottom": "var(--now-scalable-space--md)",
-                                    "margin-left": "var(--now-scalable-space--md)",
+                                    "margin-bottom": "0",
+                                    "margin-left": "var(--now-scalable-space--lg)",
                                     "margin-right": "var(--now-scalable-space--md)",
-                                    "margin-top": "var(--now-scalable-space--md)",
+                                    "margin-top": "var(--now-scalable-space--xl)",
                                     "width": "100%"
                                 },
                                 "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
@@ -306,11 +308,10 @@
                                     "operand": {
                                         "binding": {
                                             "address": [
-                                                "processExeSysId"
-                                            ],
-                                            "category": "props"
+                                                "firstProcessExeSysId"
+                                            ]
                                         },
-                                        "type": "CONTEXT_BINDING"
+                                        "type": "STATE_BINDING"
                                     },
                                     "operator": "NOT"
                                 },
@@ -457,7 +458,7 @@
                                                 {
                                                     "element_id": "viewport_1",
                                                     "styles": {
-                                                        "height": "72vh",
+                                                        "height": "75vh",
                                                         "min-height": ""
                                                     }
                                                 }
@@ -1177,6 +1178,7 @@
                     "rules": null,
                     "styles": {
                         "flex-direction": "column",
+                        "gap": "var(--now-scalable-space--xl)",
                         "width": "100%"
                     },
                     "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
@@ -1267,50 +1269,83 @@
     },
     {
         "definition": {
-            "id": "b997a84053021010cbc2ddeeff7b1228",
-            "type": "COMPOSITE"
+            "id": "a0d0e861c3001a100ae9ffbc050131b6",
+            "type": "TRANSFORM"
         },
-        "elementId": "look_up_multiple_records_1",
-        "elementLabel": "Look up multiple records 1",
+        "elementId": "get_first_process_execution_for_cost_model",
+        "elementLabel": "Get First Process Execution for Cost Model",
         "eventMappings": [
-            
+            {
+                "eventMappingId": "clzvpffehhcaabbwddddbhhqjiwaazqvgg",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
+                            "payload": {
+                                "script": {
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst firstProcessExeSysId = api.data.get_first_process_execution_for_cost_model.output;\n\n\treturn {\n\t\tviewportElementId: \"viewport_1\",\n\t\troute: \"guided-setup\",\n\t\tfields: {\n\t\t\t\"processExecutionSysId\": firstProcessExeSysId,\n\t\t\t\"correlatedRecordSysId\": api.context.props.costModelSysId\n\t\t},\n\t\tparams: null\n\t};\n}",
+                                    "scriptSysId": null,
+                                    "target": null
+                                },
+                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                            },
+                            "sysId": "f49aa75023071010b1e3c50947bf65de"
+                        },
+                        "operation": null,
+                        "targetId": "clzvpffehhcaabbweeddbhhqddtjueejcccc",
+                        "type": "EVENT"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                            "payload": {
+                                "script": {
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst firstProcessExeSysId = api.data.get_first_process_execution_for_cost_model.output;\n\n\treturn {\n\t\tpropName: \"firstProcessExeSysId\",\n\t\tvalue: firstProcessExeSysId\n\t};\n}",
+                                    "scriptSysId": null,
+                                    "target": null
+                                },
+                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                            },
+                            "sysId": "32408b42ff7a10109046e490703bf176"
+                        },
+                        "operation": null,
+                        "targetId": "clzvpgfgeeaaccaaxddbhhqdggiavlec",
+                        "type": "EVENT"
+                    }
+                ]
+            }
         ],
         "inputValues": {
-            "encodedQuery": {
-                "type": "JSON_LITERAL",
-                "value": ""
-            },
-            "limit": {
-                "type": "JSON_LITERAL",
-                "value": "1000"
-            },
-            "offset": {
-                "type": "JSON_LITERAL",
-                "value": null
-            },
-            "orderBy": {
-                "type": "JSON_LITERAL",
-                "value": null
-            },
-            "queryCategory": {
-                "type": "JSON_LITERAL",
-                "value": ""
-            },
-            "returnFieldMetadata": {
-                "type": "JSON_LITERAL",
-                "value": false
-            },
-            "returnFields": {
-                "type": "JSON_LITERAL",
-                "value": null
-            },
-            "sortType": {
-                "type": "JSON_LITERAL",
-                "value": "asc"
-            },
-            "table": {
-                "type": "JSON_LITERAL",
-                "value": ""
+            "correlatedRecordSysId": {
+                "binding": {
+                    "address": [
+                        "costModelSysId"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
             }
         },
         "readEvaluationMode": "EAGER"
@@ -1337,29 +1372,6 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: \"viewport_1\",\n\t\troute: \"guided-setup\",\n\t\tfields: {\n\t\t\t\"processExecutionSysId\": api.context.props.processExeSysId,\n\t\t\t\"correlatedRecordSysId\": api.context.props.costModelSysId\n\t\t},\n\t\tparams: null\n\t};\n}",
-                        "scriptSysId": null,
-                        "target": null
-                    },
-                    "type": "CLIENT_TRANSFORM_SCRIPT"
-                },
-                "sysId": "f49aa75023071010b1e3c50947bf65de"
-            },
-            "operation": null,
-            "targetId": "clxnpjggvgaabbvyddbhhpeiivbraaddg",
-            "type": "EVENT"
-        },
-        {
-            "broker": null,
-            "clientScript": null,
-            "conditional": null,
-            "declarativeAction": null,
-            "event": {
-                "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
-                "payload": {
-                    "script": {
-                        "apiVersion": "1.0.0",
-                        "controllerElementId": null,
                         "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_2\",\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_segment'\n\t\t},\n\t\tparams: {\n\t\t\t\"query\": query\n\t\t},\n\t};\n}",
                         "scriptSysId": null,
                         "target": null
@@ -1369,7 +1381,7 @@
                 "sysId": "f49aa75023071010b1e3c50947bf65de"
             },
             "operation": null,
-            "targetId": "clyzwhggtcaajjffggddffhhqaadhhdveegs",
+            "targetId": "clzvpchhvaaabbyeddbhhqrexnywcchh",
             "type": "EVENT"
         },
         {
@@ -1392,7 +1404,7 @@
                 "sysId": "f49aa75023071010b1e3c50947bf65de"
             },
             "operation": null,
-            "targetId": "clyzwmerqaajjggbbddffhhqjjlcctnyaii",
+            "targetId": "clzvpcfuffaabbyoddbhhqeeccccseeqmf",
             "type": "EVENT"
         },
         {
@@ -1415,7 +1427,7 @@
                 "sysId": "f49aa75023071010b1e3c50947bf65de"
             },
             "operation": null,
-            "targetId": "clyzwqjeeaaajjggdddffhhqvggbliitjjq",
+            "targetId": "clzvpcnrkaabbyxddbhhqciiyyxwggv",
             "type": "EVENT"
         },
         {
@@ -1438,7 +1450,7 @@
                 "sysId": "f49aa75023071010b1e3c50947bf65de"
             },
             "operation": null,
-            "targetId": "clyzwrwddzaajjggqddffhhqeeypwocwn",
+            "targetId": "clzvpcuqeaabbziiddbhhqajjccszgmjj",
             "type": "EVENT"
         },
         {
@@ -1461,24 +1473,8 @@
                 "sysId": "f49aa75023071010b1e3c50947bf65de"
             },
             "operation": null,
-            "targetId": "clyzwsfliiaajjggvddffhhqxeevfccgggt",
+            "targetId": "clzvpdbbicaabbziddbhhqbqhsojjbhh",
             "type": "EVENT"
-        },
-        {
-            "broker": null,
-            "clientScript": {
-                "payload": {
-                    "type": "JSON_LITERAL",
-                    "value": {}
-                },
-                "sysId": "c8a837261ba34a50f8943112cd4bcb76"
-            },
-            "conditional": null,
-            "declarativeAction": null,
-            "event": null,
-            "operation": null,
-            "targetId": "clzbbnfhhqgaahhdjddffhhrhhbjjfmmggj",
-            "type": "CLIENT_SCRIPT"
         }
     ]
 }</internal_event_mappings>
@@ -1556,8 +1552,11 @@
         <state_properties>[
     {
         "id": "",
-        "initialValue": null,
-        "name": "newClientStateParam1",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": null
+        },
+        "name": "firstProcessExeSysId",
         "shape": "",
         "valueType": "string"
     }
@@ -1566,14 +1565,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-06-20 20:18:49</sys_created_on>
         <sys_id>f96b10a3c3ba461022c4d41d050131a9</sys_id>
-        <sys_mod_count>42</sys_mod_count>
+        <sys_mod_count>79</sys_mod_count>
         <sys_name>Cost Model Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_f96b10a3c3ba461022c4d41d050131a9</sys_update_name>
-        <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-07-26 13:48:50</sys_updated_on>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-08-28 16:44:44</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=f96b10a3c3ba461022c4d41d050131a9"/>
 </record_update>

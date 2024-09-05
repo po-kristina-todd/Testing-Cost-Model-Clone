@@ -942,65 +942,25 @@
                                                                         "broker": null
                                                                     },
                                                                     {
-                                                                        "targetId": "clwzbbjjxaazaabbxiddffhhrhhkccqqffucc",
-                                                                        "type": "EVENT",
+                                                                        "targetId": "cmaaeegglusvaaccbbcddffhhsuaasevbbk",
+                                                                        "type": "CLIENT_SCRIPT",
                                                                         "declarativeAction": null,
-                                                                        "event": {
-                                                                            "sysId": "033225811bae82504929fc451a4bcb39",
+                                                                        "event": null,
+                                                                        "operation": null,
+                                                                        "clientScript": {
+                                                                            "sysId": "4cfdcb5bdb88561047e2c58a139619dd",
                                                                             "payload": {
-                                                                                "type": "MAP_CONTAINER",
-                                                                                "container": {
-                                                                                    "route": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": "list-view"
-                                                                                    },
-                                                                                    "fields": {
-                                                                                        "type": "MAP_CONTAINER",
-                                                                                        "container": {
-                                                                                            "table": {
-                                                                                                "type": "JSON_LITERAL",
-                                                                                                "value": "x_prop_pocm_cost_object"
-                                                                                            }
-                                                                                        }
-                                                                                    },
-                                                                                    "params": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "redirect": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "passiveNavigation": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "title": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "multiInstField": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "targetRoute": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "external": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "navigationOptions": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    }
+                                                                                "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                                "script": {
+                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: 'import-results',\n\t\tfields: {'importSys': api.context.props.sys},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                    "apiVersion": "1.0.0",
+                                                                                    "controllerElementId": null,
+                                                                                    "scriptSysId": null,
+                                                                                    "target": null
                                                                                 }
                                                                             },
                                                                             "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_4c1c68791b35ca904929fc451a4bcbea"
                                                                         },
-                                                                        "operation": null,
-                                                                        "clientScript": null,
                                                                         "conditional": null,
                                                                         "broker": null
                                                                     }
@@ -1812,7 +1772,7 @@
                                                                         },
                                                                         "maxlength": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": null
+                                                                            "value": 40
                                                                         },
                                                                         "multiple": {
                                                                             "type": "JSON_LITERAL",
@@ -2159,6 +2119,299 @@
                                                                     "items": [
                                                                         {
                                                                             "element_id": "data_owner_select",
+                                                                            "styles": {
+                                                                                "width": "100%"
+                                                                            }
+                                                                        }
+                                                                    ],
+                                                                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
+                                                                },
+                                                                "version": "3.0.0"
+                                                            }
+                                                        }
+                                                    },
+                                                    {
+                                                        "elementId": "last_run_container",
+                                                        "definition": {
+                                                            "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                            "type": "MACROPONENT"
+                                                        },
+                                                        "preset": null,
+                                                        "elementLabel": "Last Run Container",
+                                                        "eventMappings": [
+                                                            
+                                                        ],
+                                                        "propertyValues": {
+                                                            "ariaRegionName": {
+                                                                "type": "TRANSLATION_LITERAL",
+                                                                "value": {
+                                                                    "code": null,
+                                                                    "message": "",
+                                                                    "comment": ""
+                                                                }
+                                                            },
+                                                            "includeAriaHeading": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "ariaRegionHeadingLevel": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "1"
+                                                            },
+                                                            "type": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "section"
+                                                            },
+                                                            "ariaRole": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": ""
+                                                            },
+                                                            "hideEmptyStateUi": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": true
+                                                            },
+                                                            "slotWrapperBehavior": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "fullheight"
+                                                            }
+                                                        },
+                                                        "isHidden": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": null
+                                                        },
+                                                        "slot": null,
+                                                        "styles": null,
+                                                        "overrides": {
+                                                            "composition": [
+                                                                {
+                                                                    "definition": {
+                                                                        "id": "bb0f92e8d7eff1590624bfe69d316f23",
+                                                                        "type": "MACROPONENT"
+                                                                    },
+                                                                    "elementLabel": "Last Run Input",
+                                                                    "elementId": "input_1",
+                                                                    "eventMappings": [
+                                                                        {
+                                                                            "eventMappingId": "clwggmniilcaabbxnddffhhrbbjndqkdx",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_input.NOW_INPUT#VALUE_SET",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "targetId": "clwiieesajraaccbbbddffhhrdeejdtrjjn",
+                                                                                    "type": "EVENT",
+                                                                                    "declarativeAction": null,
+                                                                                    "event": {
+                                                                                        "sysId": "32408b42ff7a10109046e490703bf176",
+                                                                                        "payload": {
+                                                                                            "type": "MAP_CONTAINER",
+                                                                                            "container": {
+                                                                                                "propName": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "sourceName"
+                                                                                                },
+                                                                                                "value": {
+                                                                                                    "type": "EVENT_PAYLOAD_BINDING",
+                                                                                                    "binding": {
+                                                                                                        "address": [
+                                                                                                            "value"
+                                                                                                        ]
+                                                                                                    }
+                                                                                                }
+                                                                                            }
+                                                                                        },
+                                                                                        "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                                                                                    },
+                                                                                    "operation": null,
+                                                                                    "clientScript": null,
+                                                                                    "conditional": null,
+                                                                                    "broker": null
+                                                                                },
+                                                                                {
+                                                                                    "targetId": "clzbjweveaaccffjddffhhszfhheeeixw",
+                                                                                    "type": "CLIENT_SCRIPT",
+                                                                                    "declarativeAction": null,
+                                                                                    "event": null,
+                                                                                    "operation": null,
+                                                                                    "clientScript": {
+                                                                                        "sysId": "e1da73fcdb3f029047e2c58a13961916",
+                                                                                        "payload": {
+                                                                                            "type": "JSON_LITERAL",
+                                                                                            "value": {}
+                                                                                        }
+                                                                                    },
+                                                                                    "conditional": null,
+                                                                                    "broker": null
+                                                                                }
+                                                                            ],
+                                                                            "sourceEventDefinition": {
+                                                                                "id": null,
+                                                                                "apiName": "sn_input.NOW_INPUT#VALUE_SET",
+                                                                                "type": "UXEVENT"
+                                                                            }
+                                                                        }
+                                                                    ],
+                                                                    "propertyValues": {
+                                                                        "size": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "md"
+                                                                        },
+                                                                        "type": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "text"
+                                                                        },
+                                                                        "disabled": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "readonly": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": true
+                                                                        },
+                                                                        "autofocus": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "value": {
+                                                                            "type": "DATA_OUTPUT_BINDING",
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "look_up_data_import_setup_record",
+                                                                                    "result",
+                                                                                    "last_run",
+                                                                                    "value"
+                                                                                ]
+                                                                            }
+                                                                        },
+                                                                        "name": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "placeholder": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "minlength": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "maxlength": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "multiple": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "min": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "max": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "step": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "any"
+                                                                        },
+                                                                        "label": {
+                                                                            "type": "TRANSLATION_LITERAL",
+                                                                            "value": {
+                                                                                "code": null,
+                                                                                "message": "Last Import",
+                                                                                "comment": ""
+                                                                            }
+                                                                        },
+                                                                        "required": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "hideRequiredIndicator": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "optional": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "helperContent": {
+                                                                            "type": "TRANSLATION_LITERAL",
+                                                                            "value": {
+                                                                                "code": null,
+                                                                                "message": "Pick a name that is unique, which you can easily identify to update your data. ",
+                                                                                "comment": ""
+                                                                            }
+                                                                        },
+                                                                        "invalid": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "pattern": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "messages": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": [
+                                                                                
+                                                                            ]
+                                                                        },
+                                                                        "configAria": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": {
+                                                                                "input": {}
+                                                                            }
+                                                                        },
+                                                                        "align": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "fieldLayout": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": {
+                                                                                "layout": "vertical"
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    "isHidden": {
+                                                                        "type": "BINARY",
+                                                                        "operation": {
+                                                                            "operator": "EQUAL",
+                                                                            "left": {
+                                                                                "type": "CONTEXT_BINDING",
+                                                                                "binding": {
+                                                                                    "address": [
+                                                                                        "sys"
+                                                                                    ],
+                                                                                    "category": "props"
+                                                                                }
+                                                                            },
+                                                                            "right": {
+                                                                                "type": "JSON_LITERAL",
+                                                                                "value": "-1"
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    "preset": null,
+                                                                    "slot": null,
+                                                                    "styles": null
+                                                                }
+                                                            ],
+                                                            "layout": {
+                                                                "default": {
+                                                                    "type": "flex",
+                                                                    "root": null,
+                                                                    "children": null,
+                                                                    "rules": null,
+                                                                    "styles": {
+                                                                        "flex-direction": "column"
+                                                                    },
+                                                                    "items": [
+                                                                        {
+                                                                            "element_id": "input_1",
                                                                             "styles": {
                                                                                 "width": "100%"
                                                                             }
@@ -2913,6 +3166,12 @@
                                                             },
                                                             {
                                                                 "element_id": "data_owner_field_container",
+                                                                "styles": {
+                                                                    "width": "100%"
+                                                                }
+                                                            },
+                                                            {
+                                                                "element_id": "last_run_container",
                                                                 "styles": {
                                                                     "width": "100%"
                                                                 }
@@ -8248,29 +8507,6 @@
                         "broker": null
                     },
                     {
-                        "targetId": "clzbkddogyaaccggffddffhhsgoeiyccsee",
-                        "type": "EVENT",
-                        "declarativeAction": null,
-                        "event": {
-                            "sysId": "033225811bae82504929fc451a4bcb39",
-                            "payload": {
-                                "type": "CLIENT_TRANSFORM_SCRIPT",
-                                "script": {
-                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({ api, event }) {\n  var target =\n    event.payload.data.output.data.GlideRecord_Mutation\n      .insert_x_prop_enablement_data_import_definition.sys_id.value;\n  // api.setState('newDataImportSetupID', target);\n  // console.log(\"target: \" + target + \" newDataImportSetup \" + api.state.newDataImportSetupID);\n  return {\n    route: \"data-import-set-up\",\n    fields: { table: \"x_prop_enablement_data_import_definition\" },\n    params: { sys: target, tarTable: \"x_prop_pocm_cost_object\" },\n    redirect: null,\n    passiveNavigation: null,\n    title: null,\n    multiInstField: null,\n    targetRoute: null,\n    external: null,\n    navigationOptions: null,\n  };\n}",
-                                    "apiVersion": "1.0.0",
-                                    "controllerElementId": null,
-                                    "scriptSysId": null,
-                                    "target": null
-                                }
-                            },
-                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_4c1c68791b35ca904929fc451a4bcbea"
-                        },
-                        "operation": null,
-                        "clientScript": null,
-                        "conditional": null,
-                        "broker": null
-                    },
-                    {
                         "targetId": "clzhcldlfaacceezddffhhtlwddfflexb",
                         "type": "EVENT",
                         "declarativeAction": null,
@@ -8279,7 +8515,7 @@
                             "payload": {
                                 "type": "CLIENT_TRANSFORM_SCRIPT",
                                 "script": {
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar target = event.payload.data.output.data.GlideRecord_Mutation.insert_x_prop_enablement_data_import_definition.sys_id.value;\n\treturn {\n\t\tpropName: 'sysForAttachment',\n\t\tvalue: target\n\t};\n}",
+                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({ api, event }) {\n  var target =\n    event.payload.data.output.data.GlideRecord_Mutation\n      .insert_x_prop_enablement_data_import_definition.sys_id.value;\n  // api.setState('newDataImportSetupID', target);\n  // console.log(\"target: \" + target + \" newDataImportSetup \" + api.state.newDataImportSetupID);\n  return {\n    route: \"data-import-set-up\",\n    fields: { table: \"x_prop_pocm_cost_object\", source:\"external\" },\n    params: { sys: target, tarTable: \"x_prop_pocm_cost_object\" },\n    redirect: null,\n    passiveNavigation: null,\n    title: null,\n    multiInstField: null,\n    targetRoute: null,\n    external: null,\n    navigationOptions: null,\n  };\n}",
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
                                     "scriptSysId": null,
@@ -8290,6 +8526,22 @@
                         },
                         "operation": null,
                         "clientScript": null,
+                        "conditional": null,
+                        "broker": null
+                    },
+                    {
+                        "targetId": "cmaaeeggggjjddsaabbyxddffhhsypaggfbxz",
+                        "type": "CLIENT_SCRIPT",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "clientScript": {
+                            "sysId": "0cfdcb5bdb88561047e2c58a139619dd",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
                         "conditional": null,
                         "broker": null
                     }
@@ -8638,7 +8890,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "cost_model,data_owner,source,import_file,sys_id"
+                "value": "cost_model,data_owner,source,import_file,sys_id,last_run"
             },
             "returnTableMetadata": {
                 "type": "JSON_LITERAL",
@@ -8751,6 +9003,22 @@
                         "operation": null,
                         "clientScript": {
                             "sysId": "6bd4d162dbbf869047e2c58a13961940",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "conditional": null,
+                        "broker": null
+                    },
+                    {
+                        "targetId": "cmaaccwkrjjyaaccbbeddffhhsaibdggtk",
+                        "type": "CLIENT_SCRIPT",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "clientScript": {
+                            "sysId": "4439aa03db48161047e2c58a1396196c",
                             "payload": {
                                 "type": "JSON_LITERAL",
                                 "value": {}
@@ -9122,6 +9390,71 @@
         "readOnly": false,
         "selectable": false,
         "inherited": false
+    },
+    {
+        "id": "clzrizzggpaaddpddddffhhvzuszgpvff",
+        "name": "source",
+        "label": "source",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
+    },
+    {
+        "id": "clzrizzggpaaddpeeddffhhvjeewejjipc",
+        "name": "sourceTable",
+        "label": "sourceTable",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
+    },
+    {
+        "id": "clzrizzggpaaddpffddffhhvyuxsiggsr",
+        "name": "costModel",
+        "label": "costModel",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
+    },
+    {
+        "id": "clzrizzggpaaddpggddffhhvjaffnvggzee",
+        "name": "allocationMethod",
+        "label": "allocationMethod",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
+    },
+    {
+        "id": "clzsfhvaamaaddpbbddffhhvpjprddzegg",
+        "name": "sources",
+        "label": "sources",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
     }
 ]</props>
         <required_translations>[ {
@@ -9162,6 +9495,9 @@
   "comment" : ""
 }, {
   "message" : "Enter a label",
+  "comment" : ""
+}, {
+  "message" : "Last Import",
   "comment" : ""
 }, {
   "message" : "No, keep",
@@ -9452,19 +9788,26 @@
         "name": "rolesOfUser",
         "shape": "",
         "valueType": "string"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "listQuery",
+        "shape": "",
+        "valueType": "string"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-04-26 17:59:27</sys_created_on>
         <sys_id>4c1c68791b35ca904929fc451a4bcbea</sys_id>
-        <sys_mod_count>769</sys_mod_count>
+        <sys_mod_count>768</sys_mod_count>
         <sys_name>Data Import Set up</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_4c1c68791b35ca904929fc451a4bcbea</sys_update_name>
-        <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-08-12 21:05:50</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-08-13 18:04:46</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
