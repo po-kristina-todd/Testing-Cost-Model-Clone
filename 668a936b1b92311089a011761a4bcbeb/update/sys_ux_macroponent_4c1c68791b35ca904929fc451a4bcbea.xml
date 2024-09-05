@@ -1067,9 +1067,16 @@
                                                                         "clientScript": {
                                                                             "sysId": "4cfdcb5bdb88561047e2c58a139619dd",
                                                                             "payload": {
-                                                                                "type": "JSON_LITERAL",
-                                                                                "value": {}
-                                                                            }
+                                                                                "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                                "script": {
+                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: 'import-results',\n\t\tfields: {'importSys': api.context.props.sys},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                    "apiVersion": "1.0.0",
+                                                                                    "controllerElementId": null,
+                                                                                    "scriptSysId": null,
+                                                                                    "target": null
+                                                                                }
+                                                                            },
+                                                                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_4c1c68791b35ca904929fc451a4bcbea"
                                                                         },
                                                                         "conditional": null,
                                                                         "broker": null
@@ -8635,7 +8642,7 @@
                             "payload": {
                                 "type": "CLIENT_TRANSFORM_SCRIPT",
                                 "script": {
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar target = event.payload.data.output.data.GlideRecord_Mutation.insert_x_prop_enablement_data_import_definition.sys_id.value;\n\treturn {\n\t\tpropName: 'sysForAttachment',\n\t\tvalue: target\n\t};\n}",
+                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({ api, event }) {\n  var target =\n    event.payload.data.output.data.GlideRecord_Mutation\n      .insert_x_prop_enablement_data_import_definition.sys_id.value;\n  // api.setState('newDataImportSetupID', target);\n  // console.log(\"target: \" + target + \" newDataImportSetup \" + api.state.newDataImportSetupID);\n  return {\n    route: \"data-import-set-up\",\n    fields: { table: \"x_prop_pocm_cost_object\", source:\"external\" },\n    params: { sys: target, tarTable: \"x_prop_pocm_cost_object\" },\n    redirect: null,\n    passiveNavigation: null,\n    title: null,\n    multiInstField: null,\n    targetRoute: null,\n    external: null,\n    navigationOptions: null,\n  };\n}",
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
                                     "scriptSysId": null,
@@ -9525,6 +9532,71 @@
         "id": "clwgvwffbkaaffjeddffhhvddhztlvtgg",
         "name": "tarTable",
         "label": "tarTable",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
+    },
+    {
+        "id": "clzrizzggpaaddpddddffhhvzuszgpvff",
+        "name": "source",
+        "label": "source",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
+    },
+    {
+        "id": "clzrizzggpaaddpeeddffhhvjeewejjipc",
+        "name": "sourceTable",
+        "label": "sourceTable",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
+    },
+    {
+        "id": "clzrizzggpaaddpffddffhhvyuxsiggsr",
+        "name": "costModel",
+        "label": "costModel",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
+    },
+    {
+        "id": "clzrizzggpaaddpggddffhhvjaffnvggzee",
+        "name": "allocationMethod",
+        "label": "allocationMethod",
+        "fieldType": "string",
+        "typeMetadata": null,
+        "valueType": "string",
+        "mandatory": false,
+        "description": "",
+        "readOnly": false,
+        "selectable": false,
+        "inherited": false
+    },
+    {
+        "id": "clzsfhvaamaaddpbbddffhhvpjprddzegg",
+        "name": "sources",
+        "label": "sources",
         "fieldType": "string",
         "typeMetadata": null,
         "valueType": "string",
