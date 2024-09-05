@@ -338,6 +338,119 @@
         }
     },
     {
+        "elementId": "container_6",
+        "definition": {
+            "id": "d356d14b6e293a3020a244b63d278d8f",
+            "type": "MACROPONENT"
+        },
+        "preset": null,
+        "elementLabel": "Container 6",
+        "eventMappings": [
+            
+        ],
+        "propertyValues": {
+            "ariaRegionName": {
+                "type": "TRANSLATION_LITERAL",
+                "value": {
+                    "code": null,
+                    "message": "",
+                    "comment": ""
+                }
+            },
+            "includeAriaHeading": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "ariaRegionHeadingLevel": {
+                "type": "JSON_LITERAL",
+                "value": "1"
+            },
+            "type": {
+                "type": "JSON_LITERAL",
+                "value": "section"
+            },
+            "ariaRole": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "hideEmptyStateUi": {
+                "type": "JSON_LITERAL",
+                "value": true
+            },
+            "slotWrapperBehavior": {
+                "type": "JSON_LITERAL",
+                "value": "fullheight"
+            }
+        },
+        "isHidden": {
+            "type": "BINARY",
+            "operation": {
+                "operator": "OR",
+                "left": {
+                    "type": "BINARY",
+                    "operation": {
+                        "operator": "EQUAL",
+                        "left": {
+                            "type": "STATE_BINDING",
+                            "binding": {
+                                "address": [
+                                    "canView"
+                                ]
+                            }
+                        },
+                        "right": {
+                            "type": "JSON_LITERAL",
+                            "value": "yes"
+                        }
+                    }
+                },
+                "right": {
+                    "type": "BINARY",
+                    "operation": {
+                        "operator": "EQUAL",
+                        "left": {
+                            "type": "STATE_BINDING",
+                            "binding": {
+                                "address": [
+                                    "canView"
+                                ]
+                            }
+                        },
+                        "right": {
+                            "type": "JSON_LITERAL",
+                            "value": "no"
+                        }
+                    }
+                }
+            }
+        },
+        "slot": null,
+        "styles": null,
+        "overrides": {
+            "composition": [
+                
+            ],
+            "layout": {
+                "default": {
+                    "type": "flex",
+                    "root": null,
+                    "children": null,
+                    "rules": null,
+                    "styles": {
+                        "flex-direction": "column",
+                        "flex": "1 0 auto",
+                        "margin-top": "var(--now-scalable-space--3xl)"
+                    },
+                    "items": [
+                        
+                    ],
+                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
+                },
+                "version": "3.0.0"
+            }
+        }
+    },
+    {
         "elementId": "access_allowed_container",
         "definition": {
             "id": "d356d14b6e293a3020a244b63d278d8f",
@@ -383,16 +496,20 @@
             }
         },
         "isHidden": {
-            "type": "UNARY",
+            "type": "BINARY",
             "operation": {
-                "operator": "NOT",
-                "operand": {
+                "operator": "EQUAL",
+                "left": {
                     "type": "STATE_BINDING",
                     "binding": {
                         "address": [
                             "canView"
                         ]
                     }
+                },
+                "right": {
+                    "type": "JSON_LITERAL",
+                    "value": "no"
                 }
             }
         },
@@ -5337,11 +5454,21 @@
             }
         },
         "isHidden": {
-            "type": "STATE_BINDING",
-            "binding": {
-                "address": [
-                    "canView"
-                ]
+            "type": "BINARY",
+            "operation": {
+                "operator": "EQUAL",
+                "left": {
+                    "type": "STATE_BINDING",
+                    "binding": {
+                        "address": [
+                            "canView"
+                        ]
+                    }
+                },
+                "right": {
+                    "type": "JSON_LITERAL",
+                    "value": "yes"
+                }
             }
         },
         "slot": null,
@@ -9026,6 +9153,22 @@
                         },
                         "conditional": null,
                         "broker": null
+                    },
+                    {
+                        "targetId": "cmaaeffjjdyiiaacciiqddffhhsggkrbylxff",
+                        "type": "CLIENT_SCRIPT",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "clientScript": {
+                            "sysId": "b2d516f71b4ac61489a011761a4bcb0f",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "conditional": null,
+                        "broker": null
                     }
                 ],
                 "sourceEventDefinition": {
@@ -9330,6 +9473,13 @@
         "items": [
             {
                 "element_id": "custom_1"
+            },
+            {
+                "element_id": "container_6",
+                "styles": {
+                    "width": "100%",
+                    "height": "100%"
+                }
             },
             {
                 "element_id": "access_allowed_container",
@@ -9747,15 +9897,12 @@
         "valueType": "boolean"
     },
     {
-        "fieldType": "boolean",
+        "fieldType": "string",
         "id": "",
-        "initialValue": {
-            "type": "JSON_LITERAL",
-            "value": false
-        },
+        "initialValue": null,
         "name": "canView",
         "shape": "",
-        "valueType": "boolean"
+        "valueType": "string"
     },
     {
         "id": "",
@@ -9801,13 +9948,13 @@
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-04-26 17:59:27</sys_created_on>
         <sys_id>4c1c68791b35ca904929fc451a4bcbea</sys_id>
-        <sys_mod_count>768</sys_mod_count>
+        <sys_mod_count>785</sys_mod_count>
         <sys_name>Data Import Set up</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_4c1c68791b35ca904929fc451a4bcbea</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-08-13 18:04:46</sys_updated_on>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2024-08-28 18:14:10</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
