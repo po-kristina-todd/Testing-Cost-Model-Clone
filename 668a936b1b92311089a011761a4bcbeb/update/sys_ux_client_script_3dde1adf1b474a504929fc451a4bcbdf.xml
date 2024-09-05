@@ -104,10 +104,10 @@ function handler({
         api.setState('availableTargetTables', '{"targetTables":"' + mainTargetTable + '"}');
     }
     
-    var allocationUnitQuery = 'allocation_methodology=80cf382f1b22fd1089a011761a4bcb7b'//allocation_methodology='+mainObj.allocation_method;
+    var allocationUnitQuery = `allocation_methodology=${mainObj.allocation_method}^ORallocation_methodology.nameSTARTSWITH${mainObj.allocation_method}`;//allocation_methodology='+mainObj.allocation_method;
     
     api.setState('allocationUnitQuery', allocationUnitQuery);
-    api.data.allocation_methods.refresh();
+    api.data.allocation_unit_dropdown.refresh();
 
     //builds options for the monthly date value on the monthly schedule type
     var dateArr = [];
@@ -138,14 +138,14 @@ function handler({
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 21:35:15</sys_created_on>
         <sys_id>3dde1adf1b474a504929fc451a4bcbdf</sys_id>
-        <sys_mod_count>221</sys_mod_count>
+        <sys_mod_count>229</sys_mod_count>
         <sys_name>setPageDefaults</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_3dde1adf1b474a504929fc451a4bcbdf</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-09-03 18:16:38</sys_updated_on>
+        <sys_updated_on>2024-09-05 18:14:12</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>

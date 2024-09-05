@@ -12528,7 +12528,7 @@
     {
         "elementId": "allocation_unit_dropdown",
         "elementLabel": "Get Available Allocation Units",
-        "readEvaluationMode": "EAGER",
+        "readEvaluationMode": "EXPLICIT",
         "definition": {
             "id": "86cab34c1b9e4a1489a011761a4bcb20",
             "type": "TRANSFORM"
@@ -12539,40 +12539,11 @@
                 "value": "x_prop_pocm_allocation_unit"
             },
             "query": {
-                "type": "CLIENT_TRANSFORM",
-                "transform": {
-                    "operator": "CONCAT",
-                    "operands": {
-                        "type": "LIST_CONTAINER",
-                        "container": [
-                            {
-                                "type": "JSON_LITERAL",
-                                "value": "allocation_methodology="
-                            },
-                            {
-                                "type": "CONTEXT_BINDING",
-                                "binding": {
-                                    "address": [
-                                        "allocationMethod"
-                                    ],
-                                    "category": "props"
-                                }
-                            },
-                            {
-                                "type": "JSON_LITERAL",
-                                "value": "^ORallocation_methodology.nameSTARTSWITH"
-                            },
-                            {
-                                "type": "CONTEXT_BINDING",
-                                "binding": {
-                                    "category": "props",
-                                    "address": [
-                                        "allocationMethod"
-                                    ]
-                                }
-                            }
-                        ]
-                    }
+                "type": "STATE_BINDING",
+                "binding": {
+                    "address": [
+                        "allocationUnitQuery"
+                    ]
                 }
             },
             "labelField": {
@@ -12589,7 +12560,68 @@
             }
         },
         "eventMappings": [
-            
+            {
+                "eventMappingId": "cmaapligddhhaabbyuddffhhxrkaajjjcwm",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "cmaapligddhhaabbyvddffhhxohddoisccee",
+                        "type": "CLIENT_SCRIPT",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "clientScript": {
+                            "sysId": "8f7ac15b1b8b861089a011761a4bcb76",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "type": "UXEVENT"
+                }
+            },
+            {
+                "eventMappingId": "cmaaplipnzaabbywddffhhxxffusgvggp",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_INITIATED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "cmaaplipnzaabbyxddffhhxffeyrqbejj",
+                        "type": "CLIENT_SCRIPT",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "clientScript": {
+                            "sysId": "8f7ac15b1b8b861089a011761a4bcb76",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_FETCH_INITIATED",
+                    "type": "UXEVENT"
+                }
+            }
         ]
     },
     {
@@ -13493,13 +13525,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 15:21:42</sys_created_on>
         <sys_id>b67a815b1b8b861089a011761a4bcb71</sys_id>
-        <sys_mod_count>489</sys_mod_count>
+        <sys_mod_count>494</sys_mod_count>
         <sys_name>Import-Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_b67a815b1b8b861089a011761a4bcb71</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-09-03 18:12:41</sys_updated_on>
+        <sys_updated_on>2024-09-05 18:05:27</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
