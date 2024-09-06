@@ -2926,54 +2926,54 @@
                                                                                         "sourceEventSysId": null,
                                                                                         "targets": [
                                                                                             {
-                                                                                                "broker": null,
-                                                                                                "clientScript": null,
-                                                                                                "conditional": null,
+                                                                                                "targetId": "clzsyeeeawaaddqmddbhhpvhiisffpcw",
+                                                                                                "type": "EVENT",
                                                                                                 "declarativeAction": null,
                                                                                                 "event": {
-                                                                                                    "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182",
+                                                                                                    "sysId": "5784fa38c344d2100ae9ffbc050131a3",
                                                                                                     "payload": {
                                                                                                         "type": "JSON_LITERAL",
                                                                                                         "value": {
-                                                                                                            "bare": false,
-                                                                                                            "displayOptions": null,
+                                                                                                            "modalId": "[component-id$='basic_form_modal_viewport']",
                                                                                                             "headerLabel": "Add New Data Source ",
-                                                                                                            "modalId": "[component-id$='add_data_modal']",
                                                                                                             "showModal": true,
-                                                                                                            "viewportElementId": null,
+                                                                                                            "displayOptions": null,
+                                                                                                            "bare": false,
+                                                                                                            "viewportElementId": "viewport_12",
+                                                                                                            "viewportRoute": "allocation-rule-record",
                                                                                                             "viewportFields": null,
-                                                                                                            "viewportParams": null,
-                                                                                                            "viewportRoute": null
+                                                                                                            "viewportParams": null
                                                                                                         }
                                                                                                     },
-                                                                                                    "sysId": "5784fa38c344d2100ae9ffbc050131a3"
+                                                                                                    "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_d4d3c9dfc347821022c4d41d05013182"
                                                                                                 },
                                                                                                 "operation": null,
-                                                                                                "targetId": "clzsyeeeawaaddqmddbhhpvhiisffpcw",
-                                                                                                "type": "EVENT"
-                                                                                            },
-                                                                                            {
-                                                                                                "broker": null,
                                                                                                 "clientScript": null,
                                                                                                 "conditional": null,
+                                                                                                "broker": null
+                                                                                            },
+                                                                                            {
+                                                                                                "targetId": "cmaapufwccvaabbwmddffhhweehbbqdcaap",
+                                                                                                "type": "EVENT",
                                                                                                 "declarativeAction": null,
                                                                                                 "event": {
-                                                                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                                                                                    "sysId": "f49aa75023071010b1e3c50947bf65de",
                                                                                                     "payload": {
+                                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT",
                                                                                                         "script": {
+                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: 'viewport_12',\n\t\troute: 'data-import-selector-modal',\n\t\tfields: {},\n\t\tparams: {modelId : api.state.selectedCostModel}\n\t};\n}",
                                                                                                             "apiVersion": "1.0.0",
                                                                                                             "controllerElementId": null,
-                                                                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tpropName: \"addNewData\",\n\t\tvalue: {\n\t\t\tdestination: \"\",\n\t\t\ttype: \"\",\n\t\t\tsource: \"\"\n\t\t}\n\t};\n}",
                                                                                                             "scriptSysId": null,
                                                                                                             "target": null
-                                                                                                        },
-                                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                                        }
                                                                                                     },
-                                                                                                    "sysId": "32408b42ff7a10109046e490703bf176"
+                                                                                                    "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED"
                                                                                                 },
                                                                                                 "operation": null,
-                                                                                                "targetId": "clztaaqhkcaaccccjjddbhhpkddbbrhhilc",
-                                                                                                "type": "EVENT"
+                                                                                                "clientScript": null,
+                                                                                                "conditional": null,
+                                                                                                "broker": null
                                                                                             }
                                                                                         ]
                                                                                     }
@@ -15765,6 +15765,122 @@
         },
         "slot": null,
         "styles": null
+    },
+    {
+        "definition": {
+            "id": "9c2e3b0978b3250ef3081204f151026a",
+            "type": "MACROPONENT"
+        },
+        "elementLabel": "Viewport Modal Collection",
+        "elementId": "basic_form_modal_viewport",
+        "eventMappings": [
+            
+        ],
+        "propertyValues": {
+            "size": {
+                "type": "JSON_LITERAL",
+                "value": "md"
+            },
+            "bare": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "disableDismiss": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "enableResizable": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "resizableMinHeight": {
+                "type": "JSON_LITERAL",
+                "value": 133
+            },
+            "resizableMaxHeight": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "resizableMinWidth": {
+                "type": "JSON_LITERAL",
+                "value": 420
+            },
+            "resizableMaxWidth": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "defer": {
+                "type": "JSON_LITERAL",
+                "value": true
+            },
+            "labelledby": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            }
+        },
+        "isHidden": {
+            "type": "JSON_LITERAL",
+            "value": null
+        },
+        "preset": null,
+        "slot": null,
+        "styles": null,
+        "overrides": {
+            "composition": [
+                {
+                    "definition": {
+                        "id": "MACROPONENT_VIEWPORT_HEADLESS",
+                        "type": "MACROPONENT_VIEWPORT_HEADLESS"
+                    },
+                    "elementLabel": "Viewport 12",
+                    "elementId": "viewport_12",
+                    "eventMappings": [
+                        
+                    ],
+                    "propertyValues": {
+                        "pageCollectionMode": {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        }
+                    },
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "preset": null,
+                    "slot": null,
+                    "styles": null,
+                    "extensionPoints": [
+                        {
+                            "sysId": "b4d414e3c37a461022c4d41d0501314f",
+                            "name": "Proven Optics Cost Model"
+                        }
+                    ]
+                }
+            ],
+            "layout": {
+                "default": {
+                    "type": "flex",
+                    "root": null,
+                    "children": null,
+                    "rules": null,
+                    "styles": {
+                        "flex-direction": "column"
+                    },
+                    "items": [
+                        {
+                            "element_id": "viewport_12",
+                            "styles": {}
+                        }
+                    ],
+                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db"
+                },
+                "version": "3.0.0"
+            }
+        },
+        "extensionPoints": [
+            
+        ]
     }
 ]</composition>
         <da_relay_models/>
@@ -16937,6 +17053,7 @@
 ]</data>
         <description/>
         <dispatched_events>6c4c54911b290a5089a011761a4bcbfc,7928685d1b290a5089a011761a4bcb39,8aa30e2bc303021022c4d41d050131bf,5784fa38c344d2100ae9ffbc050131a3</dispatched_events>
+        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -16948,12 +17065,6 @@
     "default": {
         "children": null,
         "items": [
-            {
-                "element_id": "custom_1"
-            },
-            {
-                "element_id": "custom_1"
-            },
             {
                 "element_id": "no_cost_mode_container",
                 "styles": {
@@ -17366,14 +17477,13 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-02 14:52:36</sys_created_on>
         <sys_id>d4d3c9dfc347821022c4d41d05013182</sys_id>
-        <sys_mod_count>663</sys_mod_count>
+        <sys_mod_count>667</sys_mod_count>
         <sys_name>Admin Home</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d4d3c9dfc347821022c4d41d05013182</sys_update_name>
-        <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-30 14:43:05</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-09-05 22:14:04</sys_updated_on>
     </sys_ux_macroponent>
-    <sys_translated_text action="delete_multiple" query="documentkey=d4d3c9dfc347821022c4d41d05013182"/>
 </record_update>
