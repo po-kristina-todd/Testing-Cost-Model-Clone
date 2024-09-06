@@ -16,25 +16,10 @@
         "fieldType": "object",&#13;
         "mandatory": true,&#13;
         "defaultValue": ""&#13;
-    },&#13;
-    {&#13;
-        "name": "canSave",&#13;
-        "label": "Can Save",&#13;
-        "description": "the client parameter for canSave",&#13;
-        "readOnly": false,&#13;
-        "fieldType": "boolean",&#13;
-        "mandatory": false,&#13;
-        "defaultValue": ""&#13;
     }&#13;
 ]</props>
         <required_translations>[ {
-  "message" : "Can Save",
-  "comment" : ""
-}, {
   "message" : "Main Record",
-  "comment" : ""
-}, {
-  "message" : "the client parameter for canSave",
   "comment" : ""
 }, {
   "message" : "the mainRecord object",
@@ -42,49 +27,42 @@
 } ]</required_translations>
         <schema_version>1.0.0</schema_version>
         <script><![CDATA[function transform(input) {
-  //  if (input.canSave) {
-        var costModel = input.fullRecord.cost_model;
-        var costObject = input.fullRecord.from_cost_object;
-        var sysID = input.fullRecord.sys_id;
-        var activeFrom = input.fullRecord.active_from;
-        var activeTo = input.fullRecord.active_to;
 
-        var returnArr = [];
-        if (input.fullRecord.from_cost_object) {
-            var helper = new allocationUtilPublic();
-            var isValid = helper.checkValidAllocationRule(costModel, costObject, sysID, activeFrom, activeTo);
-            if (isValid) {
-                var obj = {
-                    conflicted: true,
-                    sys: isValid.conflictSys,
-                    name: isValid.conflictName
-                };
-                returnArr.push(obj);
-            }
+    var costModel = input.fullRecord.cost_model;
+    var costObject = input.fullRecord.from_cost_object;
+    var sysID = input.fullRecord.sys_id;
+    var activeFrom = input.fullRecord.active_from;
+    var activeTo = input.fullRecord.active_to;
+
+    var returnArr = [];
+    if (input.fullRecord.from_cost_object) {
+        var helper = new allocationUtilPublic();
+        var isValid = helper.checkValidAllocationRule(costModel, costObject, sysID, activeFrom, activeTo);
+        if (isValid) {
+            var obj = {
+                conflicted: true,
+                sys: isValid.conflictSys,
+                name: isValid.conflictName
+            };
+            returnArr.push(obj);
         }
+        return returnArr;
 
-      //  return JSON.stringify(returnArr);
-	  return returnArr;
- /*   } else {
-        return {
-            dontSave: true
-        };
+
     }
-*/
-
 }]]></script>
         <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-19 20:19:11</sys_created_on>
         <sys_id>09a919b21b441e10f8943112cd4bcb4a</sys_id>
-        <sys_mod_count>36</sys_mod_count>
+        <sys_mod_count>37</sys_mod_count>
         <sys_name>Check Valid Allocation Rule</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_09a919b21b441e10f8943112cd4bcb4a</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-08-26 16:54:40</sys_updated_on>
+        <sys_updated_on>2024-09-04 19:14:04</sys_updated_on>
     </sys_ux_data_broker_transform>
     <sys_translated_text action="delete_multiple" query="documentkey=09a919b21b441e10f8943112cd4bcb4a"/>
 </record_update>
