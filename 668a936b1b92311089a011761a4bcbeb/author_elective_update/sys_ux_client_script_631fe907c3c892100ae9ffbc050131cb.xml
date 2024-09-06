@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Filtered List View (Reparent)">131fa507c3c892100ae9ffbc05013133</macroponent>
+        <name>Update tab title</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ */ 
+function handler({api, event, helpers, imports}) {
+   
+    if (!api.context.props.listTitle)
+        return;
+
+    const setTabTitle = (title) => {
+        api.emit('SCREEN_STATUS_CHANGED', { 
+            'title': title
+        });
+    };
+
+    switch (event.name) {
+      case 'MACROPONENT_PROPERTY_CHANGED':
+        if (event.payload.name === 'listTitle')
+          setTabTitle(api.context.props.listTitle);
+        break;
+      case 'MACROPONENT_READY':
+        setTabTitle(api.context.props.listTitle);
+        break;
+    }
+}
+]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-08-20 16:26:05</sys_created_on>
+        <sys_id>631fe907c3c892100ae9ffbc050131cb</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Update tab title</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_631fe907c3c892100ae9ffbc050131cb</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-08-20 16:26:05</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>cf19ae38db479c9ce03ad7c8f4961998</instance_id>
+        <instance_name>ven03997</instance_name>
+        <name>sys_ux_client_script_631fe907c3c892100ae9ffbc050131cb</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;
+    &lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;
+        &lt;controller_preset/&gt;
+        &lt;includes/&gt;
+        &lt;macroponent display_value="Filtered List View (Reparent)"&gt;131fa507c3c892100ae9ffbc05013133&lt;/macroponent&gt;
+        &lt;name&gt;Update tab title&lt;/name&gt;
+        &lt;preset/&gt;
+        &lt;required_translations&gt;[
+    
+]&lt;/required_translations&gt;
+        &lt;script&gt;&lt;![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ */ 
+function handler({api, event, helpers, imports}) {
+   
+    if (!api.context.props.listTitle)
+        return;
+
+    const setTabTitle = (title) =&gt; {
+        api.emit('SCREEN_STATUS_CHANGED', { 
+            'title': title
+        });
+    };
+
+    switch (event.name) {
+      case 'MACROPONENT_PROPERTY_CHANGED':
+        if (event.payload.name === 'listTitle')
+          setTabTitle(api.context.props.listTitle);
+        break;
+      case 'MACROPONENT_READY':
+        setTabTitle(api.context.props.listTitle);
+        break;
+    }
+}
+]]&gt;&lt;/script&gt;
+        &lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;
+        &lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;reece.poulsen&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2024-08-20 16:26:05&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;631fe907c3c892100ae9ffbc050131cb&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;Update tab title&lt;/sys_name&gt;
+        &lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_ux_client_script_631fe907c3c892100ae9ffbc050131cb&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;reece.poulsen&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2024-08-20 16:26:05&lt;/sys_updated_on&gt;
+        &lt;target&gt;macroponent&lt;/target&gt;
+        &lt;type&gt;default&lt;/type&gt;
+    &lt;/sys_ux_client_script&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>-1933017250</payload_hash>
+        <record_name>Update tab title</record_name>
+        <reverted_from/>
+        <source>207bc10e1bdcda1089a011761a4bcb6b</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-08-29 21:32:26</sys_created_on>
+        <sys_id>728b090e1bdcda1089a011761a4bcb27</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>191a00dd29c0000001</sys_recorded_at>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-08-29 21:32:26</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>3e8b090e98dcda10fcfe54ef42bb4526</update_guid>
+        <update_guid_history>3e8b090e98dcda10fcfe54ef42bb4526:0,bc316442395cda1035f43bdfc3e4639a:581538704,b8f028026c5cda10c6aeba46db69daf0:0,ddfafb397998da10cea757785f616666:581538704,bda33ffd7658da10bef98d4010439df6:0,e16babb57258da10053fcad0e06ea9ed:581538704,d37a08b925d89a1017f5c29afba98de1:0,e8980f2d6c9c9650d768dc92e229e66b:581538704,fe847ea18b5c9650524c2a51dbd72b3b:0,b3b0a005c59cd610243663d30acc9e40:581538704,78b24ec013d0de105b4afc0d4e6a9469:-1933017250</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-09-04 20:57:03</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>0a9ca6bd634443b4a21768821edbb7a4</sys_id>
+        <sys_metadata>631fe907c3c892100ae9ffbc050131cb</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Update tab title</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_631fe907c3c892100ae9ffbc050131cb</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_631fe907c3c892100ae9ffbc050131cb">728b090e1bdcda1089a011761a4bcb27</sys_update_version>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-09-04 20:57:03</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
