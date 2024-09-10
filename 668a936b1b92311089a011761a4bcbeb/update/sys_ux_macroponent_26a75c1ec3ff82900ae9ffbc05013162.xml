@@ -3555,66 +3555,6 @@
     },
     {
         "definition": {
-            "id": "e451fdd57738911023651605bc5a996b",
-            "type": "TRANSFORM"
-        },
-        "elementId": "get_table_label_1",
-        "elementLabel": "Get table label 1",
-        "eventMappings": [
-            {
-                "eventMappingId": "clwgglrxwnaaccaeeddffhhvhhaayoqnfk",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
-                "sourceEventCorrelationId": null,
-                "sourceEventDefinition": {
-                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
-                    "id": null,
-                    "type": "UXEVENT"
-                },
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "broker": null,
-                        "clientScript": null,
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": {
-                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
-                            "payload": {
-                                "script": {
-                                    "apiVersion": "1.0.0",
-                                    "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tpropName: 'tableName',\n\t\tvalue: api.data.get_table_label_1.output\n\t};\n}",
-                                    "scriptSysId": null,
-                                    "target": null
-                                },
-                                "type": "CLIENT_TRANSFORM_SCRIPT"
-                            },
-                            "sysId": "32408b42ff7a10109046e490703bf176"
-                        },
-                        "operation": null,
-                        "targetId": "clwgglrxwnaaccaffddffhhvbbllbaaghw",
-                        "type": "EVENT"
-                    }
-                ]
-            }
-        ],
-        "inputValues": {
-            "table": {
-                "binding": {
-                    "address": [
-                        "table"
-                    ],
-                    "category": "props"
-                },
-                "type": "CONTEXT_BINDING"
-            }
-        },
-        "readEvaluationMode": "EAGER"
-    },
-    {
-        "definition": {
             "id": "86cab34c1b9e4a1489a011761a4bcb20",
             "type": "TRANSFORM"
         },
@@ -3655,6 +3595,82 @@
             }
         },
         "readEvaluationMode": "EAGER"
+    },
+    {
+        "elementId": "get_table_label_po",
+        "elementLabel": "Get table label",
+        "readEvaluationMode": "EAGER",
+        "definition": {
+            "id": "730012b91b24161089a011761a4bcb50",
+            "type": "TRANSFORM"
+        },
+        "inputValues": {
+            "table": {
+                "type": "CONTEXT_BINDING",
+                "binding": {
+                    "category": "props",
+                    "address": [
+                        "table"
+                    ]
+                }
+            }
+        },
+        "eventMappings": [
+            {
+                "eventMappingId": "cmaawsccproaaddqhddffhhwaazddiiepeebb",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "cmaawsccproaaddqiddffhhwsxsjweekd",
+                        "type": "EVENT",
+                        "declarativeAction": null,
+                        "event": {
+                            "sysId": "32408b42ff7a10109046e490703bf176",
+                            "payload": {
+                                "type": "CLIENT_TRANSFORM_SCRIPT",
+                                "script": {
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tpropName: 'tableName',\n\t\tvalue: api.data.get_table_label_po.output\n\t};\n}",
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "scriptSysId": null,
+                                    "target": null
+                                }
+                            },
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                        },
+                        "operation": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
+                    },
+                    {
+                        "targetId": "cmaawsddsaabaaddqxddffhhwqddkuggujii",
+                        "type": "CLIENT_SCRIPT",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "clientScript": {
+                            "sysId": "7ea7105ec3ff82900ae9ffbc05013197",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "type": "UXEVENT"
+                }
+            }
+        ]
     }
 ]</data>
         <description/>
@@ -4311,13 +4327,13 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-08-05 15:52:51</sys_created_on>
         <sys_id>26a75c1ec3ff82900ae9ffbc05013162</sys_id>
-        <sys_mod_count>13</sys_mod_count>
+        <sys_mod_count>17</sys_mod_count>
         <sys_name>Filtered List View</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_26a75c1ec3ff82900ae9ffbc05013162</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-09-04 20:43:02</sys_updated_on>
+        <sys_updated_on>2024-09-10 18:43:00</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
