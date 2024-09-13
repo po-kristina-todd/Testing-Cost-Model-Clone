@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Default">f98797081bd6c6144929fc451a4bcb81</macroponent>
+        <name>Create Generator Object</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({api, event, helpers, imports}) {
+    /*
+    var modelVal = api.state.costModel;
+    var sourceVal = api.state.sourceTable;
+    var conditionVal = api.state.conditions;
+    
+    var valueArr = {
+        "cost_model": modelVal,
+        "source_table": sourceVal,
+        "condition": conditionVal
+    }; */
+    var valueArr = api.state.newRecObj;
+    var elementID = event.elementId;
+    var payloadVal = event.payload.value;
+    valueArr[elementID] = payloadVal;
+    api.setState('newRecObj', valueArr);
+
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-05-22 13:31:55</sys_created_on>
+        <sys_id>bff5658a1bd2861089a011761a4bcbda</sys_id>
+        <sys_mod_count>20</sys_mod_count>
+        <sys_name>Create Generator Object</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_bff5658a1bd2861089a011761a4bcbda</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-06-14 20:03:04</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>cf19ae38db479c9ce03ad7c8f4961998</instance_id>
+        <instance_name>ven03997</instance_name>
+        <name>sys_ux_client_script_bff5658a1bd2861089a011761a4bcbda</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;
+    &lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;
+        &lt;controller_preset/&gt;
+        &lt;includes/&gt;
+        &lt;macroponent display_value="Default"&gt;f98797081bd6c6144929fc451a4bcb81&lt;/macroponent&gt;
+        &lt;name&gt;Create Generator Object&lt;/name&gt;
+        &lt;preset/&gt;
+        &lt;required_translations&gt;[
+    
+]&lt;/required_translations&gt;
+        &lt;script&gt;&lt;![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({api, event, helpers, imports}) {
+    /*
+    var modelVal = api.state.costModel;
+    var sourceVal = api.state.sourceTable;
+    var conditionVal = api.state.conditions;
+    
+    var valueArr = {
+        "cost_model": modelVal,
+        "source_table": sourceVal,
+        "condition": conditionVal
+    }; */
+    var valueArr = api.state.newRecObj;
+    var elementID = event.elementId;
+    var payloadVal = event.payload.value;
+    valueArr[elementID] = payloadVal;
+    api.setState('newRecObj', valueArr);
+
+}]]&gt;&lt;/script&gt;
+        &lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;
+        &lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;kristina.todd&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2024-05-22 13:31:55&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;bff5658a1bd2861089a011761a4bcbda&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;20&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;Create Generator Object&lt;/sys_name&gt;
+        &lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_ux_client_script_bff5658a1bd2861089a011761a4bcbda&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;kristina.todd&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2024-06-14 20:03:04&lt;/sys_updated_on&gt;
+        &lt;target&gt;macroponent&lt;/target&gt;
+        &lt;type&gt;default&lt;/type&gt;
+    &lt;/sys_ux_client_script&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>1432894414</payload_hash>
+        <record_name>Create Generator Object</record_name>
+        <reverted_from/>
+        <source>a9a7c6ec1b2c565089a011761a4bcb82</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-09-06 20:20:30</sys_created_on>
+        <sys_id>4fc746201b6c565089a011761a4bcbed</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>191c8fed7950000001</sys_recorded_at>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-09-06 20:20:30</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>0bc74620fa6c5650b7e95a5f2f3c65ed</update_guid>
+        <update_guid_history>0bc74620fa6c5650b7e95a5f2f3c65ed:0,d3474aacdb2c565093b4d13175152325:0,7236fe2b06cb8a50ee1629806d925352:0,3f83ba27a2cb8a502a50f42175af4978:0,4a87a4b0f68b4e100453d110a84ec6e8:0,0ee56030418b4e102c638a3f9b403ec0:0,60e6834b353686109d6a04219cb1544a:0,eea6cb0b093686100648cb00ac624d22:0,f04e116d303e0210c2494235354f164c:-166336376,5ff3956d6ffa02101fd7095e0ffee8a3:4428437,3973916d64fa0210770dd97cfaf89d5d:-135363322,09efc5e504fa021038591e0502f86095:-1214937242,336fab4d94fa0690b78e2315698ae9c8:1337803559,968047f62baeca50d84f446afb3ffcb8:1925259676,f8f7e8c8826e8e10c9220fca0cc47301:848337788,18017a82a35a861064bfef62fc4f8b40:-317216438,b9b60642ff968610fbb3a907f45d4640:2022708999,f3a6f1cec81686101e3c53baeb29695a:1072128807,ba28a94e18d286106530d774f5b1b0e6:2035183291</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-09-12 14:51:49</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>0f6bedacb79241a093a66d5df2088400</sys_id>
+        <sys_metadata>bff5658a1bd2861089a011761a4bcbda</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Create Generator Object</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_bff5658a1bd2861089a011761a4bcbda</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_bff5658a1bd2861089a011761a4bcbda">4fc746201b6c565089a011761a4bcbed</sys_update_version>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-09-12 14:51:49</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_fix">
+    <sys_script_fix action="DELETE">
+        <before>false</before>
+        <description>Generates data imports from the cost object generators that are being depricated</description>
+        <name>Cost object migration script</name>
+        <record_for_rollback>true</record_for_rollback>
+        <script><![CDATA[let importTable = 'x_prop_enablement_data_import_definition';
+let mappingTable = 'x_prop_enablement_transform_mappings';
+let costObjTable = 'x_prop_pocm_cost_object';
+
+let costObjsMapTable = 'x_prop_pocm_generator_field_mapping';
+
+let costObjGr = new GlideRecord('x_prop_pocm_cost_object_generator');
+costObjGr.addNotNullQuery('table');
+costObjGr.addNotNullQuery('cost_modal');
+costObjGr.query();
+
+while(costObjGr.next()){
+	
+	const costSys = `${costObjGr.sys_id}`;
+	const create = true;
+	const dataImport = new GlideRecord(importTable);
+	const sourceTable = `${costObjGr.table}`;
+	const model = `${costObjGr.cost_model}`;
+	const query = `${costObjGr.condition}`;
+	const genNumber = `${costObjGr.number}`;
+	
+	var importCheck = new GlideRecord(importTable);
+	importCheck.addQuery('description', genNumber);
+	importCheck.query();
+	
+	if (importCheck.hasNext()){
+		create = false;
+	}
+
+	if (create){
+
+		dataImport.setValue('cost_model',model);
+		dataImport.setValue('source_table',sourceTable);
+		dataImport.setValue('conditions',query);
+		dataImport.setValue('target',costObjTable);
+		dataImport.setValue('description',genNumber);
+		dataImport.setValue('source',genNumber);
+		dataImport.setValue('source_type','internal');
+
+		dataImport.setWorkflow(false);
+		
+		const importSys = dataImport.insert();
+
+		let objMappings = new GlideRecord(costObjsMapTable);
+		objMappings.addQuery('cost_object_generator',costSys);
+		objMappings.addNotNullQuery('source_field');
+		objMappings.query();
+
+		while(objMappings.next()){
+			const sourceField = `${objMappings.source_field}`;
+			const targetField = `${objMappings.target_field}`;
+			
+			let dataMappping = new GlideRecord(mappingTable);
+			dataMappping.addQuery('source_field',sourceField);
+			dataMappping.addQuery('data_import_definition',importSys);
+			dataMappping.query();
+
+			if (dataMappping.hasNext()){
+				continue;
+			}
+			
+			dataMappping.initialize();
+			dataMappping.setValue('data_import_definition',importSys);
+			dataMappping.setValue('source_field',sourceField);
+			dataMappping.setValue('target_field',targetField);
+			dataMappping.setValue('target_table',costObjTable);
+			dataMappping.insert();
+		}
+	}
+}]]></script>
+        <sys_class_name>sys_script_fix</sys_class_name>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-09-10 19:13:21</sys_created_on>
+        <sys_id>024e16791b64161089a011761a4bcb03</sys_id>
+        <sys_mod_count>14</sys_mod_count>
+        <sys_name>Cost object migration script</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_script_fix_024e16791b64161089a011761a4bcb03</sys_update_name>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-09-11 17:27:53</sys_updated_on>
+        <unloadable>false</unloadable>
+    </sys_script_fix>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>cf19ae38db479c9ce03ad7c8f4961998</instance_id>
+        <instance_name>ven03997</instance_name>
+        <name>sys_script_fix_024e16791b64161089a011761a4bcb03</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_fix"&gt;&lt;sys_script_fix action="INSERT_OR_UPDATE"&gt;&lt;before&gt;false&lt;/before&gt;&lt;description&gt;Generates data imports from the cost object generators that are being depricated&lt;/description&gt;&lt;name&gt;Cost object migration script&lt;/name&gt;&lt;record_for_rollback&gt;true&lt;/record_for_rollback&gt;&lt;script&gt;&lt;![CDATA[let importTable = 'x_prop_enablement_data_import_definition';
+let mappingTable = 'x_prop_enablement_transform_mappings';
+let costObjTable = 'x_prop_pocm_cost_object';
+
+let costObjsMapTable = 'x_prop_pocm_generator_field_mapping';
+
+let costObjGr = new GlideRecord('x_prop_pocm_cost_object_generator');
+costObjGr.addNotNullQuery('table');
+costObjGr.addNotNullQuery('cost_modal');
+costObjGr.query();
+
+while(costObjGr.next()){
+	
+	const costSys = `${costObjGr.sys_id}`;
+	const create = true;
+	const dataImport = new GlideRecord(importTable);
+	const sourceTable = `${costObjGr.table}`;
+	const model = `${costObjGr.cost_model}`;
+	const query = `${costObjGr.condition}`;
+	const genNumber = `${costObjGr.number}`;
+	
+	var importCheck = new GlideRecord(importTable);
+	importCheck.addQuery('description', genNumber);
+	importCheck.query();
+	
+	if (importCheck.hasNext()){
+		create = false;
+	}
+
+	if (create){
+
+		dataImport.setValue('cost_model',model);
+		dataImport.setValue('source_table',sourceTable);
+		dataImport.setValue('conditions',query);
+		dataImport.setValue('target',costObjTable);
+		dataImport.setValue('description',genNumber);
+		dataImport.setValue('source',genNumber);
+		dataImport.setValue('source_type','internal');
+
+		dataImport.setWorkflow(false);
+		
+		const importSys = dataImport.insert();
+
+		let objMappings = new GlideRecord(costObjsMapTable);
+		objMappings.addQuery('cost_object_generator',costSys);
+		objMappings.addNotNullQuery('source_field');
+		objMappings.query();
+
+		while(objMappings.next()){
+			const sourceField = `${objMappings.source_field}`;
+			const targetField = `${objMappings.target_field}`;
+			
+			let dataMappping = new GlideRecord(mappingTable);
+			dataMappping.addQuery('source_field',sourceField);
+			dataMappping.addQuery('data_import_definition',importSys);
+			dataMappping.query();
+
+			if (dataMappping.hasNext()){
+				continue;
+			}
+			
+			dataMappping.initialize();
+			dataMappping.setValue('data_import_definition',importSys);
+			dataMappping.setValue('source_field',sourceField);
+			dataMappping.setValue('target_field',targetField);
+			dataMappping.setValue('target_table',costObjTable);
+			dataMappping.insert();
+		}
+	}
+}]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_fix&lt;/sys_class_name&gt;&lt;sys_created_by&gt;jonathan.salazar&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2024-09-10 19:13:21&lt;/sys_created_on&gt;&lt;sys_id&gt;024e16791b64161089a011761a4bcb03&lt;/sys_id&gt;&lt;sys_mod_count&gt;14&lt;/sys_mod_count&gt;&lt;sys_name&gt;Cost object migration script&lt;/sys_name&gt;&lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_fix_024e16791b64161089a011761a4bcb03&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;jonathan.salazar&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2024-09-11 17:27:53&lt;/sys_updated_on&gt;&lt;unloadable&gt;false&lt;/unloadable&gt;&lt;/sys_script_fix&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-1851597287</payload_hash>
+        <record_name>Cost object migration script</record_name>
+        <reverted_from/>
+        <source>3bea7b391b98da1089a011761a4bcba9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-09-11 17:27:53</sys_created_on>
+        <sys_id>c330db0e972812100e69b22e6253af24</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>191e22099d90000001</sys_recorded_at>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-09-11 17:27:53</sys_updated_on>
+        <type>Fix Script</type>
+        <update_guid>8b30170e9f28121078c96e837b32f662</update_guid>
+        <update_guid_history>8b30170e9f28121078c96e837b32f662:-1851597287,b920570e422812107365d3825bd8217c:-259950549,b1ff470e66281210be3a2c8fdad97e75:1915992363,859fc7cae7281210bd00464972e73994:632027573,e14f4f8a73281210d98e75bdddc6f242:822728173,215d4f0a63281210830e613b3a4efd28:1402688108,addcc30ad6281210c9994b373ae7617b:1733949761,164c4bc629281210e7c6d4fb6a7f6f0a:990623514,be078f02cf281210a0c5167450bca69b:686383861,0fc6cb022a2812109cb3a48ecfe0bbf7:1376233025,ddfe7a8683e412103edc69325400d57a:1863173184,2fc6760e01a41210cc83b293ba947f9f:0,66f2eac2c764121032decb8e1465fa52:1555760948,d4d303b535e41610ddbfb82a2df74e9e:-671222336,aba38bf9f8e4161013e347dc6359b627:1588853116,6a767efde2a41610cc1c0729d7a95341:-1782759947,deceda7985641610f3cc8d7287b5f9d5:1587774046</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-09-11 17:28:13</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_fix">sys_script_fix</sys_db_object>
+        <sys_id>9b8b2741676d42a4b6880d92f3751304</sys_id>
+        <sys_metadata>024e16791b64161089a011761a4bcb03</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Cost object migration script</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_script_fix_024e16791b64161089a011761a4bcb03</sys_update_name>
+        <sys_update_version display_value="sys_script_fix_024e16791b64161089a011761a4bcb03">c330db0e972812100e69b22e6253af24</sys_update_version>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-09-11 17:28:13</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
