@@ -832,12 +832,14 @@
                                                                 "value": {}
                                                             },
                                                             "disabled": {
-                                                                "binding": {
-                                                                    "address": [
-                                                                        "canSave"
-                                                                    ]
+                                                                "script": {
+                                                                    "apiVersion": "2.0.0",
+                                                                    "controllerElementId": null,
+                                                                    "inlineScript": null,
+                                                                    "scriptSysId": "bf0be2b21bac5a10f8943112cd4bcbd9",
+                                                                    "target": null
                                                                 },
-                                                                "type": "STATE_BINDING"
+                                                                "type": "CLIENT_TRANSFORM_SCRIPT"
                                                             },
                                                             "icon": {
                                                                 "type": "JSON_LITERAL",
@@ -1599,6 +1601,24 @@
                                                 "operation": null,
                                                 "targetId": "clwzfrcggccaabbxrddffhhweexaaggiixqi",
                                                 "type": "CLIENT_SCRIPT"
+                                            },
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": {
+                                                    "dataBrokerId": "09a919b21b441e10f8943112cd4bcb4a",
+                                                    "operationName": "REFRESH",
+                                                    "parentResourceId": "check_valid_record",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {}
+                                                    }
+                                                },
+                                                "targetId": "cmbbbbeaaoccvaacckvddffhhrgghhddpwfgv",
+                                                "type": "DATABROKER_OP"
                                             }
                                         ]
                                     }
@@ -2491,22 +2511,6 @@
                                     "operation": null,
                                     "targetId": "clzwzyyvhaacwzddffhhqwdddzcctggb",
                                     "type": "EVENT"
-                                },
-                                {
-                                    "broker": null,
-                                    "clientScript": {
-                                        "payload": {
-                                            "type": "JSON_LITERAL",
-                                            "value": {}
-                                        },
-                                        "sysId": "3828e0601b40d210f8943112cd4bcb95"
-                                    },
-                                    "conditional": null,
-                                    "declarativeAction": null,
-                                    "event": null,
-                                    "operation": null,
-                                    "targetId": "cmaawiaaohhzaabbxvddffhhqcutqiaeec",
-                                    "type": "CLIENT_SCRIPT"
                                 }
                             ]
                         }
@@ -2696,7 +2700,7 @@
                                                             "bare": false,
                                                             "displayOptions": null,
                                                             "headerLabel": null,
-                                                            "modalId": "[component-id$='custom_2']",
+                                                            "modalId": "[component-id$='op_data_modal']",
                                                             "showModal": true,
                                                             "viewportElementId": null,
                                                             "viewportFields": null,
@@ -3205,8 +3209,14 @@
                             "value": null
                         },
                         "disabled": {
-                            "type": "JSON_LITERAL",
-                            "value": false
+                            "script": {
+                                "apiVersion": "2.0.0",
+                                "controllerElementId": null,
+                                "inlineScript": null,
+                                "scriptSysId": "9fc6e27e1b6c5a10f8943112cd4bcbea",
+                                "target": null
+                            },
+                            "type": "CLIENT_TRANSFORM_SCRIPT"
                         },
                         "fullWidth": {
                             "type": "JSON_LITERAL",
@@ -3430,8 +3440,14 @@
                             "value": false
                         },
                         "readonly": {
-                            "type": "JSON_LITERAL",
-                            "value": false
+                            "script": {
+                                "apiVersion": "2.0.0",
+                                "controllerElementId": null,
+                                "inlineScript": null,
+                                "scriptSysId": "dfc6e27e1b6c5a10f8943112cd4bcbea",
+                                "target": null
+                            },
+                            "type": "CLIENT_TRANSFORM_SCRIPT"
                         },
                         "required": {
                             "type": "JSON_LITERAL",
@@ -3608,8 +3624,14 @@
                             "value": false
                         },
                         "readonly": {
-                            "type": "JSON_LITERAL",
-                            "value": false
+                            "script": {
+                                "apiVersion": "2.0.0",
+                                "controllerElementId": null,
+                                "inlineScript": null,
+                                "scriptSysId": "13c6e27e1b6c5a10f8943112cd4bcbeb",
+                                "target": null
+                            },
+                            "type": "CLIENT_TRANSFORM_SCRIPT"
                         },
                         "required": {
                             "type": "JSON_LITERAL",
@@ -3981,7 +4003,7 @@
                                                                                 "script": {
                                                                                     "apiVersion": "1.0.0",
                                                                                     "controllerElementId": null,
-                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\tvar updatedObj = api.state.percentObj;\n\tvar item = event.context.item.value.sys_id.value;\n\tupdatedObj[item].percentage = parseFloat(event.payload.value);\n\tupdatedObj[item].updated = true;\nconsole.log('updateOBJ',updatedObj)\n\treturn {\n\t\tpropName: 'parcentObj',\n\t\tvalue: updatedObj\n\t};\n}",
+                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\tvar updatedObj = api.state.percentObj;\n\tvar item = event.context.item.value.sys_id.value;\n\tupdatedObj[item].percentage = parseFloat(event.payload.value);\n\tupdatedObj[item].updated = true;\n\treturn {\n\t\tpropName: 'parcentObj',\n\t\tvalue: updatedObj\n\t};\n}",
                                                                                     "scriptSysId": null,
                                                                                     "target": null
                                                                                 },
@@ -4145,12 +4167,14 @@
                                                                 "value": null
                                                             },
                                                             "readonly": {
-                                                                "binding": {
-                                                                    "address": [
-                                                                        "isApproved"
-                                                                    ]
+                                                                "script": {
+                                                                    "apiVersion": "2.0.0",
+                                                                    "controllerElementId": null,
+                                                                    "inlineScript": null,
+                                                                    "scriptSysId": "ff0be2b21bac5a10f8943112cd4bcbd9",
+                                                                    "target": null
                                                                 },
-                                                                "type": "STATE_BINDING"
+                                                                "type": "CLIENT_TRANSFORM_SCRIPT"
                                                             },
                                                             "required": {
                                                                 "type": "JSON_LITERAL",
@@ -4689,11 +4713,14 @@
                                                                 "operationName": "EXECUTE",
                                                                 "parentResourceId": "insertrecordpocm_2",
                                                                 "payload": {
-                                                                    "type": "JSON_LITERAL",
-                                                                    "value": {
-                                                                        "stateObj": "",
-                                                                        "table": "x_prop_pocm_allocation"
-                                                                    }
+                                                                    "script": {
+                                                                        "apiVersion": "1.0.0",
+                                                                        "controllerElementId": null,
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar allocation = {allocation_rule: api.context.props.sysId};\n\treturn {\n\t\tstateObj: allocation,\n\t\ttable: 'x_prop_pocm_allocations'\n\t};\n}",
+                                                                        "scriptSysId": null,
+                                                                        "target": null
+                                                                    },
+                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
                                                                 }
                                                             },
                                                             "targetId": "clzujjiilmxaabbwgddffhhrgaaalrddbu",
@@ -6420,14 +6447,12 @@
                                         "value": null
                                     },
                                     "label": {
-                                        "script": {
-                                            "apiVersion": "2.0.0",
-                                            "controllerElementId": null,
-                                            "inlineScript": null,
-                                            "scriptSysId": "bc28e0601b40d210f8943112cd4bcb6c",
-                                            "target": null
-                                        },
-                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": "Continue"
+                                        }
                                     },
                                     "size": {
                                         "type": "JSON_LITERAL",
@@ -7227,10 +7252,40 @@
             "id": "9c2e3b0978b3250ef3081204f151026a",
             "type": "MACROPONENT"
         },
-        "elementId": "custom_2",
+        "elementId": "op_data_modal",
         "elementLabel": "Operational Data",
         "eventMappings": [
-            
+            {
+                "eventMappingId": "cmbbaaxcnfeeaabbzvddffhhriaahhbhiibr",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf_page.CANVAS_MODAL#CLOSED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf_page.CANVAS_MODAL#CLOSED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": {
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            },
+                            "sysId": "f828e0601b40d210f8943112cd4bcb78"
+                        },
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "targetId": "cmbbaaxcnfeeaabbzwddffhhryvbbeebgglii",
+                        "type": "CLIENT_SCRIPT"
+                    }
+                ]
+            }
         ],
         "isHidden": {
             "type": "JSON_LITERAL",
@@ -7759,12 +7814,14 @@
                                         "value": ""
                                     },
                                     "selectedRecords": {
-                                        "binding": {
-                                            "address": [
-                                                "selectedOpData"
-                                            ]
+                                        "script": {
+                                            "apiVersion": "2.0.0",
+                                            "controllerElementId": null,
+                                            "inlineScript": null,
+                                            "scriptSysId": "63c361fe1b285a10f8943112cd4bcb1d",
+                                            "target": null
                                         },
-                                        "type": "STATE_BINDING"
+                                        "type": "CLIENT_TRANSFORM_SCRIPT"
                                     },
                                     "table": {
                                         "type": "JSON_LITERAL",
@@ -7899,7 +7956,7 @@
                                                             "bare": false,
                                                             "displayOptions": null,
                                                             "headerLabel": null,
-                                                            "modalId": "[component-id$='custom_2']",
+                                                            "modalId": "[component-id$='op_data_modal']",
                                                             "showModal": null,
                                                             "viewportElementId": null,
                                                             "viewportFields": null,
@@ -9109,7 +9166,7 @@
                                 "script": {
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n    var total = 0;\n    var mainObj = api.state.mainRecordObj;\n    var recordInfo = api.data.look_up_a_single_record_1.result;\n    \n    if (recordInfo.state == undefined) {\n        mainObj = {\n            'cost_model': api.context.props.costModel || '',\n            'short_description': ''\n                    };\n    } else {\n        mainObj = {\n            'cost_model': recordInfo.cost_model.value,\n            'short_description': recordInfo.short_description.value,\n            'active': recordInfo.active.value\n        };\n    }\n    \n    return {\n        propName: 'mainRecordObj',\n        value: mainObj\n    };\n}",
+                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n    var total = 0;\n    var mainObj = api.state.mainRecordObj;\n    var recordInfo = api.data.look_up_a_single_record_1.result;\n    \n    if (recordInfo.state == undefined) {\n        mainObj = {\n            'cost_model': api.context.props.costModel || '',\n            'short_description': ''\n                    };\n    } else {\n        mainObj = {\n            'cost_model': recordInfo.cost_model.value,\n            'short_description': recordInfo.short_description.value,\n            'active': recordInfo.active.value,\n            'allocation_methodology': recordInfo.allocation_methodology.value,\n            'allocation_unit': recordInfo.allocation_unit.value,\n            'updated': false\n        };\n    }\n    \n    return {\n        propName: 'mainRecordObj',\n        value: mainObj\n    };\n}",
                                     "scriptSysId": null,
                                     "target": null
                                 },
@@ -9416,6 +9473,51 @@
                         },
                         "targetId": "clxaaywjjffsaabbxbddffhhvcccddggugaq",
                         "type": "DATABROKER_OP"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": {
+                            "binding": {
+                                "address": [
+                                    "selectedOpData"
+                                ]
+                            },
+                            "type": "STATE_BINDING"
+                        },
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": {
+                            "dataBrokerId": "9e0719211be8d210f8943112cd4bcb6c",
+                            "operationName": "EXECUTE",
+                            "parentResourceId": "createallocationsonopdata_1",
+                            "payload": {
+                                "container": {
+                                    "allocationRule": {
+                                        "binding": {
+                                            "address": [
+                                                "look_up_a_single_record_1",
+                                                "result",
+                                                "_row_data",
+                                                "uniqueValue"
+                                            ]
+                                        },
+                                        "type": "DATA_OUTPUT_BINDING"
+                                    },
+                                    "operationalData": {
+                                        "binding": {
+                                            "address": [
+                                                "selectedOpData"
+                                            ]
+                                        },
+                                        "type": "STATE_BINDING"
+                                    }
+                                },
+                                "type": "MAP_CONTAINER"
+                            }
+                        },
+                        "targetId": "cmbbbbbeetywaabbwffddffhhreeffhhpgmyr",
+                        "type": "DATABROKER_OP"
                     }
                 ]
             }
@@ -9460,41 +9562,43 @@
                     {
                         "broker": null,
                         "clientScript": null,
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": {
-                            "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
-                            "operationName": "REFRESH",
-                            "parentResourceId": "look_up_multiple_records_1",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            }
-                        },
-                        "targetId": "clwvaccvlwaabbxxddffhhxxvddqilmf",
-                        "type": "DATABROKER_OP"
-                    },
-                    {
-                        "broker": null,
-                        "clientScript": null,
                         "conditional": {
                             "operation": {
                                 "left": {
                                     "operation": {
                                         "left": {
-                                            "binding": {
-                                                "address": [
-                                                    "sysId"
-                                                ],
-                                                "category": "props"
+                                            "operation": {
+                                                "left": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "sysId"
+                                                        ],
+                                                        "category": "props"
+                                                    },
+                                                    "type": "CONTEXT_BINDING"
+                                                },
+                                                "operator": "EQUAL",
+                                                "right": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": "-1"
+                                                }
                                             },
-                                            "type": "CONTEXT_BINDING"
+                                            "type": "BINARY"
                                         },
-                                        "operator": "EQUAL",
+                                        "operator": "AND",
                                         "right": {
-                                            "type": "JSON_LITERAL",
-                                            "value": "-1"
+                                            "operation": {
+                                                "operand": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "spreadEvenly"
+                                                        ]
+                                                    },
+                                                    "type": "STATE_BINDING"
+                                                },
+                                                "operator": "NOT"
+                                            },
+                                            "type": "UNARY"
                                         }
                                     },
                                     "type": "BINARY"
@@ -9505,7 +9609,7 @@
                                         "operand": {
                                             "binding": {
                                                 "address": [
-                                                    "spreadEvenly"
+                                                    "selectedOpData"
                                                 ]
                                             },
                                             "type": "STATE_BINDING"
@@ -9527,7 +9631,7 @@
                                 "script": {
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n    return {\n        stateObj: {\n            'allocation_rule': event.payload.data.output,\n            'percentage': 0\n        },\n        table: 'x_prop_pocm_allocation'\n    };\n}",
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n    return {\n        stateObj: {\n            'allocation_rule': event.payload.data.output,\n            'percentage': 0\n        },\n        table: 'x_prop_pocm_allocations'\n    };\n}",
                                     "scriptSysId": null,
                                     "target": null
                                 },
@@ -9601,12 +9705,43 @@
                         "broker": null,
                         "clientScript": null,
                         "conditional": {
-                            "binding": {
-                                "address": [
-                                    "selectedOpData"
-                                ]
+                            "operation": {
+                                "left": {
+                                    "binding": {
+                                        "address": [
+                                            "selectedOpData"
+                                        ]
+                                    },
+                                    "type": "STATE_BINDING"
+                                },
+                                "operator": "AND",
+                                "right": {
+                                    "operation": {
+                                        "left": {
+                                            "binding": {
+                                                "address": [
+                                                    "sysId"
+                                                ],
+                                                "category": "props"
+                                            },
+                                            "type": "CONTEXT_BINDING"
+                                        },
+                                        "operator": "EQUAL",
+                                        "right": {
+                                            "operation": {
+                                                "operand": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": 1
+                                                },
+                                                "operator": "NEGATE"
+                                            },
+                                            "type": "UNARY"
+                                        }
+                                    },
+                                    "type": "BINARY"
+                                }
                             },
-                            "type": "STATE_BINDING"
+                            "type": "BINARY"
                         },
                         "declarativeAction": null,
                         "event": null,
@@ -9618,7 +9753,7 @@
                                 "script": {
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\toperationalData: api.state.selectedOpData,\n\t\tallocationRule: event.payload.output\n\t};\n}",
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\toperationalData: api.state.selectedOpData,\n\t\tallocationRule: event.payload.data.output\n\t};\n}",
                                     "scriptSysId": null,
                                     "target": null
                                 },
@@ -9627,37 +9762,24 @@
                         },
                         "targetId": "cmaavfjcccdaabbwuddffhhqisdbbggegr",
                         "type": "DATABROKER_OP"
-                    }
-                ]
-            },
-            {
-                "eventMappingId": "clwvaggsehhaabbyeeddffhhxytkaddtgn",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf.DATA_OP_FAILED",
-                "sourceEventCorrelationId": null,
-                "sourceEventDefinition": {
-                    "apiName": "sn_uxf.DATA_OP_FAILED",
-                    "id": null,
-                    "type": "UXEVENT"
-                },
-                "sourceEventSysId": null,
-                "targets": [
+                    },
                     {
                         "broker": null,
-                        "clientScript": {
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            },
-                            "sysId": "3828e0601b40d210f8943112cd4bcb95"
-                        },
+                        "clientScript": null,
                         "conditional": null,
                         "declarativeAction": null,
                         "event": null,
-                        "operation": null,
-                        "targetId": "clwvaggsehhaabbyffddffhhxmgdmaabbaaii",
-                        "type": "CLIENT_SCRIPT"
+                        "operation": {
+                            "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                            "operationName": "REFRESH",
+                            "parentResourceId": "look_up_multiple_records_1",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "targetId": "cmbbaayghhksaaccddfddffhhrffjjlffxmubb",
+                        "type": "DATABROKER_OP"
                     }
                 ]
             }
@@ -9754,7 +9876,39 @@
         "elementId": "insertrecordpocm_2",
         "elementLabel": "insert Allocation On New Record Creation",
         "eventMappings": [
-            
+            {
+                "eventMappingId": "cmbbaawiiyfxaabbyfddffhhrbccciihxyl",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": {
+                            "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                            "operationName": "REFRESH",
+                            "parentResourceId": "look_up_multiple_records_1",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "targetId": "cmbbaawiiyfxaabbygddffhhrggddxbbjoid",
+                        "type": "DATABROKER_OP"
+                    }
+                ]
+            }
         ],
         "inputValues": {
             "stateObj": {
@@ -10129,7 +10283,39 @@
         "elementId": "createallocationsonopdata_1",
         "elementLabel": "createAllocationsOnOpData 1",
         "eventMappings": [
-            
+            {
+                "eventMappingId": "cmbbaaseeeereeaabbvxddffhhraafddortccm",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": {
+                            "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                            "operationName": "REFRESH",
+                            "parentResourceId": "look_up_multiple_records_1",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "targetId": "cmbbaaseeeereeaabbvyddffhhrhhkjjhhhwbbm",
+                        "type": "DATABROKER_OP"
+                    }
+                ]
+            }
         ],
         "inputValues": {
             "allocationRule": {
@@ -10348,6 +10534,9 @@
   "comment" : ""
 }, {
   "message" : "Click “Continue” to proceed with assigning your transactions",
+  "comment" : ""
+}, {
+  "message" : "Continue",
   "comment" : ""
 }, {
   "message" : "Cost Model",
@@ -10674,14 +10863,14 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-12 16:51:07</sys_created_on>
         <sys_id>d428ec201b40d210f8943112cd4bcbe5</sys_id>
-        <sys_mod_count>191</sys_mod_count>
+        <sys_mod_count>217</sys_mod_count>
         <sys_name>Allocation Rule Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d428ec201b40d210f8943112cd4bcbe5</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-09-10 18:25:07</sys_updated_on>
+        <sys_updated_on>2024-09-14 00:24:50</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d428ec201b40d210f8943112cd4bcbe5"/>
 </record_update>
