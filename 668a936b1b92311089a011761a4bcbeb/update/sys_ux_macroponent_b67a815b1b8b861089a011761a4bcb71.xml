@@ -57,11 +57,13 @@
             }
         },
         "isHidden": {
-            "type": "STATE_BINDING",
-            "binding": {
-                "address": [
-                    "noAccess"
-                ]
+            "type": "CLIENT_TRANSFORM_SCRIPT",
+            "script": {
+                "apiVersion": "2.0.0",
+                "controllerElementId": null,
+                "inlineScript": null,
+                "scriptSysId": "c75761631b5412904929fc451a4bcb9e",
+                "target": null
             }
         },
         "slot": null,
@@ -4945,8 +4947,12 @@
                                                                                         "value": null
                                                                                     },
                                                                                     "helperContent": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
+                                                                                        "type": "TRANSLATION_LITERAL",
+                                                                                        "value": {
+                                                                                            "code": null,
+                                                                                            "message": "Select the day of the month",
+                                                                                            "comment": ""
+                                                                                        }
                                                                                     },
                                                                                     "invalid": {
                                                                                         "type": "JSON_LITERAL",
@@ -4957,8 +4963,13 @@
                                                                                         "value": null
                                                                                     },
                                                                                     "selectedItem": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
+                                                                                        "type": "STATE_BINDING",
+                                                                                        "binding": {
+                                                                                            "address": [
+                                                                                                "importRecordObj",
+                                                                                                "day_of_month"
+                                                                                            ]
+                                                                                        }
                                                                                     },
                                                                                     "messages": {
                                                                                         "type": "JSON_LITERAL",
@@ -8000,16 +8011,55 @@
             }
         },
         "isHidden": {
-            "type": "UNARY",
-            "operation": {
-                "operator": "NOT",
-                "operand": {
-                    "type": "STATE_BINDING",
-                    "binding": {
-                        "address": [
-                            "noAccess"
-                        ]
-                    }
+            "type": "CLIENT_TRANSFORM",
+            "transform": {
+                "operator": "IF",
+                "operands": {
+                    "type": "LIST_CONTAINER",
+                    "container": [
+                        {
+                            "type": "BINARY",
+                            "operation": {
+                                "operator": "OR",
+                                "left": {
+                                    "type": "UNARY",
+                                    "operation": {
+                                        "operator": "NOT",
+                                        "operand": {
+                                            "type": "STATE_BINDING",
+                                            "binding": {
+                                                "address": [
+                                                    "noAccess"
+                                                ]
+                                            }
+                                        }
+                                    }
+                                },
+                                "right": {
+                                    "type": "UNARY",
+                                    "operation": {
+                                        "operator": "NOT",
+                                        "operand": {
+                                            "type": "STATE_BINDING",
+                                            "binding": {
+                                                "address": [
+                                                    "loaded"
+                                                ]
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        },
+                        {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        }
+                    ]
                 }
             }
         },
@@ -10654,11 +10704,13 @@
                                         "value": "header-primary"
                                     },
                                     "label": {
-                                        "type": "TRANSLATION_LITERAL",
-                                        "value": {
-                                            "code": null,
-                                            "message": "Are you sure you want to delete this record?",
-                                            "comment": ""
+                                        "type": "CLIENT_TRANSFORM_SCRIPT",
+                                        "script": {
+                                            "apiVersion": "2.0.0",
+                                            "controllerElementId": null,
+                                            "inlineScript": null,
+                                            "scriptSysId": "0ec5ce5a1b149a504929fc451a4bcb40",
+                                            "target": null
                                         }
                                     },
                                     "wontWrap": {
@@ -11401,7 +11453,7 @@
                             "payload": {
                                 "type": "CLIENT_TRANSFORM_SCRIPT",
                                 "script": {
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\t\n\tvar mappingArr = api.data.look_up_transform_mappings_records.results;\n\tfor (var i = 0; i &lt;= mappingArr.length; i++){\n\t\tvar required = mappingArr[i].required.value;\n\t\tif(required == true &amp;&amp; mappingArr[i].source_field.value &amp;&amp; mappingArr[i].target_field.value)\n\t\t\treturn {\n        propName: \"importNotReady\",\n        value: false,\n      };\n\t};\n}",
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet notReady = false;\n\tvar mappingArr = api.data.look_up_transform_mappings_records.results;\n\n\tfor (var i = 0; i &lt; mappingArr.length; i++){\n\t\tvar required = mappingArr[i].required.value;\n\t\tif(required == true &amp;&amp; (mappingArr[i].source_field.displayValue.length &lt;= 0 || mappingArr[i].target_field.displayValue.length &lt;= 0)){\n\t\t\tnotReady =true;\n\t\t}\n\t};\n\t\n\treturn {\n    \tpropName: \"importNotReady\",\n        value: notReady,\n    };\n}",
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
                                     "scriptSysId": null,
@@ -12454,7 +12506,7 @@
     {
         "elementId": "allocation_unit_dropdown",
         "elementLabel": "Get Available Allocation Units",
-        "readEvaluationMode": "EAGER",
+        "readEvaluationMode": "EXPLICIT",
         "definition": {
             "id": "86cab34c1b9e4a1489a011761a4bcb20",
             "type": "TRANSFORM"
@@ -12465,40 +12517,11 @@
                 "value": "x_prop_pocm_allocation_unit"
             },
             "query": {
-                "type": "CLIENT_TRANSFORM",
-                "transform": {
-                    "operator": "CONCAT",
-                    "operands": {
-                        "type": "LIST_CONTAINER",
-                        "container": [
-                            {
-                                "type": "JSON_LITERAL",
-                                "value": "allocation_methodology="
-                            },
-                            {
-                                "type": "CONTEXT_BINDING",
-                                "binding": {
-                                    "address": [
-                                        "allocationMethod"
-                                    ],
-                                    "category": "props"
-                                }
-                            },
-                            {
-                                "type": "JSON_LITERAL",
-                                "value": "^ORallocation_methodology.nameSTARTSWITH"
-                            },
-                            {
-                                "type": "CONTEXT_BINDING",
-                                "binding": {
-                                    "category": "props",
-                                    "address": [
-                                        "allocationMethod"
-                                    ]
-                                }
-                            }
-                        ]
-                    }
+                "type": "STATE_BINDING",
+                "binding": {
+                    "address": [
+                        "allocationUnitQuery"
+                    ]
                 }
             },
             "labelField": {
@@ -12641,6 +12664,63 @@
         "eventMappings": [
             
         ]
+    },
+    {
+        "elementId": "check_for_read_access_1",
+        "elementLabel": "Check for read access 1",
+        "readEvaluationMode": "EXPLICIT",
+        "definition": {
+            "id": "14e60e2b1bd412904929fc451a4bcbc0",
+            "type": "TRANSFORM"
+        },
+        "inputValues": {
+            "tableName": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_enablement_data_import_definition"
+            },
+            "sys": {
+                "type": "CONTEXT_BINDING",
+                "binding": {
+                    "category": "props",
+                    "address": [
+                        "sys"
+                    ]
+                }
+            }
+        },
+        "eventMappings": [
+            {
+                "eventMappingId": "cmaamqquuffaabbxaaddffhhwrlhhmfsddy",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "cmaamqyfiffaabbyjjddffhhwaffwekeegk",
+                        "type": "CLIENT_SCRIPT",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "clientScript": {
+                            "sysId": "c0aa866f1bd412904929fc451a4bcb8f",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "type": "UXEVENT"
+                }
+            }
+        ]
     }
 ]</data>
         <description/>
@@ -12688,6 +12768,24 @@
                 }
             },
             "targetId": "cmaaedmiioaabbzzddffhhvweeutofflee",
+            "type": "DATABROKER_OP"
+        },
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": {
+                "dataBrokerId": "14e60e2b1bd412904929fc451a4bcbc0",
+                "operationName": "REFRESH",
+                "parentResourceId": "check_for_read_access_1",
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                }
+            },
+            "targetId": "cmaamqptcjaabbwnddffhhwzbbhnffhbbgg",
             "type": "DATABROKER_OP"
         }
     ],
@@ -12895,9 +12993,6 @@
   "message" : "Allocations",
   "comment" : ""
 }, {
-  "message" : "Are you sure you want to delete this record?",
-  "comment" : ""
-}, {
   "message" : "Attach and Continue",
   "comment" : ""
 }, {
@@ -12980,6 +13075,9 @@
   "comment" : ""
 }, {
   "message" : "Schedule Automatic Imports",
+  "comment" : ""
+}, {
+  "message" : "Select the day of the month",
   "comment" : ""
 }, {
   "message" : "Select “From Cost Object” ",
@@ -13298,7 +13396,7 @@
         "id": "",
         "initialValue": {
             "type": "JSON_LITERAL",
-            "value": false
+            "value": true
         },
         "name": "noAccess",
         "shape": "",
@@ -13314,19 +13412,30 @@
         "name": "hasAttachment",
         "shape": "",
         "valueType": "boolean"
+    },
+    {
+        "fieldType": "boolean",
+        "id": "",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": false
+        },
+        "name": "loaded",
+        "shape": "",
+        "valueType": "boolean"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 15:21:42</sys_created_on>
         <sys_id>b67a815b1b8b861089a011761a4bcb71</sys_id>
-        <sys_mod_count>456</sys_mod_count>
+        <sys_mod_count>497</sys_mod_count>
         <sys_name>Import-Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_b67a815b1b8b861089a011761a4bcb71</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-08-30 15:59:03</sys_updated_on>
+        <sys_updated_on>2024-09-06 19:33:45</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>

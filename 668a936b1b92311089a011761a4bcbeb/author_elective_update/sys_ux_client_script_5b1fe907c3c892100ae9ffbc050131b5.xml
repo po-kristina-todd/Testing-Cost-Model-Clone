@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes>58d17acf0b531010a8b1c96237673a68</includes>
+        <macroponent display_value="Filtered List View (Reparent)">131fa507c3c892100ae9ffbc05013133</macroponent>
+        <name>Open record from simple list page</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[function handler({
+    api,
+    helpers,
+    event,
+    imports
+}) {
+    const {
+        routeMapping,
+        buildDefaultRoutePayload
+    } = imports["global.recordRoutesMapping"]();
+
+    var route = 'standard-record';
+    
+    var targetRoute = '';
+    const defaultRoutePayload = buildDefaultRoutePayload(route, targetRoute, event);
+    const routeMap = api.data.dynamic_routing_simplelist.routeMap;
+    const payload = routeMapping(routeMap, defaultRoutePayload, event);
+
+    // If a table name passed into trueupTable matches the existing table
+    // refresh trueup DR to get real table name; otherwise use existing.
+    if(api.state.routeParentTables && api.state.routeParentTables.split(',').find(table => table === payload.fields.table)) {
+        api.setState('navigationPayload', payload); 
+        api.data.resolve_route_parent_tables.refresh(); 
+    } else { 
+        api.emit('NAV_ITEM_SELECTED', payload); 
+    } 
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-08-20 16:26:05</sys_created_on>
+        <sys_id>5b1fe907c3c892100ae9ffbc050131b5</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Open record from simple list page</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_5b1fe907c3c892100ae9ffbc050131b5</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-08-20 16:26:05</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>cf19ae38db479c9ce03ad7c8f4961998</instance_id>
+        <instance_name>ven03997</instance_name>
+        <name>sys_ux_client_script_5b1fe907c3c892100ae9ffbc050131b5</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;
+    &lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;
+        &lt;controller_preset/&gt;
+        &lt;includes&gt;58d17acf0b531010a8b1c96237673a68&lt;/includes&gt;
+        &lt;macroponent display_value="Filtered List View (Reparent)"&gt;131fa507c3c892100ae9ffbc05013133&lt;/macroponent&gt;
+        &lt;name&gt;Open record from simple list page&lt;/name&gt;
+        &lt;preset/&gt;
+        &lt;required_translations&gt;[
+    
+]&lt;/required_translations&gt;
+        &lt;script&gt;&lt;![CDATA[function handler({
+    api,
+    helpers,
+    event,
+    imports
+}) {
+    const {
+        routeMapping,
+        buildDefaultRoutePayload
+    } = imports["global.recordRoutesMapping"]();
+
+    var route = 'standard-record';
+    
+    var targetRoute = '';
+    const defaultRoutePayload = buildDefaultRoutePayload(route, targetRoute, event);
+    const routeMap = api.data.dynamic_routing_simplelist.routeMap;
+    const payload = routeMapping(routeMap, defaultRoutePayload, event);
+
+    // If a table name passed into trueupTable matches the existing table
+    // refresh trueup DR to get real table name; otherwise use existing.
+    if(api.state.routeParentTables &amp;&amp; api.state.routeParentTables.split(',').find(table =&gt; table === payload.fields.table)) {
+        api.setState('navigationPayload', payload); 
+        api.data.resolve_route_parent_tables.refresh(); 
+    } else { 
+        api.emit('NAV_ITEM_SELECTED', payload); 
+    } 
+}]]&gt;&lt;/script&gt;
+        &lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;
+        &lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;reece.poulsen&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2024-08-20 16:26:05&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;5b1fe907c3c892100ae9ffbc050131b5&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;Open record from simple list page&lt;/sys_name&gt;
+        &lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_ux_client_script_5b1fe907c3c892100ae9ffbc050131b5&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;reece.poulsen&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2024-08-20 16:26:05&lt;/sys_updated_on&gt;
+        &lt;target&gt;macroponent&lt;/target&gt;
+        &lt;type&gt;default&lt;/type&gt;
+    &lt;/sys_ux_client_script&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>-1681849016</payload_hash>
+        <record_name>Open record from simple list page</record_name>
+        <reverted_from/>
+        <source>207bc10e1bdcda1089a011761a4bcb6b</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-08-29 21:32:25</sys_created_on>
+        <sys_id>ba8bc50e1bdcda1089a011761a4bcbfe</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>191a00dd1700000001</sys_recorded_at>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-08-29 21:32:25</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>768bc50e11dcda10563830ee85ee79fe</update_guid>
+        <update_guid_history>768bc50e11dcda10563830ee85ee79fe:0,f0316442185cda10978f208a881b9b87:984853646,34f02802c55cda10b3531caf4aa77ae1:0,15fafb39a898da103013ad0e6f085e53:984853646,71a33ffdee58da10aef7a0175f15e7db:0,296babb5dc58da1066ab86f719e464d9:984853646,877a08b957d89a1019c977bda2c8d0c5:0,a4980f2dbd9c9650c8917bbc2b151757:984853646,6a847ea18c5c9650e548a10c6f6d0e2c:0,e3b0a005569cd6104342a30c69dad314:984853646,f4b24ec06ad0de1048dd2ecfed7fb35d:-1681849016</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-09-04 20:57:02</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>0c4ed2b0da59462080cdb7210f863490</sys_id>
+        <sys_metadata>5b1fe907c3c892100ae9ffbc050131b5</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Open record from simple list page</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_5b1fe907c3c892100ae9ffbc050131b5</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_5b1fe907c3c892100ae9ffbc050131b5">ba8bc50e1bdcda1089a011761a4bcbfe</sys_update_version>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-09-04 20:57:02</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
