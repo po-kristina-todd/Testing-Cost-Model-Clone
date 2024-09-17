@@ -9681,29 +9681,6 @@
                     {
                         "broker": null,
                         "clientScript": null,
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": {
-                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d428ec201b40d210f8943112cd4bcbe5",
-                            "payload": {
-                                "script": {
-                                    "apiVersion": "1.0.0",
-                                    "controllerElementId": null,
-                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n     \n    return {\n        route: 'mapping-rule-record',\n        fields: {\n            'table': api.context.props.table\n        },\n        params: {\n            'sysId': event.payload.data.output\n        },\n        redirect: true,\n        passiveNavigation: null,\n        title: null,\n        multiInstField: null,\n        targetRoute: null,\n        external: null,\n        navigationOptions: null\n    };\n  \n\n}",
-                                    "scriptSysId": null,
-                                    "target": null
-                                },
-                                "type": "CLIENT_TRANSFORM_SCRIPT"
-                            },
-                            "sysId": "28889e781b4c16102bbfca292a4bcb56"
-                        },
-                        "operation": null,
-                        "targetId": "clzswbbzreaacciigddffhhrqmccjjzyggq",
-                        "type": "EVENT"
-                    },
-                    {
-                        "broker": null,
-                        "clientScript": null,
                         "conditional": {
                             "operation": {
                                 "left": {
@@ -9728,14 +9705,8 @@
                                         },
                                         "operator": "EQUAL",
                                         "right": {
-                                            "operation": {
-                                                "operand": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": 1
-                                                },
-                                                "operator": "NEGATE"
-                                            },
-                                            "type": "UNARY"
+                                            "type": "JSON_LITERAL",
+                                            "value": "-1"
                                         }
                                     },
                                     "type": "BINARY"
@@ -9780,6 +9751,29 @@
                         },
                         "targetId": "cmbbaayghhksaaccddfddffhhrffjjlffxmubb",
                         "type": "DATABROKER_OP"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d428ec201b40d210f8943112cd4bcbe5",
+                            "payload": {
+                                "script": {
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n     \n    return {\n        route: 'mapping-rule-record',\n        fields: {\n            'table': api.context.props.table\n        },\n        params: {\n            'sysId': event.payload.data.output\n        },\n        redirect: true,\n        passiveNavigation: null,\n        title: null,\n        multiInstField: null,\n        targetRoute: null,\n        external: null,\n        navigationOptions: null\n    };\n  \n\n}",
+                                    "scriptSysId": null,
+                                    "target": null
+                                },
+                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                            },
+                            "sysId": "28889e781b4c16102bbfca292a4bcb56"
+                        },
+                        "operation": null,
+                        "targetId": "cmbbfffjjabbpaaddxlddffhhqpyaaccaiigd",
+                        "type": "EVENT"
                     }
                 ]
             }
@@ -9833,7 +9827,7 @@
                                 "operator": "EQUAL",
                                 "right": {
                                     "type": "JSON_LITERAL",
-                                    "value": "x_prop_pocm_mapping_rule"
+                                    "value": "x_prop_pocm_allocation_rule"
                                 }
                             },
                             "type": "BINARY"
@@ -10355,6 +10349,22 @@
             "operation": null,
             "targetId": "cmaawjiiiihhxaaccbbdddffhhqcroeecccsq",
             "type": "CLIENT_SCRIPT"
+        },
+        {
+            "broker": null,
+            "clientScript": {
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                },
+                "sysId": "534bc5d51b18d6502bbfca292a4bcb93"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "cmbbffebmlddaaddrhddffhhqzccwhhiekt",
+            "type": "CLIENT_SCRIPT"
         }
     ]
 }</internal_event_mappings>
@@ -10863,14 +10873,14 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-12 16:51:07</sys_created_on>
         <sys_id>d428ec201b40d210f8943112cd4bcbe5</sys_id>
-        <sys_mod_count>217</sys_mod_count>
+        <sys_mod_count>222</sys_mod_count>
         <sys_name>Allocation Rule Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d428ec201b40d210f8943112cd4bcbe5</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-09-14 00:24:50</sys_updated_on>
+        <sys_updated_on>2024-09-16 20:21:45</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d428ec201b40d210f8943112cd4bcbe5"/>
 </record_update>
