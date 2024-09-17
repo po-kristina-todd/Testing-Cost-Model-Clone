@@ -1709,27 +1709,11 @@
                 "value": "x_prop_enablement_data_import_definition"
             },
             "query": {
-                "type": "CLIENT_TRANSFORM",
-                "transform": {
-                    "operator": "CONCAT",
-                    "operands": {
-                        "type": "LIST_CONTAINER",
-                        "container": [
-                            {
-                                "type": "JSON_LITERAL",
-                                "value": "cost_model="
-                            },
-                            {
-                                "type": "CONTEXT_BINDING",
-                                "binding": {
-                                    "address": [
-                                        "modelId"
-                                    ],
-                                    "category": "props"
-                                }
-                            }
-                        ]
-                    }
+                "type": "STATE_BINDING",
+                "binding": {
+                    "address": [
+                        "dataSourceQuery"
+                    ]
                 }
             },
             "labelField": {
@@ -1759,7 +1743,26 @@
         <handled_events/>
         <interactions/>
         <interfaces/>
-        <internal_event_mappings>{}</internal_event_mappings>
+        <internal_event_mappings>{
+    "MACROPONENT_READY": [
+        {
+            "broker": null,
+            "clientScript": {
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                },
+                "sysId": "2513be08db30de1047e2c58a13961959"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "cmbbggwdtvsaaaazggddffiihhmuspyhbj",
+            "type": "CLIENT_SCRIPT"
+        }
+    ]
+}</internal_event_mappings>
         <layout>{
     "default": {
         "type": "flex",
@@ -1851,19 +1854,26 @@
         "name": "updateExistingData",
         "shape": "",
         "valueType": "json"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "dataSourceQuery",
+        "shape": "",
+        "valueType": "string"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-09-05 22:16:20</sys_created_on>
         <sys_id>5ab89dd01ba8165089a011761a4bcbb1</sys_id>
-        <sys_mod_count>43</sys_mod_count>
+        <sys_mod_count>45</sys_mod_count>
         <sys_name>Update Data Import</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_5ab89dd01ba8165089a011761a4bcbb1</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-09-06 17:51:53</sys_updated_on>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2024-09-17 20:40:27</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
