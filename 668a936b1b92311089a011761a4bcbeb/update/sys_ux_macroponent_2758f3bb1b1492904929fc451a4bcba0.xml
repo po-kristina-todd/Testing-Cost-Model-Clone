@@ -3386,10 +3386,14 @@
                     "styles": null,
                     "extensionPoints": [
                         {
-                            "sysId": "b4d414e3c37a461022c4d41d0501314f",
-                            "name": "Proven Optics Cost Model"
+                            "sysId": "ad8a9ec81b341a1072d325cb234bcb05",
+                            "name": "Proven Optics Cost Model Pop up"
                         }
-                    ]
+                    ],
+                    "defaultRoute": {
+                        "type": "JSON_LITERAL",
+                        "value": "ad8a9ec81b341a1072d325cb234bcb05"
+                    }
                 }
             ],
             "layout": {
@@ -3667,7 +3671,7 @@
     }
 ]</data>
         <description/>
-        <dispatched_events>4515f3e853031010ffa5ddeeff7b12a7,1515f3e853031010ffa5ddeeff7b12ad,9515f3e853031010ffa5ddeeff7b12de,1d7ccd8c1b8646d04929fc451a4bcbcd,f43adb841b1e4a1489a011761a4bcbc6,31a58fc71b8c121089a011761a4bcb4d</dispatched_events>
+        <dispatched_events>4515f3e853031010ffa5ddeeff7b12a7,1515f3e853031010ffa5ddeeff7b12ad,9515f3e853031010ffa5ddeeff7b12de,1d7ccd8c1b8646d04929fc451a4bcbcd,f43adb841b1e4a1489a011761a4bcbc6,31a58fc71b8c121089a011761a4bcb4d,6b58b60c1bb41a1072d325cb234bcb90</dispatched_events>
         <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
@@ -3737,7 +3741,7 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = api.context.props.query;\n\tif (query.length &gt;0){\n\t\tvar str = \"cost_model=\";\n\t\tvar costModel = query.substr(str.indexOf(\"=\")+1, str.indexOf(\"=\") + 32);\n\t\treturn{\t\n\t\t\tpropName: 'selectedCostModel',\n\t\t\tvalue: costModel\n\t\t};\n\t}\n    \n}",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = api.context.props.query;\n\tif (query.length &gt;0){\n\t\tvar str = \"cost_model=\";\n\t\tvar costModel = query..match(/cost_model=([^\\\\^]+)\\^/)[1];\n\t\treturn{\t\n\t\t\tpropName: 'selectedCostModel',\n\t\t\tvalue: costModel\n\t\t};\n\t}\n    \n}",
                         "scriptSysId": null,
                         "target": null
                     },
@@ -3873,7 +3877,7 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: 'viewport_5',\n\t\troute: 'data-import-selector-modal',\n\t\tfields: {},\n\t\tparams: {modelId : api.state.selectedCostModel}\n\t};\n}",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconsole.log('+++++++cost model ' + api.state.selectedCostModel);\n\treturn {\n\t\tviewportElementId: 'viewport_5',\n\t\troute: 'data-import-selector-modal-pop-up',\n\t\tfields: {},\n\t\tparams: {modelId : api.state.selectedCostModel}\n\t};\n}",
                         "scriptSysId": null,
                         "target": null
                     },
@@ -3882,7 +3886,7 @@
                 "sysId": "f49aa75023071010b1e3c50947bf65de"
             },
             "operation": null,
-            "targetId": "cmaaobbsccaffaabbvyddffhhvbbuuoggniip",
+            "targetId": "cmbbggwwqlzaabbwddddffhhwehggggqxqo",
             "type": "EVENT"
         },
         {
@@ -3891,7 +3895,7 @@
             "conditional": null,
             "declarativeAction": null,
             "event": {
-                "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_26a75c1ec3ff82900ae9ffbc05013162",
+                "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_2758f3bb1b1492904929fc451a4bcba0",
                 "payload": {
                     "type": "JSON_LITERAL",
                     "value": {
@@ -3903,13 +3907,13 @@
                         "viewportElementId": "viewport_5",
                         "viewportFields": null,
                         "viewportParams": null,
-                        "viewportRoute": "allocation-rule-record"
+                        "viewportRoute": null
                     }
                 },
-                "sysId": "31a58fc71b8c121089a011761a4bcb4d"
+                "sysId": "6b58b60c1bb41a1072d325cb234bcb90"
             },
             "operation": null,
-            "targetId": "cmaaobbsutaaaabbweeddffhhvbuwriipfff",
+            "targetId": "cmbbggwyfftiaabbxkddffhhwrppmrgya",
             "type": "EVENT"
         }
     ],
@@ -4320,13 +4324,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-09-04 20:36:53</sys_created_on>
         <sys_id>2758f3bb1b1492904929fc451a4bcba0</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_mod_count>8</sys_mod_count>
         <sys_name>Filtered List View (New Reparent)</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_2758f3bb1b1492904929fc451a4bcba0</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-09-13 20:10:43</sys_updated_on>
+        <sys_updated_on>2024-09-17 20:55:45</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
