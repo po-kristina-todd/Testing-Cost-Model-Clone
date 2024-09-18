@@ -2274,7 +2274,7 @@
                                             "script": {
                                                 "apiVersion": "1.0.0",
                                                 "controllerElementId": null,
-                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar methodSelected = event.payload.value;\n\tvar query = \"allocation_methodology=\" + methodSelected;\n\treturn {\n\t\tpropName: 'methodQuery',\n\t\tvalue: query\n\t};\n}",
+                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar methodSelected = event.payload.value;\n\tvar query = \"allocation_methodology=\" + methodSelected;\n\tvar sysId = api.context.props.sysId;\n\tvar propName;\n\tif(sysId == '-1'){\n\t\tpropName = \"methodQuery\";\n\t} else {\n\t\tpropName = \"changeMethodQuery\";\n\t}\n\treturn {\n\t\tpropName: propName,\n\t\tvalue: query\n\t};\n}",
                                                 "scriptSysId": null,
                                                 "target": null
                                             },
@@ -2297,7 +2297,7 @@
                                             "script": {
                                                 "apiVersion": "1.0.0",
                                                 "controllerElementId": null,
-                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar method = event.payload.item.label;\n\t\n\treturn {\n\t\tpropName: 'methodName',\n\t\tvalue: method\n\t};\n}",
+                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconsole.log(\"in method select - 2nd update param\");\n\tvar method = event.payload.item.label;\n\tvar sysId = api.context.props.sysId;\n\tvar propName;\n\tif(sysId == '-1'){\n\t\tpropName = \"methodName\";\n\t} else {\n\t\tpropName = \"changeMethodName\";\n\t}\n\treturn {\n\t\tpropName: propName,\n\t\tvalue: method\n\t};\n}",
                                                 "scriptSysId": null,
                                                 "target": null
                                             },
@@ -2318,7 +2318,25 @@
                                         },
                                         "sysId": "f828e0601b40d210f8943112cd4bcb78"
                                     },
-                                    "conditional": null,
+                                    "conditional": {
+                                        "operation": {
+                                            "left": {
+                                                "binding": {
+                                                    "address": [
+                                                        "sysId"
+                                                    ],
+                                                    "category": "props"
+                                                },
+                                                "type": "CONTEXT_BINDING"
+                                            },
+                                            "operator": "EQUAL",
+                                            "right": {
+                                                "type": "JSON_LITERAL",
+                                                "value": "-1"
+                                            }
+                                        },
+                                        "type": "BINARY"
+                                    },
                                     "declarativeAction": null,
                                     "event": null,
                                     "operation": null,
@@ -2342,6 +2360,81 @@
                                     },
                                     "targetId": "cmaawizajsaaccbbbddffhhqntgajyyp",
                                     "type": "DATABROKER_OP"
+                                },
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": {
+                                        "operation": {
+                                            "left": {
+                                                "binding": {
+                                                    "address": [
+                                                        "sysId"
+                                                    ],
+                                                    "category": "props"
+                                                },
+                                                "type": "CONTEXT_BINDING"
+                                            },
+                                            "operator": "NOT_EQUAL",
+                                            "right": {
+                                                "type": "JSON_LITERAL",
+                                                "value": "-1"
+                                            }
+                                        },
+                                        "type": "BINARY"
+                                    },
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_bfbbd08d1b66c25089a011761a4bcb4d",
+                                        "payload": {
+                                            "type": "JSON_LITERAL",
+                                            "value": {
+                                                "bare": false,
+                                                "displayOptions": null,
+                                                "headerLabel": null,
+                                                "modalId": "[component-id$='change_method_modal']",
+                                                "showModal": true,
+                                                "viewportElementId": null,
+                                                "viewportFields": null,
+                                                "viewportParams": null,
+                                                "viewportRoute": null
+                                            }
+                                        },
+                                        "sysId": "a9367b751bea86504929fc451a4bcbb1"
+                                    },
+                                    "operation": null,
+                                    "targetId": "cmbbggqymeetaabbypddffhhrsisffhyujj",
+                                    "type": "EVENT"
+                                },
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                        "payload": {
+                                            "container": {
+                                                "propName": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": "changeMethod"
+                                                },
+                                                "value": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "value"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                }
+                                            },
+                                            "type": "MAP_CONTAINER"
+                                        },
+                                        "sysId": "32408b42ff7a10109046e490703bf176"
+                                    },
+                                    "operation": null,
+                                    "targetId": "cmbbggtoeejaaaacciieddffhhrijuyvmmee",
+                                    "type": "EVENT"
                                 }
                             ]
                         }
@@ -3184,6 +3277,101 @@
                                     "operation": null,
                                     "targetId": "clzxaamjxsaaczuddffhhqiiuccelnjjz",
                                     "type": "EVENT"
+                                },
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": {
+                                        "operation": {
+                                            "operand": {
+                                                "binding": {
+                                                    "address": [
+                                                        "value"
+                                                    ]
+                                                },
+                                                "type": "EVENT_PAYLOAD_BINDING"
+                                            },
+                                            "operator": "NOT"
+                                        },
+                                        "type": "UNARY"
+                                    },
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                        "payload": {
+                                            "type": "JSON_LITERAL",
+                                            "value": {
+                                                "propName": "selectedActiveFrom",
+                                                "value": null
+                                            }
+                                        },
+                                        "sysId": "32408b42ff7a10109046e490703bf176"
+                                    },
+                                    "operation": null,
+                                    "targetId": "cmbbhhgguichaabbxbbddffhhreeffsqjlddf",
+                                    "type": "EVENT"
+                                },
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": {
+                                        "operation": {
+                                            "operand": {
+                                                "binding": {
+                                                    "address": [
+                                                        "value"
+                                                    ]
+                                                },
+                                                "type": "EVENT_PAYLOAD_BINDING"
+                                            },
+                                            "operator": "NOT"
+                                        },
+                                        "type": "UNARY"
+                                    },
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                        "payload": {
+                                            "type": "JSON_LITERAL",
+                                            "value": {
+                                                "propName": "selectedActiveFrom",
+                                                "value": null
+                                            }
+                                        },
+                                        "sysId": "32408b42ff7a10109046e490703bf176"
+                                    },
+                                    "operation": null,
+                                    "targetId": "cmbbhhggvjaaeaabbxoddffhhrcggpxszer",
+                                    "type": "EVENT"
+                                },
+                                {
+                                    "broker": null,
+                                    "clientScript": {
+                                        "payload": {
+                                            "type": "JSON_LITERAL",
+                                            "value": {}
+                                        },
+                                        "sysId": "f828e0601b40d210f8943112cd4bcb78"
+                                    },
+                                    "conditional": {
+                                        "operation": {
+                                            "operand": {
+                                                "binding": {
+                                                    "address": [
+                                                        "value"
+                                                    ]
+                                                },
+                                                "type": "EVENT_PAYLOAD_BINDING"
+                                            },
+                                            "operator": "NOT"
+                                        },
+                                        "type": "UNARY"
+                                    },
+                                    "declarativeAction": null,
+                                    "event": null,
+                                    "operation": null,
+                                    "targetId": "cmbbhhhheevjjxaabbzlddffhhrgeepbbaajjxj",
+                                    "type": "CLIENT_SCRIPT"
                                 }
                             ]
                         }
@@ -4003,7 +4191,7 @@
                                                                                 "script": {
                                                                                     "apiVersion": "1.0.0",
                                                                                     "controllerElementId": null,
-                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\tvar updatedObj = api.state.percentObj;\n\tvar item = event.context.item.value.sys_id.value;\n\tupdatedObj[item].percentage = parseFloat(event.payload.value);\n\tupdatedObj[item].updated = true;\n\treturn {\n\t\tpropName: 'parcentObj',\n\t\tvalue: updatedObj\n\t};\n}",
+                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\tvar updatedObj = {};\n\n\tvar item = api.item.value.sys_id.value;\n\t//updatedObj[item].percentage = parseFloat(event.payload.value);\n\t//updatedObj[item].updated = true;\n\n\tupdatedObj[item] = {\n\t\t\"percentage\": parseFloat(event.payload.value),\n\t\t\"updated\": true\n\t};\n\treturn {\n\t\tpropName: 'percentObj',\n\t\tvalue: updatedObj\n\t};\n}",
                                                                                     "scriptSysId": null,
                                                                                     "target": null
                                                                                 },
@@ -4278,7 +4466,7 @@
                                                                                 "script": {
                                                                                     "apiVersion": "1.0.0",
                                                                                     "controllerElementId": null,
-                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar updatedObj = api.state.percentObj;\n\tvar item = event.context.item.value.sys_id.value;\n\tupdatedObj[item].cost_object = event.payload.value;\n\tupdatedObj[item].updated = true;\n\t\n\treturn {\n\t\tpropName: 'parcentObj',\n\t\tvalue: updatedObj\n\t};\n}",
+                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar updatedObj = api.state.percentObj;\n\tconsole.log(updatedObj);\n\tvar item = api.item.value.sys_id.value;\n\tupdatedObj[item].to_cost_object = event.payload.value;\n\tupdatedObj[item].updated = true;\n\t\n\treturn {\n\t\tpropName: 'percentObj',\n\t\tvalue: updatedObj\n\t};\n}",
                                                                                     "scriptSysId": null,
                                                                                     "target": null
                                                                                 },
@@ -4402,7 +4590,7 @@
                                                             "type": "MACROPONENT"
                                                         },
                                                         "elementId": "button_iconic_2",
-                                                        "elementLabel": "Button iconic 2",
+                                                        "elementLabel": "Trashcan",
                                                         "eventMappings": [
                                                             {
                                                                 "eventMappingId": "clxbxicciibaahhdcddffhhvbbsiizwxjji",
@@ -4491,12 +4679,60 @@
                                                             }
                                                         ],
                                                         "isHidden": {
-                                                            "binding": {
-                                                                "address": [
-                                                                    "isApproved"
-                                                                ]
+                                                            "operation": {
+                                                                "left": {
+                                                                    "operation": {
+                                                                        "left": {
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "isApproved"
+                                                                                ]
+                                                                            },
+                                                                            "type": "STATE_BINDING"
+                                                                        },
+                                                                        "operator": "OR",
+                                                                        "right": {
+                                                                            "operation": {
+                                                                                "left": {
+                                                                                    "binding": {
+                                                                                        "address": [
+                                                                                            "methodName"
+                                                                                        ]
+                                                                                    },
+                                                                                    "type": "STATE_BINDING"
+                                                                                },
+                                                                                "operator": "EQUAL",
+                                                                                "right": {
+                                                                                    "type": "JSON_LITERAL",
+                                                                                    "value": "Usage"
+                                                                                }
+                                                                            },
+                                                                            "type": "BINARY"
+                                                                        }
+                                                                    },
+                                                                    "type": "BINARY"
+                                                                },
+                                                                "operator": "OR",
+                                                                "right": {
+                                                                    "operation": {
+                                                                        "left": {
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "methodName"
+                                                                                ]
+                                                                            },
+                                                                            "type": "STATE_BINDING"
+                                                                        },
+                                                                        "operator": "EQUAL",
+                                                                        "right": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "Proxy"
+                                                                        }
+                                                                    },
+                                                                    "type": "BINARY"
+                                                                }
                                                             },
-                                                            "type": "STATE_BINDING"
+                                                            "type": "BINARY"
                                                         },
                                                         "preset": null,
                                                         "propertyValues": {
@@ -5869,25 +6105,25 @@
                                                         "operator": "EQUAL",
                                                         "right": {
                                                             "type": "JSON_LITERAL",
-                                                            "value": "x_prop_pocm_mapping_rule"
+                                                            "value": "x_prop_pocm_allocation_rule"
                                                         }
                                                     },
                                                     "type": "BINARY"
                                                 },
                                                 "declarativeAction": null,
                                                 "event": {
-                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_bfbbd08d1b66c25089a011761a4bcb4d",
+                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d428ec201b40d210f8943112cd4bcbe5",
                                                     "payload": {
                                                         "script": {
                                                             "apiVersion": "1.0.0",
                                                             "controllerElementId": null,
-                                                            "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n    var tableName = api.state.selectedTable;\n    \n    if (tableName == 'x_prop_pocm_mapping_rule') {\n        console.log('redirect ', api.state.mainRecordObj); \n        return {\n            route: 'transaction-mapping-rules',\n            fields: {'modelId': api.state.mainRecordObj.cost_model,'table':'x_prop_pocm_mapping_rule'},\n            params: null,\n            redirect: true,\n            passiveNavigation: null,\n            title: 'Transaction Mapping Rules',\n            multiInstField: null,\n            targetRoute: null,\n            external: null,\n            navigationOptions: null\n        };\n    }\n}",
+                                                            "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n    var tableName = api.state.selectedTable;\n    \n    if (tableName == 'x_prop_pocm_allocation_rule') {\n        return {\n            route: 'transaction-mapping-rules',\n            fields: {'modelId': api.state.mainRecordObj.cost_model,'table':'x_prop_pocm_allocaiton_rule'},\n            params: null,\n            redirect: true,\n            passiveNavigation: null,\n            title: 'Allocation Rules',\n            multiInstField: null,\n            targetRoute: null,\n            external: null,\n            navigationOptions: null\n        };\n    }\n}",
                                                             "scriptSysId": null,
                                                             "target": null
                                                         },
                                                         "type": "CLIENT_TRANSFORM_SCRIPT"
                                                     },
-                                                    "sysId": "8411219a1b260a504929fc451a4bcb7f"
+                                                    "sysId": "28889e781b4c16102bbfca292a4bcb56"
                                                 },
                                                 "operation": null,
                                                 "targetId": "clxaayaceeeaacciilddffhhwaafvmjdlff",
@@ -5962,7 +6198,7 @@
                                                         "operator": "NOT_EQUAL",
                                                         "right": {
                                                             "type": "JSON_LITERAL",
-                                                            "value": "x_prop_pocm_mapping_rule"
+                                                            "value": "x_prop_pocm_allocation_rule"
                                                         }
                                                     },
                                                     "type": "BINARY"
@@ -6007,7 +6243,7 @@
                                         "value": {
                                             "code": null,
                                             "comment": "",
-                                            "message": "Yes, delete rule"
+                                            "message": "Yes, delete"
                                         }
                                     },
                                     "size": {
@@ -6104,7 +6340,7 @@
                                         "value": {
                                             "code": null,
                                             "comment": "",
-                                            "message": "No, keep rule"
+                                            "message": "No, keep"
                                         }
                                     },
                                     "size": {
@@ -6209,6 +6445,801 @@
                         },
                         {
                             "element_id": "footer_1",
+                            "styles": {}
+                        }
+                    ],
+                    "root": null,
+                    "rules": null,
+                    "styles": {
+                        "display": "flex",
+                        "flex-direction": "column",
+                        "gap": "var(--now-static-space--lg)",
+                        "overflow": "hidden"
+                    },
+                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                    "type": "flex"
+                },
+                "version": "3.0.0"
+            }
+        },
+        "preset": null,
+        "propertyValues": {
+            "bare": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "defer": {
+                "type": "JSON_LITERAL",
+                "value": true
+            },
+            "disableDismiss": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "enableResizable": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "labelledby": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "resizableMaxHeight": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "resizableMaxWidth": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "resizableMinHeight": {
+                "type": "JSON_LITERAL",
+                "value": 133
+            },
+            "resizableMinWidth": {
+                "type": "JSON_LITERAL",
+                "value": 420
+            },
+            "size": {
+                "type": "JSON_LITERAL",
+                "value": "md"
+            }
+        },
+        "slot": null,
+        "styles": null
+    },
+    {
+        "definition": {
+            "id": "9c2e3b0978b3250ef3081204f151026a",
+            "type": "MACROPONENT"
+        },
+        "elementId": "change_method_modal",
+        "elementLabel": "Change Method",
+        "eventMappings": [
+            
+        ],
+        "isHidden": {
+            "type": "JSON_LITERAL",
+            "value": null
+        },
+        "overrides": {
+            "composition": [
+                {
+                    "definition": {
+                        "id": "d356d14b6e293a3020a244b63d278d8f",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "container_18",
+                    "elementLabel": "Container 18",
+                    "eventMappings": [
+                        
+                    ],
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "overrides": {
+                        "composition": [
+                            {
+                                "definition": {
+                                    "id": "1f6e0643eca7a637e36bd7833549ec9e",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "heading_4",
+                                "elementLabel": "Heading 4",
+                                "eventMappings": [
+                                    
+                                ],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "preset": null,
+                                "propertyValues": {
+                                    "hasNoMargin": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "label": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": "Are you sure you want to change the Allocation Methodology?"
+                                        }
+                                    },
+                                    "level": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "1"
+                                    },
+                                    "variant": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "header-primary"
+                                    },
+                                    "wontWrap": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    }
+                                },
+                                "slot": null,
+                                "styles": null
+                            }
+                        ],
+                        "layout": {
+                            "default": {
+                                "children": null,
+                                "items": [
+                                    {
+                                        "element_id": "heading_4",
+                                        "styles": {}
+                                    }
+                                ],
+                                "root": null,
+                                "rules": null,
+                                "styles": {
+                                    "flex-direction": "column"
+                                },
+                                "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                "type": "flex"
+                            },
+                            "version": "3.0.0"
+                        }
+                    },
+                    "preset": null,
+                    "propertyValues": {
+                        "ariaRegionHeadingLevel": {
+                            "type": "JSON_LITERAL",
+                            "value": "1"
+                        },
+                        "ariaRegionName": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": ""
+                            }
+                        },
+                        "ariaRole": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "hideEmptyStateUi": {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        },
+                        "includeAriaHeading": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "slotWrapperBehavior": {
+                            "type": "JSON_LITERAL",
+                            "value": "fullheight"
+                        },
+                        "type": {
+                            "type": "JSON_LITERAL",
+                            "value": "section"
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                },
+                {
+                    "definition": {
+                        "id": "d356d14b6e293a3020a244b63d278d8f",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "container_19",
+                    "elementLabel": "Container 19",
+                    "eventMappings": [
+                        
+                    ],
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "overrides": {
+                        "composition": [
+                            {
+                                "definition": {
+                                    "id": "33eaddad37cf901283bbdc7a574773b9",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "icon_5",
+                                "elementLabel": "Icon 5",
+                                "eventMappings": [
+                                    
+                                ],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "preset": null,
+                                "propertyValues": {
+                                    "configAria": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "icon": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "exclamation-triangle-fill"
+                                    },
+                                    "size": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "xl"
+                                    },
+                                    "supportRtl": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    }
+                                },
+                                "slot": null,
+                                "styles": null
+                            },
+                            {
+                                "definition": {
+                                    "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "stylized_text_25",
+                                "elementLabel": "Stylized text 25",
+                                "eventMappings": [
+                                    
+                                ],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "preset": null,
+                                "propertyValues": {
+                                    "configAria": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {}
+                                    },
+                                    "css": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "* { text-align: center;}"
+                                    },
+                                    "tag": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "h3"
+                                    },
+                                    "text": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": "Warning: Changing the Allocation Method will delete all mappings that have already been created."
+                                        }
+                                    }
+                                },
+                                "slot": null,
+                                "styles": null
+                            }
+                        ],
+                        "layout": {
+                            "default": {
+                                "children": null,
+                                "items": [
+                                    {
+                                        "element_id": "icon_5",
+                                        "styles": {}
+                                    },
+                                    {
+                                        "element_id": "stylized_text_25",
+                                        "styles": {}
+                                    }
+                                ],
+                                "root": null,
+                                "rules": null,
+                                "styles": {
+                                    "align-items": "center",
+                                    "flex-direction": "column",
+                                    "padding": "var(--now-scalable-space--3xl)",
+                                    "padding-bottom": "var(--now-scalable-space--3xl)",
+                                    "padding-left": "var(--now-scalable-space--3xl)",
+                                    "padding-right": "var(--now-scalable-space--3xl)",
+                                    "padding-top": "var(--now-scalable-space--3xl)"
+                                },
+                                "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                "type": "flex"
+                            },
+                            "version": "3.0.0"
+                        }
+                    },
+                    "preset": null,
+                    "propertyValues": {
+                        "ariaRegionHeadingLevel": {
+                            "type": "JSON_LITERAL",
+                            "value": "1"
+                        },
+                        "ariaRegionName": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": ""
+                            }
+                        },
+                        "ariaRole": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "hideEmptyStateUi": {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        },
+                        "includeAriaHeading": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "slotWrapperBehavior": {
+                            "type": "JSON_LITERAL",
+                            "value": "fullheight"
+                        },
+                        "type": {
+                            "type": "JSON_LITERAL",
+                            "value": "section"
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                },
+                {
+                    "definition": {
+                        "id": "d356d14b6e293a3020a244b63d278d8f",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "container_20",
+                    "elementLabel": "Container 20",
+                    "eventMappings": [
+                        
+                    ],
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "overrides": {
+                        "composition": [
+                            {
+                                "definition": {
+                                    "id": "d37ce8abca89d02905fed903c8e34d8e",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "change_method_button",
+                                "elementLabel": "Change Method Button",
+                                "eventMappings": [
+                                    {
+                                        "eventMappingId": "clwzffoiijjraabbzlddffhhwjccacckrbbm",
+                                        "isConfiguration": false,
+                                        "offRowStorageId": null,
+                                        "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                                        "sourceEventCorrelationId": null,
+                                        "sourceEventDefinition": {
+                                            "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                            "id": null,
+                                            "type": "UXEVENT"
+                                        },
+                                        "sourceEventSysId": null,
+                                        "targets": [
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": {
+                                                    "dataBrokerId": "dfd0a1081b8a86d089a011761a4bcbd3",
+                                                    "operationName": "EXECUTE",
+                                                    "parentResourceId": "delete_multiple_records_pocm_1",
+                                                    "payload": {
+                                                        "script": {
+                                                            "apiVersion": "1.0.0",
+                                                            "controllerElementId": null,
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"allocation_rule=\" + api.data.look_up_a_single_record_1.result._row_data.uniqueValue;\n\n\treturn {\n\t\ttable: \"x_prop_pocm_allocations\",\n\t\tquery: query\n\t};\n}",
+                                                            "scriptSysId": null,
+                                                            "target": null
+                                                        },
+                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                    }
+                                                },
+                                                "targetId": "clwzffoiijjraabbzmddffhhwxiirqagbbs",
+                                                "type": "DATABROKER_OP"
+                                            },
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": {
+                                                    "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_d428ec201b40d210f8943112cd4bcbe5",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {
+                                                            "bare": false,
+                                                            "displayOptions": null,
+                                                            "headerLabel": null,
+                                                            "modalId": "[component-id$='change_method_modal']",
+                                                            "showModal": null,
+                                                            "viewportElementId": null,
+                                                            "viewportFields": null,
+                                                            "viewportParams": null,
+                                                            "viewportRoute": null
+                                                        }
+                                                    },
+                                                    "sysId": "0fd84a451b4c56102bbfca292a4bcb8a"
+                                                },
+                                                "operation": null,
+                                                "targetId": "clyjaacddfyaaccaagddffhhwviihzgmct",
+                                                "type": "EVENT"
+                                            },
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "conditional": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "selectedTable"
+                                                        ]
+                                                    },
+                                                    "type": "STATE_BINDING"
+                                                },
+                                                "declarativeAction": null,
+                                                "event": {
+                                                    "apiName": "x_prop_pocm.SCREEN_STATUS_CHANGED",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {
+                                                            "status": "closed"
+                                                        }
+                                                    },
+                                                    "sysId": "f63319e61b130a1089a011761a4bcb6c"
+                                                },
+                                                "operation": null,
+                                                "targetId": "clyjbbeeoggfaaaykddffhhwgccjaadozbb",
+                                                "type": "EVENT"
+                                            },
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": {
+                                                    "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                                                    "operationName": "REFRESH",
+                                                    "parentResourceId": "look_up_multiple_records_1",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {}
+                                                    }
+                                                },
+                                                "targetId": "clyjffqujjuaacchhcddffhhxiihggaahfkb",
+                                                "type": "DATABROKER_OP"
+                                            },
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": {
+                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                                    "payload": {
+                                                        "container": {
+                                                            "propName": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "methodQuery"
+                                                            },
+                                                            "value": {
+                                                                "binding": {
+                                                                    "address": [
+                                                                        "changeMethodQuery"
+                                                                    ]
+                                                                },
+                                                                "type": "STATE_BINDING"
+                                                            }
+                                                        },
+                                                        "type": "MAP_CONTAINER"
+                                                    },
+                                                    "sysId": "32408b42ff7a10109046e490703bf176"
+                                                },
+                                                "operation": null,
+                                                "targetId": "cmbbggsrccnjjaaccddpddffhhrgzsskcoaa",
+                                                "type": "EVENT"
+                                            },
+                                            {
+                                                "broker": null,
+                                                "clientScript": {
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {}
+                                                    },
+                                                    "sysId": "f828e0601b40d210f8943112cd4bcb78"
+                                                },
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": null,
+                                                "targetId": "cmbbggtggkkxaaccffvddffhhrqaideykm",
+                                                "type": "CLIENT_SCRIPT"
+                                            },
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": {
+                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                                    "payload": {
+                                                        "container": {
+                                                            "propName": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "methodName"
+                                                            },
+                                                            "value": {
+                                                                "binding": {
+                                                                    "address": [
+                                                                        "changeMethodName"
+                                                                    ]
+                                                                },
+                                                                "type": "STATE_BINDING"
+                                                            }
+                                                        },
+                                                        "type": "MAP_CONTAINER"
+                                                    },
+                                                    "sysId": "32408b42ff7a10109046e490703bf176"
+                                                },
+                                                "operation": null,
+                                                "targetId": "cmbbggtozpaaaaccjjeeddffhhrpsjjpxeekp",
+                                                "type": "EVENT"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "preset": null,
+                                "propertyValues": {
+                                    "configAria": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {}
+                                    },
+                                    "disabled": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "icon": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "label": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": "Yes, change method"
+                                        }
+                                    },
+                                    "size": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "md"
+                                    },
+                                    "tooltipContent": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": "Enter a label"
+                                        }
+                                    },
+                                    "variant": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "secondary-negative"
+                                    }
+                                },
+                                "slot": null,
+                                "styles": null
+                            },
+                            {
+                                "definition": {
+                                    "id": "d37ce8abca89d02905fed903c8e34d8e",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "button_13",
+                                "elementLabel": "Button 13",
+                                "eventMappings": [
+                                    {
+                                        "eventMappingId": "clwzffsccdzaaccaayddffhhwlmffhjqgr",
+                                        "isConfiguration": false,
+                                        "offRowStorageId": null,
+                                        "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                                        "sourceEventCorrelationId": null,
+                                        "sourceEventDefinition": {
+                                            "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                            "id": null,
+                                            "type": "UXEVENT"
+                                        },
+                                        "sourceEventSysId": null,
+                                        "targets": [
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": {
+                                                    "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_bfbbd08d1b66c25089a011761a4bcb4d",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {
+                                                            "bare": false,
+                                                            "displayOptions": null,
+                                                            "headerLabel": null,
+                                                            "modalId": "[component-id$='custom_1']",
+                                                            "showModal": null,
+                                                            "viewportElementId": null,
+                                                            "viewportFields": null,
+                                                            "viewportParams": null,
+                                                            "viewportRoute": null
+                                                        }
+                                                    },
+                                                    "sysId": "a9367b751bea86504929fc451a4bcbb1"
+                                                },
+                                                "operation": null,
+                                                "targetId": "clwzffsccdzaaccaazddffhhwiiaaiovsa",
+                                                "type": "EVENT"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "preset": null,
+                                "propertyValues": {
+                                    "configAria": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {}
+                                    },
+                                    "disabled": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "icon": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "label": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": "No, don't change"
+                                        }
+                                    },
+                                    "size": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "md"
+                                    },
+                                    "tooltipContent": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": "Enter a label"
+                                        }
+                                    },
+                                    "variant": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "primary"
+                                    }
+                                },
+                                "slot": null,
+                                "styles": null
+                            }
+                        ],
+                        "layout": {
+                            "default": {
+                                "children": null,
+                                "items": [
+                                    {
+                                        "element_id": "change_method_button",
+                                        "styles": {}
+                                    },
+                                    {
+                                        "element_id": "button_13",
+                                        "styles": {}
+                                    }
+                                ],
+                                "root": null,
+                                "rules": null,
+                                "styles": {
+                                    "flex-direction": "row",
+                                    "justify-content": "space-between"
+                                },
+                                "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                "type": "flex"
+                            },
+                            "version": "3.0.0"
+                        }
+                    },
+                    "preset": null,
+                    "propertyValues": {
+                        "ariaRegionHeadingLevel": {
+                            "type": "JSON_LITERAL",
+                            "value": "1"
+                        },
+                        "ariaRegionName": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": ""
+                            }
+                        },
+                        "ariaRole": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "hideEmptyStateUi": {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        },
+                        "includeAriaHeading": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "slotWrapperBehavior": {
+                            "type": "JSON_LITERAL",
+                            "value": "fullheight"
+                        },
+                        "type": {
+                            "type": "JSON_LITERAL",
+                            "value": "section"
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                }
+            ],
+            "layout": {
+                "default": {
+                    "children": null,
+                    "items": [
+                        {
+                            "element_id": "container_18",
+                            "styles": {}
+                        },
+                        {
+                            "element_id": "container_19",
+                            "styles": {
+                                "background": "rgb(var(--now-color_surface--brand-2))",
+                                "width": "100%"
+                            }
+                        },
+                        {
+                            "element_id": "container_20",
                             "styles": {}
                         }
                     ],
@@ -9193,6 +10224,22 @@
                         "operation": null,
                         "targetId": "clxaarbeeiccaagghddddffhhvpnvitovjj",
                         "type": "CLIENT_SCRIPT"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": {
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            },
+                            "sysId": "534bc5d51b18d6502bbfca292a4bcb93"
+                        },
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "targetId": "cmbbhhhhsvoffaaccggaaddffhhrhhhqwbbbggbb",
+                        "type": "CLIENT_SCRIPT"
                     }
                 ]
             }
@@ -9213,7 +10260,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "active_from,active_to,active,allocation_methodology,allocation_unit,from_cost_object,percent_allocated,short_description,cost_model,state"
+                "value": "active_from,active_to,active,allocation_methodology,allocation_unit,from_cost_object,percent_allocated,short_description,cost_model,state,from_cost_object.segment.order"
             },
             "returnTableMetadata": {
                 "type": "JSON_LITERAL",
@@ -9384,7 +10431,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "allocation_rule,operational_data,to_cost_object,percentage"
+                "value": "allocation_rule,operational_data,to_cost_object,percentage,sys_id"
             },
             "sortType": {
                 "type": "JSON_LITERAL",
@@ -10014,7 +11061,7 @@
             "query": {
                 "binding": {
                     "address": [
-                        "objectQuery"
+                        "spreadSegmentQuery"
                     ]
                 },
                 "type": "STATE_BINDING"
@@ -10373,6 +11420,9 @@
         "children": null,
         "items": [
             {
+                "element_id": "custom_4"
+            },
+            {
                 "element_id": "alert_1",
                 "styles": {}
             },
@@ -10516,6 +11566,9 @@
   "message" : "Approve Allocation Rule",
   "comment" : ""
 }, {
+  "message" : "Are you sure you want to change the Allocation Methodology?",
+  "comment" : ""
+}, {
   "message" : "Are you sure you want to delete?",
   "comment" : ""
 }, {
@@ -10585,7 +11638,10 @@
   "message" : "Invalid Rule:",
   "comment" : ""
 }, {
-  "message" : "No, keep rule",
+  "message" : "No, don't change",
+  "comment" : ""
+}, {
+  "message" : "No, keep",
   "comment" : ""
 }, {
   "message" : "Numerical data that informs the application about how much one cost object  consumes, uses, or possesses of another cost object.",
@@ -10624,6 +11680,9 @@
   "message" : "Total Percent Assigned: ",
   "comment" : ""
 }, {
+  "message" : "Warning: Changing the Allocation Method will delete all mappings that have already been created.",
+  "comment" : ""
+}, {
   "message" : "Warning: this cannot be undone",
   "comment" : ""
 }, {
@@ -10633,7 +11692,10 @@
   "message" : "Yes, approve rule",
   "comment" : ""
 }, {
-  "message" : "Yes, delete rule",
+  "message" : "Yes, change method",
+  "comment" : ""
+}, {
+  "message" : "Yes, delete",
   "comment" : ""
 } ]</required_translations>
         <root_component/>
@@ -10867,20 +11929,41 @@
         "name": "spreadSegmentQuery",
         "shape": "",
         "valueType": "string"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "changeMethod",
+        "shape": "",
+        "valueType": "string"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "changeMethodQuery",
+        "shape": "",
+        "valueType": "string"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "changeMethodName",
+        "shape": "",
+        "valueType": "string"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-12 16:51:07</sys_created_on>
         <sys_id>d428ec201b40d210f8943112cd4bcbe5</sys_id>
-        <sys_mod_count>222</sys_mod_count>
+        <sys_mod_count>261</sys_mod_count>
         <sys_name>Allocation Rule Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d428ec201b40d210f8943112cd4bcbe5</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-09-16 20:21:45</sys_updated_on>
+        <sys_updated_on>2024-09-18 02:47:48</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d428ec201b40d210f8943112cd4bcbe5"/>
 </record_update>
