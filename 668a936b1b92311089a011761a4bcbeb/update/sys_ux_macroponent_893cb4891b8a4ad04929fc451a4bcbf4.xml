@@ -5757,10 +5757,63 @@
             }
         },
         "readEvaluationMode": "EAGER"
+    },
+    {
+        "elementId": "determine_route_payload",
+        "elementLabel": "Determine route payload for standard record",
+        "readEvaluationMode": "EXPLICIT",
+        "definition": {
+            "id": "a9a5d57f1b6c961072d325cb234bcbba",
+            "type": "TRANSFORM"
+        },
+        "inputValues": {
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "sysId": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            }
+        },
+        "eventMappings": [
+            {
+                "eventMappingId": "cmbbfffffksyaahheddddffiieeowlgkdccff",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "cmbbfffffksyaahheeeddffiieerffffggebkg",
+                        "type": "CLIENT_SCRIPT",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "clientScript": {
+                            "sysId": "f72fac1ec3b3c2900ae9ffbc0501310d",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                    "type": "UXEVENT"
+                }
+            }
+        ]
     }
 ]</data>
         <description/>
         <dispatched_events/>
+        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -5771,19 +5824,40 @@
     "MACROPONENT_READY": [
         {
             "broker": null,
-            "clientScript": {
-                "payload": {
-                    "type": "JSON_LITERAL",
-                    "value": {}
-                },
-                "sysId": "f72fac1ec3b3c2900ae9ffbc0501310d"
-            },
+            "clientScript": null,
             "conditional": null,
             "declarativeAction": null,
             "event": null,
-            "operation": null,
-            "targetId": "clzhaaaccmiaabbxfddbhhovydbbzyrdd",
-            "type": "CLIENT_SCRIPT"
+            "operation": {
+                "dataBrokerId": "a9a5d57f1b6c961072d325cb234bcbba",
+                "operationName": "EXECUTE",
+                "parentResourceId": "determine_route_payload",
+                "payload": {
+                    "container": {
+                        "sysId": {
+                            "binding": {
+                                "address": [
+                                    "sysId"
+                                ],
+                                "category": "props"
+                            },
+                            "type": "CONTEXT_BINDING"
+                        },
+                        "table": {
+                            "binding": {
+                                "address": [
+                                    "table"
+                                ],
+                                "category": "props"
+                            },
+                            "type": "CONTEXT_BINDING"
+                        }
+                    },
+                    "type": "MAP_CONTAINER"
+                }
+            },
+            "targetId": "cmbbffeqbbsmaaddpnddffiieehccqykeeiiv",
+            "type": "DATABROKER_OP"
         }
     ],
     "MACROPONENT_VIEWPORT_ROUTE_INITIALIZATION_COMPLETED": [
@@ -6119,14 +6193,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-05-06 21:30:13</sys_created_on>
         <sys_id>893cb4891b8a4ad04929fc451a4bcbf4</sys_id>
-        <sys_mod_count>18</sys_mod_count>
+        <sys_mod_count>26</sys_mod_count>
         <sys_name>Default</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_893cb4891b8a4ad04929fc451a4bcbf4</sys_update_name>
-        <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-15 17:37:44</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-09-16 20:08:19</sys_updated_on>
     </sys_ux_macroponent>
-    <sys_translated_text action="delete_multiple" query="documentkey=893cb4891b8a4ad04929fc451a4bcbf4"/>
 </record_update>

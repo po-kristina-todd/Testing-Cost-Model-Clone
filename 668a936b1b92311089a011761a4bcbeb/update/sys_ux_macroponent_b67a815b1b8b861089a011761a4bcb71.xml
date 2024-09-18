@@ -4947,8 +4947,12 @@
                                                                                         "value": null
                                                                                     },
                                                                                     "helperContent": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
+                                                                                        "type": "TRANSLATION_LITERAL",
+                                                                                        "value": {
+                                                                                            "code": null,
+                                                                                            "message": "Select the day of the month",
+                                                                                            "comment": ""
+                                                                                        }
                                                                                     },
                                                                                     "invalid": {
                                                                                         "type": "JSON_LITERAL",
@@ -4959,8 +4963,13 @@
                                                                                         "value": null
                                                                                     },
                                                                                     "selectedItem": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
+                                                                                        "type": "STATE_BINDING",
+                                                                                        "binding": {
+                                                                                            "address": [
+                                                                                                "importRecordObj",
+                                                                                                "day_of_month"
+                                                                                            ]
+                                                                                        }
                                                                                     },
                                                                                     "messages": {
                                                                                         "type": "JSON_LITERAL",
@@ -11848,37 +11857,6 @@
                     "apiName": "sn_uxf.DATA_FETCH_FAILED",
                     "type": "UXEVENT"
                 }
-            },
-            {
-                "eventMappingId": "cmaahhhdddhhfaacchhxddffhhvcyiibbdraah",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf.DATA_FETCH_INITIATED",
-                "sourceEventCorrelationId": null,
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "targetId": "cmaahhhdddhhfaacchhyddffhhvtccddpjjccgw",
-                        "type": "CLIENT_SCRIPT",
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "clientScript": {
-                            "sysId": "8f7ac15b1b8b861089a011761a4bcb76",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            }
-                        },
-                        "conditional": null,
-                        "broker": null
-                    }
-                ],
-                "sourceEventDefinition": {
-                    "id": null,
-                    "apiName": "sn_uxf.DATA_FETCH_INITIATED",
-                    "type": "UXEVENT"
-                }
             }
         ]
     },
@@ -12560,68 +12538,7 @@
             }
         },
         "eventMappings": [
-            {
-                "eventMappingId": "cmaapligddhhaabbyuddffhhxrkaajjjcwm",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
-                "sourceEventCorrelationId": null,
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "targetId": "cmaapligddhhaabbyvddffhhxohddoisccee",
-                        "type": "CLIENT_SCRIPT",
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "clientScript": {
-                            "sysId": "8f7ac15b1b8b861089a011761a4bcb76",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            }
-                        },
-                        "conditional": null,
-                        "broker": null
-                    }
-                ],
-                "sourceEventDefinition": {
-                    "id": null,
-                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
-                    "type": "UXEVENT"
-                }
-            },
-            {
-                "eventMappingId": "cmaaplipnzaabbywddffhhxxffusgvggp",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf.DATA_FETCH_INITIATED",
-                "sourceEventCorrelationId": null,
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "targetId": "cmaaplipnzaabbyxddffhhxffeyrqbejj",
-                        "type": "CLIENT_SCRIPT",
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "clientScript": {
-                            "sysId": "8f7ac15b1b8b861089a011761a4bcb76",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            }
-                        },
-                        "conditional": null,
-                        "broker": null
-                    }
-                ],
-                "sourceEventDefinition": {
-                    "id": null,
-                    "apiName": "sn_uxf.DATA_FETCH_INITIATED",
-                    "type": "UXEVENT"
-                }
-            }
+            
         ]
     },
     {
@@ -12780,22 +12697,6 @@
                 "sourceEventCorrelationId": null,
                 "sourceEventSysId": null,
                 "targets": [
-                    {
-                        "targetId": "cmaamqquuffaabbxbbddffhhwtccuaeeceq",
-                        "type": "CLIENT_SCRIPT",
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "clientScript": {
-                            "sysId": "8f7ac15b1b8b861089a011761a4bcb76",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            }
-                        },
-                        "conditional": null,
-                        "broker": null
-                    },
                     {
                         "targetId": "cmaamqyfiffaabbyjjddffhhwaffwekeegk",
                         "type": "CLIENT_SCRIPT",
@@ -13176,6 +13077,9 @@
   "message" : "Schedule Automatic Imports",
   "comment" : ""
 }, {
+  "message" : "Select the day of the month",
+  "comment" : ""
+}, {
   "message" : "Select “From Cost Object” ",
   "comment" : ""
 }, {
@@ -13525,13 +13429,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 15:21:42</sys_created_on>
         <sys_id>b67a815b1b8b861089a011761a4bcb71</sys_id>
-        <sys_mod_count>494</sys_mod_count>
+        <sys_mod_count>497</sys_mod_count>
         <sys_name>Import-Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_b67a815b1b8b861089a011761a4bcb71</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-09-05 18:05:27</sys_updated_on>
+        <sys_updated_on>2024-09-06 19:33:45</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>

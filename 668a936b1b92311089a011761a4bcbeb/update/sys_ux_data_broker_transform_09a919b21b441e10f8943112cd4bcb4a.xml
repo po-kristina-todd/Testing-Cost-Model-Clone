@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.Check Valid Allocation Rule</api_name>
+        <description/>
+        <mutates_server_data>false</mutates_server_data>
+        <name>Check Valid Allocation Rule</name>
+        <output_schema/>
+        <private>false</private>
+        <props>[&#13;
+    {&#13;
+        "name": "fullRecord",&#13;
+        "label": "Main Record",&#13;
+        "description": "the mainRecord object",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "object",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    }&#13;
+]</props>
+        <required_translations>[ {
+  "message" : "Main Record",
+  "comment" : ""
+}, {
+  "message" : "the mainRecord object",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(input) {
+
+    var costModel = input.fullRecord.cost_model;
+    var costObject = input.fullRecord.from_cost_object;
+    var sysID = input.fullRecord.sys_id;
+    var activeFrom = input.fullRecord.active_from;
+    var activeTo = input.fullRecord.active_to;
+
+    var returnArr = [];
+    if (input.fullRecord.from_cost_object) {
+        var helper = new allocationUtilPublic();
+        var isValid = helper.checkValidAllocationRule(costModel, costObject, sysID, activeFrom, activeTo);
+        if (isValid) {
+            var obj = {
+                conflicted: true,
+                sys: isValid.conflictSys,
+                name: isValid.conflictName
+            };
+            returnArr.push(obj);
+        }
+        return returnArr;
+
+
+    }
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-08-19 20:19:11</sys_created_on>
+        <sys_id>09a919b21b441e10f8943112cd4bcb4a</sys_id>
+        <sys_mod_count>37</sys_mod_count>
+        <sys_name>Check Valid Allocation Rule</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_09a919b21b441e10f8943112cd4bcb4a</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-09-04 19:14:04</sys_updated_on>
+    </sys_ux_data_broker_transform>
+    <sys_translated_text action="delete_multiple" query="documentkey=09a919b21b441e10f8943112cd4bcb4a"/>
+</record_update>

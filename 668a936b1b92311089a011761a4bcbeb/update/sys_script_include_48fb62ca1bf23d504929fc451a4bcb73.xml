@@ -124,7 +124,7 @@ allocationUtil.prototype = {
             costSummary.fiscal_period = preAggregate.getValue('fiscal_period');
             costSummary.cost_model = costModel;
             costSummary.cost_model_run = costModelRunRec.sys_id;
-			costSummary.direct_indirect = 'direct';
+            costSummary.direct_indirect = 'direct';
             costSummary.transaction_category = preAggregate.transaction_category;
             costSummary.insert();
 
@@ -177,7 +177,7 @@ allocationUtil.prototype = {
                 var allocationRule = new GlideRecord('x_prop_pocm_allocation_rule');
                 allocationRule.addQuery('cost_model', costModel);
                 allocationRule.addQuery('state', 'approved');
-                allocationRule.addQuery('active',true);
+                allocationRule.addQuery('active', true);
                 allocationRule.addQuery('from_cost_object', oldService);
                 allocationRule.addActiveQuery();
                 allocationRule.query();
@@ -201,7 +201,7 @@ allocationUtil.prototype = {
 
                             units = operationalData.quantity;
                             allocationUnit = operationalData.allocation_unit;
-                        }else {
+                        } else {
                             units = parseFloat(percent);
                             allocationUnit = mainUnit;
                         }
@@ -218,29 +218,29 @@ allocationUtil.prototype = {
                         newSummary.cost_model_run = costModelRunRec.sys_id;
                         newSummary.units = units;
                         newSummary.unit_type = allocationUnit;
-						newSummary.direct_indirect = 'indirect';
+                        newSummary.direct_indirect = 'indirect';
                         newSummary.transaction_category = costSummary.transaction_category;
                         var sysId = newSummary.insert();
                         sys_ids.push(sysId);
                     }
 
-                    var unitCost = (agg/totalUnitCount);
+                    var unitCost = (agg / totalUnitCount);
                     var sumGr = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
-                    sumGr.addQuery('sys_id','IN',sys_ids);
+                    sumGr.addQuery('sys_id', 'IN', sys_ids);
                     sumGr.query();
-                    while(sumGr.next()){
-                        sumGr.setValue('unit_cost',unitCost);
+                    while (sumGr.next()) {
+                        sumGr.setValue('unit_cost', unitCost);
                         sumGr.update();
                     }
                 }
             }
         }
-		var endDate = new GlideDateTime();
+        var endDate = new GlideDateTime();
         //updating the allocation status percentage on the Cost Model Run record
         this._updatCostModelRun(costModelRunRec.getUniqueValue(), {
             'allocating_status_percent': 100,
             'allocating_status': 'complete',
-			'date_ran_complete': endDate
+            'date_ran_complete': endDate
         });
     },
 
@@ -299,9 +299,9 @@ allocationUtil.prototype = {
         }
 
         var allocations = new GlideRecord('x_prop_pocm_allocations');
-        allocations.addQuery('allocation_rule',allocationRule.sys_id);
+        allocations.addQuery('allocation_rule', allocationRule.sys_id);
         allocations.query();
-        while(allocations.next()){
+        while (allocations.next()) {
             this.calcAllocationPercent(allocations);
         }
     },
@@ -320,7 +320,7 @@ allocationUtil.prototype = {
         allocation.query();
         while (allocation.next()) {
             var totalQuantity = 0;
-			var ruleTotal = 0;
+            var ruleTotal = 0;
             var allocationGA = new GlideRecord('x_prop_pocm_allocations');
             allocationGA.addQuery('allocation_rule', allocation.allocation_rule);
             allocationGA.query();
@@ -335,7 +335,7 @@ allocationUtil.prototype = {
                 var allPercent = (allocationGR.operational_data.quantity / totalQuantity) * 100;
                 allocationGR.percentage = Math.floor(allPercent * 10000000000) / 10000000000;
                 allocationGR.update();
-				ruleTotal += Math.floor(allPercent * 10000000000) / 10000000000;
+                ruleTotal += Math.floor(allPercent * 10000000000) / 10000000000;
             }
 
             var allRule = new GlideRecord('x_prop_pocm_allocation_rule');
@@ -346,45 +346,131 @@ allocationUtil.prototype = {
         }
     },
 
-/**SNDOC
-    	@name spreadAllocation
-    	@description Triggered from Evenly Spread UI Action on Allocation Rule table to evenly spread the cost object across a segment
-    	@example
-			var helper = new allocationUtilPublic();
-			helper.spreadAllocation(segment_ref, rule_sys_id);
+    /**SNDOC
+        	@name spreadAllocation
+        	@description Triggered from Evenly Spread UI Action on Allocation Rule table to evenly spread the cost object across a segment
+        	@example
+    			var helper = new allocationUtilPublic();
+    			helper.spreadAllocation(segment_ref, rule_sys_id);
 
-    	@param {String} [allocationRule] - Allocation Rule sys ID from the triggered UI Action
-		@param {String} [segmentID] - Segment sys ID
-    	*/
-	spreadAllocation: function(segmentID, allocationRule){
-		var rule = new GlideRecord('x_prop_pocm_allocation_rule');
-		if(rule.get(allocationRule)){
-			
-			var foundAllocations = new GlideRecord('x_prop_pocm_allocations');
-			foundAllocations.addQuery('allocation_rule', allocationRule);
-			foundAllocations.query();
-			foundAllocations.deleteMultiple();
+        	@param {String} [allocationRule] - Allocation Rule sys ID from the triggered UI Action
+    		@param {String} [segmentID] - Segment sys ID
+        	*/
+    spreadAllocation: function(segmentID, allocationRule) {
+        var rule = new GlideRecord('x_prop_pocm_allocation_rule');
+        if (rule.get(allocationRule)) {
 
-			var costObjs = new GlideRecord('x_prop_pocm_cost_object');
-			costObjs.addQuery('segment', segmentID);
-			costObjs.addQuery('sys_id', '!=', rule.from_cost_object);
-			costObjs.query();
-			var count = costObjs.getRowCount();
-			var percent = 100/count;
-			while(costObjs.next()){
+            var foundAllocations = new GlideRecord('x_prop_pocm_allocations');
+            foundAllocations.addQuery('allocation_rule', allocationRule);
+            foundAllocations.query();
+            foundAllocations.deleteMultiple();
 
-				var allocation = new GlideRecord('x_prop_pocm_allocations');
-				allocation.initialize();
-				allocation.allocation_rule = allocationRule;
-				allocation.to_cost_object = costObjs.sys_id;
-				allocation.percentage = Math.floor(percent * 10000000000) / 10000000000;
-				allocation.insert();
+            var costObjs = new GlideRecord('x_prop_pocm_cost_object');
+            costObjs.addQuery('segment', segmentID);
+            costObjs.addQuery('sys_id', '!=', rule.from_cost_object);
+            costObjs.query();
+            var count = costObjs.getRowCount();
+            var percent = 100 / count;
+            while (costObjs.next()) {
 
-			}
+                var allocation = new GlideRecord('x_prop_pocm_allocations');
+                allocation.initialize();
+                allocation.allocation_rule = allocationRule;
+                allocation.to_cost_object = costObjs.sys_id;
+                allocation.percentage = Math.floor(percent * 10000000000) / 10000000000;
+                allocation.insert();
 
-		}
-	},
+            }
 
+        }
+    },
+
+    checkValidAllocationRule: function(cost_model, from_cost_object, sys_id, active_from, active_to) {
+        var queryStr = "cost_model=" + cost_model + "^from_cost_object=" + from_cost_object + "^sys_id!=" + sys_id;
+
+        var isConflicted = false;
+
+        var checkGr = new GlideRecord('x_prop_pocm_allocation_rule');
+        checkGr.addEncodedQuery(queryStr);
+        checkGr.query();
+        while (checkGr.next() && !isConflicted) { //once a conflict is found end
+
+            if ((!active_from && !active_to) || (!checkGr.active_from && !checkGr.active_to) || (!active_to && !checkGr.active_to)) {
+                /*
+				found a record but the current one doesn't have any active dates set
+			    OR the found record has no active dates set 
+				OR the found record and the current record have no end dates
+				*/
+                isConflicted = true;
+            } else {
+                var existingStart = new GlideDateTime();
+                existingStart.setValue(checkGr.active_from.fiscal_start_date_time);
+
+                var fiscalStart = new GlideRecord('fiscal_period');
+                if (fiscalStart.get(active_from)) {
+                    var currentStart = new GlideDateTime();
+                    currentStart.setValue(fiscalStart.fiscal_start_date_time);
+                }
+
+
+                if (checkGr.active_to) { //if there's an end date set it to a GDT
+                    var existingEnd = new GlideDateTime();
+                    existingEnd.setValue(checkGr.active_to.fiscal_end_date_time);
+                }
+
+                if (active_to) { //if there's an end date set it to a GDT
+                    var fiscalEnd = new GlideRecord('fiscal_period');
+                    if (fiscalStart.get(active_to)) {
+                        var currentEnd = new GlideDateTime();
+                        currentEnd.setValue(fiscalEnd.fiscal_end_date_time);
+                    }
+                }
+
+                if (existingEnd && currentEnd) {
+                    //if the current record starts between the start and end dates of an existing record
+                    if (currentStart.onOrAfter(existingStart) && currentStart.onOrBefore(existingEnd)) {
+                        isConflicted = true;
+                    }
+                    //if the current record ends between the start and end dates of an existing record
+                    if (currentEnd.onOrAfter(existingStart) && currentEnd.onOrBefore(existingEnd)) {
+                        isConflicted = true;
+                    }
+                    //if the existing record starts between the start and end dates of an current record
+                    if (existingStart.onOrAfter(currentStart) && existingStart.onOrBefore(currentEnd)) {
+                        isConflicted = true;
+                    }
+                    //if the existing record ends between the start and end dates of the current record
+                    if (existingEnd.onOrAfter(currentStart) && existingEnd.onOrBefore(currentEnd)) {
+                        isConflicted = true;
+                    }
+                } else if (!currentEnd) {
+                    //if the current record has no end date and starts before the existing record starts or ends
+                    if (currentStart.onOrBefore(existingStart) || currentStart.onOrBefore(existingEnd)) {
+                        isConflicted = true;
+                    }
+
+                } else if (!existingEnd) {
+                    //if the existing record starts before the current record starts but the existing record doesn't have an end date defined
+                    if (existingStart.onOrBefore(currentStart) || existingStart.onOrBefore(currentEnd)) {
+                        isConflicted = true;
+                    }
+
+                }
+
+            }
+
+            if (isConflicted) {
+                return {
+                    conflictSys: checkGr.sys_id + '',
+                    conflictName: checkGr.number + ''
+
+                };
+            } else {
+                return false;
+            }
+
+        }
+    },
 
     _updatCostModelRun: function(costRunSysId, params) {
         var costRun = new GlideRecord('x_prop_pocm_cost_model_run');
@@ -401,13 +487,13 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>130</sys_mod_count>
+        <sys_mod_count>138</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-07-16 22:57:20</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-08-21 20:09:46</sys_updated_on>
     </sys_script_include>
 </record_update>
