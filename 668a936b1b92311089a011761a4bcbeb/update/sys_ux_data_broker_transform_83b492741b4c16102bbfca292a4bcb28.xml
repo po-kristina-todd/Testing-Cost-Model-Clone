@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.Spread Allocations Evenly </api_name>
+        <description>Used to call the allocationUtilPublic script include to allocate evenly</description>
+        <mutates_server_data>true</mutates_server_data>
+        <name>Spread Allocations Evenly </name>
+        <output_schema/>
+        <private>false</private>
+        <props>[&#13;
+    {&#13;
+        "name": "segmentSys",&#13;
+        "label": "Segment Sys ID",&#13;
+        "description": "The sys ID of the segment",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    },&#13;
+    {&#13;
+        "name": "allocationRule",&#13;
+        "label": "Allocation Rule Sys ID",&#13;
+        "description": "The sys ID of the Allocation Rule",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    }&#13;
+]</props>
+        <required_translations>[ {
+  "message" : "Allocation Rule Sys ID",
+  "comment" : ""
+}, {
+  "message" : "Segment Sys ID",
+  "comment" : ""
+}, {
+  "message" : "The sys ID of the Allocation Rule",
+  "comment" : ""
+}, {
+  "message" : "The sys ID of the segment",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(input) {
+    var segment = input.segmentSys;
+    var allocationRule = input.allocationRule;
+
+    var helper = new allocationUtilPublic();
+    helper.spreadAllocation(segment, allocationRule);
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-08-13 19:27:47</sys_created_on>
+        <sys_id>83b492741b4c16102bbfca292a4bcb28</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Spread Allocations Evenly </sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_83b492741b4c16102bbfca292a4bcb28</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-08-13 19:40:22</sys_updated_on>
+    </sys_ux_data_broker_transform>
+    <sys_translated_text action="delete_multiple" query="documentkey=83b492741b4c16102bbfca292a4bcb28"/>
+</record_update>

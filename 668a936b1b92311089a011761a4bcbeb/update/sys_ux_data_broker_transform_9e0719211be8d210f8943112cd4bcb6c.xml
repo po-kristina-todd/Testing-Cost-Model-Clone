@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.createAllocationsOnOpData</api_name>
+        <description/>
+        <mutates_server_data>true</mutates_server_data>
+        <name>createAllocationsOnOpData</name>
+        <output_schema/>
+        <private>false</private>
+        <props>[&#13;
+    {&#13;
+        "name": "operationalData",&#13;
+        "label": "Operational Data",&#13;
+        "description": "Operational Data Sys IDs",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "object",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    },&#13;
+    {&#13;
+        "name": "allocationRule",&#13;
+        "label": "Allocation Rule Sys ID",&#13;
+        "description": "The sys ID of the Allocation Rule",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    }&#13;
+]</props>
+        <required_translations>[ {
+  "message" : "Allocation Rule Sys ID",
+  "comment" : ""
+}, {
+  "message" : "Operational Data",
+  "comment" : ""
+}, {
+  "message" : "Operational Data Sys IDs",
+  "comment" : ""
+}, {
+  "message" : "The sys ID of the Allocation Rule",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(input) {
+    var opData = input.operationalData;
+    var allocationRule = input.allocationRule;
+
+    var exAllocations = new GlideRecord('x_prop_pocm_allocations');
+    exAllocations.addQuery('allocation_rule', allocationRule);
+    exAllocations.query();
+	exAllocations.deleteMultiple();
+    for (let key in opData) {
+        var allocation = new GlideRecord('x_prop_pocm_allocations');
+        allocation.initialize();
+        allocation.allocation_rule = allocationRule;
+        allocation.operational_data = opData[key];
+
+        var opDataRec = new GlideRecord('x_prop_pocm_operational_data');
+        if (opDataRec.get(opData[key])) {
+            allocation.to_cost_object = opDataRec.to_cost_object;
+        }
+
+        allocation.insert();
+    }
+
+
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-09-09 19:55:28</sys_created_on>
+        <sys_id>9e0719211be8d210f8943112cd4bcb6c</sys_id>
+        <sys_mod_count>21</sys_mod_count>
+        <sys_name>createAllocationsOnOpData</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_9e0719211be8d210f8943112cd4bcb6c</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-09-16 20:21:50</sys_updated_on>
+    </sys_ux_data_broker_transform>
+    <sys_translated_text action="delete_multiple" query="documentkey=9e0719211be8d210f8943112cd4bcb6c"/>
+</record_update>
