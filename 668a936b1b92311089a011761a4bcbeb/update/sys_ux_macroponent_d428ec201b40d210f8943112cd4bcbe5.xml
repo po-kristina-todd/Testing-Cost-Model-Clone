@@ -2611,7 +2611,7 @@
                                             "script": {
                                                 "apiVersion": "1.0.0",
                                                 "controllerElementId": null,
-                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar model = api.state.objectQuery;\n\tvar query = model + \"^allocation_unit=\" + event.payload.value;\n\treturn {\n\t\tpropName: 'opDataQuery',\n\t\tvalue: query\n\t};\n}",
+                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar model = api.context.props.costModel || api.data.look_up_a_single_record_1.result.cost_model.value;\n\tvar query = \"cost_model=\" + model + \"^allocation_unit=\" + event.payload.value;\n\treturn {\n\t\tpropName: 'opDataQuery',\n\t\tvalue: query\n\t};\n}",
                                                 "scriptSysId": null,
                                                 "target": null
                                             },
@@ -4622,7 +4622,7 @@
                                                                                 "type": "JSON_LITERAL",
                                                                                 "value": {
                                                                                     "propName": "selectedTable",
-                                                                                    "value": "x_prop_pocm_allocation"
+                                                                                    "value": "x_prop_pocm_allocations"
                                                                                 }
                                                                             },
                                                                             "sysId": "32408b42ff7a10109046e490703bf176"
@@ -6062,7 +6062,7 @@
                                                         "script": {
                                                             "apiVersion": "1.0.0",
                                                             "controllerElementId": null,
-                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar name  = api.state.selectedTable;\n\tvar query = api.state.selectedRecord;\n\n\treturn {\n\t\ttable: name,\n\t\tquery: query\n\t};\n}",
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\tvar name  = api.state.selectedTable;\n\tvar query = api.state.selectedRecord;\nconsole.log(name, query);\n\treturn {\n\t\ttable: name,\n\t\tquery: query\n\t};\n}",
                                                             "scriptSysId": null,
                                                             "target": null
                                                         },
@@ -10403,6 +10403,10 @@
                                     "category": "props"
                                 },
                                 "type": "CONTEXT_BINDING"
+                            },
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "^ORDERBYsys_created_on"
                             }
                         ],
                         "type": "LIST_CONTAINER"
@@ -10928,6 +10932,41 @@
                         "operation": null,
                         "targetId": "clynaddaaeejaabbwgddffhhxeejccahxgaa",
                         "type": "EVENT"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": {
+                            "operation": {
+                                "left": {
+                                    "binding": {
+                                        "address": [
+                                            "selectedTable"
+                                        ]
+                                    },
+                                    "type": "STATE_BINDING"
+                                },
+                                "operator": "EQUAL",
+                                "right": {
+                                    "type": "JSON_LITERAL",
+                                    "value": "x_prop_pocm_allocations"
+                                }
+                            },
+                            "type": "BINARY"
+                        },
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": {
+                            "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                            "operationName": "REFRESH",
+                            "parentResourceId": "look_up_multiple_records_1",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "targetId": "cmbbiiiixvnsaabbvxddffhhqzbbotqfggii",
+                        "type": "DATABROKER_OP"
                     }
                 ]
             }
@@ -11991,14 +12030,14 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-12 16:51:07</sys_created_on>
         <sys_id>d428ec201b40d210f8943112cd4bcbe5</sys_id>
-        <sys_mod_count>276</sys_mod_count>
+        <sys_mod_count>281</sys_mod_count>
         <sys_name>Allocation Rule Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d428ec201b40d210f8943112cd4bcbe5</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-09-18 17:53:39</sys_updated_on>
+        <sys_updated_on>2024-09-18 19:48:13</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d428ec201b40d210f8943112cd4bcbe5"/>
 </record_update>
