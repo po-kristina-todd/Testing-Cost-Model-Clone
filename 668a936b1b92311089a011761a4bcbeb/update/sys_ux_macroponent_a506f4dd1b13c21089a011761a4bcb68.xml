@@ -12,9 +12,7 @@
         },
         "elementId": "viewport_1",
         "elementLabel": "Viewport 1",
-        "eventMappings": [
-            
-        ],
+        "eventMappings": [],
         "extensionPoints": [
             {
                 "name": "Proven Optics Cost Model",
@@ -37,13 +35,14 @@
     }
 ]</composition>
         <da_relay_models/>
-        <data/>
+        <data>[]</data>
         <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
         <dispatched_events/>
-        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
+        <form_factors>{}</form_factors>
         <handled_events/>
         <interactions/>
         <interfaces/>
@@ -60,7 +59,7 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar ec = \"from_cost_object=\" + \"a5ee9c7c1b9d061091d465f1604bcb7d\";\n\treturn {\n\t\tviewportElementId: \"viewport_1\",\n\t\troute: \"data-import-record\",\n\t\tfields: {table : \"x_prop_enablement_financial_transaction\",source: \"internal\"},\n\t\tparams: {sys : \"-1\",costModel:\"ce0996af1be735104929fc451a4bcb90\"}\n\t};\n}",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\t\n\treturn {\n\t\tviewportElementId: \"viewport_1\",\n\t\troute: \"cost-object-record\",\n\t\tfields: {costObjectID: \"85b7ffd0db6f4250cb0e6ebcd396190b\"},\n\t\tparams: {}\n\t};\n}",
                         "scriptSysId": null,
                         "target": null
                     },
@@ -96,24 +95,26 @@
         <macroponent_dependencies/>
         <name>Default</name>
         <output_prop_mapping/>
-        <props/>
+        <props>[]</props>
         <required_translations>[ ]</required_translations>
         <root_component/>
         <root_component_config/>
         <root_component_definition/>
         <schema_version>1.0.0</schema_version>
-        <state_properties/>
+        <state_persistence_config/>
+        <state_properties>[]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-08 19:00:11</sys_created_on>
         <sys_id>a506f4dd1b13c21089a011761a4bcb68</sys_id>
-        <sys_mod_count>17</sys_mod_count>
+        <sys_mod_count>22</sys_mod_count>
         <sys_name>Default</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_a506f4dd1b13c21089a011761a4bcb68</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-09-09 19:58:23</sys_updated_on>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-09-18 15:24:16</sys_updated_on>
     </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=a506f4dd1b13c21089a011761a4bcb68"/>
 </record_update>
