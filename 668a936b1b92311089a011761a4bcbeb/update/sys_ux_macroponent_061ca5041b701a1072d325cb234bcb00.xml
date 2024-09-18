@@ -5034,7 +5034,7 @@
                                             "apiVersion": "2.0.0",
                                             "controllerElementId": null,
                                             "inlineScript": null,
-                                            "scriptSysId": "0ca61ce9c38cd6100ae9ffbc050131bb",
+                                            "scriptSysId": "561ced041b701a1072d325cb234bcb6c",
                                             "target": null
                                         },
                                         "type": "CLIENT_TRANSFORM_SCRIPT"
@@ -5757,10 +5757,63 @@
             }
         },
         "readEvaluationMode": "EAGER"
+    },
+    {
+        "elementId": "determine_route_payload",
+        "elementLabel": "Determine route payload for standard record",
+        "readEvaluationMode": "EXPLICIT",
+        "definition": {
+            "id": "a9a5d57f1b6c961072d325cb234bcbba",
+            "type": "TRANSFORM"
+        },
+        "inputValues": {
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "sysId": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            }
+        },
+        "eventMappings": [
+            {
+                "eventMappingId": "cmbbfffffksyaahheddddffiieeowlgkdccff",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "cmbbfffffksyaahheeeddffiieerffffggebkg",
+                        "type": "CLIENT_SCRIPT",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "clientScript": {
+                            "sysId": "d61ced041b701a1072d325cb234bcb89",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_OP_SUCCEEDED",
+                    "type": "UXEVENT"
+                }
+            }
+        ]
     }
 ]</data>
         <description/>
         <dispatched_events/>
+        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -5771,19 +5824,40 @@
     "MACROPONENT_READY": [
         {
             "broker": null,
-            "clientScript": {
-                "payload": {
-                    "type": "JSON_LITERAL",
-                    "value": {}
-                },
-                "sysId": "0ca61ce9c38cd6100ae9ffbc050131bf"
-            },
+            "clientScript": null,
             "conditional": null,
             "declarativeAction": null,
             "event": null,
-            "operation": null,
-            "targetId": "clzhaaaccmiaabbxfddbhhovydbbzyrdd",
-            "type": "CLIENT_SCRIPT"
+            "operation": {
+                "dataBrokerId": "a9a5d57f1b6c961072d325cb234bcbba",
+                "operationName": "EXECUTE",
+                "parentResourceId": "determine_route_payload",
+                "payload": {
+                    "container": {
+                        "sysId": {
+                            "binding": {
+                                "address": [
+                                    "sysId"
+                                ],
+                                "category": "props"
+                            },
+                            "type": "CONTEXT_BINDING"
+                        },
+                        "table": {
+                            "binding": {
+                                "address": [
+                                    "table"
+                                ],
+                                "category": "props"
+                            },
+                            "type": "CONTEXT_BINDING"
+                        }
+                    },
+                    "type": "MAP_CONTAINER"
+                }
+            },
+            "targetId": "cmbbffeqbbsmaaddpnddffiieehccqykeeiiv",
+            "type": "DATABROKER_OP"
         }
     ],
     "MACROPONENT_VIEWPORT_ROUTE_INITIALIZATION_COMPLETED": [
@@ -5881,7 +5955,7 @@
     "version": "3.0.0"
 }</layout>
         <macroponent_dependencies/>
-        <name>Standard Record (Reparent)</name>
+        <name>Viewport Standard Record</name>
         <output_prop_mapping/>
         <props>[
     {
@@ -6116,17 +6190,16 @@
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
-        <sys_created_by>reece.poulsen</sys_created_by>
-        <sys_created_on>2024-08-15 18:08:34</sys_created_on>
-        <sys_id>f396d4e9c38cd6100ae9ffbc050131f0</sys_id>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-09-17 15:18:12</sys_created_on>
+        <sys_id>061ca5041b701a1072d325cb234bcb00</sys_id>
         <sys_mod_count>2</sys_mod_count>
-        <sys_name>Standard Record (Reparent)</sys_name>
+        <sys_name>Viewport Standard Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
-        <sys_update_name>sys_ux_macroponent_f396d4e9c38cd6100ae9ffbc050131f0</sys_update_name>
-        <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-15 18:08:35</sys_updated_on>
+        <sys_update_name>sys_ux_macroponent_061ca5041b701a1072d325cb234bcb00</sys_update_name>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-09-17 15:18:15</sys_updated_on>
     </sys_ux_macroponent>
-    <sys_translated_text action="delete_multiple" query="documentkey=f396d4e9c38cd6100ae9ffbc050131f0"/>
 </record_update>
