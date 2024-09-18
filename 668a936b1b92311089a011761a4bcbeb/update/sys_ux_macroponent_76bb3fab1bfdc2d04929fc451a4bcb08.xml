@@ -541,7 +541,7 @@
                                                 "operation": {
                                                     "dataBrokerId": "beda4252770300108d070d74c810618f",
                                                     "operationName": "EXECUTE",
-                                                    "parentResourceId": "create_record_1",
+                                                    "parentResourceId": "create_cost_model",
                                                     "payload": {
                                                         "container": {
                                                             "table": {
@@ -660,7 +660,7 @@
                                         "value": {
                                             "code": null,
                                             "comment": "",
-                                            "message": "Enter a label"
+                                            "message": ""
                                         }
                                     },
                                     "variant": {
@@ -827,8 +827,8 @@
             "type": "GRAPHQL"
         },
         "dependencies": {},
-        "elementId": "create_record_1",
-        "elementLabel": "Create Record 1",
+        "elementId": "create_cost_model",
+        "elementLabel": "Create Cost Model",
         "eventMappings": [
             {
                 "eventMappingId": "clvpnlqqnaaggccfddffhhxmaqccckxe",
@@ -876,7 +876,7 @@
                                 "script": {
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n    var sysId = event.payload.data.output.data.GlideRecord_Mutation.insert_x_prop_pocm_cost_model.sys_id.value;\n\n    return {\n        propName: 'newSysId',\n        value: sysId\n    };\n}",
+                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n    var costModelSysId = event.payload.data.output.data.GlideRecord_Mutation.insert_x_prop_pocm_cost_model.sys_id.value;\n\n    return {\n        propName: 'costModelSysId',\n        value: costModelSysId\n    };\n}",
                                     "scriptSysId": null,
                                     "target": null
                                 },
@@ -897,7 +897,7 @@
                         "operation": {
                             "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
                             "operationName": "REFRESH",
-                            "parentResourceId": "look_up_multiple_records_1",
+                            "parentResourceId": "get_process_executions",
                             "payload": {
                                 "type": "JSON_LITERAL",
                                 "value": {}
@@ -930,8 +930,8 @@
             "id": "b997a84053021010cbc2ddeeff7b1228",
             "type": "COMPOSITE"
         },
-        "elementId": "look_up_multiple_records_1",
-        "elementLabel": "Look up Process Executions",
+        "elementId": "get_process_executions",
+        "elementLabel": "Get Process Executions",
         "eventMappings": [
             {
                 "eventMappingId": "clzbboueddiaaccaaiddffhhrxhpbbzfkq",
@@ -957,7 +957,7 @@
                                 "script": {
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n    var sysId = api.state.newSysId;\n    var processSys = api.data.look_up_multiple_records_1.results[0]._row_data.uniqueValue;\n    \n    return {\n        route: 'cost-model-setup',\n        fields: {\n            \"costModelSysId\": sysId\n        },\n        params: {\n            \"processExeSysId\": processSys\n        },\n        redirect: null,\n        passiveNavigation: null,\n        title: null,\n        multiInstField: null,\n        targetRoute: null,\n        external: null,\n        navigationOptions: null\n    };\n}",
+                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({\n    api,\n    event\n}) {\n    var sysId = api.state.costModelSysId;\n    var processSys = api.data.get_process_executions.results[0]._row_data.uniqueValue;\n    \n    return {\n        route: 'cost-model-setup',\n        fields: {\n            \"costModelSysId\": sysId\n        },\n        params: {\n            \"processExeSysId\": processSys\n        },\n        redirect: null,\n        passiveNavigation: null,\n        title: null,\n        multiInstField: null,\n        targetRoute: null,\n        external: null,\n        navigationOptions: null\n    };\n}",
                                     "scriptSysId": null,
                                     "target": null
                                 },
@@ -1003,7 +1003,7 @@
                             {
                                 "binding": {
                                     "address": [
-                                        "newSysId"
+                                        "costModelSysId"
                                     ]
                                 },
                                 "type": "STATE_BINDING"
@@ -1017,14 +1017,15 @@
             },
             "limit": {
                 "type": "JSON_LITERAL",
-                "value": "1000"
+                "value": "1"
             },
             "offset": {
                 "type": "JSON_LITERAL",
                 "value": null
             },
             "orderBy": {
-                "type": "JSON_LITERAL"
+                "type": "JSON_LITERAL",
+                "value": "number"
             },
             "queryCategory": {
                 "type": "JSON_LITERAL",
@@ -1096,9 +1097,6 @@
   "message" : "Create Model",
   "comment" : ""
 }, {
-  "message" : "Enter a label",
-  "comment" : ""
-}, {
   "message" : "Name your Cost Model",
   "comment" : ""
 }, {
@@ -1134,7 +1132,7 @@
     {
         "id": "",
         "initialValue": null,
-        "name": "newSysId",
+        "name": "costModelSysId",
         "shape": "",
         "valueType": "string"
     }
@@ -1143,14 +1141,14 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-05-02 19:36:08</sys_created_on>
         <sys_id>76bb3fab1bfdc2d04929fc451a4bcb08</sys_id>
-        <sys_mod_count>26</sys_mod_count>
+        <sys_mod_count>29</sys_mod_count>
         <sys_name>Default</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_76bb3fab1bfdc2d04929fc451a4bcb08</sys_update_name>
-        <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-07-25 20:06:37</sys_updated_on>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-08-13 18:34:35</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=76bb3fab1bfdc2d04929fc451a4bcb08"/>
 </record_update>

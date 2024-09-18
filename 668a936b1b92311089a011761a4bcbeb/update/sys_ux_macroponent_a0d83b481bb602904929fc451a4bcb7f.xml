@@ -65,6 +65,100 @@
         "overrides": {
             "composition": [
                 {
+                    "elementId": "button_iconic_1",
+                    "definition": {
+                        "id": "844d56291d91b330f2269558e3f47701",
+                        "type": "MACROPONENT"
+                    },
+                    "preset": null,
+                    "elementLabel": "Refresh Button",
+                    "eventMappings": [
+                        {
+                            "eventMappingId": "cmaaccphoxqaaffjddddffhhstiiiuoyjjb",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "sn_button.NOW_BUTTON_ICONIC#CLICKED",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "targetId": "cmaaccphoxqaaffjeeddffhhsahhlffggreef",
+                                    "type": "DATABROKER_OP",
+                                    "declarativeAction": null,
+                                    "event": null,
+                                    "operation": {
+                                        "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                                        "payload": {
+                                            "type": "JSON_LITERAL",
+                                            "value": {}
+                                        },
+                                        "operationName": "REFRESH",
+                                        "parentResourceId": "look_up_multiple_records_2"
+                                    },
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "broker": null
+                                }
+                            ],
+                            "sourceEventDefinition": {
+                                "id": null,
+                                "apiName": "sn_button.NOW_BUTTON_ICONIC#CLICKED",
+                                "type": "UXEVENT"
+                            }
+                        }
+                    ],
+                    "propertyValues": {
+                        "icon": {
+                            "type": "JSON_LITERAL",
+                            "value": "sync-outline"
+                        },
+                        "variant": {
+                            "type": "JSON_LITERAL",
+                            "value": "secondary"
+                        },
+                        "bare": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "size": {
+                            "type": "JSON_LITERAL",
+                            "value": "md"
+                        },
+                        "disabled": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hidePadding": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "tooltipContent": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "message": "Refresh List",
+                                "comment": ""
+                            }
+                        },
+                        "configAria": {
+                            "type": "JSON_LITERAL",
+                            "value": {
+                                "aria-label": "Search"
+                            }
+                        },
+                        "highContrast": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        }
+                    },
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "slot": null,
+                    "styles": null
+                },
+                {
                     "elementId": "dropdown_1",
                     "definition": {
                         "id": "22c67d9a1e515fef66442e1469bed3a2",
@@ -520,6 +614,13 @@
                         "padding-top": "var(--now-scalable-space--xs)"
                     },
                     "items": [
+                        {
+                            "element_id": "button_iconic_1",
+                            "styles": {
+                                "align-self": "flex-end",
+                                "padding-bottom": "0"
+                            }
+                        },
                         {
                             "element_id": "dropdown_1",
                             "styles": {
@@ -5819,6 +5920,22 @@
             },
             "targetId": "clwsdddciidaabbwiiddffhhwvzbbvkaof",
             "type": "DATABROKER_OP"
+        },
+        {
+            "broker": null,
+            "clientScript": {
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                },
+                "sysId": "590c25351ba0161089a011761a4bcb83"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "cmaawlfdchaabbwkddffhhvggviibbbkaii",
+            "type": "CLIENT_SCRIPT"
         }
     ]
 }</internal_event_mappings>
@@ -5947,6 +6064,9 @@
   "message" : "No, keep rule",
   "comment" : ""
 }, {
+  "message" : "Refresh List",
+  "comment" : ""
+}, {
   "message" : "Select the category you want to view mapping rules for",
   "comment" : ""
 }, {
@@ -6046,13 +6166,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-06-10 15:27:28</sys_created_on>
         <sys_id>a0d83b481bb602904929fc451a4bcb7f</sys_id>
-        <sys_mod_count>89</sys_mod_count>
+        <sys_mod_count>95</sys_mod_count>
         <sys_name>Category Mapping</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_a0d83b481bb602904929fc451a4bcb7f</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-07-31 18:54:49</sys_updated_on>
+        <sys_updated_on>2024-09-10 15:35:42</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
