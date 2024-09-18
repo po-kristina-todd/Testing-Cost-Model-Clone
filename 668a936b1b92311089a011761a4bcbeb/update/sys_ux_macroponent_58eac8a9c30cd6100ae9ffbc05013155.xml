@@ -1143,86 +1143,27 @@
                                                     "sourceEventSysId": null,
                                                     "targets": [
                                                         {
-                                                            "broker": null,
-                                                            "clientScript": null,
-                                                            "conditional": null,
+                                                            "targetId": "cmbbiigoaaoaaahhiqddffhhyxeewiixxaai",
+                                                            "type": "EVENT",
                                                             "declarativeAction": null,
                                                             "event": {
-                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_57a1f8041b668e104929fc451a4bcbf6",
+                                                                "sysId": "2cea902497f056100e69b22e6253af2b",
                                                                 "payload": {
-                                                                    "container": {
-                                                                        "external": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": null
-                                                                        },
-                                                                        "fields": {
-                                                                            "container": {
-                                                                                "sysId": {
-                                                                                    "type": "JSON_LITERAL",
-                                                                                    "value": "-1"
-                                                                                },
-                                                                                "table": {
-                                                                                    "binding": {
-                                                                                        "address": [
-                                                                                            "table"
-                                                                                        ],
-                                                                                        "category": "props"
-                                                                                    },
-                                                                                    "type": "CONTEXT_BINDING"
-                                                                                }
-                                                                            },
-                                                                            "type": "MAP_CONTAINER"
-                                                                        },
-                                                                        "multiInstField": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": null
-                                                                        },
-                                                                        "navigationOptions": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": null
-                                                                        },
-                                                                        "params": {
-                                                                            "container": {
-                                                                                "costModel": {
-                                                                                    "binding": {
-                                                                                        "address": [
-                                                                                            "modelId"
-                                                                                        ],
-                                                                                        "category": "props"
-                                                                                    },
-                                                                                    "type": "CONTEXT_BINDING"
-                                                                                }
-                                                                            },
-                                                                            "type": "MAP_CONTAINER"
-                                                                        },
-                                                                        "passiveNavigation": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": null
-                                                                        },
-                                                                        "redirect": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": null
-                                                                        },
-                                                                        "route": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": "mapping-rule-record"
-                                                                        },
-                                                                        "targetRoute": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": null
-                                                                        },
-                                                                        "title": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": "Create Mapping Rule"
-                                                                        }
-                                                                    },
-                                                                    "type": "MAP_CONTAINER"
+                                                                    "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                    "script": {
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: 'mapping-rule-record',\n\t\tfields: {table:api.context.props.table},\n\t\tparams: {costModel:api.context.props.modelId,sysId:\"-1\"},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                        "apiVersion": "1.0.0",
+                                                                        "controllerElementId": null,
+                                                                        "scriptSysId": null,
+                                                                        "target": null
+                                                                    }
                                                                 },
-                                                                "sysId": "9fa62e1a1b6a0a504929fc451a4bcbde"
+                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_58eac8a9c30cd6100ae9ffbc05013155"
                                                             },
                                                             "operation": null,
-                                                            "targetId": "clxbbaahhgyiaaddstddffhhwnoccggfflffy",
-                                                            "type": "EVENT"
+                                                            "clientScript": null,
+                                                            "conditional": null,
+                                                            "broker": null
                                                         }
                                                     ]
                                                 }
@@ -2470,6 +2411,29 @@
                                                                                                             "operation": null,
                                                                                                             "targetId": "clxccggkonbaacchhaaddffiieeiiludxdldd",
                                                                                                             "type": "EVENT"
+                                                                                                        },
+                                                                                                        {
+                                                                                                            "targetId": "cmbbiigoohfaahhjjjddffhhyjdddaapmrz",
+                                                                                                            "type": "EVENT",
+                                                                                                            "declarativeAction": null,
+                                                                                                            "event": {
+                                                                                                                "sysId": "2cea902497f056100e69b22e6253af2b",
+                                                                                                                "payload": {
+                                                                                                                    "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                                                                    "script": {
+                                                                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: 'mapping-rule-record',\n\t\tfields: {table:api.context.props.table},\n\t\tparams: {sysId: api.item.value.sys_id.value},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                                                                        "apiVersion": "1.0.0",
+                                                                                                                        "controllerElementId": null,
+                                                                                                                        "scriptSysId": null,
+                                                                                                                        "target": null
+                                                                                                                    }
+                                                                                                                },
+                                                                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_58eac8a9c30cd6100ae9ffbc05013155"
+                                                                                                            },
+                                                                                                            "operation": null,
+                                                                                                            "clientScript": null,
+                                                                                                            "conditional": null,
+                                                                                                            "broker": null
                                                                                                         }
                                                                                                     ]
                                                                                                 }
@@ -8060,7 +8024,8 @@
     }
 ]</data>
         <description/>
-        <dispatched_events>524913141b6e025089a011761a4bcb45,9fa62e1a1b6a0a504929fc451a4bcbde</dispatched_events>
+        <dispatched_events>524913141b6e025089a011761a4bcb45,9fa62e1a1b6a0a504929fc451a4bcbde,2cea902497f056100e69b22e6253af2b</dispatched_events>
+        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -8383,14 +8348,13 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-08-15 17:17:15</sys_created_on>
         <sys_id>58eac8a9c30cd6100ae9ffbc05013155</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>4</sys_mod_count>
         <sys_name>Transaction Mapping List (Reparent)</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_58eac8a9c30cd6100ae9ffbc05013155</sys_update_name>
-        <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-15 17:17:18</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-09-18 22:56:22</sys_updated_on>
     </sys_ux_macroponent>
-    <sys_translated_text action="delete_multiple" query="documentkey=58eac8a9c30cd6100ae9ffbc05013155"/>
 </record_update>

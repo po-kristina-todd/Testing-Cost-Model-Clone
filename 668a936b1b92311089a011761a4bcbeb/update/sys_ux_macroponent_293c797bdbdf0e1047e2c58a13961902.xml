@@ -511,6 +511,10 @@
         "bundleLink": {
             "bundleInstanceId": "form_2",
             "elementType": "member"
+        },
+        "defaultRoute": {
+            "type": "JSON_LITERAL",
+            "value": "e38960c1c30301103581a5a1d840dd45"
         }
     },
     {
@@ -2107,8 +2111,8 @@
                                                 "id": "MACROPONENT_VIEWPORT_HEADLESS",
                                                 "type": "MACROPONENT_VIEWPORT_HEADLESS"
                                             },
-                                            "elementLabel": "Allocation Page Viewport 1",
-                                            "elementId": "viewport_1",
+                                            "elementLabel": "Viewport 2",
+                                            "elementId": "viewport_2",
                                             "eventMappings": [
                                                 
                                             ],
@@ -2127,10 +2131,14 @@
                                             "styles": null,
                                             "extensionPoints": [
                                                 {
-                                                    "sysId": "b4d414e3c37a461022c4d41d0501314f",
-                                                    "name": "Proven Optics Cost Model"
+                                                    "sysId": "ad8a9ec81b341a1072d325cb234bcb05",
+                                                    "name": "Proven Optics Cost Model Pop up"
                                                 }
-                                            ]
+                                            ],
+                                            "defaultRoute": {
+                                                "type": "JSON_LITERAL",
+                                                "value": "ad8a9ec81b341a1072d325cb234bcb05"
+                                            }
                                         }
                                     ],
                                     "layout": {
@@ -2146,7 +2154,7 @@
                                             },
                                             "items": [
                                                 {
-                                                    "element_id": "viewport_1",
+                                                    "element_id": "viewport_2",
                                                     "styles": {}
                                                 }
                                             ],
@@ -3957,17 +3965,14 @@
                                         "costObjectID"
                                     ]
                                 }
-                            },
-                            {
-                                "type": "JSON_LITERAL",
-                                "value": "^active=true"
                             }
                         ]
                     }
                 }
             },
             "returnFields": {
-                "type": "JSON_LITERAL"
+                "type": "JSON_LITERAL",
+                "value": "sys_id"
             },
             "orderBy": {
                 "type": "JSON_LITERAL"
@@ -4031,6 +4036,29 @@
                         "clientScript": null,
                         "conditional": null,
                         "broker": null
+                    },
+                    {
+                        "targetId": "cmbbiifiiggiigaaddroddffhhyeefddnnhhwp",
+                        "type": "EVENT",
+                        "declarativeAction": null,
+                        "event": {
+                            "sysId": "f49aa75023071010b1e3c50947bf65de",
+                            "payload": {
+                                "type": "CLIENT_TRANSFORM_SCRIPT",
+                                "script": {
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: \"viewport_2\",\n\t\troute: \"allocation-record-for-viewport\",\n\t\tfields: {\n\t\t\ttable: \"x_prop_pocm_allocation_rule\"\n\t\t},\n\t\tparams: {sysId: api.data.look_up_multiple_records_1.results[0].sys_id.value}\n\t};\n}",
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "scriptSysId": null,
+                                    "target": null
+                                }
+                            },
+                            "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED"
+                        },
+                        "operation": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
                     }
                 ],
                 "sourceEventDefinition": {
@@ -4070,29 +4098,6 @@
             },
             "targetId": "clzwylsiiqaaccddhhddffiibbyazpiatjj",
             "type": "DATABROKER_OP"
-        },
-        {
-            "broker": null,
-            "clientScript": null,
-            "conditional": null,
-            "declarativeAction": null,
-            "event": {
-                "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
-                "payload": {
-                    "script": {
-                        "apiVersion": "1.0.0",
-                        "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: \"viewport_1\",\n\t\troute: \"mapping-rule-record\",\n\t\tfields: {\n\t\t\t\"sysId\": api.state.activeAllocationRule,\n\t\t\t\"table\": \"x_prop_pocm_allocation_rule\"\n\t\t},\n\t\tparams: null\n\t};\n}",
-                        "scriptSysId": null,
-                        "target": null
-                    },
-                    "type": "CLIENT_TRANSFORM_SCRIPT"
-                },
-                "sysId": "f49aa75023071010b1e3c50947bf65de"
-            },
-            "operation": null,
-            "targetId": "clzwymfteaaccddgddffiibbffmbcphhmw",
-            "type": "EVENT"
         }
     ]
 }</internal_event_mappings>
@@ -4364,13 +4369,13 @@
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-07-16 18:31:39</sys_created_on>
         <sys_id>293c797bdbdf0e1047e2c58a13961902</sys_id>
-        <sys_mod_count>116</sys_mod_count>
+        <sys_mod_count>127</sys_mod_count>
         <sys_name>Cost Object Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_293c797bdbdf0e1047e2c58a13961902</sys_update_name>
-        <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-08-20 16:57:35</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-09-18 22:30:42</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>

@@ -15,6 +15,7 @@
   */
 function evaluateProperty({api, helpers}) {
   var updatedMain = api.state.mainRecordObj.updated;
+  var percentage = api.state.totalPercent;
   var mappings = api.state.percentObj;
   var updatedMap = false;
   for(let key in mappings){
@@ -22,7 +23,7 @@ function evaluateProperty({api, helpers}) {
       updatedMap = true;
     }
   }
-  if(updatedMain || updatedMap){
+  if((updatedMain || updatedMap) && percentage < 100){
     return false;
   }
 	return true;
@@ -32,14 +33,14 @@ function evaluateProperty({api, helpers}) {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-09-13 23:26:42</sys_created_on>
         <sys_id>bf0be2b21bac5a10f8943112cd4bcbd9</sys_id>
-        <sys_mod_count>17</sys_mod_count>
+        <sys_mod_count>23</sys_mod_count>
         <sys_name>button_8/disabled</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_bf0be2b21bac5a10f8943112cd4bcbd9</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-09-17 23:56:03</sys_updated_on>
+        <sys_updated_on>2024-09-18 19:28:28</sys_updated_on>
         <target>macroponent</target>
         <type>transform</type>
     </sys_ux_client_script>
