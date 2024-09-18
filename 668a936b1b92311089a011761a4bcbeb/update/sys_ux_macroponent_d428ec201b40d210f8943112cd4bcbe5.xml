@@ -3298,72 +3298,6 @@
                                 },
                                 {
                                     "broker": null,
-                                    "clientScript": null,
-                                    "conditional": {
-                                        "operation": {
-                                            "operand": {
-                                                "binding": {
-                                                    "address": [
-                                                        "value"
-                                                    ]
-                                                },
-                                                "type": "EVENT_PAYLOAD_BINDING"
-                                            },
-                                            "operator": "NOT"
-                                        },
-                                        "type": "UNARY"
-                                    },
-                                    "declarativeAction": null,
-                                    "event": {
-                                        "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
-                                        "payload": {
-                                            "type": "JSON_LITERAL",
-                                            "value": {
-                                                "propName": "selectedActiveFrom",
-                                                "value": null
-                                            }
-                                        },
-                                        "sysId": "32408b42ff7a10109046e490703bf176"
-                                    },
-                                    "operation": null,
-                                    "targetId": "cmbbhhgguichaabbxbbddffhhreeffsqjlddf",
-                                    "type": "EVENT"
-                                },
-                                {
-                                    "broker": null,
-                                    "clientScript": null,
-                                    "conditional": {
-                                        "operation": {
-                                            "operand": {
-                                                "binding": {
-                                                    "address": [
-                                                        "value"
-                                                    ]
-                                                },
-                                                "type": "EVENT_PAYLOAD_BINDING"
-                                            },
-                                            "operator": "NOT"
-                                        },
-                                        "type": "UNARY"
-                                    },
-                                    "declarativeAction": null,
-                                    "event": {
-                                        "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
-                                        "payload": {
-                                            "type": "JSON_LITERAL",
-                                            "value": {
-                                                "propName": "selectedActiveFrom",
-                                                "value": null
-                                            }
-                                        },
-                                        "sysId": "32408b42ff7a10109046e490703bf176"
-                                    },
-                                    "operation": null,
-                                    "targetId": "cmbbhhggvjaaeaabbxoddffhhrcggpxszer",
-                                    "type": "EVENT"
-                                },
-                                {
-                                    "broker": null,
                                     "clientScript": {
                                         "payload": {
                                             "type": "JSON_LITERAL",
@@ -3371,20 +3305,7 @@
                                         },
                                         "sysId": "f828e0601b40d210f8943112cd4bcb78"
                                     },
-                                    "conditional": {
-                                        "operation": {
-                                            "operand": {
-                                                "binding": {
-                                                    "address": [
-                                                        "value"
-                                                    ]
-                                                },
-                                                "type": "EVENT_PAYLOAD_BINDING"
-                                            },
-                                            "operator": "NOT"
-                                        },
-                                        "type": "UNARY"
-                                    },
+                                    "conditional": null,
                                     "declarativeAction": null,
                                     "event": null,
                                     "operation": null,
@@ -3664,15 +3585,29 @@
                             "value": "contains"
                         },
                         "selectedItem": {
-                            "binding": {
-                                "address": [
-                                    "look_up_a_single_record_1",
-                                    "result",
-                                    "active_from",
-                                    "value"
-                                ]
+                            "operation": {
+                                "left": {
+                                    "binding": {
+                                        "address": [
+                                            "look_up_a_single_record_1",
+                                            "result",
+                                            "active_from",
+                                            "value"
+                                        ]
+                                    },
+                                    "type": "DATA_OUTPUT_BINDING"
+                                },
+                                "operator": "OR",
+                                "right": {
+                                    "binding": {
+                                        "address": [
+                                            "selectedActiveFrom"
+                                        ]
+                                    },
+                                    "type": "STATE_BINDING"
+                                }
                             },
-                            "type": "DATA_OUTPUT_BINDING"
+                            "type": "BINARY"
                         },
                         "size": {
                             "type": "JSON_LITERAL",
@@ -3848,15 +3783,29 @@
                             "value": "contains"
                         },
                         "selectedItem": {
-                            "binding": {
-                                "address": [
-                                    "look_up_a_single_record_1",
-                                    "result",
-                                    "active_to",
-                                    "value"
-                                ]
+                            "operation": {
+                                "left": {
+                                    "binding": {
+                                        "address": [
+                                            "look_up_a_single_record_1",
+                                            "result",
+                                            "active_to",
+                                            "value"
+                                        ]
+                                    },
+                                    "type": "DATA_OUTPUT_BINDING"
+                                },
+                                "operator": "OR",
+                                "right": {
+                                    "binding": {
+                                        "address": [
+                                            "selectedActiveTo"
+                                        ]
+                                    },
+                                    "type": "STATE_BINDING"
+                                }
                             },
-                            "type": "DATA_OUTPUT_BINDING"
+                            "type": "BINARY"
                         },
                         "size": {
                             "type": "JSON_LITERAL",
@@ -12042,14 +11991,14 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-12 16:51:07</sys_created_on>
         <sys_id>d428ec201b40d210f8943112cd4bcbe5</sys_id>
-        <sys_mod_count>273</sys_mod_count>
+        <sys_mod_count>276</sys_mod_count>
         <sys_name>Allocation Rule Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d428ec201b40d210f8943112cd4bcbe5</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-09-18 16:53:04</sys_updated_on>
+        <sys_updated_on>2024-09-18 17:53:39</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d428ec201b40d210f8943112cd4bcbe5"/>
 </record_update>
