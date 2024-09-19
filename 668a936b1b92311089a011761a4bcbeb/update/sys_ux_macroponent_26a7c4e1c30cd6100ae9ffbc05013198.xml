@@ -4991,27 +4991,27 @@
                 "sourceEventSysId": null,
                 "targets": [
                     {
-                        "broker": null,
-                        "clientScript": null,
-                        "conditional": null,
+                        "targetId": "clynfbbbkeaahhwjjddffhhwoeepgmbccn",
+                        "type": "EVENT",
                         "declarativeAction": null,
                         "event": {
-                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_bfbbd08d1b66c25089a011761a4bcb4d",
+                            "sysId": "8411219a1b260a504929fc451a4bcb7f",
                             "payload": {
+                                "type": "CLIENT_TRANSFORM_SCRIPT",
                                 "script": {
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n        route: 'mapping-rule-record',\n        fields: {\n            \n            'table': api.context.props.table\n        },\n        params: {'sysId': event.payload.data.output},\n        redirect: true,\n        passiveNavigation: null,\n        title: null,\n        multiInstField: null,\n        targetRoute: null,\n        external: null,\n        navigationOptions: null\n    };\n}",
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n        route: 'mapping-rule-record',\n        fields: {\n            'sysId': event.payload.data.output,\n            'table': api.context.props.table\n        },\n        params: null,\n        redirect: true,\n        passiveNavigation: null,\n        title: null,\n        multiInstField: null,\n        targetRoute: null,\n        external: null,\n        navigationOptions: null\n    };\n}",
                                     "scriptSysId": null,
                                     "target": null
-                                },
-                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                                }
                             },
-                            "sysId": "8411219a1b260a504929fc451a4bcb7f"
+                            "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_bfbbd08d1b66c25089a011761a4bcb4d"
                         },
                         "operation": null,
-                        "targetId": "clynfbbbkeaahhwjjddffhhwoeepgmbccn",
-                        "type": "EVENT"
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
                     },
                     {
                         "broker": null,
@@ -5156,13 +5156,33 @@
 ]</data>
         <description/>
         <dispatched_events>a9367b751bea86504929fc451a4bcbb1,8411219a1b260a504929fc451a4bcb7f,e91de4671b93ce104929fc451a4bcb7e,8ea300371b3106d04929fc451a4bcb18</dispatched_events>
+        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
         <handled_events/>
         <interactions/>
         <interfaces/>
-        <internal_event_mappings>{}</internal_event_mappings>
+        <internal_event_mappings>{
+    "MACROPONENT_READY": [
+        {
+            "broker": null,
+            "clientScript": {
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                },
+                "sysId": "14aa28b41bb0da1072d325cb234bcbdc"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "cmbbjjmlfpnaajjggggddffhhyqaaisisgr",
+            "type": "CLIENT_SCRIPT"
+        }
+    ]
+}</internal_event_mappings>
         <layout>{
     "default": {
         "children": null,
@@ -5469,14 +5489,13 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-08-15 17:03:12</sys_created_on>
         <sys_id>26a7c4e1c30cd6100ae9ffbc05013198</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>Category Mapping Record (Reparent)</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_26a7c4e1c30cd6100ae9ffbc05013198</sys_update_name>
-        <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-15 17:03:15</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-09-19 18:29:10</sys_updated_on>
     </sys_ux_macroponent>
-    <sys_translated_text action="delete_multiple" query="documentkey=26a7c4e1c30cd6100ae9ffbc05013198"/>
 </record_update>
