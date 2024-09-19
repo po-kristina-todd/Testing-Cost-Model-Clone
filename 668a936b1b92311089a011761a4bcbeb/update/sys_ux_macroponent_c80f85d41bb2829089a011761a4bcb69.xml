@@ -5005,7 +5005,7 @@
                             "payload": {
                                 "type": "CLIENT_TRANSFORM_SCRIPT",
                                 "script": {
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n        route: 'mapping-rule-record',\n        fields: {\n            'sysId': event.payload.data.output,\n            'table': api.context.props.table\n        },\n        params: null,\n        redirect: true,\n        passiveNavigation: null,\n        title: null,\n        multiInstField: null,\n        targetRoute: null,\n        external: null,\n        navigationOptions: null\n    };\n}",
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n        route: 'mapping-rule-record',\n        fields: {\n            'table': api.context.props.table\n        },\n        params: {'sysId': event.payload.data.output},\n        redirect: true,\n        passiveNavigation: null,\n        title: null,\n        multiInstField: null,\n        targetRoute: null,\n        external: null,\n        navigationOptions: null\n    };\n}",
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
                                     "scriptSysId": null,
@@ -5025,25 +5025,6 @@
                         "declarativeAction": null,
                         "event": {
                             "sysId": "14c40e821beb465089a011761a4bcb73",
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {
-                                    "status": "closed"
-                                }
-                            },
-                            "apiName": "x_prop_pocm.SCREEN_STATUS_CHANGED"
-                        },
-                        "operation": null,
-                        "clientScript": null,
-                        "conditional": null,
-                        "broker": null
-                    },
-                    {
-                        "targetId": "clzaaddddffddlaabbwgddffiiffoeeggoddzddm",
-                        "type": "EVENT",
-                        "declarativeAction": null,
-                        "event": {
-                            "sysId": "8ea300371b3106d04929fc451a4bcb18",
                             "payload": {
                                 "type": "JSON_LITERAL",
                                 "value": {
@@ -5163,7 +5144,26 @@
         <handled_events/>
         <interactions/>
         <interfaces/>
-        <internal_event_mappings>{}</internal_event_mappings>
+        <internal_event_mappings>{
+    "MACROPONENT_READY": [
+        {
+            "broker": null,
+            "clientScript": {
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                },
+                "sysId": "814428fc1b70da1072d325cb234bcb16"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "cmbbjjlmaaiijjaaffizddffhhyselddkcms",
+            "type": "CLIENT_SCRIPT"
+        }
+    ]
+}</internal_event_mappings>
         <layout>{
     "default": {
         "type": "flex",
@@ -5470,13 +5470,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-06-10 21:44:00</sys_created_on>
         <sys_id>c80f85d41bb2829089a011761a4bcb69</sys_id>
-        <sys_mod_count>67</sys_mod_count>
+        <sys_mod_count>71</sys_mod_count>
         <sys_name>Category Mapping Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_c80f85d41bb2829089a011761a4bcb69</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-07-29 20:01:53</sys_updated_on>
+        <sys_updated_on>2024-09-19 18:18:07</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
