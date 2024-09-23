@@ -181,7 +181,7 @@
                                                     "payload": {
                                                         "type": "CLIENT_TRANSFORM_SCRIPT",
                                                         "script": {
-                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst addNewData = {...api.state.addNewData};\n\taddNewData.targetTable = \"x_prop_enablement_financial_transaction\";\n\treturn {\n\t\tpropName: \"addNewData\",\n\t\tvalue: addNewData\n\t};\n}",
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\t\n\tconst addNewData = {...api.state.addNewData};\n\taddNewData.targetTable = \"x_prop_enablement_financial_transaction\";\n\treturn {\n\t\tpropName: \"addNewData\",\n\t\tvalue: addNewData\n\t};\n}",
                                                             "apiVersion": "1.0.0",
                                                             "controllerElementId": null,
                                                             "scriptSysId": null,
@@ -1156,7 +1156,7 @@
                                                     "payload": {
                                                         "type": "CLIENT_TRANSFORM_SCRIPT",
                                                         "script": {
-                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst targetTable = api.state.addNewData.targetTable;\n\tconst sourceType = api.state.addNewData.source;\n\tconst allocationMethod = api.state.addNewData.type;\n\n\tconsole.log(targetTable, sourceType, allocationMethod)\n\n\treturn {\n\t\troute: \"data-import-set-up\",\n\t\tfields: {\n\t\t\ttable: targetTable,\n\t\t\tsource: \"internal\"\n\t\t},\n\t\tparams: {\n\t\t\tsys: \"-1\",\n\t\t\tcostModel: api.context.props.modelId,\n\t\t\tallocationMethod: allocationMethod\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\t\n\tconst targetTable = api.state.addNewData.targetTable;\n\tconst sourceType = api.state.addNewData.source;\n\tconst allocationMethod = api.state.addNewData.type;\n\n\treturn {\n\t\troute: \"data-import-set-up\",\n\t\tfields: {\n\t\t\ttable: targetTable,\n\t\t\tsource: \"internal\"\n\t\t},\n\t\tparams: {\n\t\t\tsys: \"-1\",\n\t\t\tcostModel: api.context.props.modelId,\n\t\t\tallocationMethod: allocationMethod\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                             "apiVersion": "1.0.0",
                                                             "controllerElementId": null,
                                                             "scriptSysId": null,
@@ -1646,13 +1646,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-09-03 21:56:15</sys_created_on>
         <sys_id>2cf04f6b1b90925089a011761a4bcbbb</sys_id>
-        <sys_mod_count>25</sys_mod_count>
+        <sys_mod_count>33</sys_mod_count>
         <sys_name>Main Modal</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_2cf04f6b1b90925089a011761a4bcbbb</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-09-04 15:38:38</sys_updated_on>
+        <sys_updated_on>2024-09-23 16:05:26</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
