@@ -948,7 +948,7 @@
                                                                 "type": "TRANSLATION_LITERAL",
                                                                 "value": {
                                                                     "code": null,
-                                                                    "message": "Enter a label",
+                                                                    "message": "Save this record",
                                                                     "comment": ""
                                                                 }
                                                             },
@@ -1674,14 +1674,13 @@
                                                                             "value": null
                                                                         },
                                                                         "selectedItem": {
-                                                                            "type": "DATA_OUTPUT_BINDING",
-                                                                            "binding": {
-                                                                                "address": [
-                                                                                    "look_up_data_import_setup_record",
-                                                                                    "result",
-                                                                                    "cost_model",
-                                                                                    "value"
-                                                                                ]
+                                                                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                            "script": {
+                                                                                "apiVersion": "2.0.0",
+                                                                                "controllerElementId": null,
+                                                                                "inlineScript": null,
+                                                                                "scriptSysId": "6cf7298a97b81e100e69b22e6253afe2",
+                                                                                "target": null
                                                                             }
                                                                         },
                                                                         "messages": {
@@ -3256,7 +3255,7 @@
                                                                 "type": "TRANSLATION_LITERAL",
                                                                 "value": {
                                                                     "code": null,
-                                                                    "message": "Enter a label",
+                                                                    "message": "Delete Attachment",
                                                                     "comment": ""
                                                                 }
                                                             },
@@ -6402,7 +6401,37 @@
         "elementLabel": "Add Mapping Modal",
         "elementId": "add_mapping_modal",
         "eventMappings": [
-            
+            {
+                "eventMappingId": "cmbbffccjjnuaabbwzddffhhxgbbvnbbvtii",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf_page.CANVAS_MODAL#CLOSED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "cmbbffccjjnuaabbxaaddffhhxhhksgffgcee",
+                        "type": "CLIENT_SCRIPT",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "clientScript": {
+                            "sysId": "1d6f88341be642504929fc451a4bcb1e",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf_page.CANVAS_MODAL#CLOSED",
+                    "type": "UXEVENT"
+                }
+            }
         ],
         "propertyValues": {
             "size": {
@@ -7461,7 +7490,7 @@
                                         "type": "TRANSLATION_LITERAL",
                                         "value": {
                                             "code": null,
-                                            "message": "Enter a label",
+                                            "message": "Create the mapping then enter another",
                                             "comment": ""
                                         }
                                     },
@@ -7606,22 +7635,6 @@
                                                 "clientScript": null,
                                                 "conditional": null,
                                                 "broker": null
-                                            },
-                                            {
-                                                "targetId": "clxzccbbvhhpaabbwcddffiiffhhopiiomaadd",
-                                                "type": "CLIENT_SCRIPT",
-                                                "declarativeAction": null,
-                                                "event": null,
-                                                "operation": null,
-                                                "clientScript": {
-                                                    "sysId": "1d6f88341be642504929fc451a4bcb1e",
-                                                    "payload": {
-                                                        "type": "JSON_LITERAL",
-                                                        "value": {}
-                                                    }
-                                                },
-                                                "conditional": null,
-                                                "broker": null
                                             }
                                         ],
                                         "sourceEventDefinition": {
@@ -7690,7 +7703,7 @@
                                         "type": "TRANSLATION_LITERAL",
                                         "value": {
                                             "code": null,
-                                            "message": "Enter a label",
+                                            "message": "Create this mapping",
                                             "comment": ""
                                         }
                                     },
@@ -8296,7 +8309,7 @@
                                         "type": "TRANSLATION_LITERAL",
                                         "value": {
                                             "code": null,
-                                            "message": "Enter a label",
+                                            "message": "Deletes selected item",
                                             "comment": ""
                                         }
                                     },
@@ -8393,7 +8406,7 @@
                                         "type": "TRANSLATION_LITERAL",
                                         "value": {
                                             "code": null,
-                                            "message": "Enter a label",
+                                            "message": "Do not delete",
                                             "comment": ""
                                         }
                                     },
@@ -9209,6 +9222,29 @@
                         },
                         "conditional": null,
                         "broker": null
+                    },
+                    {
+                        "targetId": "cmbbfgcckpoaajjdfddffhhxaaggyggadaao",
+                        "type": "EVENT",
+                        "declarativeAction": null,
+                        "event": {
+                            "sysId": "32408b42ff7a10109046e490703bf176",
+                            "payload": {
+                                "type": "CLIENT_TRANSFORM_SCRIPT",
+                                "script": {
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar modelId = '';\n\tif (api.context.props.sys == \"-1\"){\n\t\tmodelId = api.context.props.costModel;\n\t} else {\n\t\tmodelId = api.data.look_up_data_import_setup_record.result.sys_id.value;\n\t}\n\tconsole.log(modelId)\n\treturn {\n\t\tpropName: \"costModel\",\n\t\tvalue: modelId\n\t};\n}",
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "scriptSysId": null,
+                                    "target": null
+                                }
+                            },
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                        },
+                        "operation": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
                     }
                 ],
                 "sourceEventDefinition": {
@@ -9672,6 +9708,12 @@
   "message" : "Click “Attach &amp; Continue” to proceed with interpreting your document or table.",
   "comment" : ""
 }, {
+  "message" : "Create the mapping then enter another",
+  "comment" : ""
+}, {
+  "message" : "Create this mapping",
+  "comment" : ""
+}, {
   "message" : "Data Owner",
   "comment" : ""
 }, {
@@ -9681,10 +9723,13 @@
   "message" : "Delete Attachment",
   "comment" : ""
 }, {
-  "message" : "Does someone else at your organization own or manage this data? You can assign them as the data owner and in the future, they will have the ability to upload this data for you. ",
+  "message" : "Deletes selected item",
   "comment" : ""
 }, {
-  "message" : "Enter a label",
+  "message" : "Do not delete",
+  "comment" : ""
+}, {
+  "message" : "Does someone else at your organization own or manage this data? You can assign them as the data owner and in the future, they will have the ability to upload this data for you. ",
   "comment" : ""
 }, {
   "message" : "Last Import",
@@ -9700,6 +9745,9 @@
   "comment" : ""
 }, {
   "message" : "Save",
+  "comment" : ""
+}, {
+  "message" : "Save this record",
   "comment" : ""
 }, {
   "message" : "Saving...",
@@ -9988,13 +10036,13 @@
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-04-26 17:59:27</sys_created_on>
         <sys_id>4c1c68791b35ca904929fc451a4bcbea</sys_id>
-        <sys_mod_count>789</sys_mod_count>
+        <sys_mod_count>797</sys_mod_count>
         <sys_name>Data Import Set up</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_4c1c68791b35ca904929fc451a4bcbea</sys_update_name>
-        <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-09-05 19:45:46</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-09-23 20:21:01</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
