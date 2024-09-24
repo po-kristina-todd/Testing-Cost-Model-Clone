@@ -1846,8 +1846,8 @@
                                         "type": "TRANSLATION_LITERAL",
                                         "value": {
                                             "code": null,
-                                            "comment": "",
-                                            "message": "Enter a label"
+                                            "message": "Delete",
+                                            "comment": ""
                                         }
                                     },
                                     "variant": {
@@ -1945,8 +1945,8 @@
                                         "type": "TRANSLATION_LITERAL",
                                         "value": {
                                             "code": null,
-                                            "comment": "",
-                                            "message": "Enter a label"
+                                            "message": "Cancel",
+                                            "comment": ""
                                         }
                                     },
                                     "variant": {
@@ -3764,7 +3764,7 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = api.context.props.query;\n\tconsole.log('+++++++++++++jadajkfhajkdfhakjdfhak ' +query)\n\n\n\tvar str = \"cost_model=\";\n\tvar costModel = query.substr(str.indexOf(\"=\")+1, str.indexOf(\"=\") + 32);\n\tconsole.log(\"+++++++ cost model dkafdk \" +costModel);\n\treturn{\t\n\t\tpropName: 'selectedCostModel',\n\t\tvalue: costModel\n\t};\n\t\n    \n}",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet costModel = '';\n\tvar query = api.context.props.query;\n\tconsole.log('+++++++++++++jadajkfhajkdfhakjdfhak ' +query)\n\n\n\tvar str = \"cost_model=\";\n\tlet modelMatch = query.match(/cost_model=([a-fA-F0-9]{32})/);\n\tconsole.log(modelMatch);\n\tif (modelMatch) {\n\t\tcostModel = modelMatch[1];\n\t}\n\tconsole.log(\"+++++++ cost model dkafdk \" +costModel);\n\treturn{\t\n\t\tpropName: 'selectedCostModel',\n\t\tvalue: costModel\n\t};\n\t\n    \n}",
                         "scriptSysId": null,
                         "target": null
                     },
@@ -4181,10 +4181,16 @@
   "message" : "Button",
   "comment" : ""
 }, {
+  "message" : "Cancel",
+  "comment" : ""
+}, {
   "message" : "Connect",
   "comment" : ""
 }, {
   "message" : "Connect to a table in ServiceNow to add data",
+  "comment" : ""
+}, {
+  "message" : "Delete",
   "comment" : ""
 }, {
   "message" : "Enter a label",
@@ -4347,13 +4353,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-09-04 20:36:53</sys_created_on>
         <sys_id>2758f3bb1b1492904929fc451a4bcba0</sys_id>
-        <sys_mod_count>21</sys_mod_count>
+        <sys_mod_count>25</sys_mod_count>
         <sys_name>Filtered List View (New Reparent)</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_2758f3bb1b1492904929fc451a4bcba0</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-09-23 20:45:15</sys_updated_on>
+        <sys_updated_on>2024-09-24 16:29:59</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
