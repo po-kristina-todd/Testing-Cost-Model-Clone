@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Allocation Rules (Reparent)">b2617e10c3f01e100ae9ffbc05013197</macroponent>
+        <name>updateMappingRuleFilter</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    var selecteCostObject = api.state.costObjectFilter;
+
+    if (selecteCostObject == '') {
+
+        api.setState('cardFilter', 'sys_id=-1');
+    } else {
+        var cardFilter = selecteCostObject;
+
+        var stateFilter = api.state.stateFilter;        
+        if (stateFilter != 'empty') {
+            cardFilter = cardFilter + '^state=' + stateFilter;
+        }
+        
+        var activeFilter = api.state.activeFilter;
+        if (activeFilter != 'empty') {
+            cardFilter = cardFilter + '^active=' + activeFilter;
+        }
+        api.setState('cardFilter', cardFilter);
+    }
+    console.log('+++++ card Filter ' + cardFilter);
+    api.data.look_up_multiple_records_2.refresh();
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-09-18 14:59:35</sys_created_on>
+        <sys_id>0b61be10c3f01e100ae9ffbc050131e0</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>updateMappingRuleFilter</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_0b61be10c3f01e100ae9ffbc050131e0</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-09-18 14:59:35</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>e5ca3537db80d454e26fd7c8f496195a</instance_id>
+        <instance_name>ven03659</instance_name>
+        <name>sys_ux_client_script_0b61be10c3f01e100ae9ffbc050131e0</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;
+    &lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;
+        &lt;controller_preset/&gt;
+        &lt;includes/&gt;
+        &lt;macroponent display_value="Allocation Rules (Reparent)"&gt;b2617e10c3f01e100ae9ffbc05013197&lt;/macroponent&gt;
+        &lt;name&gt;updateMappingRuleFilter&lt;/name&gt;
+        &lt;preset/&gt;
+        &lt;required_translations&gt;[]&lt;/required_translations&gt;
+        &lt;script&gt;&lt;![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    var selecteCostObject = api.state.costObjectFilter;
+
+    if (selecteCostObject == '') {
+
+        api.setState('cardFilter', 'sys_id=-1');
+    } else {
+        var cardFilter = selecteCostObject;
+
+        var stateFilter = api.state.stateFilter;        
+        if (stateFilter != 'empty') {
+            cardFilter = cardFilter + '^state=' + stateFilter;
+        }
+        
+        var activeFilter = api.state.activeFilter;
+        if (activeFilter != 'empty') {
+            cardFilter = cardFilter + '^active=' + activeFilter;
+        }
+        api.setState('cardFilter', cardFilter);
+    }
+    console.log('+++++ card Filter ' + cardFilter);
+    api.data.look_up_multiple_records_2.refresh();
+}]]&gt;&lt;/script&gt;
+        &lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;
+        &lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;reece.poulsen&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2024-09-18 14:59:35&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;0b61be10c3f01e100ae9ffbc050131e0&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;updateMappingRuleFilter&lt;/sys_name&gt;
+        &lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_ux_client_script_0b61be10c3f01e100ae9ffbc050131e0&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;reece.poulsen&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2024-09-18 14:59:35&lt;/sys_updated_on&gt;
+        &lt;target&gt;macroponent&lt;/target&gt;
+        &lt;type&gt;default&lt;/type&gt;
+    &lt;/sys_ux_client_script&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>-1021721561</payload_hash>
+        <record_name>updateMappingRuleFilter</record_name>
+        <reverted_from/>
+        <source>fff3e3d41bbc1e102bbfca292a4bcbce</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-09-18 18:40:47</sys_created_on>
+        <sys_id>5304a7d41bbc1e102bbfca292a4bcb38</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>192066fde540000001</sys_recorded_at>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-09-18 18:40:47</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>1304a7d415bc1e10d007e495df98c438</update_guid>
+        <update_guid_history>1304a7d415bc1e10d007e495df98c438:-1021721561</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-09-23 21:26:53</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>0544f8b395b94f7e816eeeae905d5b44</sys_id>
+        <sys_metadata>0b61be10c3f01e100ae9ffbc050131e0</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>updateMappingRuleFilter</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_0b61be10c3f01e100ae9ffbc050131e0</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_0b61be10c3f01e100ae9ffbc050131e0">5304a7d41bbc1e102bbfca292a4bcb38</sys_update_version>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-09-23 21:26:53</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

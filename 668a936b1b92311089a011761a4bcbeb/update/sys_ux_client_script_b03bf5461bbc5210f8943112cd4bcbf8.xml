@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Transaction Mapping Record [viewport]">503b75461bbc5210f8943112cd4bcbbe</macroponent>
+        <name>updateMainRecordValue</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+    var mainRecord = api.state.mainRecordObj;
+    var element = event.elementId;
+    var value = event.payload.value;
+    var updated = false;
+
+    if (element == 'cost_model_select'){
+        mainRecord['cost_model'] = value;
+        updated = true;
+    }
+
+    if (element == 'priority_select'){
+        mainRecord['priority'] = value;
+        updated = true;
+    }
+
+    if (element == 'description_input'){
+        mainRecord['short_description'] = value;
+        updated = true;
+    }
+
+    if (element == 'condition_builder'){
+
+        if(mainRecord['conditions'] != value){
+            mainRecord['conditions'] = value;
+            updated = true;
+        }
+    }
+
+    if (element == 'active'){
+
+        if(mainRecord['active'] != value){
+            mainRecord['active'] = value;
+            updated = true;
+        }
+    }
+
+    mainRecord['updated'] = updated;
+    var cantSave = false;
+    
+    if(mainRecord['cost_model'] == ''){
+        cantSave = true;
+    }
+
+    if(mainRecord['priority'] == ''){
+        cantSave = true;
+    }
+    
+    if (api.state.totalPercent>100){
+        cantSave = true;
+    }
+    api.setState('canSave', cantSave);
+    api.setState('mainRecordObj',mainRecord);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-09-23 21:32:02</sys_created_on>
+        <sys_id>b03bf5461bbc5210f8943112cd4bcbf8</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>updateMainRecordValue</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_b03bf5461bbc5210f8943112cd4bcbf8</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-09-23 21:32:02</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>
