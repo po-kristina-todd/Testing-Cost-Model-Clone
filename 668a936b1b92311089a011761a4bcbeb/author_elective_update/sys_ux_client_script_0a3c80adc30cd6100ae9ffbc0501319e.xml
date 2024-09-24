@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Transaction Mapping Record (Reparent)">393c886dc30cd6100ae9ffbc0501317d</macroponent>
+        <name>totalPercent</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+    var percentObj = api.state.percentObj;
+    var total = 0;
+    
+    for (var key in percentObj){
+        total = total + parseFloat(percentObj[key].percentage);
+    }
+    var cantSave = false;
+    var mainRecord = api.state.mainRecordObj;
+    
+    if(mainRecord['cost_model'] == ''){
+        cantSave = true;
+    }
+
+    if(mainRecord['priority'] == ''){
+        cantSave = true;
+    }
+    
+    if (total>100){
+        cantSave = true;
+    }
+    
+    api.setState('canSave', cantSave);
+    api.setState('totalPercent',total);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-08-15 17:23:06</sys_created_on>
+        <sys_id>0a3c80adc30cd6100ae9ffbc0501319e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>totalPercent</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_0a3c80adc30cd6100ae9ffbc0501319e</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-08-15 17:23:06</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>e5ca3537db80d454e26fd7c8f496195a</instance_id>
+        <instance_name>ven03659</instance_name>
+        <name>sys_ux_client_script_0a3c80adc30cd6100ae9ffbc0501319e</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;
+    &lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;
+        &lt;controller_preset/&gt;
+        &lt;includes/&gt;
+        &lt;macroponent display_value="Transaction Mapping Record (Reparent)"&gt;393c886dc30cd6100ae9ffbc0501317d&lt;/macroponent&gt;
+        &lt;name&gt;totalPercent&lt;/name&gt;
+        &lt;preset/&gt;
+        &lt;required_translations&gt;[
+    
+]&lt;/required_translations&gt;
+        &lt;script&gt;&lt;![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+    var percentObj = api.state.percentObj;
+    var total = 0;
+    
+    for (var key in percentObj){
+        total = total + parseFloat(percentObj[key].percentage);
+    }
+    var cantSave = false;
+    var mainRecord = api.state.mainRecordObj;
+    
+    if(mainRecord['cost_model'] == ''){
+        cantSave = true;
+    }
+
+    if(mainRecord['priority'] == ''){
+        cantSave = true;
+    }
+    
+    if (total&gt;100){
+        cantSave = true;
+    }
+    
+    api.setState('canSave', cantSave);
+    api.setState('totalPercent',total);
+}]]&gt;&lt;/script&gt;
+        &lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;
+        &lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;reece.poulsen&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2024-08-15 17:23:06&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;0a3c80adc30cd6100ae9ffbc0501319e&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;totalPercent&lt;/sys_name&gt;
+        &lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_ux_client_script_0a3c80adc30cd6100ae9ffbc0501319e&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;reece.poulsen&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2024-08-15 17:23:06&lt;/sys_updated_on&gt;
+        &lt;target&gt;macroponent&lt;/target&gt;
+        &lt;type&gt;default&lt;/type&gt;
+    &lt;/sys_ux_client_script&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>-407320043</payload_hash>
+        <record_name>totalPercent</record_name>
+        <reverted_from/>
+        <source>a3aa96181b3c1250f8943112cd4bcb2a</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-09-18 13:20:38</sys_created_on>
+        <sys_id>f5ca5e181b3c1250f8943112cd4bcb02</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>192054ac2540000001</sys_recorded_at>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-09-18 13:20:38</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>b1ca5e18823c12508d3679891784bf02</update_guid>
+        <update_guid_history>b1ca5e18823c12508d3679891784bf02:0,5cd69d4ce834de10baf065499cdbef2c:-1796916999,a7b0dd44c434de10720b6ccf4c3ec91c:0,b7c18d3fe7289a109ca662cb175a1112:-1796916999,9d6c0c3fe5649a1052e333c58069c37c:0,657a4962d9e09610c81d7c72cd2ed0eb:-1796916999,6c3ce2ceece81610ea2dc48eda140319:0,164e11aca6e01a1028a7bf0a8ab4916c:-1796916999,d5fd916ccee01a10ed0a8d7d0154f4a7:0,7a1cdb3d00149a500d49c76e4a61f705:-1796916999,0bb65f25aad05a502e8bedf19047c8c4:0,607459c85d945250022242e5bbe99931:-1796916999,688b0dcc96545250c07fa91e77977c65:0,5ce2a39b3348de10a4ea29ddff7180be:-1796916999,12fc93d3f848de10ec324fb410caf9c1:0,2da7fe5bdd84de10a4f5415ad569572a:-1796916999,53be4edb93489e10790d6680a26e404a:0,76a019f1df041a105622c45083adfa03:-1796916999,b37ef8fd79801a10942ba15c8280f6af:-407320043</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-09-23 21:44:50</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>6c7791643e7a479090de10616f6af900</sys_id>
+        <sys_metadata>0a3c80adc30cd6100ae9ffbc0501319e</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>totalPercent</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_0a3c80adc30cd6100ae9ffbc0501319e</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_0a3c80adc30cd6100ae9ffbc0501319e">f5ca5e181b3c1250f8943112cd4bcb02</sys_update_version>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-09-23 21:44:50</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Transaction Mapping Record (Reparent)">393c886dc30cd6100ae9ffbc0501317d</macroponent>
+        <name>updateMainRecordValue</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+    var mainRecord = api.state.mainRecordObj;
+    var element = event.elementId;
+    var value = event.payload.value;
+    var updated = false;
+
+    if (element == 'cost_model_select'){
+        mainRecord['cost_model'] = value;
+        updated = true;
+    }
+
+    if (element == 'priority_select'){
+        mainRecord['priority'] = value;
+        updated = true;
+    }
+
+    if (element == 'description_input'){
+        mainRecord['short_description'] = value;
+        updated = true;
+    }
+
+    if (element == 'condition_builder'){
+
+        if(mainRecord['conditions'] != value){
+            mainRecord['conditions'] = value;
+            updated = true;
+        }
+    }
+
+    if (element == 'active'){
+
+        if(mainRecord['active'] != value){
+            mainRecord['active'] = value;
+            updated = true;
+        }
+    }
+
+    mainRecord['updated'] = updated;
+    var cantSave = false;
+    
+    if(mainRecord['cost_model'] == ''){
+        cantSave = true;
+    }
+
+    if(mainRecord['priority'] == ''){
+        cantSave = true;
+    }
+    
+    if (api.state.totalPercent>100){
+        cantSave = true;
+    }
+    api.setState('canSave', cantSave);
+    api.setState('mainRecordObj',mainRecord);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-08-15 17:23:06</sys_created_on>
+        <sys_id>ce3c80adc30cd6100ae9ffbc050131c2</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>updateMainRecordValue</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_ce3c80adc30cd6100ae9ffbc050131c2</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-08-15 17:23:06</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>e5ca3537db80d454e26fd7c8f496195a</instance_id>
+        <instance_name>ven03659</instance_name>
+        <name>sys_ux_client_script_ce3c80adc30cd6100ae9ffbc050131c2</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;
+    &lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;
+        &lt;controller_preset/&gt;
+        &lt;includes/&gt;
+        &lt;macroponent display_value="Transaction Mapping Record (Reparent)"&gt;393c886dc30cd6100ae9ffbc0501317d&lt;/macroponent&gt;
+        &lt;name&gt;updateMainRecordValue&lt;/name&gt;
+        &lt;preset/&gt;
+        &lt;required_translations&gt;[
+    
+]&lt;/required_translations&gt;
+        &lt;script&gt;&lt;![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+    var mainRecord = api.state.mainRecordObj;
+    var element = event.elementId;
+    var value = event.payload.value;
+    var updated = false;
+
+    if (element == 'cost_model_select'){
+        mainRecord['cost_model'] = value;
+        updated = true;
+    }
+
+    if (element == 'priority_select'){
+        mainRecord['priority'] = value;
+        updated = true;
+    }
+
+    if (element == 'description_input'){
+        mainRecord['short_description'] = value;
+        updated = true;
+    }
+
+    if (element == 'condition_builder'){
+
+        if(mainRecord['conditions'] != value){
+            mainRecord['conditions'] = value;
+            updated = true;
+        }
+    }
+
+    if (element == 'active'){
+
+        if(mainRecord['active'] != value){
+            mainRecord['active'] = value;
+            updated = true;
+        }
+    }
+
+    mainRecord['updated'] = updated;
+    var cantSave = false;
+    
+    if(mainRecord['cost_model'] == ''){
+        cantSave = true;
+    }
+
+    if(mainRecord['priority'] == ''){
+        cantSave = true;
+    }
+    
+    if (api.state.totalPercent&gt;100){
+        cantSave = true;
+    }
+    api.setState('canSave', cantSave);
+    api.setState('mainRecordObj',mainRecord);
+}]]&gt;&lt;/script&gt;
+        &lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;
+        &lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;reece.poulsen&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2024-08-15 17:23:06&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;ce3c80adc30cd6100ae9ffbc050131c2&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;updateMainRecordValue&lt;/sys_name&gt;
+        &lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_ux_client_script_ce3c80adc30cd6100ae9ffbc050131c2&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;reece.poulsen&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2024-08-15 17:23:06&lt;/sys_updated_on&gt;
+        &lt;target&gt;macroponent&lt;/target&gt;
+        &lt;type&gt;default&lt;/type&gt;
+    &lt;/sys_ux_client_script&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>97160014</payload_hash>
+        <record_name>updateMainRecordValue</record_name>
+        <reverted_from/>
+        <source>a3aa96181b3c1250f8943112cd4bcb2a</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-09-18 13:20:45</sys_created_on>
+        <sys_id>e7cade181b3c1250f8943112cd4bcb88</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>192054ade910000001</sys_recorded_at>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-09-18 13:20:45</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>a3cade18cc3c125092b153cf056e3688</update_guid>
+        <update_guid_history>a3cade18cc3c125092b153cf056e3688:0,16d6118c7534de10f0740698c17989dc:116559452,14c011846034de10676b365049e4ef4e:0,e6d1417f1f289a10fb296712dca9b5a0:116559452,266c8c3fad649a107cb977c145a88a99:0,9c8a4d62bee096103cf23c310c7f4d2d:116559452,f53c66ceb4e816109b0478e7d49b4c4f:0,ac5ed1ac07e01a105f1b68c2e0c550fd:116559452,d6fd156c70e01a101c920a9e592c0d92:0,b02c5f3d53149a50b2bcc5433eb33354:116559452,f3b6df2548d05a50aec723efda080545:0,ea7499c827945250a0e9a29d57722df5:116559452,558b4dccf3545250562410dcfa59f199:0,42e2279bc448de102d8188f8c5315ade:116559452,1bfc17d30248de106ea8ac897ef8cb08:0,9fa7729b3684de104b34c9e895c57387:116559452,10ce8edb8c489e10ccd4d269a3a7ae6a:0,8db059f17f041a10eddfb231f65220ac:116559452,248e3cfdbe801a10424368139230e9dd:97160014</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-09-23 21:44:51</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>14345b94acbf4f7c83bcf6dc75fe77a4</sys_id>
+        <sys_metadata>ce3c80adc30cd6100ae9ffbc050131c2</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>updateMainRecordValue</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_ce3c80adc30cd6100ae9ffbc050131c2</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_ce3c80adc30cd6100ae9ffbc050131c2">e7cade181b3c1250f8943112cd4bcb88</sys_update_version>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-09-23 21:44:51</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
