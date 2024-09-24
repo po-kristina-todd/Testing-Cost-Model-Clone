@@ -3,7 +3,7 @@
         <acl_failure_result/>
         <api_name>x_prop_pocm.Get Cost Objects Without Allocation Rules</api_name>
         <batch_exclude>false</batch_exclude>
-        <description>Gets the cost objects within a give cost model that don't have allocation rules. Returns a list of sys_ids for the cost objects.</description>
+        <description>Gets the cost objects within a give cost model that don't have allocation rules, excluding cost objects in the top segment. Returns a list of sys_ids for the cost objects.</description>
         <mutates_server_data>false</mutates_server_data>
         <name>Get Cost Objects Without Allocation Rules</name>
         <output_schema/>
@@ -50,6 +50,7 @@
 	const costObjectGR = new GlideRecord("x_prop_pocm_cost_object");
 	costObjectGR.addQuery("cost_model", costModelSysId);
 	costObjectGR.addQuery("sys_id", "NOT IN", allocatedCostObjects);
+	costObjectGR.addQuery("segment.parent", "!=", "");
 	costObjectGR.query();
 
 	// Store a list of unallocated cost object sys_ids
@@ -65,14 +66,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-09-09 15:26:13</sys_created_on>
         <sys_id>874d1cadc36012100ae9ffbc050131b0</sys_id>
-        <sys_mod_count>4</sys_mod_count>
+        <sys_mod_count>5</sys_mod_count>
         <sys_name>Get Cost Objects Without Allocation Rules</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_874d1cadc36012100ae9ffbc050131b0</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-09-09 18:11:11</sys_updated_on>
+        <sys_updated_on>2024-09-23 17:56:56</sys_updated_on>
     </sys_ux_data_broker_transform>
     <sys_translated_text action="delete_multiple" query="documentkey=874d1cadc36012100ae9ffbc050131b0"/>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
