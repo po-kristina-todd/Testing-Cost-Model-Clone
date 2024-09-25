@@ -767,7 +767,7 @@
                                                                     "script": {
                                                                         "apiVersion": "1.0.0",
                                                                         "controllerElementId": null,
-                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar filter = \"segment=\" + event.payload.item.id;\n\treturn {\n\t\tpropName: 'segmentFilter',\n\t\tvalue: filter\n\t};\n\t\n}",
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar filter = \"ORDERBYname^segment=\" + event.payload.item.id;\n\treturn {\n\t\tpropName: 'segmentFilter',\n\t\tvalue: filter\n\t};\n\t\n}",
                                                                         "scriptSysId": null,
                                                                         "target": null
                                                                     },
@@ -1362,7 +1362,7 @@
                                                     "value": {
                                                         "code": null,
                                                         "comment": "",
-                                                        "message": "Enter a label"
+                                                        "message": "Create a new Allocation Rule"
                                                     }
                                                 },
                                                 "variant": {
@@ -1455,7 +1455,7 @@
                                                     "value": {
                                                         "code": null,
                                                         "comment": "",
-                                                        "message": "Enter a label"
+                                                        "message": "View a list of all Allocation Rules"
                                                     }
                                                 },
                                                 "variant": {
@@ -4322,7 +4322,7 @@
                                                                                         "value": {
                                                                                             "code": null,
                                                                                             "comment": "",
-                                                                                            "message": "Enter a label"
+                                                                                            "message": "Approve this rule"
                                                                                         }
                                                                                     },
                                                                                     "variant": {
@@ -4451,7 +4451,7 @@
                                                                                         "value": {
                                                                                             "code": null,
                                                                                             "comment": "",
-                                                                                            "message": "Enter a label"
+                                                                                            "message": "Delete this rule"
                                                                                         }
                                                                                     },
                                                                                     "variant": {
@@ -6819,7 +6819,7 @@
                                         "value": {
                                             "code": null,
                                             "comment": "",
-                                            "message": "Enter a label"
+                                            "message": "Delete"
                                         }
                                     },
                                     "variant": {
@@ -6916,7 +6916,7 @@
                                         "value": {
                                             "code": null,
                                             "comment": "",
-                                            "message": "Enter a label"
+                                            "message": "Cancel"
                                         }
                                     },
                                     "variant": {
@@ -7435,7 +7435,7 @@
                                         "value": {
                                             "code": null,
                                             "comment": "",
-                                            "message": "Enter a label"
+                                            "message": "Cancel"
                                         }
                                     },
                                     "variant": {
@@ -7529,7 +7529,7 @@
                                         "value": {
                                             "code": null,
                                             "comment": "",
-                                            "message": "Enter a label"
+                                            "message": "Approve"
                                         }
                                     },
                                     "variant": {
@@ -8532,6 +8532,9 @@
   "message" : "Approve Rule",
   "comment" : ""
 }, {
+  "message" : "Approve this rule",
+  "comment" : ""
+}, {
   "message" : "Approved",
   "comment" : ""
 }, {
@@ -8547,6 +8550,9 @@
   "message" : "Create Allocation Rule",
   "comment" : ""
 }, {
+  "message" : "Create a new Allocation Rule",
+  "comment" : ""
+}, {
   "message" : "Delete",
   "comment" : ""
 }, {
@@ -8556,13 +8562,13 @@
   "message" : "Delete Rule",
   "comment" : ""
 }, {
+  "message" : "Delete this rule",
+  "comment" : ""
+}, {
   "message" : "Draft",
   "comment" : ""
 }, {
   "message" : "Edit Record",
-  "comment" : ""
-}, {
-  "message" : "Enter a label",
   "comment" : ""
 }, {
   "message" : "Filter by Active Status",
@@ -8599,6 +8605,9 @@
   "comment" : ""
 }, {
   "message" : "View All Rules",
+  "comment" : ""
+}, {
+  "message" : "View a list of all Allocation Rules",
   "comment" : ""
 }, {
   "message" : "Warning: this cannot be undone",
@@ -8711,14 +8720,14 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-08-12 16:40:29</sys_created_on>
         <sys_id>e4b5a4e41bc0d2104929fc451a4bcb1f</sys_id>
-        <sys_mod_count>28</sys_mod_count>
+        <sys_mod_count>30</sys_mod_count>
         <sys_name>Allocation Rules</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_e4b5a4e41bc0d2104929fc451a4bcb1f</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-09-18 18:35:38</sys_updated_on>
+        <sys_updated_on>2024-09-23 17:56:34</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=e4b5a4e41bc0d2104929fc451a4bcb1f"/>
 </record_update>

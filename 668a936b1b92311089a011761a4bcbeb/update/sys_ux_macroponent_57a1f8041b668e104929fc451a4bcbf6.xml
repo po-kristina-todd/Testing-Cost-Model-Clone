@@ -767,7 +767,7 @@
                                                                     "script": {
                                                                         "apiVersion": "1.0.0",
                                                                         "controllerElementId": null,
-                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar filter = \"segment=\" + event.payload.item.id;\n\treturn {\n\t\tpropName: 'segmentFilter',\n\t\tvalue: filter\n\t};\n\t\n}",
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar filter = \"ORDERBYname^segment=\" + event.payload.item.id;\n\treturn {\n\t\tpropName: 'segmentFilter',\n\t\tvalue: filter\n\t};\n\t\n}",
                                                                         "scriptSysId": null,
                                                                         "target": null
                                                                     },
@@ -1245,86 +1245,86 @@
                                                     "sourceEventSysId": null,
                                                     "targets": [
                                                         {
-                                                            "targetId": "cmbbiihhfccrpaaffkwddffhhxqkiiccecchhl",
-                                                            "type": "EVENT",
+                                                            "broker": null,
+                                                            "clientScript": null,
+                                                            "conditional": null,
                                                             "declarativeAction": null,
                                                             "event": {
-                                                                "sysId": "9fa62e1a1b6a0a504929fc451a4bcbde",
+                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_57a1f8041b668e104929fc451a4bcbf6",
                                                                 "payload": {
-                                                                    "type": "MAP_CONTAINER",
                                                                     "container": {
-                                                                        "route": {
+                                                                        "external": {
                                                                             "type": "JSON_LITERAL",
-                                                                            "value": "mapping-rule-record"
+                                                                            "value": null
                                                                         },
                                                                         "fields": {
-                                                                            "type": "MAP_CONTAINER",
                                                                             "container": {
                                                                                 "table": {
-                                                                                    "type": "CONTEXT_BINDING",
                                                                                     "binding": {
-                                                                                        "category": "props",
                                                                                         "address": [
                                                                                             "table"
-                                                                                        ]
-                                                                                    }
+                                                                                        ],
+                                                                                        "category": "props"
+                                                                                    },
+                                                                                    "type": "CONTEXT_BINDING"
                                                                                 }
-                                                                            }
-                                                                        },
-                                                                        "params": {
-                                                                            "type": "MAP_CONTAINER",
-                                                                            "container": {
-                                                                                "costModel": {
-                                                                                    "type": "CONTEXT_BINDING",
-                                                                                    "binding": {
-                                                                                        "category": "props",
-                                                                                        "address": [
-                                                                                            "modelId"
-                                                                                        ]
-                                                                                    }
-                                                                                },
-                                                                                "sysId": {
-                                                                                    "type": "JSON_LITERAL",
-                                                                                    "value": "-1"
-                                                                                }
-                                                                            }
-                                                                        },
-                                                                        "redirect": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": null
-                                                                        },
-                                                                        "passiveNavigation": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": null
-                                                                        },
-                                                                        "title": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": null
+                                                                            },
+                                                                            "type": "MAP_CONTAINER"
                                                                         },
                                                                         "multiInstField": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": null
-                                                                        },
-                                                                        "targetRoute": {
-                                                                            "type": "JSON_LITERAL",
-                                                                            "value": null
-                                                                        },
-                                                                        "external": {
                                                                             "type": "JSON_LITERAL",
                                                                             "value": null
                                                                         },
                                                                         "navigationOptions": {
                                                                             "type": "JSON_LITERAL",
                                                                             "value": null
+                                                                        },
+                                                                        "params": {
+                                                                            "container": {
+                                                                                "costModel": {
+                                                                                    "binding": {
+                                                                                        "address": [
+                                                                                            "modelId"
+                                                                                        ],
+                                                                                        "category": "props"
+                                                                                    },
+                                                                                    "type": "CONTEXT_BINDING"
+                                                                                },
+                                                                                "sysId": {
+                                                                                    "type": "JSON_LITERAL",
+                                                                                    "value": "-1"
+                                                                                }
+                                                                            },
+                                                                            "type": "MAP_CONTAINER"
+                                                                        },
+                                                                        "passiveNavigation": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "redirect": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "route": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "mapping-rule-record"
+                                                                        },
+                                                                        "targetRoute": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
+                                                                        },
+                                                                        "title": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": null
                                                                         }
-                                                                    }
+                                                                    },
+                                                                    "type": "MAP_CONTAINER"
                                                                 },
-                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_57a1f8041b668e104929fc451a4bcbf6"
+                                                                "sysId": "9fa62e1a1b6a0a504929fc451a4bcbde"
                                                             },
                                                             "operation": null,
-                                                            "clientScript": null,
-                                                            "conditional": null,
-                                                            "broker": null
+                                                            "targetId": "cmbbiihhfccrpaaffkwddffhhxqkiiccecchhl",
+                                                            "type": "EVENT"
                                                         }
                                                     ]
                                                 }
@@ -1364,7 +1364,7 @@
                                                     "value": {
                                                         "code": null,
                                                         "comment": "",
-                                                        "message": "Enter a label"
+                                                        "message": "Create a new Mapping Rule"
                                                     }
                                                 },
                                                 "variant": {
@@ -1457,7 +1457,7 @@
                                                     "value": {
                                                         "code": null,
                                                         "comment": "",
-                                                        "message": "Enter a label"
+                                                        "message": "View a list of all Mapping Rules"
                                                     }
                                                 },
                                                 "variant": {
@@ -2486,92 +2486,92 @@
                                                                                                     "sourceEventSysId": null,
                                                                                                     "targets": [
                                                                                                         {
-                                                                                                            "targetId": "cmbbiihhhbbngaaffmnddffhhxxeeratkup",
-                                                                                                            "type": "EVENT",
+                                                                                                            "broker": null,
+                                                                                                            "clientScript": null,
+                                                                                                            "conditional": null,
                                                                                                             "declarativeAction": null,
                                                                                                             "event": {
-                                                                                                                "sysId": "9fa62e1a1b6a0a504929fc451a4bcbde",
+                                                                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_57a1f8041b668e104929fc451a4bcbf6",
                                                                                                                 "payload": {
-                                                                                                                    "type": "MAP_CONTAINER",
                                                                                                                     "container": {
-                                                                                                                        "route": {
+                                                                                                                        "external": {
                                                                                                                             "type": "JSON_LITERAL",
-                                                                                                                            "value": "mapping-rule-record"
+                                                                                                                            "value": null
                                                                                                                         },
                                                                                                                         "fields": {
-                                                                                                                            "type": "MAP_CONTAINER",
                                                                                                                             "container": {
                                                                                                                                 "table": {
-                                                                                                                                    "type": "CONTEXT_BINDING",
                                                                                                                                     "binding": {
-                                                                                                                                        "category": "props",
                                                                                                                                         "address": [
                                                                                                                                             "table"
-                                                                                                                                        ]
-                                                                                                                                    }
+                                                                                                                                        ],
+                                                                                                                                        "category": "props"
+                                                                                                                                    },
+                                                                                                                                    "type": "CONTEXT_BINDING"
                                                                                                                                 }
-                                                                                                                            }
-                                                                                                                        },
-                                                                                                                        "params": {
-                                                                                                                            "type": "MAP_CONTAINER",
-                                                                                                                            "container": {
-                                                                                                                                "costModel": {
-                                                                                                                                    "type": "CONTEXT_BINDING",
-                                                                                                                                    "binding": {
-                                                                                                                                        "category": "props",
-                                                                                                                                        "address": [
-                                                                                                                                            "modelId"
-                                                                                                                                        ]
-                                                                                                                                    }
-                                                                                                                                },
-                                                                                                                                "sysId": {
-                                                                                                                                    "type": "REPEATER_ITEM_BINDING",
-                                                                                                                                    "binding": {
-                                                                                                                                        "category": "value",
-                                                                                                                                        "address": [
-                                                                                                                                            "sys_id",
-                                                                                                                                            "value"
-                                                                                                                                        ]
-                                                                                                                                    }
-                                                                                                                                }
-                                                                                                                            }
-                                                                                                                        },
-                                                                                                                        "redirect": {
-                                                                                                                            "type": "JSON_LITERAL",
-                                                                                                                            "value": null
-                                                                                                                        },
-                                                                                                                        "passiveNavigation": {
-                                                                                                                            "type": "JSON_LITERAL",
-                                                                                                                            "value": null
-                                                                                                                        },
-                                                                                                                        "title": {
-                                                                                                                            "type": "JSON_LITERAL",
-                                                                                                                            "value": null
+                                                                                                                            },
+                                                                                                                            "type": "MAP_CONTAINER"
                                                                                                                         },
                                                                                                                         "multiInstField": {
-                                                                                                                            "type": "JSON_LITERAL",
-                                                                                                                            "value": null
-                                                                                                                        },
-                                                                                                                        "targetRoute": {
-                                                                                                                            "type": "JSON_LITERAL",
-                                                                                                                            "value": null
-                                                                                                                        },
-                                                                                                                        "external": {
                                                                                                                             "type": "JSON_LITERAL",
                                                                                                                             "value": null
                                                                                                                         },
                                                                                                                         "navigationOptions": {
                                                                                                                             "type": "JSON_LITERAL",
                                                                                                                             "value": null
+                                                                                                                        },
+                                                                                                                        "params": {
+                                                                                                                            "container": {
+                                                                                                                                "costModel": {
+                                                                                                                                    "binding": {
+                                                                                                                                        "address": [
+                                                                                                                                            "modelId"
+                                                                                                                                        ],
+                                                                                                                                        "category": "props"
+                                                                                                                                    },
+                                                                                                                                    "type": "CONTEXT_BINDING"
+                                                                                                                                },
+                                                                                                                                "sysId": {
+                                                                                                                                    "binding": {
+                                                                                                                                        "address": [
+                                                                                                                                            "sys_id",
+                                                                                                                                            "value"
+                                                                                                                                        ],
+                                                                                                                                        "category": "value"
+                                                                                                                                    },
+                                                                                                                                    "type": "REPEATER_ITEM_BINDING"
+                                                                                                                                }
+                                                                                                                            },
+                                                                                                                            "type": "MAP_CONTAINER"
+                                                                                                                        },
+                                                                                                                        "passiveNavigation": {
+                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                            "value": null
+                                                                                                                        },
+                                                                                                                        "redirect": {
+                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                            "value": null
+                                                                                                                        },
+                                                                                                                        "route": {
+                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                            "value": "mapping-rule-record"
+                                                                                                                        },
+                                                                                                                        "targetRoute": {
+                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                            "value": null
+                                                                                                                        },
+                                                                                                                        "title": {
+                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                            "value": null
                                                                                                                         }
-                                                                                                                    }
+                                                                                                                    },
+                                                                                                                    "type": "MAP_CONTAINER"
                                                                                                                 },
-                                                                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_57a1f8041b668e104929fc451a4bcbf6"
+                                                                                                                "sysId": "9fa62e1a1b6a0a504929fc451a4bcbde"
                                                                                                             },
                                                                                                             "operation": null,
-                                                                                                            "clientScript": null,
-                                                                                                            "conditional": null,
-                                                                                                            "broker": null
+                                                                                                            "targetId": "cmbbiihhhbbngaaffmnddffhhxxeeratkup",
+                                                                                                            "type": "EVENT"
                                                                                                         }
                                                                                                     ]
                                                                                                 }
@@ -3212,7 +3212,7 @@
                                                                                                                             "value": {
                                                                                                                                 "code": null,
                                                                                                                                 "comment": "",
-                                                                                                                                "message": "The percent of the total amount this mapping rule mapped that was mapped to this cost object."
+                                                                                                                                "message": "This percentage is the total mapped to this Cost Object from this Mapping Rule."
                                                                                                                             }
                                                                                                                         },
                                                                                                                         "variant": {
@@ -4104,7 +4104,7 @@
                                                                                         "value": {
                                                                                             "code": null,
                                                                                             "comment": "",
-                                                                                            "message": "Enter a label"
+                                                                                            "message": "Approve this Mapping Rule"
                                                                                         }
                                                                                     },
                                                                                     "variant": {
@@ -4233,7 +4233,7 @@
                                                                                         "value": {
                                                                                             "code": null,
                                                                                             "comment": "",
-                                                                                            "message": "Enter a label"
+                                                                                            "message": "Delete this Mapping Rule"
                                                                                         }
                                                                                     },
                                                                                     "variant": {
@@ -6601,7 +6601,7 @@
                                         "value": {
                                             "code": null,
                                             "comment": "",
-                                            "message": "Enter a label"
+                                            "message": "Delete"
                                         }
                                     },
                                     "variant": {
@@ -6698,7 +6698,7 @@
                                         "value": {
                                             "code": null,
                                             "comment": "",
-                                            "message": "Enter a label"
+                                            "message": "Cancel"
                                         }
                                     },
                                     "variant": {
@@ -7217,7 +7217,7 @@
                                         "value": {
                                             "code": null,
                                             "comment": "",
-                                            "message": "Enter a label"
+                                            "message": "Cancel"
                                         }
                                     },
                                     "variant": {
@@ -7311,7 +7311,7 @@
                                         "value": {
                                             "code": null,
                                             "comment": "",
-                                            "message": "Enter a label"
+                                            "message": "Approve the rule"
                                         }
                                     },
                                     "variant": {
@@ -8163,7 +8163,6 @@
 ]</data>
         <description/>
         <dispatched_events>524913141b6e025089a011761a4bcb45,9fa62e1a1b6a0a504929fc451a4bcbde</dispatched_events>
-        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -8304,6 +8303,12 @@
   "message" : "Approve Rule",
   "comment" : ""
 }, {
+  "message" : "Approve the rule",
+  "comment" : ""
+}, {
+  "message" : "Approve this Mapping Rule",
+  "comment" : ""
+}, {
   "message" : "Approved",
   "comment" : ""
 }, {
@@ -8319,6 +8324,9 @@
   "message" : "Create Mapping Rule",
   "comment" : ""
 }, {
+  "message" : "Create a new Mapping Rule",
+  "comment" : ""
+}, {
   "message" : "Delete",
   "comment" : ""
 }, {
@@ -8328,13 +8336,13 @@
   "message" : "Delete Rule",
   "comment" : ""
 }, {
+  "message" : "Delete this Mapping Rule",
+  "comment" : ""
+}, {
   "message" : "Draft",
   "comment" : ""
 }, {
   "message" : "Edit Record",
-  "comment" : ""
-}, {
-  "message" : "Enter a label",
   "comment" : ""
 }, {
   "message" : "Filter by Active Status",
@@ -8370,13 +8378,16 @@
   "message" : "Select the segment and Cost Object you want to view mapping rules for",
   "comment" : ""
 }, {
-  "message" : "The percent of the total amount this mapping rule mapped that was mapped to this cost object.",
-  "comment" : ""
-}, {
   "message" : "This mapping rule cannot be edited once it's approved",
   "comment" : ""
 }, {
+  "message" : "This percentage is the total mapped to this Cost Object from this Mapping Rule.",
+  "comment" : ""
+}, {
   "message" : "View All Rules",
+  "comment" : ""
+}, {
+  "message" : "View a list of all Mapping Rules",
   "comment" : ""
 }, {
   "message" : "Warning: this cannot be undone",
@@ -8489,13 +8500,14 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-05-28 14:41:42</sys_created_on>
         <sys_id>57a1f8041b668e104929fc451a4bcbf6</sys_id>
-        <sys_mod_count>306</sys_mod_count>
+        <sys_mod_count>310</sys_mod_count>
         <sys_name>Transaction Mapping</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_57a1f8041b668e104929fc451a4bcbf6</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-09-18 18:38:42</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-09-23 17:54:22</sys_updated_on>
     </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=57a1f8041b668e104929fc451a4bcbf6"/>
 </record_update>
