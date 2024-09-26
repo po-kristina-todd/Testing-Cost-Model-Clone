@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="90e971351bbeb9504929fc451a4bcb27" label="Transaction Mapping Percentage" max_length="40" name="x_prop_pocm_transaction_mapping_allocation" type="collection">
-        <element label="To Cost Object" mandatory="true" max_length="32" name="cost_object" reference="x_prop_pocm_cost_object" reference_qual="javascript:&quot;segment.cost_model=&quot; + current.transaction_mapping_rule.cost_model" type="reference" use_reference_qualifier="advanced"/>
-        <element label="Percentage" max_length="40" name="percentage" type="float"/>
         <element attributes="readonly_clickthrough=true" label="Transaction Mapping Rule" max_length="32" name="transaction_mapping_rule" read_only="true" reference="x_prop_pocm_mapping_rule" reference_cascade_rule="delete" type="reference"/>
+        <element label="Percentage" max_length="40" name="percentage" type="float"/>
+        <element label="To Cost Object" mandatory="true" max_length="32" name="cost_object" reference="x_prop_pocm_cost_object" reference_qual="javascript:&quot;segment.cost_model=&quot; + current.transaction_mapping_rule.cost_model" type="reference" use_reference_qualifier="advanced"/>
         <index name="index">
             <element name="cost_object"/>
         </index>
