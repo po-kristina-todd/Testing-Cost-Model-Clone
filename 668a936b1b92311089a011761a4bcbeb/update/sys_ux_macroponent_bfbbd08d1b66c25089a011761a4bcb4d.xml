@@ -6475,20 +6475,41 @@
                             },
                             "type": "BINARY"
                         },
+                        "broker": null
+                    },
+                    {
+                        "targetId": "cmbbiffpsbbggaaffiwddffhhyfccberaiio",
+                        "type": "CLIENT_SCRIPT",
                         "declarativeAction": null,
-                        "event": {
-                            "apiName": "x_prop_pocm.SCREEN_STATUS_CHANGED",
+                        "event": null,
+                        "operation": null,
+                        "clientScript": {
+                            "sysId": "dab95bae97bc12100e69b22e6253aff9",
                             "payload": {
                                 "type": "JSON_LITERAL",
-                                "value": {
-                                    "status": "closed"
-                                }
-                            },
-                            "sysId": "76c5e86b1b53ce104929fc451a4bcb0a"
+                                "value": {}
+                            }
                         },
-                        "operation": null,
-                        "targetId": "clynjjwkgbaaddrjddffiiffjjphlsjdgg",
-                        "type": "EVENT"
+                        "conditional": {
+                            "type": "BINARY",
+                            "operation": {
+                                "operator": "EQUAL",
+                                "left": {
+                                    "type": "CONTEXT_BINDING",
+                                    "binding": {
+                                        "address": [
+                                            "sysId"
+                                        ],
+                                        "category": "props"
+                                    }
+                                },
+                                "right": {
+                                    "type": "JSON_LITERAL",
+                                    "value": "-1"
+                                }
+                            }
+                        },
+                        "broker": null
                     }
                 ]
             },
@@ -6636,7 +6657,7 @@
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
-        <handled_events>8ea300371b3106d04929fc451a4bcb18</handled_events>
+        <handled_events/>
         <interactions/>
         <interfaces/>
         <internal_event_mappings>{
@@ -6983,14 +7004,14 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-05-31 15:39:48</sys_created_on>
         <sys_id>bfbbd08d1b66c25089a011761a4bcb4d</sys_id>
-        <sys_mod_count>287</sys_mod_count>
+        <sys_mod_count>281</sys_mod_count>
         <sys_name>Transaction Mapping Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_bfbbd08d1b66c25089a011761a4bcb4d</sys_update_name>
-        <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-09-23 17:39:43</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-09-25 17:52:16</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=bfbbd08d1b66c25089a011761a4bcb4d"/>
 </record_update>
