@@ -27,12 +27,13 @@ function handler({
         var percent = parseFloat(firedPayload.import_status_complete.value);
         if (percent == 100) {
             helpers.modal.close('progress_pop_up');
-            api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
-                loading: false,
-            });
+            
             api.data.look_up_a_single_record_1.refresh();
         }
     }
+    api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
+                loading: false,
+            });
 
 
 }]]></script>
@@ -41,14 +42,14 @@ function handler({
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-06-25 19:09:19</sys_created_on>
         <sys_id>31d335c11b43ce1089a011761a4bcb7e</sys_id>
-        <sys_mod_count>11</sys_mod_count>
+        <sys_mod_count>13</sys_mod_count>
         <sys_name>closeProgressModal</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_31d335c11b43ce1089a011761a4bcb7e</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-06-26 21:43:41</sys_updated_on>
+        <sys_updated_on>2024-09-30 18:45:32</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>
