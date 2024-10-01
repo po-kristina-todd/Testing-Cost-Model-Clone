@@ -26,29 +26,30 @@
   "comment" : ""
 } ]</required_translations>
         <schema_version>1.0.0</schema_version>
-        <script><![CDATA[function transform(){
-	var costModelsArr = [];
-	var costModelgr = new GlideRecord('x_prop_pocm_cost_model');
-	costModelgr.query();
-	while(costModelgr.next()){
-		var cmObj = {};
-		cmObj.id = costModelgr.getUniqueValue();
-		cmObj.label = costModelgr.getValue('name');
-		costModelsArr.push(cmObj);
-	}
-	return costModelsArr;
+        <script><![CDATA[function transform() {
+    var costModelsArr = [];
+    var costModelgr = new GlideRecord('x_prop_pocm_cost_model');
+    costModelgr.orderBy("name");
+    costModelgr.query();
+    while (costModelgr.next()) {
+        var cmObj = {};
+        cmObj.id = costModelgr.getUniqueValue();
+        cmObj.label = costModelgr.getValue('name');
+        costModelsArr.push(cmObj);
+    }
+    return costModelsArr;
 }]]></script>
         <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-05-02 13:19:01</sys_created_on>
         <sys_id>57e4eee31b79c2d04929fc451a4bcba7</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_mod_count>4</sys_mod_count>
         <sys_name>Get list of cost models</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_57e4eee31b79c2d04929fc451a4bcba7</sys_update_name>
-        <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-05-02 15:23:14</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-09-25 17:22:16</sys_updated_on>
     </sys_ux_data_broker_transform>
 </record_update>

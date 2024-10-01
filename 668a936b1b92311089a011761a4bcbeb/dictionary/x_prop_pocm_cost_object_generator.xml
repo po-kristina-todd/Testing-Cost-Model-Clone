@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
-    <element db_object_id="1a03b7281b62351089a011761a4bcbc1" label="Cost Object Generator" max_length="40" name="x_prop_pocm_cost_object_generator" type="collection">
+    <element db_object_id="1a03b7281b62351089a011761a4bcbc1" label="Cost Object Generator(DEPRECATED)" max_length="40" name="x_prop_pocm_cost_object_generator" type="collection">
         <element attributes="show_condition_count=true,readable=true" dependent="table" dependent_on_field="table" label="Query Condition" mandatory="true" max_length="4000" name="condition" type="conditions" use_dependent_field="true"/>
-        <element label="Cost Model" mandatory="true" max_length="32" name="cost_model" reference="x_prop_pocm_cost_model" type="reference"/>
-        <element label="Last Run" max_length="40" name="last_run" read_only="true" type="glide_date_time"/>
-        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Generator ID" max_length="40" name="number" read_only="true" type="string"/>
+        <element attributes="base_start=true,edge_encryption_enabled=true,includeNone=true,show_table_names_on_label=true,tableChoicesScript=x_prop_enablement.enablementTablesUtils" label="ServiceNow Table" mandatory="true" max_length="80" name="table" type="table_name"/>
         <element attributes="edge_encryption_enabled=true" label="Short Description" max_length="40" name="short_description" type="string"/>
+        <element label="Cost Model" mandatory="true" max_length="32" name="cost_model" reference="x_prop_pocm_cost_model" type="reference"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Generator ID" max_length="40" name="number" read_only="true" type="string"/>
         <element choice="3" default="0" label="Status" max_length="40" name="status" read_only="true" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Draft" sequence="10" value="0"/>
-                <element inactive_on_update="false" label="Queued" sequence="20" value="1"/>
-                <element inactive_on_update="false" label="Processing" sequence="30" value="2"/>
                 <element inactive_on_update="false" label="Ready" sequence="40" value="3"/>
+                <element inactive_on_update="false" label="Queued" sequence="20" value="1"/>
+                <element inactive_on_update="false" label="Draft" sequence="10" value="0"/>
+                <element inactive_on_update="false" label="Processing" sequence="30" value="2"/>
             </choice>
         </element>
-        <element attributes="base_start=true,edge_encryption_enabled=true,includeNone=true,show_table_names_on_label=true,tableChoicesScript=x_prop_enablement.enablementTablesUtils" label="ServiceNow Table" mandatory="true" max_length="80" name="table" type="table_name"/>
+        <element label="Last Run" max_length="40" name="last_run" read_only="true" type="glide_date_time"/>
         <index name="index">
             <element name="cost_model"/>
         </index>

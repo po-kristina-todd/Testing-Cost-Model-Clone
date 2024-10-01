@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
-    <element db_object_id="2c4bf67e1b6a3d1089a011761a4bcb25" label="Generator Field Mapping" max_length="40" name="x_prop_pocm_generator_field_mapping" type="collection">
-        <element label="Cost Object Generator" max_length="32" name="cost_object_generator" reference="x_prop_pocm_cost_object_generator" type="reference"/>
-        <element dependent="source_table" dependent_on_field="source_table" label="Source Field" max_length="80" name="source_field" type="field_name" use_dependent_field="true"/>
-        <element calculation="(function calculatedFieldValue(current) {&#13;&#10;&#13;&#10;&#9;return current.cost_object_generator.source_table;&#13;&#10;&#13;&#10;})(current);" label="Source Table" max_length="80" name="source_table" read_only="true" type="table_name"/>
+    <element db_object_id="2c4bf67e1b6a3d1089a011761a4bcb25" label="Generator Field Mapping(DEPRECATED)" max_length="40" name="x_prop_pocm_generator_field_mapping" type="collection">
         <element dependent="target_table" dependent_on_field="target_table" label="Target Field" max_length="80" name="target_field" type="field_name" use_dependent_field="true"/>
         <element default="x_prop_pocm_cost_object" label="Target Table" max_length="80" name="target_table" read_only="true" type="table_name"/>
+        <element calculation="(function calculatedFieldValue(current) {&#10;&#10;&#9;return current.cost_object_generator.source_table;&#10;&#10;})(current);" label="Source Table" max_length="80" name="source_table" read_only="true" type="table_name"/>
+        <element label="Cost Object Generator" max_length="32" name="cost_object_generator" reference="x_prop_pocm_cost_object_generator" type="reference"/>
+        <element dependent="source_table" dependent_on_field="source_table" label="Source Field" max_length="80" name="source_field" type="field_name" use_dependent_field="true"/>
         <index name="index">
             <element name="cost_object_generator"/>
         </index>

@@ -18,33 +18,31 @@
 function handler({api, event, helpers, imports}) {
     var opData = [];
     var allocations = api.data.look_up_multiple_records_1.results;
+    
     for (var i = 0; i < allocations.length; i++) {
         if(allocations[i].operational_data.value){
             opData.push(allocations[i].operational_data.value);
         }
     }
-    var mainRec = api.data.look_up_a_single_record_1.result;
-    var query = "cost_model=" + mainRec.cost_model.value + "^allocation_unit=" + mainRec.allocation_unit.value;
     if(opData.length > 0){
         api.setState('selectedOpData', opData);
         api.setState('opDataCount', opData.length);
     }
 
-    api.setState('opDataQuery', query);
 }]]></script>
         <script_api_version>2.0.0</script_api_version>
         <sys_class_name>sys_ux_client_script</sys_class_name>
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-14 19:21:31</sys_created_on>
         <sys_id>d23d934d1b8096102bbfca292a4bcbcc</sys_id>
-        <sys_mod_count>15</sys_mod_count>
+        <sys_mod_count>33</sys_mod_count>
         <sys_name>setSelectedOpData</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_d23d934d1b8096102bbfca292a4bcbcc</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-09-18 15:52:50</sys_updated_on>
+        <sys_updated_on>2024-09-23 20:53:15</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>

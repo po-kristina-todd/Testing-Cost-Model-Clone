@@ -4,10 +4,9 @@
         <element label="Segment" mandatory="true" max_length="32" name="segment" reference="x_prop_pocm_segment" reference_qual="javascript:'cost_model=' + current.cost_model" type="reference" use_reference_qualifier="advanced"/>
         <element label="Source Table" max_length="80" name="source_table" type="table_name"/>
         <element attributes="encode_utf8=false" label="Cost Model" mandatory="true" max_length="32" name="cost_model" reference="x_prop_pocm_cost_model" type="reference"/>
-        <element label="Contact" max_length="32" name="contact" reference="sys_user" type="reference"/>
         <element label="Short Description" max_length="120" name="short_description" type="string"/>
         <element attributes="edge_encryption_enabled=true" display="true" label="Cost Object" mandatory="true" max_length="80" name="name" type="string"/>
-        <element label="Import Source" max_length="40" name="import_source" read_only="true" type="string"/>
+        <element label="Contact" max_length="32" name="contact" reference="sys_user" type="reference"/>
         <element label="Cost Object Category" max_length="32" name="cost_object_category" reference="x_prop_pocm_cost_object_category" type="reference"/>
         <element choice="1" default="manual" label="Generated From" max_length="40" name="generated_from" read_only="true" type="choice">
             <choice>
@@ -16,15 +15,16 @@
                 <element inactive_on_update="false" label="ServiceNow Table" value="servicenow_table"/>
             </choice>
         </element>
+        <element label="Import Source" max_length="40" name="import_source" read_only="true" type="string"/>
         <element dependent="source_table" dependent_on_field="source_table" label="Source Table and Record" max_length="32" name="source_record" type="document_id" use_dependent_field="true"/>
         <index name="index">
-            <element name="contact"/>
-        </index>
-        <index name="index2">
             <element name="cost_model"/>
         </index>
-        <index name="index3">
+        <index name="index2">
             <element name="cost_object_category"/>
+        </index>
+        <index name="index3">
+            <element name="contact"/>
         </index>
         <index name="index4">
             <element name="segment"/>

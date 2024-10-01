@@ -1289,27 +1289,27 @@
                 "sourceEventSysId": null,
                 "targets": [
                     {
-                        "broker": null,
-                        "clientScript": null,
-                        "conditional": null,
+                        "targetId": "clzvpffehhcaabbweeddbhhqddtjueejcccc",
+                        "type": "EVENT",
                         "declarativeAction": null,
                         "event": {
-                            "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
+                            "sysId": "f49aa75023071010b1e3c50947bf65de",
                             "payload": {
+                                "type": "CLIENT_TRANSFORM_SCRIPT",
                                 "script": {
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst firstProcessExeSysId = api.data.get_first_process_execution_for_cost_model.output;\n\n\treturn {\n\t\tviewportElementId: \"viewport_1\",\n\t\troute: \"guided-setup\",\n\t\tfields: {\n\t\t\t\"processExecutionSysId\": firstProcessExeSysId,\n\t\t\t\"correlatedRecordSysId\": api.context.props.costModelSysId\n\t\t},\n\t\tparams: {\n            \"title\": \"Cost Model\"\n        }\n\t};\n}",
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst firstProcessExeSysId = api.data.get_first_process_execution_for_cost_model.output;\n\n\treturn {\n\t\tviewportElementId: \"viewport_1\",\n\t\troute: \"guided-setup\",\n\t\tfields: {\n\t\t\t\"processExecutionSysId\": firstProcessExeSysId,\n\t\t\t\"correlatedRecordSysId\": api.context.props.costModelSysId\n\t\t},\n\t\tparams: null\n\t};\n}",
                                     "scriptSysId": null,
                                     "target": null
-                                },
-                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                                }
                             },
-                            "sysId": "f49aa75023071010b1e3c50947bf65de"
+                            "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED"
                         },
                         "operation": null,
-                        "targetId": "clzvpffehhcaabbweeddbhhqddtjueejcccc",
-                        "type": "EVENT"
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
                     },
                     {
                         "broker": null,
@@ -1353,6 +1353,7 @@
 ]</data>
         <description/>
         <dispatched_events/>
+        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -1372,7 +1373,7 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_2\",\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_segment'\n\t\t},\n\t\tparams: {\n\t\t\t\"query\": query\n\t\t},\n\t};\n}",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_2\",\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_segment',\n\t\t\t\"query\": query\n\t\t},\n\t\tparams: {\n\t\t\n\t\t},\n\t};\n}",
                         "scriptSysId": null,
                         "target": null
                     },
@@ -1395,7 +1396,7 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_3\",\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_cost_object'\n\t\t},\n\t\tparams: {\n\t\t\t\"query\": query\n\t\t},\n\t};\n}",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_3\",\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_cost_object',\n\t\t\t\"query\": query\n\t\t},\n\t\tparams: {},\n\t};\n}",
                         "scriptSysId": null,
                         "target": null
                     },
@@ -1418,7 +1419,7 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_4\",\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_mapping_rule'\n\t\t},\n\t\tparams: {\n\t\t\t\"query\": query\n\t\t},\n\t};\n}",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_4\",\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_mapping_rule',\n\t\t\t\"query\": query\n\t\t},\n\t\tparams: {\n\t\t},\n\t};\n}",
                         "scriptSysId": null,
                         "target": null
                     },
@@ -1441,7 +1442,7 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_5\",\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_allocation_rule'\n\t\t},\n\t\tparams: {\n\t\t\t\"query\": query\n\t\t},\n\t};\n}",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_5\",\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_allocation_rule',\n\t\t\t\"query\": query\n\t\t},\n\t\tparams: {\n\t\t},\n\t};\n}",
                         "scriptSysId": null,
                         "target": null
                     },
@@ -1464,7 +1465,7 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_6\",\n\t\troute: \"list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_cost_model_run'\n\t\t},\n\t\tparams: {\n\t\t\t\"query\": query\n\t\t},\n\t};\n}",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar query = \"cost_model=\" + api.context.props.costModelSysId;\n\treturn {\n\t\tviewportElementId: \"viewport_6\",\n\t\troute: \"filtered-list-view\",\n\t\tfields: {\n\t\t\t\"table\": 'x_prop_pocm_cost_model_run',\n\t\t\t\"query\": query\n\t\t},\n\t\tparams: {\n\t\t\t\n\t\t},\n\t};\n}",
                         "scriptSysId": null,
                         "target": null
                     },
@@ -1565,14 +1566,13 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-06-20 20:18:49</sys_created_on>
         <sys_id>f96b10a3c3ba461022c4d41d050131a9</sys_id>
-        <sys_mod_count>79</sys_mod_count>
+        <sys_mod_count>82</sys_mod_count>
         <sys_name>Cost Model Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_f96b10a3c3ba461022c4d41d050131a9</sys_update_name>
-        <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-28 16:44:44</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-09-23 21:59:03</sys_updated_on>
     </sys_ux_macroponent>
-    <sys_translated_text action="delete_multiple" query="documentkey=f96b10a3c3ba461022c4d41d050131a9"/>
 </record_update>

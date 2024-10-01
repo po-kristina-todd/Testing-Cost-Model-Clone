@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Category Mapping Record (Reparent)">26a7c4e1c30cd6100ae9ffbc05013198</macroponent>
+        <name>loadSectionsOnValidRecord</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+	if(api.context.props.sysId != '-1'){
+		var recordInfo = api.data.look_up_a_single_record_1.result;
+		if(recordInfo.state.value == 'approved'){
+			api.setState('isApproved',true);
+		}
+		
+		api.setState('mappingQuery','transaction_mapping_rule='+api.context.props.sysId);
+		api.setState('objectQuery','segment.cost_model='+recordInfo.cost_model.value);
+
+		api.data.look_up_multiple_records_1.refresh();
+		api.data.get_options_for_dropdown_2.refresh();
+		
+	}
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-08-15 17:03:13</sys_created_on>
+        <sys_id>62a7c4e1c30cd6100ae9ffbc0501319c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>loadSectionsOnValidRecord</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_62a7c4e1c30cd6100ae9ffbc0501319c</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-08-15 17:03:13</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>e5ca3537db80d454e26fd7c8f496195a</instance_id>
+        <instance_name>ven03659</instance_name>
+        <name>sys_ux_client_script_62a7c4e1c30cd6100ae9ffbc0501319c</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;
+    &lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;
+        &lt;controller_preset/&gt;
+        &lt;includes/&gt;
+        &lt;macroponent display_value="Category Mapping Record (Reparent)"&gt;26a7c4e1c30cd6100ae9ffbc05013198&lt;/macroponent&gt;
+        &lt;name&gt;loadSectionsOnValidRecord&lt;/name&gt;
+        &lt;preset/&gt;
+        &lt;required_translations&gt;[
+    
+]&lt;/required_translations&gt;
+        &lt;script&gt;&lt;![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+	if(api.context.props.sysId != '-1'){
+		var recordInfo = api.data.look_up_a_single_record_1.result;
+		if(recordInfo.state.value == 'approved'){
+			api.setState('isApproved',true);
+		}
+		
+		api.setState('mappingQuery','transaction_mapping_rule='+api.context.props.sysId);
+		api.setState('objectQuery','segment.cost_model='+recordInfo.cost_model.value);
+
+		api.data.look_up_multiple_records_1.refresh();
+		api.data.get_options_for_dropdown_2.refresh();
+		
+	}
+}]]&gt;&lt;/script&gt;
+        &lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;
+        &lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;reece.poulsen&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2024-08-15 17:03:13&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;62a7c4e1c30cd6100ae9ffbc0501319c&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;loadSectionsOnValidRecord&lt;/sys_name&gt;
+        &lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_ux_client_script_62a7c4e1c30cd6100ae9ffbc0501319c&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;reece.poulsen&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2024-08-15 17:03:13&lt;/sys_updated_on&gt;
+        &lt;target&gt;macroponent&lt;/target&gt;
+        &lt;type&gt;default&lt;/type&gt;
+    &lt;/sys_ux_client_script&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>-307630879</payload_hash>
+        <record_name>loadSectionsOnValidRecord</record_name>
+        <reverted_from/>
+        <source>a3aa96181b3c1250f8943112cd4bcb2a</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-09-18 13:20:41</sys_created_on>
+        <sys_id>6eca9e181b3c1250f8943112cd4bcb28</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>192054acfcf0000001</sys_recorded_at>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-09-18 13:20:41</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>2aca9e18a53c1250a5eec4c0b5991328</update_guid>
+        <update_guid_history>2aca9e18a53c1250a5eec4c0b5991328:0,fdd6118c7234de1025b314f5be6c7729:-250356866,7fb0dd444934de1004a9e369e8d59293:0,6dd1017fba289a105f976eb02dc19173:-250356866,356c4c3fe6649a104d27f1259bbb35b6:0,937ac96236e09610052ce2502ea7dfe0:-250356866,c93c26ceb2e816107d7d58150ba24b51:0,b74e91ac14e01a105c52b69e5ecc60b8:-250356866,31fdd16cdee01a1060ada8b8e7d19fca:0,a82c1f3d31149a50f6fa7ef1aabc7ef1:-250356866,93b69f2579d05a5042965195d3f13140:0,827499c8c594525075742f5e8dd1e67f:-250356866,708b0dcc955452508f7d6ad2ec9cbefe:0,ade2279b7a48de10922761c07f0a1d7c:-250356866,7efcd3d3e648de10badfbdca4763bd48:0,4fa7729bf284de108f5f48e4f314ba26:-250356866,fbbe4edb52489e10f1c10c5ae0230fcf:0,64b059f17c041a10cece893c0e193736:-250356866,808e3cfd53801a107f40e5e8196b2e3f:-307630879</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-09-23 21:44:31</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>953036f1244a4a00aecc2d2136392900</sys_id>
+        <sys_metadata>62a7c4e1c30cd6100ae9ffbc0501319c</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>loadSectionsOnValidRecord</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_62a7c4e1c30cd6100ae9ffbc0501319c</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_62a7c4e1c30cd6100ae9ffbc0501319c">6eca9e181b3c1250f8943112cd4bcb28</sys_update_version>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-09-23 21:44:31</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
