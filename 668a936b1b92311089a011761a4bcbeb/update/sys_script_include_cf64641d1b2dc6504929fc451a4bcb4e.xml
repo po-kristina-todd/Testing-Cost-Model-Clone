@@ -13,12 +13,13 @@ costModelWorkspaceHelper.prototype = {
 	},
 
 	checkForRecords: function (tableName) {
-		return true;
+		var result = true;
 		var recordCheck = new GlideRecord(tableName);
 		recordCheck.query();
 		if (recordCheck.next()) {
-			return false;
+			result = false;
 		}
+		return result;
 
 	},
 
@@ -93,13 +94,13 @@ costModelWorkspaceHelper.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-04-12 18:16:28</sys_created_on>
         <sys_id>cf64641d1b2dc6504929fc451a4bcb4e</sys_id>
-        <sys_mod_count>9</sys_mod_count>
+        <sys_mod_count>10</sys_mod_count>
         <sys_name>costModelWorkspaceHelper</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_cf64641d1b2dc6504929fc451a4bcb4e</sys_update_name>
-        <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-05 21:47:33</sys_updated_on>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-10-15 15:29:23</sys_updated_on>
     </sys_script_include>
 </record_update>
