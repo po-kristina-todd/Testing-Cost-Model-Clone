@@ -11,7 +11,7 @@
 costModelUtil.prototype = {
     initialize: function() {},
 
-    cloneModel: function(oldModelSysID, newModelSysID) {
+    cloneModel: function(oldModelSysID, newModelSysID, cloneAllocations) {
 
         //clone segments
         var segments = new GlideRecord('x_prop_pocm_segment');
@@ -103,6 +103,12 @@ costModelUtil.prototype = {
 
                 }
             }
+        }
+
+        if (cloneAllocations == "true") {
+            this._cloneAllocations(oldModelSysID, newModelSysID);
+
+
         }
 
 
@@ -360,6 +366,72 @@ costModelUtil.prototype = {
 
     },
 
+    _cloneAllocations: function(oldModelSys, newModelSys) {
+
+
+        var allocationRules = new GlideRecord("x_prop_pocm_allocation_rule");
+        allocationRules.addQuery("cost_model", oldModelSys);
+        allocationRules.addQuery('state', 'approved');
+        allocationRules.query();
+        while (allocationRules.next()) {
+            var newRule = new GlideRecord("x_prop_pocm_allocation_rule");
+            newRule.initialize();
+            if (newRule.get(allocationRules.getUniqueValue())) {
+
+
+                var fromObj = '';
+                var findFromObj = new GlideRecord("x_prop_pocm_cost_object");
+                findFromObj.addQuery('cost_model', newModelSys);
+                findFromObj.addQuery('name', allocationRules.from_cost_object.name);
+                findFromObj.query();
+                while (findFromObj.next()) {
+                    fromObj = findFromObj.sys_id;
+                }
+                newRule.from_cost_object = fromObj;
+                newRule.number = '';
+                newRule.cost_model = newModelSys;
+                newRule.state = 'draft';
+                newRule.confirmation_date = '';
+                var newRuleSys = newRule.insert();
+
+                var oldAllocations = new GlideRecord("x_prop_pocm_allocations");
+                oldAllocations.addQuery('allocation_rule', allocationRules.getUniqueValue());
+                oldAllocations.query();
+                while (oldAllocations.next()) {
+                    var newAllocation = new GlideRecord("x_prop_pocm_allocations");
+                    newAllocation.initialize();
+                    newAllocation.allocation_rule = newRuleSys;
+
+                    var toObj = '';
+                    var findToObj = new GlideRecord("x_prop_pocm_cost_object");
+                    findToObj.addQuery('cost_model', newModelSys);
+                    findToObj.addQuery('name', oldAllocations.to_cost_object.name);
+                    findToObj.query();
+                    while (findToObj.next()) {
+                        toObj = findToObj.sys_id;
+                    }
+
+                    if (oldAllocations.operational_data != '') {
+                        var newOpData = new GlideRecord("x_prop_pocm_operational_data");
+                        newOpData.initialize();
+                        if (newOpData.get(oldAllocations.operational_data.sys_id)) {
+                            newOpData.to_cost_object = toObj;
+                            newOpData.cost_model = newModelSys;
+                            newOpData.insert();
+                        }
+                        newAllocation.operational_data = newOpData.getUniqueValue();
+                    }
+                    newAllocation.to_cost_object = toObj;
+                    newAllocation.percentage = oldAllocations.percentage;
+
+                    newAllocation.insert();
+                }
+
+            }
+
+        }
+    },
+
     /**SNDOC
 		@name _updatCostModelRun
 		@private
@@ -384,13 +456,13 @@ costModelUtil.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2023-11-10 19:39:38</sys_created_on>
         <sys_id>9324376b1b16311089a011761a4bcbb3</sys_id>
-        <sys_mod_count>104</sys_mod_count>
+        <sys_mod_count>111</sys_mod_count>
         <sys_name>costModelUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_9324376b1b16311089a011761a4bcbb3</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-03-28 17:11:45</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-10-17 16:34:01</sys_updated_on>
     </sys_script_include>
 </record_update>
