@@ -20,6 +20,11 @@ function onChange(){
 	<h5>Enter a name for the new Cost Model:</h5>
 	<input name="new_model_name" class="form-control" onchange="onChange()" />
 
+	<h5>Would you like to clone all approved Allocation Rules and corresponding Operational Data?</h5>
+	<select id="allocations" name="allocations" class="form-control">
+		<option value="true">Yes</option>
+		<option value="false" selected="true">No</option>
+	</select>
    <footer class="modal-footer flex">
 
 	<button id='submit_btn' type="submit" class="btn btn-primary" disabled="true">Submit</button>
@@ -37,7 +42,7 @@ newModel.short_description = "Cloned from " + old_model_name;
 var newModelSys = newModel.insert();
 
 var helper = new costModelUtilPublic();
-helper.cloneModel(old_model_sys_id, newModelSys);
+helper.cloneModel(old_model_sys_id, newModelSys, allocations);
 
 var url = "/x_prop_pocm_cost_model.do?sys_id=" + newModelSys;
 response.sendRedirect(url);]]></processing_script>
@@ -45,13 +50,13 @@ response.sendRedirect(url);]]></processing_script>
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-02-29 21:43:44</sys_created_on>
         <sys_id>7aacff171bec86504929fc451a4bcbfc</sys_id>
-        <sys_mod_count>18</sys_mod_count>
+        <sys_mod_count>21</sys_mod_count>
         <sys_name>clone_model</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ui_page_7aacff171bec86504929fc451a4bcbfc</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-03-29 17:11:59</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-10-17 16:35:01</sys_updated_on>
     </sys_ui_page>
 </record_update>
