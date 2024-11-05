@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_metadata_link">
+    <sys_metadata_link action="INSERT_OR_UPDATE">
+        <directory>update</directory>
+        <documentkey>ba1596731b219610ceb320e1604bcb39</documentkey>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="kb_knowledge"&gt;
+    &lt;kb_knowledge action="INSERT_OR_UPDATE"&gt;
+        &lt;active&gt;true&lt;/active&gt;
+        &lt;article_type&gt;text&lt;/article_type&gt;
+        &lt;author display_value="Dana Weiland"&gt;daceea321b64591091d465f1604bcb7e&lt;/author&gt;
+        &lt;can_read_user_criteria/&gt;
+        &lt;cannot_read_user_criteria/&gt;
+        &lt;category/&gt;
+        &lt;cmdb_ci/&gt;
+        &lt;description/&gt;
+        &lt;direct&gt;false&lt;/direct&gt;
+        &lt;disable_commenting&gt;true&lt;/disable_commenting&gt;
+        &lt;disable_suggesting&gt;true&lt;/disable_suggesting&gt;
+        &lt;display_attachments&gt;false&lt;/display_attachments&gt;
+        &lt;flagged&gt;false&lt;/flagged&gt;
+        &lt;generated_with_now_assist&gt;false&lt;/generated_with_now_assist&gt;
+        &lt;helpful_count&gt;0&lt;/helpful_count&gt;
+        &lt;image/&gt;
+        &lt;instrumentation_metadata&gt;{"firstLoadTimestamp":1730824902226,"isGenAiGenerated":false,"timeTakenToFirstSave":242489,"timeTakenToPublish":277172}&lt;/instrumentation_metadata&gt;
+        &lt;kb_category display_value="General"&gt;ef072686976412100e69b22e6253afee&lt;/kb_category&gt;
+        &lt;kb_knowledge_base display_value="Proven Optics Cost Model"&gt;6c2704fd1b71ca904929fc451a4bcb63&lt;/kb_knowledge_base&gt;
+        &lt;language&gt;en&lt;/language&gt;
+        &lt;meta/&gt;
+        &lt;meta_description&gt;It’s time to get your operational data into the model You have the flexibility to import operational&lt;/meta_description&gt;
+        &lt;number&gt;KB0010007&lt;/number&gt;
+        &lt;parent/&gt;
+        &lt;published&gt;2024-11-05&lt;/published&gt;
+        &lt;rating/&gt;
+        &lt;replacement_article/&gt;
+        &lt;retired/&gt;
+        &lt;roles/&gt;
+        &lt;short_description&gt;How does operational data work in the application?&lt;/short_description&gt;
+        &lt;source/&gt;
+        &lt;sys_class_name&gt;kb_knowledge&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;Dana.Weiland&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2024-11-05 16:45:44&lt;/sys_created_on&gt;
+        &lt;sys_domain&gt;global&lt;/sys_domain&gt;
+        &lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;
+        &lt;sys_id&gt;ba1596731b219610ceb320e1604bcb39&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;
+        &lt;sys_updated_by&gt;Dana.Weiland&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2024-11-05 16:46:19&lt;/sys_updated_on&gt;
+        &lt;sys_view_count&gt;0&lt;/sys_view_count&gt;
+        &lt;taxonomy_topic/&gt;
+        &lt;text&gt;&lt;![CDATA[&lt;h1&gt;It’s time to get your operational data into the model&lt;/h1&gt;
+&lt;p&gt;You have the flexibility to import operational data from as many documents as you need. To achieve this, you need to teach the application how to interpret your document. We refer to this process as setting up a “Data Import Setup” or sometimes a “Data Source.” Each data source will have its own guide to tell the application how to translate the external document fields to the corresponding fields in the cost object table. We refer to this process as creating “mapping templates.”&lt;/p&gt;
+&lt;h2&gt;Definitions&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;&lt;strong&gt;From Cost Object:&lt;/strong&gt; This is the cost object that is sending money to another cost object. If you were creating a rule to send the money in Laptops to all cost objects in the business unit segment, then Laptops is the From Cost Object.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;To Cost Object:&lt;/strong&gt; This is the cost object that is receiving money from another cost object. In the above example, the cost objects in the business unit segment (i.e. Marketing, Sales, Engineering, etc.) are all To Cost Objects.&lt;/li&gt;&lt;/ul&gt;
+&lt;h2&gt;Data Upload Reactions&lt;/h2&gt;
+&lt;p&gt;When you upload data, the application reacts differently based on the type of data:&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;If you upload &lt;strong&gt;usage data&lt;/strong&gt;, the app auto-creates allocation rules. This data shows how much one cost object uses of another, so the app can automatically generate rules and individual allocations. Therefore, the data you upload via these documents will be saved in the operational table, the allocation rules, and the allocations table.&lt;/li&gt;&lt;li&gt;But if you upload &lt;strong&gt;proxy data&lt;/strong&gt; (like headcount or server count), it&amp;#39;s a bit different. You&amp;#39;re giving the app specific numbers for a To Cost Object, so it can&amp;#39;t create rules or allocations (it’s missing the From Cost Object). The data you upload via these documents will be saved to the operational table only, and you will go in after and create allocation rules using the data.&lt;/li&gt;&lt;/ul&gt;
+&lt;h2&gt;Import Options&lt;/h2&gt;
+&lt;p&gt;You have four options for importing proxy and usage data:&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;Import usage data from an external document&lt;/li&gt;&lt;li&gt;Import usage data from a table in ServiceNow&lt;/li&gt;&lt;li&gt;Import proxy data from an external document&lt;/li&gt;&lt;li&gt;Import proxy data from a table in ServiceNow&lt;/li&gt;&lt;/ul&gt;
+&lt;h2&gt;Common Questions&lt;/h2&gt;
+&lt;h3&gt;1. How does operational data work with allocations?&lt;/h3&gt;
+&lt;ol type="a"&gt;&lt;li&gt;&lt;strong&gt;Operational Data:&lt;/strong&gt; Numerical information that informs the application about how much one cost object consumes, uses, or possesses of another cost object. This helps the application calculate the percentage of dollars to allocate to each cost object.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Allocation Rules:&lt;/strong&gt; These are like recipes for the application. They instruct the cost model on how to distribute dollars from one cost object to another. You create these rules to guide the allocation process based on operational data, percentages, or scripts.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Allocations:&lt;/strong&gt; The outcomes of applying allocation rules to operational data or percentages/scripts. It’s how the application communicates how it has distributed total dollars from one cost object to others, based on the rules you&amp;#39;ve established.&lt;/li&gt;&lt;/ol&gt;
+&lt;h3&gt;2. Can I use the same proxy data for multiple allocation rules?&lt;/h3&gt;
+&lt;ol type="a"&gt;&lt;li&gt;Yes, proxy data can be used in as many allocation rules as needed without needing to create multiple records of it.&lt;/li&gt;&lt;/ol&gt;
+&lt;h3&gt;3. Can I count capacity?&lt;/h3&gt;
+&lt;ol type="a"&gt;&lt;li&gt;Yes, the way capacity works in the model is entirely up to you. If you have usage data and want to account for capacity that isn’t being utilized, you can create a cost object called “Unallocated” or “Underutilized” (whatever name works for your organization) and in your usage data, put the unused capacity in the quantity of the cost object you created for unallocated. Then, the system will calculate the percent of total usage as it normally does in the Allocations.&lt;/li&gt;&lt;/ol&gt;]]&gt;&lt;/text&gt;
+        &lt;topic&gt;General&lt;/topic&gt;
+        &lt;use_count&gt;0&lt;/use_count&gt;
+        &lt;valid_to&gt;2100-01-01&lt;/valid_to&gt;
+        &lt;view_as_allowed&gt;true&lt;/view_as_allowed&gt;
+        &lt;wiki/&gt;
+        &lt;workflow_state&gt;published&lt;/workflow_state&gt;
+    &lt;/kb_knowledge&gt;
+    &lt;sys_translated_text action="delete_multiple" query="documentkey=ba1596731b219610ceb320e1604bcb39"/&gt;
+&lt;/record_update&gt;
+</payload>
+        <sys_class_name>sys_metadata_link</sys_class_name>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2024-11-05 18:51:25</sys_created_on>
+        <sys_id>0bc2bafb1ba19610ceb320e1604bcb66</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>KB0010007</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_metadata_link_0bc2bafb1ba19610ceb320e1604bcb66</sys_update_name>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2024-11-05 18:51:25</sys_updated_on>
+        <tablename>kb_knowledge</tablename>
+    </sys_metadata_link>
+</record_update>
