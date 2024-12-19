@@ -177,7 +177,6 @@ allocationUtil.prototype = {
                 newSummaryRec.oldService = costSummary.service; //now the from object
 
                 var agg = parseFloat(costSummary.getAggregate('SUM', 'amount'));
-                var costObjects = [];
 
                 var allocationRule = new GlideRecord('x_prop_pocm_allocation_rule');
                 allocationRule.addQuery('cost_model', costModel);
@@ -218,6 +217,8 @@ allocationUtil.prototype = {
 
                     allocations = this._findAllocations(agg, rule.getUniqueValue(), newSummaryRec);
                 }
+
+				this._calculateUnitCost(costModel, fiscalPeriods, costModelRunRec, newSummaryRec.oldService);
             }
         }
         var endDate = new GlideDateTime();
@@ -230,7 +231,6 @@ allocationUtil.prototype = {
     },
 
     _findAllocations: function(agg, allocationRule, newSummaryRec) {
-        var totalUnitCount = 0;
 
         var allocation = new GlideRecord('x_prop_pocm_allocations');
         allocation.addQuery('allocation_rule', allocationRule);
@@ -251,15 +251,12 @@ allocationUtil.prototype = {
             } else {
                 units = parseFloat(percent);
             }
-            totalUnitCount = totalUnitCount + units;
+            
             newSummaryRec.units = units;
 
             var newSummary = this._createCostSummary(costSummary, costModelRunRec, newSummaryRec);
             sys_ids.push(newSummary);
         }
-
-        var unitCost = (agg / totalUnitCount);
-        var updateCost = this._updateUnitCost(sys_ids, unitCost);
 
     },
     _createCostSummary: function(costSummary, costModelRunRec, newSummaryRec) {
@@ -283,15 +280,47 @@ allocationUtil.prototype = {
         return sysId;
     },
 
-    _updateUnitCost: function(sys_ids, unitCost) {
+    _calculateUnitCost: function(costModel, fiscalPeriods, costModelRunRec, cost_object) {
+
+        var costSummary = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
+        costSummary.addQuery('cost_model', costModel);
+        costSummary.addQuery('cost_model_run', costModelRunRec.sys_id);
+        costSummary.addQuery('fiscal_period', 'IN', fiscalPeriods);
+        costSummary.addQuery('cost_object', cost_object);
+        costSummary.groupBy('fiscal_period');
+        costSummary.addAggregate('SUM', 'amount');
+        costSummary.query();
+
+        while (costSummary.next()) {
+            var totalAmount = parseFloat(costSummary.getAggregate('SUM', 'amount'));
+        }
+
+        var costSum = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
+        costSum.addQuery('cost_model', costModel);
+        costSum.addQuery('cost_model_run', costModelRunRec.sys_id);
+        costSum.addQuery('fiscal_period', 'IN', fiscalPeriods);
+        costSum.addQuery('cost_object', cost_object);
+        costSum.groupBy('fiscal_period');
+        costSum.addAggregate('SUM', 'units');
+        costSum.query();
+        while (costSum.next()) {
+            var totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'units'));
+        }
+
+        var unitCost = (totalAmount / totalUnitCount);
 
         var sumGr = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
-        sumGr.addQuery('sys_id', 'IN', sys_ids);
+        sumGr.addQuery('cost_model', costModel);
+        sumGr.addQuery('cost_model_run', costModelRunRec.sys_id);
+        sumGr.addQuery('fiscal_period', 'IN', fiscalPeriods);
+        sumGr.addQuery('cost_object', cost_object);
         sumGr.query();
         while (sumGr.next()) {
+
             sumGr.setValue('unit_cost', unitCost);
             sumGr.update();
         }
+
     },
 
     /**SNDOC
@@ -537,14 +566,14 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>145</sys_mod_count>
+        <sys_mod_count>146</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-11-22 19:12:09</sys_updated_on>
+        <sys_updated_on>2024-12-19 15:04:32</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>48fb62ca1bf23d504929fc451a4bcb73</id>
