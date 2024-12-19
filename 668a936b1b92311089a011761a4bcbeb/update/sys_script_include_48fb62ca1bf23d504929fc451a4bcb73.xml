@@ -6,7 +6,9 @@
         <caller_access/>
         <client_callable>false</client_callable>
         <description/>
+        <mobile_callable>false</mobile_callable>
         <name>allocationUtil</name>
+        <sandbox_callable>false</sandbox_callable>
         <script><![CDATA[var allocationUtil = Class.create();
 allocationUtil.prototype = {
     initialize: function() {},
@@ -163,75 +165,58 @@ allocationUtil.prototype = {
             costSummary.addQuery('service.segment', segmentGR.sys_id);
             costSummary.groupBy('service'); //grouping by service -to object- to roll up to the next cost driver
             costSummary.groupBy('fiscal_period');
-            costSummary.groupBy('transaction_category')
+            costSummary.groupBy('transaction_category');
             costSummary.addAggregate('SUM', 'amount');
             costSummary.query();
 
             while (costSummary.next()) {
-                var oldService = costSummary.service; //now the from object
+                var fiscalStart = costSummary.fiscal_period.fiscal_start_date_time;
+                var fiscalEnd = costSummary.fiscal_period.fiscal_end_date_time;
+
+                var newSummaryRec = {};
+                newSummaryRec.oldService = costSummary.service; //now the from object
 
                 var agg = parseFloat(costSummary.getAggregate('SUM', 'amount'));
-                var totalUnitCount = 0;
-                var cdTotal;
+                var costObjects = [];
 
                 var allocationRule = new GlideRecord('x_prop_pocm_allocation_rule');
                 allocationRule.addQuery('cost_model', costModel);
                 allocationRule.addQuery('state', 'approved');
                 allocationRule.addQuery('active', true);
-                allocationRule.addQuery('from_cost_object', oldService);
-                allocationRule.addActiveQuery();
+                allocationRule.addQuery('from_cost_object', newSummaryRec.oldService);
+                allocationRule.addNullQuery('active_from');
+                allocationRule.addNullQuery('active_to');
                 allocationRule.query();
                 while (allocationRule.next()) {
-                    var sys_ids = [];
-                    var mainUnit = allocationRule.allocation_unit;
+                    newSummaryRec.allocationUnit = allocationRule.allocation_unit;
 
-                    var allocation = new GlideRecord('x_prop_pocm_allocations');
-                    allocation.addQuery('allocation_rule', allocationRule.getUniqueValue());
-                    allocation.query();
-                    while (allocation.next()) {
-                        var newService = allocation.to_cost_object; //now the to object
-                        var percent = allocation.getValue('percentage');
-                        cdTotal = ((agg * percent) / 100);
+                    var allocations = this._findAllocations(agg, allocationRule.getUniqueValue(), newSummaryRec);
+                }
 
-                        var units = 0;
-                        var allocationUnit = '';
+                var allRule = new GlideRecord('x_prop_pocm_allocation_rule');
+                allRule.addQuery('cost_model', costModel);
+                allRule.addQuery('state', 'approved');
+                allRule.addQuery('from_cost_object', newSummaryRec.oldService);
+                allRule.addQuery('active_from.fiscal_start_date', '>=', fiscalStart);
+                allRule.addQuery('active_to.fiscal_end_date', '<=', fiscalEnd);
+                allRule.query();
+                while (allRule.next()) {
+                    newSummaryRec.allocationUnit = allRule.allocation_unit;
 
-                        var operationalData = new GlideRecord('x_prop_pocm_operational_data');
-                        if (operationalData.get(allocation.operational_data)) {
+                    allocations = this._findAllocations(agg, allRule.getUniqueValue(), newSummaryRec);
+                }
 
-                            units = operationalData.quantity;
-                            allocationUnit = operationalData.allocation_unit;
-                        } else {
-                            units = parseFloat(percent);
-                            allocationUnit = mainUnit;
-                        }
+                var rule = new GlideRecord('x_prop_pocm_allocation_rule');
+                rule.addQuery('cost_model', costModel);
+                rule.addQuery('state', 'approved');
+                rule.addQuery('from_cost_object', newSummaryRec.oldService);
+                rule.addNULLQuery('active_to');
+                allRule.addQuery('active_from.fiscal_start_date', '>=', fiscalStart);
+                rule.query();
+                while (rule.next()) {
+                    newSummaryRec.allocationUnit = rule.allocation_unit;
 
-                        var newSummary = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
-                        newSummary.initialize();
-                        totalUnitCount = totalUnitCount + units;
-                        newSummary.service = newService; //to object
-                        newSummary.cost_object = oldService; //from object
-                        newSummary.base_amount = cdTotal;
-                        newSummary.amount = cdTotal;
-                        newSummary.fiscal_period = costSummary.fiscal_period;
-                        newSummary.cost_model = costModel;
-                        newSummary.cost_model_run = costModelRunRec.sys_id;
-                        newSummary.units = units;
-                        newSummary.unit_type = allocationUnit;
-                        newSummary.direct_indirect = 'indirect';
-                        newSummary.transaction_category = costSummary.transaction_category;
-                        var sysId = newSummary.insert();
-                        sys_ids.push(sysId);
-                    }
-
-                    var unitCost = (agg / totalUnitCount);
-                    var sumGr = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
-                    sumGr.addQuery('sys_id', 'IN', sys_ids);
-                    sumGr.query();
-                    while (sumGr.next()) {
-                        sumGr.setValue('unit_cost', unitCost);
-                        sumGr.update();
-                    }
+                    allocations = this._findAllocations(agg, rule.getUniqueValue(), newSummaryRec);
                 }
             }
         }
@@ -242,6 +227,71 @@ allocationUtil.prototype = {
             'allocating_status': 'complete',
             'date_ran_complete': endDate
         });
+    },
+
+    _findAllocations: function(agg, allocationRule, newSummaryRec) {
+        var totalUnitCount = 0;
+
+        var allocation = new GlideRecord('x_prop_pocm_allocations');
+        allocation.addQuery('allocation_rule', allocationRule);
+        allocation.query();
+        while (allocation.next()) {
+            newSummaryRec.newService = allocation.to_cost_object; //now the to object
+            var percent = allocation.getValue('percentage');
+            newSummaryRec.cdTotal = ((agg * percent) / 100);
+
+            var units = 0;
+            var allocationUnit = '';
+
+            var operationalData = new GlideRecord('x_prop_pocm_operational_data');
+            if (operationalData.get(allocation.operational_data)) {
+
+                units = operationalData.quantity;
+                newSummaryRec.allocationUnit = operationalData.allocation_unit;
+            } else {
+                units = parseFloat(percent);
+            }
+            totalUnitCount = totalUnitCount + units;
+            newSummaryRec.units = units;
+
+            var newSummary = this._createCostSummary(costSummary, costModelRunRec, newSummaryRec);
+            sys_ids.push(newSummary);
+        }
+
+        var unitCost = (agg / totalUnitCount);
+        var updateCost = this._updateUnitCost(sys_ids, unitCost);
+
+    },
+    _createCostSummary: function(costSummary, costModelRunRec, newSummaryRec) {
+
+        var newSummary = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
+        newSummary.initialize();
+
+        newSummary.service = newSummaryRec.newService; //to object
+        newSummary.cost_object = newSummaryRec.oldService; //from object
+        newSummary.base_amount = newSummaryRec.cdTotal;
+        newSummary.amount = newSummaryRec.cdTotal;
+        newSummary.fiscal_period = costSummary.fiscal_period;
+        newSummary.cost_model = costModelRunRec.cost_model;
+        newSummary.cost_model_run = costModelRunRec.sys_id;
+        newSummary.units = newSummaryRec.units;
+        newSummary.unit_type = newSummaryRec.allocationUnit;
+        newSummary.direct_indirect = 'indirect';
+        newSummary.transaction_category = costSummary.transaction_category;
+        var sysId = newSummary.insert();
+
+        return sysId;
+    },
+
+    _updateUnitCost: function(sys_ids, unitCost) {
+
+        var sumGr = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
+        sumGr.addQuery('sys_id', 'IN', sys_ids);
+        sumGr.query();
+        while (sumGr.next()) {
+            sumGr.setValue('unit_cost', unitCost);
+            sumGr.update();
+        }
     },
 
     /**SNDOC
@@ -487,13 +537,24 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>140</sys_mod_count>
+        <sys_mod_count>145</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
-        <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-10-23 19:55:14</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-11-22 19:12:09</sys_updated_on>
     </sys_script_include>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>48fb62ca1bf23d504929fc451a4bcb73</id>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2024-10-23 19:42:57</sys_created_on>
+        <sys_id>67e148f347911a101e26acad416d4391</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2024-10-23 19:42:57</sys_updated_on>
+        <table>sys_script_include</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
 </record_update>
