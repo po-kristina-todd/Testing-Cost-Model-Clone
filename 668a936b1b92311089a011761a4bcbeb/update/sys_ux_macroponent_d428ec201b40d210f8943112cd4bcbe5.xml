@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_macroponent">
     <sys_ux_macroponent action="INSERT_OR_UPDATE">
         <associated_types/>
-        <bundles/>
+        <bundles>[]</bundles>
         <category>page</category>
         <component_dependencies/>
         <composition>[
@@ -4196,6 +4196,134 @@
                         "composition": [
                             {
                                 "definition": {
+                                    "id": "63ea66b3c5a122819f729b7254789c34",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementLabel": "Pagination control 1",
+                                "elementId": "pagination_control_1",
+                                "eventMappings": [
+                                    {
+                                        "eventMappingId": "ffeSKZeehhdPAkkJjjlsMDbOsLrlee",
+                                        "isConfiguration": false,
+                                        "offRowStorageId": null,
+                                        "sourceEventApiName": "sn_pagination_cont.NOW_PAGINATION_CONTROL#SELECTED_PAGE_SET",
+                                        "sourceEventCorrelationId": null,
+                                        "sourceEventSysId": null,
+                                        "targets": [
+                                            {
+                                                "targetId": "ZeCbpvaaADaaZwjjlIBqCjJWGoe",
+                                                "type": "EVENT",
+                                                "declarativeAction": null,
+                                                "event": {
+                                                    "sysId": "fe3245041b545250f8943112cd4bcb42",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {}
+                                                    },
+                                                    "apiName": "x_prop_pocm.TRIGGER_CLIENT_SCRIPT"
+                                                },
+                                                "operation": null,
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "broker": null
+                                            }
+                                        ],
+                                        "sourceEventDefinition": {
+                                            "id": null,
+                                            "apiName": "sn_pagination_cont.NOW_PAGINATION_CONTROL#SELECTED_PAGE_SET",
+                                            "type": "UXEVENT"
+                                        }
+                                    }
+                                ],
+                                "propertyValues": {
+                                    "total": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "100"
+                                    },
+                                    "pageSizes": {
+                                        "type": "JSON_LITERAL",
+                                        "value": [
+                                            10,
+                                            20,
+                                            50,
+                                            100
+                                        ]
+                                    },
+                                    "selectedPage": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "0"
+                                    },
+                                    "manageSelectedPage": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "pagesOverride": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "hideRange": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "rangeLabel": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "hidePageNumbers": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "visiblePages": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "5"
+                                    },
+                                    "hideGoToFirst": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "hideGoToPrevious": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "hideGoToNext": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "hideGoToLast": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "selectedPageSize": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "10"
+                                    },
+                                    "manageSelectedPageSize": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "hidePageSizeControl": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "pageSizeLabel": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "configAria": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    }
+                                },
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "preset": null,
+                                "slot": null,
+                                "styles": null
+                            },
+                            {
+                                "definition": {
                                     "id": "REPEATER",
                                     "type": "REPEATER"
                                 },
@@ -5644,6 +5772,10 @@
                             "default": {
                                 "children": null,
                                 "items": [
+                                    {
+                                        "element_id": "pagination_control_1",
+                                        "styles": {}
+                                    },
                                     {
                                         "element_id": "repeater_1",
                                         "styles": {}
@@ -10463,12 +10595,20 @@
                 "type": "CLIENT_TRANSFORM"
             },
             "limit": {
-                "type": "JSON_LITERAL",
-                "value": ""
+                "type": "STATE_BINDING",
+                "binding": {
+                    "address": [
+                        "pageLimit"
+                    ]
+                }
             },
             "offset": {
-                "type": "JSON_LITERAL",
-                "value": null
+                "type": "STATE_BINDING",
+                "binding": {
+                    "address": [
+                        "pageOffset"
+                    ]
+                }
             },
             "orderBy": {
                 "type": "JSON_LITERAL"
@@ -11578,14 +11718,178 @@
                 }
             }
         ]
+    },
+    {
+        "elementId": "percentage_aggregation",
+        "elementLabel": "Percentage Aggregation",
+        "readEvaluationMode": "EAGER",
+        "definition": {
+            "id": "546cccd25310101024e5ddeeff7b123b",
+            "type": "GRAPHQL"
+        },
+        "inputValues": {
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_pocm_allocations"
+            },
+            "encodedQuery": {
+                "type": "CLIENT_TRANSFORM",
+                "transform": {
+                    "operator": "CONCAT",
+                    "operands": {
+                        "type": "LIST_CONTAINER",
+                        "container": [
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "allocation_rule.sys_id="
+                            },
+                            {
+                                "type": "CONTEXT_BINDING",
+                                "binding": {
+                                    "category": "props",
+                                    "address": [
+                                        "sysId"
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            "groupBy": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "orderBy": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "having": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "sumField": {
+                "type": "JSON_LITERAL",
+                "value": "percentage"
+            },
+            "maxField": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "minField": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "avgField": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "queryCategory": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "returnRowCount": {
+                "type": "JSON_LITERAL",
+                "value": true
+            }
+        },
+        "eventMappings": [
+            {
+                "eventMappingId": "pRjccrPnlDUsdjjfcHaaiieUtheeddhh",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "CiXXlvrrAkqXjjyALccfdIFcmi",
+                        "type": "EVENT",
+                        "declarativeAction": null,
+                        "event": {
+                            "sysId": "32408b42ff7a10109046e490703bf176",
+                            "payload": {
+                                "type": "MAP_CONTAINER",
+                                "container": {
+                                    "propName": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "totalRecords"
+                                    },
+                                    "value": {
+                                        "type": "DATA_OUTPUT_BINDING",
+                                        "binding": {
+                                            "address": [
+                                                "percentage_aggregation",
+                                                "output",
+                                                "data",
+                                                "GlideAggregate_Query",
+                                                "0",
+                                                "count"
+                                            ]
+                                        }
+                                    }
+                                }
+                            },
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                        },
+                        "operation": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
+                    },
+                    {
+                        "targetId": "CuXAvPEccAUeeojjQaaFKiibbiibeveedd",
+                        "type": "EVENT",
+                        "declarativeAction": null,
+                        "event": {
+                            "sysId": "32408b42ff7a10109046e490703bf176",
+                            "payload": {
+                                "type": "MAP_CONTAINER",
+                                "container": {
+                                    "propName": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "totalPercent"
+                                    },
+                                    "value": {
+                                        "type": "DATA_OUTPUT_BINDING",
+                                        "binding": {
+                                            "address": [
+                                                "percentage_aggregation",
+                                                "output",
+                                                "data",
+                                                "GlideAggregate_Query",
+                                                "0",
+                                                "sum"
+                                            ]
+                                        }
+                                    }
+                                }
+                            },
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                        },
+                        "operation": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "type": "UXEVENT"
+                }
+            }
+        ]
     }
 ]</data>
         <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
         <dispatched_events>a9367b751bea86504929fc451a4bcbb1,8411219a1b260a504929fc451a4bcb7f,28889e781b4c16102bbfca292a4bcb56,0fd84a451b4c56102bbfca292a4bcb8a</dispatched_events>
         <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
+        <form_factors>{}</form_factors>
         <handled_events>fe3245041b545250f8943112cd4bcb42</handled_events>
         <interactions/>
         <interfaces/>
@@ -11930,6 +12234,7 @@
         <root_component_config/>
         <root_component_definition/>
         <schema_version>1.0.0</schema_version>
+        <state_persistence_config/>
         <state_properties>[
     {
         "id": "",
@@ -12187,19 +12492,52 @@
         "name": "selectedUnit",
         "shape": "",
         "valueType": "string"
+    },
+    {
+        "fieldType": "number",
+        "id": "LnZcNPwyD0Yr9yYOxk48seVn",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": 15
+        },
+        "name": "pageLimit",
+        "shape": "",
+        "valueType": "number"
+    },
+    {
+        "fieldType": "number",
+        "id": "NJoTifsgDErc9sQNIF6zV7cx",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": 0
+        },
+        "name": "pageOffset",
+        "shape": "",
+        "valueType": "number"
+    },
+    {
+        "fieldType": "number",
+        "id": "msDMdwACCkZX910Inz16TdDQ",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": 0
+        },
+        "name": "totalRecords",
+        "shape": "",
+        "valueType": "number"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-12 16:51:07</sys_created_on>
         <sys_id>d428ec201b40d210f8943112cd4bcbe5</sys_id>
-        <sys_mod_count>295</sys_mod_count>
+        <sys_mod_count>304</sys_mod_count>
         <sys_name>Allocation Rule Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d428ec201b40d210f8943112cd4bcbe5</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2024-10-24 14:46:31</sys_updated_on>
+        <sys_updated_on>2024-12-23 21:25:48</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
