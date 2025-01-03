@@ -4199,9 +4199,71 @@
                                     "id": "63ea66b3c5a122819f729b7254789c34",
                                     "type": "MACROPONENT"
                                 },
-                                "elementLabel": "Pagination control 1",
+                                "elementLabel": "Allocations Pagination control",
                                 "elementId": "pagination_control_1",
-                                "eventMappings": [],
+                                "eventMappings": [
+                                    {
+                                        "eventMappingId": "ylGhhffeehhzkCUGzjjlkNQarwhhgghu",
+                                        "isConfiguration": false,
+                                        "offRowStorageId": null,
+                                        "sourceEventApiName": "sn_pagination_cont.NOW_PAGINATION_CONTROL#SELECTED_PAGE_SET",
+                                        "sourceEventCorrelationId": null,
+                                        "sourceEventSysId": null,
+                                        "targets": [
+                                            {
+                                                "targetId": "ggaauUueehhGuAUWgjjUaaNYwgCpOOk",
+                                                "type": "CLIENT_SCRIPT",
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": null,
+                                                "clientScript": {
+                                                    "sysId": "38fc0a9347e29a501e26acad416d436f",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {}
+                                                    }
+                                                },
+                                                "conditional": null,
+                                                "broker": null
+                                            },
+                                            {
+                                                "targetId": "hAiiKqfpffCEhhUeeddHEGcccXeehhhdYbb",
+                                                "type": "EVENT",
+                                                "declarativeAction": null,
+                                                "event": {
+                                                    "sysId": "32408b42ff7a10109046e490703bf176",
+                                                    "payload": {
+                                                        "type": "MAP_CONTAINER",
+                                                        "container": {
+                                                            "propName": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "pageLimit"
+                                                            },
+                                                            "value": {
+                                                                "type": "EVENT_PAYLOAD_BINDING",
+                                                                "binding": {
+                                                                    "address": [
+                                                                        "value"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                                                },
+                                                "operation": null,
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "broker": null
+                                            }
+                                        ],
+                                        "sourceEventDefinition": {
+                                            "id": null,
+                                            "apiName": "sn_pagination_cont.NOW_PAGINATION_CONTROL#SELECTED_PAGE_SET",
+                                            "type": "UXEVENT"
+                                        }
+                                    }
+                                ],
                                 "propertyValues": {
                                     "total": {
                                         "type": "STATE_BINDING",
@@ -4213,11 +4275,16 @@
                                     },
                                     "pageSizes": {
                                         "type": "JSON_LITERAL",
-                                        "value": []
+                                        "value": [
+                                            "10",
+                                            "20",
+                                            "50",
+                                            "100"
+                                        ]
                                     },
                                     "selectedPage": {
                                         "type": "JSON_LITERAL",
-                                        "value": "0"
+                                        "value": 0
                                     },
                                     "manageSelectedPage": {
                                         "type": "JSON_LITERAL",
@@ -4273,7 +4340,7 @@
                                     },
                                     "hidePageSizeControl": {
                                         "type": "JSON_LITERAL",
-                                        "value": null
+                                        "value": true
                                     },
                                     "pageSizeLabel": {
                                         "type": "JSON_LITERAL",
@@ -10565,8 +10632,12 @@
                 "type": "CLIENT_TRANSFORM"
             },
             "limit": {
-                "type": "JSON_LITERAL",
-                "value": "1000"
+                "type": "STATE_BINDING",
+                "binding": {
+                    "address": [
+                        "pageLimit"
+                    ]
+                }
             },
             "offset": {
                 "type": "STATE_BINDING",
@@ -12464,7 +12535,7 @@
         "id": "LnZcNPwyD0Yr9yYOxk48seVn",
         "initialValue": {
             "type": "JSON_LITERAL",
-            "value": 15
+            "value": 10
         },
         "name": "pageLimit",
         "shape": "",
@@ -12497,13 +12568,13 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-12 16:51:07</sys_created_on>
         <sys_id>d428ec201b40d210f8943112cd4bcbe5</sys_id>
-        <sys_mod_count>310</sys_mod_count>
+        <sys_mod_count>318</sys_mod_count>
         <sys_name>Allocation Rule Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d428ec201b40d210f8943112cd4bcbe5</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-01-02 20:22:37</sys_updated_on>
+        <sys_updated_on>2025-01-03 15:44:30</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
