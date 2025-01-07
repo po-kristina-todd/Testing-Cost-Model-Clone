@@ -4211,47 +4211,42 @@
                                         "sourceEventSysId": null,
                                         "targets": [
                                             {
-                                                "targetId": "ggaauUueehhGuAUWgjjUaaNYwgCpOOk",
-                                                "type": "CLIENT_SCRIPT",
-                                                "declarativeAction": null,
-                                                "event": null,
-                                                "operation": null,
-                                                "clientScript": {
-                                                    "sysId": "38fc0a9347e29a501e26acad416d436f",
-                                                    "payload": {
-                                                        "type": "JSON_LITERAL",
-                                                        "value": {}
-                                                    }
-                                                },
-                                                "conditional": null,
-                                                "broker": null
-                                            },
-                                            {
                                                 "targetId": "hAiiKqfpffCEhhUeeddHEGcccXeehhhdYbb",
                                                 "type": "EVENT",
                                                 "declarativeAction": null,
                                                 "event": {
                                                     "sysId": "32408b42ff7a10109046e490703bf176",
                                                     "payload": {
-                                                        "type": "MAP_CONTAINER",
-                                                        "container": {
-                                                            "propName": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": "pageLimit"
-                                                            },
-                                                            "value": {
-                                                                "type": "EVENT_PAYLOAD_BINDING",
-                                                                "binding": {
-                                                                    "address": [
-                                                                        "value"
-                                                                    ]
-                                                                }
-                                                            }
+                                                        "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                        "script": {
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar newOffset = event.payload.value * 10;\n\treturn {\n\t\tpropName: \"pageOffset\",\n\t\tvalue: newOffset\n\t};\n}",
+                                                            "apiVersion": "1.0.0",
+                                                            "controllerElementId": null,
+                                                            "scriptSysId": null,
+                                                            "target": null
                                                         }
                                                     },
                                                     "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
                                                 },
                                                 "operation": null,
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "broker": null
+                                            },
+                                            {
+                                                "targetId": "yFPcceeeehhgeDUYmeeddKILbbddjjpHRVR",
+                                                "type": "DATABROKER_OP",
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": {
+                                                    "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {}
+                                                    },
+                                                    "operationName": "REFRESH",
+                                                    "parentResourceId": "look_up_multiple_records_1"
+                                                },
                                                 "clientScript": null,
                                                 "conditional": null,
                                                 "broker": null
@@ -4304,7 +4299,7 @@
                                     },
                                     "hidePageNumbers": {
                                         "type": "JSON_LITERAL",
-                                        "value": false
+                                        "value": true
                                     },
                                     "visiblePages": {
                                         "type": "JSON_LITERAL",
@@ -4484,6 +4479,24 @@
                                                                         "operation": null,
                                                                         "targetId": "clwviichhujaaccffdddffhhxiieaffdggmjj",
                                                                         "type": "CLIENT_SCRIPT"
+                                                                    },
+                                                                    {
+                                                                        "targetId": "gwZeedddvvEAUJFjjXcBVQMAddrte",
+                                                                        "type": "DATABROKER_OP",
+                                                                        "declarativeAction": null,
+                                                                        "event": null,
+                                                                        "operation": {
+                                                                            "dataBrokerId": "546cccd25310101024e5ddeeff7b123b",
+                                                                            "payload": {
+                                                                                "type": "JSON_LITERAL",
+                                                                                "value": {}
+                                                                            },
+                                                                            "operationName": "REFRESH",
+                                                                            "parentResourceId": "percentage_aggregation"
+                                                                        },
+                                                                        "clientScript": null,
+                                                                        "conditional": null,
+                                                                        "broker": null
                                                                     }
                                                                 ]
                                                             }
@@ -5233,6 +5246,24 @@
                                                             },
                                                             "targetId": "clzujjiilmxaabbwgddffhhrgaaalrddbu",
                                                             "type": "DATABROKER_OP"
+                                                        },
+                                                        {
+                                                            "targetId": "iichvAeehhOCBEbbMeeddGQPEiiSzybMf",
+                                                            "type": "DATABROKER_OP",
+                                                            "declarativeAction": null,
+                                                            "event": null,
+                                                            "operation": {
+                                                                "dataBrokerId": "546cccd25310101024e5ddeeff7b123b",
+                                                                "payload": {
+                                                                    "type": "JSON_LITERAL",
+                                                                    "value": {}
+                                                                },
+                                                                "operationName": "REFRESH",
+                                                                "parentResourceId": "percentage_aggregation"
+                                                            },
+                                                            "clientScript": null,
+                                                            "conditional": null,
+                                                            "broker": null
                                                         }
                                                     ]
                                                 }
@@ -12568,13 +12599,13 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-12 16:51:07</sys_created_on>
         <sys_id>d428ec201b40d210f8943112cd4bcbe5</sys_id>
-        <sys_mod_count>318</sys_mod_count>
+        <sys_mod_count>326</sys_mod_count>
         <sys_name>Allocation Rule Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d428ec201b40d210f8943112cd4bcbe5</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-01-03 15:44:30</sys_updated_on>
+        <sys_updated_on>2025-01-06 21:46:24</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
