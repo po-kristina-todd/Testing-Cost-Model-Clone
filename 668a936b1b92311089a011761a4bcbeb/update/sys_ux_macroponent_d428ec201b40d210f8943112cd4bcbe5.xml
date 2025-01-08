@@ -4634,24 +4634,6 @@
                                                                         "operation": null,
                                                                         "targetId": "clwviichhujaaccffdddffhhxiieaffdggmjj",
                                                                         "type": "CLIENT_SCRIPT"
-                                                                    },
-                                                                    {
-                                                                        "targetId": "gwZeedddvvEAUJFjjXcBVQMAddrte",
-                                                                        "type": "DATABROKER_OP",
-                                                                        "declarativeAction": null,
-                                                                        "event": null,
-                                                                        "operation": {
-                                                                            "dataBrokerId": "546cccd25310101024e5ddeeff7b123b",
-                                                                            "payload": {
-                                                                                "type": "JSON_LITERAL",
-                                                                                "value": {}
-                                                                            },
-                                                                            "operationName": "REFRESH",
-                                                                            "parentResourceId": "percentage_aggregation"
-                                                                        },
-                                                                        "clientScript": null,
-                                                                        "conditional": null,
-                                                                        "broker": null
                                                                     }
                                                                 ]
                                                             }
@@ -5711,15 +5693,10 @@
                                                     "value": "number"
                                                 },
                                                 "value": {
-                                                    "type": "DATA_OUTPUT_BINDING",
+                                                    "type": "STATE_BINDING",
                                                     "binding": {
                                                         "address": [
-                                                            "percentage_aggregation",
-                                                            "output",
-                                                            "data",
-                                                            "GlideAggregate_Query",
-                                                            "0",
-                                                            "sum"
+                                                            "totalPercent"
                                                         ]
                                                     }
                                                 }
@@ -11954,6 +11931,106 @@
                 }
             }
         ]
+    },
+    {
+        "elementId": "look_up_multiple_records_3",
+        "elementLabel": "Build Allocation Object",
+        "readEvaluationMode": "EXPLICIT",
+        "definition": {
+            "id": "b997a84053021010cbc2ddeeff7b1228",
+            "type": "COMPOSITE"
+        },
+        "inputValues": {
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_pocm_allocations"
+            },
+            "encodedQuery": {
+                "type": "CLIENT_TRANSFORM",
+                "transform": {
+                    "operator": "CONCAT",
+                    "operands": {
+                        "type": "LIST_CONTAINER",
+                        "container": [
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "allocation_rule="
+                            },
+                            {
+                                "type": "CONTEXT_BINDING",
+                                "binding": {
+                                    "category": "props",
+                                    "address": [
+                                        "sysId"
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            "returnFields": {
+                "type": "JSON_LITERAL",
+                "value": "percentage,sys_id,to_cost_object,allocation_rule"
+            },
+            "orderBy": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "sortType": {
+                "type": "JSON_LITERAL",
+                "value": "asc"
+            },
+            "limit": {
+                "type": "JSON_LITERAL",
+                "value": "1000"
+            },
+            "offset": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "queryCategory": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "returnFieldMetadata": {
+                "type": "JSON_LITERAL",
+                "value": false
+            }
+        },
+        "eventMappings": [
+            {
+                "eventMappingId": "ckGXcvOjAkAcjjqcNpJuEeehhjeeddg",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "EeeddQGCPhwDaaSFjjooAeeddXthhUODK",
+                        "type": "CLIENT_SCRIPT",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "clientScript": {
+                            "sysId": "2c28e0601b40d210f8943112cd4bcb4c",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "type": "UXEVENT"
+                }
+            }
+        ]
     }
 ]</data>
         <description/>
@@ -12000,6 +12077,24 @@
             "operation": null,
             "targetId": "cmbbffebmlddaaddrhddffhhqzccwhhiekt",
             "type": "CLIENT_SCRIPT"
+        },
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": {
+                "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                "operationName": "REFRESH",
+                "parentResourceId": "look_up_multiple_records_3",
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                }
+            },
+            "targetId": "WHOklfhhUBEccjjeeddDoAaajeehhnOEKc",
+            "type": "DATABROKER_OP"
         }
     ]
 }</internal_event_mappings>
@@ -12605,13 +12700,13 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-12 16:51:07</sys_created_on>
         <sys_id>d428ec201b40d210f8943112cd4bcbe5</sys_id>
-        <sys_mod_count>336</sys_mod_count>
+        <sys_mod_count>340</sys_mod_count>
         <sys_name>Allocation Rule Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d428ec201b40d210f8943112cd4bcbe5</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-01-08 15:00:27</sys_updated_on>
+        <sys_updated_on>2025-01-08 17:05:12</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
