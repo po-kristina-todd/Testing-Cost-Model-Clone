@@ -6,10 +6,14 @@
         <caller_access/>
         <client_callable>false</client_callable>
         <description/>
+        <mobile_callable>false</mobile_callable>
         <name>allocationUtil</name>
+        <sandbox_callable>false</sandbox_callable>
         <script><![CDATA[var allocationUtil = Class.create();
 allocationUtil.prototype = {
-    initialize: function() {},
+    initialize: function() {
+		this.default_currency = gs.getProperty('x_prop_enablement.proven_optics_default_currency'); 
+	},
 
     /**SNDOC
     	@name calculatePercentage
@@ -120,7 +124,7 @@ allocationUtil.prototype = {
             costSummary.initialize();
             costSummary.service = costObj; //to object
             costSummary.base_amount = agg;
-            costSummary.amount = agg;
+            costSummary.amount = this.default_currency + ";" + agg;
             costSummary.fiscal_period = preAggregate.getValue('fiscal_period');
             costSummary.cost_model = costModel;
             costSummary.cost_model_run = costModelRunRec.sys_id;
@@ -163,7 +167,7 @@ allocationUtil.prototype = {
             costSummary.groupBy('service'); //grouping by service -to object- to roll up to the next cost driver
             costSummary.groupBy('fiscal_period');
             costSummary.groupBy('transaction_category');
-            costSummary.addAggregate('SUM', 'amount');
+            costSummary.addAggregate('SUM', 'base_amount');
             costSummary.query();
 
             while (costSummary.next()) {
@@ -174,7 +178,7 @@ allocationUtil.prototype = {
                 var newSummaryRec = {};
                 newSummaryRec.oldService = costSummary.service; //now the from object
 
-                var agg = parseFloat(costSummary.getAggregate('SUM', 'amount'));
+                var agg = parseFloat(costSummary.getAggregate('SUM', 'base_amount'));
 
                 var allocationRule = new GlideRecord('x_prop_pocm_allocation_rule');
                 allocationRule.addQuery('cost_model', costModel);
@@ -268,7 +272,7 @@ allocationUtil.prototype = {
         newSummary.service = newSummaryRec.newService; //to object
         newSummary.cost_object = newSummaryRec.oldService; //from object
         newSummary.base_amount = newSummaryRec.cdTotal;
-        newSummary.amount = newSummaryRec.cdTotal;
+        newSummary.amount = this.default_currency + ";" + newSummaryRec.cdTotal;
         newSummary.fiscal_period = costSummary.fiscal_period;
         newSummary.cost_model = costModelRunRec.cost_model;
         newSummary.cost_model_run = costModelRunRec.sys_id;
@@ -567,13 +571,24 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>166</sys_mod_count>
+        <sys_mod_count>167</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
-        <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2025-01-02 18:33:06</sys_updated_on>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-01-13 21:32:55</sys_updated_on>
     </sys_script_include>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>48fb62ca1bf23d504929fc451a4bcb73</id>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2024-10-23 19:42:57</sys_created_on>
+        <sys_id>67e148f347911a101e26acad416d4391</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2024-10-23 19:42:57</sys_updated_on>
+        <table>sys_script_include</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
 </record_update>
