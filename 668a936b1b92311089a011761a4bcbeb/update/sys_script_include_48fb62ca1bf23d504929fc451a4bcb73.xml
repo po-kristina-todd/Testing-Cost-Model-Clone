@@ -12,7 +12,6 @@
         <script><![CDATA[var allocationUtil = Class.create();
 allocationUtil.prototype = {
     initialize: function() {
-		this.default_currency = gs.getProperty('x_prop_enablement.proven_optics_default_currency'); 
 	},
 
     /**SNDOC
@@ -124,7 +123,7 @@ allocationUtil.prototype = {
             costSummary.initialize();
             costSummary.service = costObj; //to object
             costSummary.base_amount = agg;
-            costSummary.amount = this.default_currency + ";" + agg;
+            costSummary.amount = gs.getProperty('x_prop_enablement.proven_optics_default_currency') + ";" + agg;
             costSummary.fiscal_period = preAggregate.getValue('fiscal_period');
             costSummary.cost_model = costModel;
             costSummary.cost_model_run = costModelRunRec.sys_id;
@@ -174,7 +173,6 @@ allocationUtil.prototype = {
 
                 var fiscalStart = costSummary.fiscal_period.fiscal_start_date_time;
                 var fiscalEnd = costSummary.fiscal_period.fiscal_end_date_time;
-				gs.info('### fiscal start= ' + fiscalStart + " - - fiscal end= " + fiscalEnd);
                 var newSummaryRec = {};
                 newSummaryRec.oldService = costSummary.service; //now the from object
 
@@ -272,7 +270,7 @@ allocationUtil.prototype = {
         newSummary.service = newSummaryRec.newService; //to object
         newSummary.cost_object = newSummaryRec.oldService; //from object
         newSummary.base_amount = newSummaryRec.cdTotal;
-        newSummary.amount = this.default_currency + ";" + newSummaryRec.cdTotal;
+        newSummary.amount = gs.getProperty('x_prop_enablement.proven_optics_default_currency') + ";" + newSummaryRec.cdTotal;
         newSummary.fiscal_period = costSummary.fiscal_period;
         newSummary.cost_model = costModelRunRec.cost_model;
         newSummary.cost_model_run = costModelRunRec.sys_id;
@@ -293,11 +291,11 @@ allocationUtil.prototype = {
         costSummary.addQuery('fiscal_period', 'IN', fiscalPeriods);
         costSummary.addQuery('cost_object', cost_object);
         costSummary.groupBy('fiscal_period');
-        costSummary.addAggregate('SUM', 'amount');
+        costSummary.addAggregate('SUM', 'base_amount');
         costSummary.query();
 
         while (costSummary.next()) {
-            var totalAmount = parseFloat(costSummary.getAggregate('SUM', 'amount'));
+            var totalAmount = parseFloat(costSummary.getAggregate('SUM', 'base_amount'));
         }
 
         var costSum = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
@@ -322,7 +320,7 @@ allocationUtil.prototype = {
         sumGr.query();
         while (sumGr.next()) {
 
-            sumGr.setValue('unit_cost', unitCost);
+            sumGr.setValue('unit_cost', gs.getProperty('x_prop_enablement.proven_optics_default_currency') + unitCost);
             sumGr.update();
         }
 
@@ -571,14 +569,14 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>167</sys_mod_count>
+        <sys_mod_count>172</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-01-13 21:32:55</sys_updated_on>
+        <sys_updated_on>2025-01-14 15:30:59</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>48fb62ca1bf23d504929fc451a4bcb73</id>
