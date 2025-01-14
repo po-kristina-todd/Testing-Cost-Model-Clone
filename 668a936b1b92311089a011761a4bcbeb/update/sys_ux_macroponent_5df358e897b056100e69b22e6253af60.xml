@@ -5208,11 +5208,72 @@
                                             },
                                             "elementLabel": "Allocation Pagination control",
                                             "elementId": "pagination_control_1",
-                                            "eventMappings": [],
+                                            "eventMappings": [
+                                                {
+                                                    "eventMappingId": "NPAXKveeTBklPjjeeoLYoxcAapK",
+                                                    "isConfiguration": false,
+                                                    "offRowStorageId": null,
+                                                    "sourceEventApiName": "sn_pagination_cont.NOW_PAGINATION_CONTROL#SELECTED_PAGE_SET",
+                                                    "sourceEventCorrelationId": null,
+                                                    "sourceEventSysId": null,
+                                                    "targets": [
+                                                        {
+                                                            "targetId": "ReeddODbvLgAEQffjjgaaHWhhTfbbccDP",
+                                                            "type": "EVENT",
+                                                            "declarativeAction": null,
+                                                            "event": {
+                                                                "sysId": "32408b42ff7a10109046e490703bf176",
+                                                                "payload": {
+                                                                    "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                    "script": {
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar newOffset = event.payload.value * 10;\n\treturn {\n\t\tpropName: \"pageOffset\",\n\t\tvalue: newOffset\n\t};\n}",
+                                                                        "apiVersion": "1.0.0",
+                                                                        "controllerElementId": null,
+                                                                        "scriptSysId": null,
+                                                                        "target": null
+                                                                    }
+                                                                },
+                                                                "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                                                            },
+                                                            "operation": null,
+                                                            "clientScript": null,
+                                                            "conditional": null,
+                                                            "broker": null
+                                                        },
+                                                        {
+                                                            "targetId": "GriidZPhXAUeeehhjjuMCeeOZulQggw",
+                                                            "type": "DATABROKER_OP",
+                                                            "declarativeAction": null,
+                                                            "event": null,
+                                                            "operation": {
+                                                                "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                                                                "payload": {
+                                                                    "type": "JSON_LITERAL",
+                                                                    "value": {}
+                                                                },
+                                                                "operationName": "REFRESH",
+                                                                "parentResourceId": "look_up_multiple_records_1"
+                                                            },
+                                                            "clientScript": null,
+                                                            "conditional": null,
+                                                            "broker": null
+                                                        }
+                                                    ],
+                                                    "sourceEventDefinition": {
+                                                        "id": null,
+                                                        "apiName": "sn_pagination_cont.NOW_PAGINATION_CONTROL#SELECTED_PAGE_SET",
+                                                        "type": "UXEVENT"
+                                                    }
+                                                }
+                                            ],
                                             "propertyValues": {
                                                 "total": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": "100"
+                                                    "type": "STATE_BINDING",
+                                                    "binding": {
+                                                        "address": [
+                                                            "totalRecords"
+                                                        ]
+                                                    }
                                                 },
                                                 "pageSizes": {
                                                     "type": "JSON_LITERAL",
@@ -5245,7 +5306,7 @@
                                                 },
                                                 "hidePageNumbers": {
                                                     "type": "JSON_LITERAL",
-                                                    "value": null
+                                                    "value": true
                                                 },
                                                 "visiblePages": {
                                                     "type": "JSON_LITERAL",
@@ -5277,7 +5338,7 @@
                                                 },
                                                 "hidePageSizeControl": {
                                                     "type": "JSON_LITERAL",
-                                                    "value": null
+                                                    "value": true
                                                 },
                                                 "pageSizeLabel": {
                                                     "type": "JSON_LITERAL",
@@ -11706,7 +11767,39 @@
                 "value": false
             }
         },
-        "eventMappings": []
+        "eventMappings": [
+            {
+                "eventMappingId": "ddbpSaaffiiCaaeBjjvwCTixZoLeeehh",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "hhWzECfQeAaajiieeddJMNxFLwYlaay",
+                        "type": "CLIENT_SCRIPT",
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "clientScript": {
+                            "sysId": "6df39ce897b056100e69b22e6253af62",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "type": "UXEVENT"
+                }
+            }
+        ]
     }
 ]</data>
         <description/>
@@ -11753,6 +11846,24 @@
             "operation": null,
             "targetId": "cmbbffebmlddaaddrhddffhhqzccwhhiekt",
             "type": "CLIENT_SCRIPT"
+        },
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": {
+                "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                "operationName": "REFRESH",
+                "parentResourceId": "look_up_multiple_records_3",
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                }
+            },
+            "targetId": "QhXolPkeehhCEgijjeeQPvbbDPOQqs",
+            "type": "DATABROKER_OP"
         }
     ]
 }</internal_event_mappings>
@@ -12326,19 +12437,26 @@
         "name": "totalRecords",
         "shape": "",
         "valueType": "number"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "",
+        "shape": "",
+        "valueType": "string"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-09-18 22:10:05</sys_created_on>
         <sys_id>5df358e897b056100e69b22e6253af60</sys_id>
-        <sys_mod_count>9</sys_mod_count>
+        <sys_mod_count>13</sys_mod_count>
         <sys_name>Allocation Rule Record [viewport] copy</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_5df358e897b056100e69b22e6253af60</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-01-13 14:26:47</sys_updated_on>
+        <sys_updated_on>2025-01-14 21:12:03</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
