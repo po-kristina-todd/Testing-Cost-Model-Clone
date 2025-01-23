@@ -3744,80 +3744,44 @@
             "conditional": null,
             "declarativeAction": null,
             "event": {
-                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_2758f3bb1b1492904929fc451a4bcba0",
+                "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
                 "payload": {
-                    "container": {
-                        "external": {
-                            "type": "JSON_LITERAL",
-                            "value": null
-                        },
-                        "fields": {
-                            "container": {
-                                "sysId": {
-                                    "type": "JSON_LITERAL",
-                                    "value": "-1"
-                                },
-                                "table": {
-                                    "binding": {
-                                        "address": [
-                                            "table"
-                                        ],
-                                        "category": "props"
-                                    },
-                                    "type": "CONTEXT_BINDING"
-                                }
-                            },
-                            "type": "MAP_CONTAINER"
-                        },
-                        "multiInstField": {
-                            "type": "JSON_LITERAL",
-                            "value": null
-                        },
-                        "navigationOptions": {
-                            "type": "JSON_LITERAL",
-                            "value": null
-                        },
-                        "params": {
-                            "container": {
-                                "query": {
-                                    "binding": {
-                                        "address": [
-                                            "query"
-                                        ],
-                                        "category": "props"
-                                    },
-                                    "type": "CONTEXT_BINDING"
-                                }
-                            },
-                            "type": "MAP_CONTAINER"
-                        },
-                        "passiveNavigation": {
-                            "type": "JSON_LITERAL",
-                            "value": null
-                        },
-                        "redirect": {
-                            "type": "JSON_LITERAL",
-                            "value": null
-                        },
-                        "route": {
-                            "type": "JSON_LITERAL",
-                            "value": "standard-record"
-                        },
-                        "targetRoute": {
-                            "type": "JSON_LITERAL",
-                            "value": null
-                        },
-                        "title": {
-                            "type": "JSON_LITERAL",
-                            "value": null
-                        }
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "controllerElementId": null,
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconsole.log(api.context.props.table);\n\tconsole.log(api.context.props.query)\n\treturn {\n\t\tviewportElementId: 'viewport_5',\n\t\troute: 'basic-form-pop-up',\n\t\tfields: {table: api.context.props.table, sys: '-1'},\n\t\tparams: {query: api.context.props.query}\n\t};\n}",
+                        "scriptSysId": null,
+                        "target": null
                     },
-                    "type": "MAP_CONTAINER"
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
                 },
-                "sysId": "9565484d479bda101e26acad416d437b"
+                "sysId": "f49aa75023071010b1e3c50947bf65de"
             },
             "operation": null,
-            "targetId": "IXkyowBffCEdgjjjjEBjleBZjjDt",
+            "targetId": "eehhNNHWPebBkBJjjccQOvjbbpeehhnUz",
+            "type": "EVENT"
+        },
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_2758f3bb1b1492904929fc451a4bcba0",
+                "payload": {
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "controllerElementId": null,
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tmodalId: 'basic_form_modal_viewport',\n\t\theaderLabel: 'Create New',\n\t\tshowModal: true,\n\t\tdisplayOptions: null,\n\t\tbare: null,\n\t\tviewportElementId: null,\n\t\tviewportRoute: null,\n\t\tviewportFields: null,\n\t\tviewportParams: null\n\t};\n}",
+                        "scriptSysId": null,
+                        "target": null
+                    },
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                },
+                "sysId": "6b58b60c1bb41a1072d325cb234bcb90"
+            },
+            "operation": null,
+            "targetId": "aaffzbbfvvbbBaaHhhjjzwMUbbFOkggAy",
             "type": "EVENT"
         }
     ],
@@ -4340,13 +4304,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-09-04 20:36:53</sys_created_on>
         <sys_id>2758f3bb1b1492904929fc451a4bcba0</sys_id>
-        <sys_mod_count>45</sys_mod_count>
+        <sys_mod_count>46</sys_mod_count>
         <sys_name>Filtered List View (New Reparent)</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_2758f3bb1b1492904929fc451a4bcba0</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-01-22 17:02:21</sys_updated_on>
+        <sys_updated_on>2025-01-22 18:11:18</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
