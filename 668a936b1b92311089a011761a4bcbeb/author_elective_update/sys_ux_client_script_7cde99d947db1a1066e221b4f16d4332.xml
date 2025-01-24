@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Category Mapping Record">f4de59d947db1a1066e221b4f16d437b</macroponent>
+        <name>validateAndSaveRecord</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
+        id: "page_load_blocker",
+        loading: true,
+        label: "Saving..."
+    });
+    var mainRecord = api.state.mainRecordObj;
+    
+    if (api.context.props.sysId != '-1') {
+        var approve = api.state.approve;
+        if (mainRecord.updated || approve) {
+            delete mainRecord['updated'];
+
+            if (approve){
+                mainRecord['state'] = 'approved';
+            }
+            
+            api.data.updaterecordpocm_1.execute({
+                'table': 'x_prop_enablement_category_mapping_rules',
+                'sysID': api.context.props.sysId,
+                'stateObj': mainRecord
+            });
+        }
+    } else if (api.context.props.sysId == '-1'){
+        if (mainRecord.updated) {
+            delete mainRecord['updated'];
+            api.data.insertrecordpocm_1.execute({
+                'table': 'x_prop_enablement_category_mapping_rules',
+                'sysID': api.context.props.sysId,
+                'stateObj': mainRecord
+            });
+        }
+    }
+
+    api.emit("NOW_UXF_PAGE#ADD_NOTIFICATIONS", {
+        items: [{
+            id: "alert1",
+            status: "positive",
+            icon: "circle-check-outline",
+            content: {
+                type: "html",
+                value: "<span>Saved<span>"
+            },
+            action: {
+                type: "dismiss"
+            },
+        }]
+    });
+    api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
+        id: "page_load_blocker",
+        loading: false
+    });
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2025-01-23 18:09:36</sys_created_on>
+        <sys_id>7cde99d947db1a1066e221b4f16d4332</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>validateAndSaveRecord</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_7cde99d947db1a1066e221b4f16d4332</sys_update_name>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-01-23 18:09:36</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>7919eef4db87589c9a4dcac5059619cc</instance_id>
+        <instance_name>ven03996</instance_name>
+        <name>sys_ux_client_script_7cde99d947db1a1066e221b4f16d4332</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;&lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;&lt;controller_preset/&gt;&lt;includes/&gt;&lt;macroponent display_value="Category Mapping Record"&gt;f4de59d947db1a1066e221b4f16d437b&lt;/macroponent&gt;&lt;name&gt;validateAndSaveRecord&lt;/name&gt;&lt;preset/&gt;&lt;required_translations&gt;[]&lt;/required_translations&gt;&lt;script&gt;&lt;![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
+        id: "page_load_blocker",
+        loading: true,
+        label: "Saving..."
+    });
+    var mainRecord = api.state.mainRecordObj;
+    
+    if (api.context.props.sysId != '-1') {
+        var approve = api.state.approve;
+        if (mainRecord.updated || approve) {
+            delete mainRecord['updated'];
+
+            if (approve){
+                mainRecord['state'] = 'approved';
+            }
+            
+            api.data.updaterecordpocm_1.execute({
+                'table': 'x_prop_enablement_category_mapping_rules',
+                'sysID': api.context.props.sysId,
+                'stateObj': mainRecord
+            });
+        }
+    } else if (api.context.props.sysId == '-1'){
+        if (mainRecord.updated) {
+            delete mainRecord['updated'];
+            api.data.insertrecordpocm_1.execute({
+                'table': 'x_prop_enablement_category_mapping_rules',
+                'sysID': api.context.props.sysId,
+                'stateObj': mainRecord
+            });
+        }
+    }
+
+    api.emit("NOW_UXF_PAGE#ADD_NOTIFICATIONS", {
+        items: [{
+            id: "alert1",
+            status: "positive",
+            icon: "circle-check-outline",
+            content: {
+                type: "html",
+                value: "&lt;span&gt;Saved&lt;span&gt;"
+            },
+            action: {
+                type: "dismiss"
+            },
+        }]
+    });
+    api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
+        id: "page_load_blocker",
+        loading: false
+    });
+}]]&gt;&lt;/script&gt;&lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;&lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;Dana.Weiland&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-01-23 18:09:36&lt;/sys_created_on&gt;&lt;sys_id&gt;7cde99d947db1a1066e221b4f16d4332&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;validateAndSaveRecord&lt;/sys_name&gt;&lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ux_client_script_7cde99d947db1a1066e221b4f16d4332&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;Dana.Weiland&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-01-23 18:09:36&lt;/sys_updated_on&gt;&lt;target&gt;macroponent&lt;/target&gt;&lt;type&gt;default&lt;/type&gt;&lt;/sys_ux_client_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1323441160</payload_hash>
+        <record_name>validateAndSaveRecord</record_name>
+        <reverted_from/>
+        <source>7b812b52478f12501e26acad416d43c7</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2025-01-23 18:09:36</sys_created_on>
+        <sys_id>b4de99d947db1a1066e221b4f16d4335</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>194945af63c0000001</sys_recorded_at>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-01-23 18:09:36</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>78de99d983db1a10731dc5c90c445e34</update_guid>
+        <update_guid_history>78de99d983db1a10731dc5c90c445e34:1323441160</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2025-01-24 14:58:43</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>858f560002724d008252fa0e9d990000</sys_id>
+        <sys_metadata>7cde99d947db1a1066e221b4f16d4332</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>validateAndSaveRecord</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_7cde99d947db1a1066e221b4f16d4332</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_7cde99d947db1a1066e221b4f16d4332">b4de99d947db1a1066e221b4f16d4335</sys_update_version>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-01-24 14:58:43</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
