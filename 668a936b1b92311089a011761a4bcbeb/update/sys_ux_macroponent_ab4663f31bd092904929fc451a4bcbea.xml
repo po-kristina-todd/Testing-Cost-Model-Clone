@@ -869,11 +869,12 @@
                     }
                 },
                 {
+                    "elementId": "list_1",
                     "definition": {
                         "id": "66ee7d86e81f696c9f9be19d8424cc0d",
                         "type": "MACROPONENT"
                     },
-                    "elementId": "list_1",
+                    "preset": null,
                     "elementLabel": "List 1",
                     "eventMappings": [
                         {
@@ -1093,31 +1094,50 @@
                     "isNonDestructive": false,
                     "overrides": {},
                     "propertyValues": {
-                        "actionConfigId": {
+                        "table": {
                             "type": "CONTEXT_BINDING",
                             "binding": {
                                 "address": [
-                                    "actionConfigId"
+                                    "table"
                                 ],
-                                "category": "app"
+                                "category": "props"
+                            }
+                        },
+                        "fixedQuery": {
+                            "type": "STATE_BINDING",
+                            "binding": {
+                                "address": [
+                                    "selectedFilter"
+                                ]
+                            }
+                        },
+                        "view": {
+                            "type": "CONTEXT_BINDING",
+                            "binding": {
+                                "address": [
+                                    "listView"
+                                ],
+                                "category": "props"
                             }
                         },
                         "columns": {
                             "type": "JSON_LITERAL",
                             "value": ""
                         },
-                        "disableInlineEditing": {
-                            "binding": {
-                                "address": [
-                                    "disableInlineEditing"
-                                ],
-                                "category": "props"
-                            },
-                            "type": "CONTEXT_BINDING"
-                        },
-                        "hideDeclarativeActions": {
+                        "maxColumns": {
                             "type": "JSON_LITERAL",
-                            "value": false
+                            "value": ""
+                        },
+                        "query": null,
+                        "groupByField": {
+                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                            "script": {
+                                "apiVersion": "2.0.0",
+                                "controllerElementId": null,
+                                "inlineScript": null,
+                                "scriptSysId": "5fc8067297ecd2100e69b22e6253af9a",
+                                "target": null
+                            }
                         },
                         "hideHighlightedValues": {
                             "type": "JSON_LITERAL",
@@ -1132,11 +1152,110 @@
                                 "category": "app"
                             }
                         },
-                        "limit": {
+                        "hideHighlightContent": {
                             "type": "JSON_LITERAL",
-                            "value": ""
+                            "value": false
                         },
-                        "listMenuOpen": {
+                        "highlightContent": {
+                            "type": "JSON_LITERAL",
+                            "value": {
+                                "patterns": [],
+                                "color": ""
+                            }
+                        },
+                        "hideLinks": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "isRefList": {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        },
+                        "wordWrap": {
+                            "type": "STATE_BINDING",
+                            "binding": {
+                                "address": [
+                                    "wrapListText"
+                                ]
+                            }
+                        },
+                        "overrideWordWrapUserPref": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "maxCharLimit": {
+                            "type": "JSON_LITERAL",
+                            "value": "4000"
+                        },
+                        "hideEmptyStateImage": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hidePersonalization": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideDotwalk": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideColumnReorder": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideRowSelector": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideSelectAll": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideCheckboxHover": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideUnnecessaryRowSelectors": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideColumnGrouping": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideColumnResizing": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideColumnFiltering": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideColumnSorting": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideCellFilter": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideQuickEdit": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideHeader": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "headerSize": {
+                            "type": "JSON_LITERAL",
+                            "value": "md"
+                        },
+                        "headingLevel": {
+                            "type": "JSON_LITERAL",
+                            "value": 1
+                        },
+                        "hideTitle": {
                             "type": "JSON_LITERAL",
                             "value": false
                         },
@@ -1150,144 +1269,36 @@
                                 "target": null
                             }
                         },
-                        "maxCharLimit": {
-                            "type": "JSON_LITERAL",
-                            "value": "4000"
-                        },
-                        "maxColumns": {
-                            "type": "JSON_LITERAL",
-                            "value": ""
-                        },
-                        "menuSelection": {
-                            "type": "JSON_LITERAL",
-                            "value": ""
-                        },
-                        "page": {
-                            "type": "JSON_LITERAL",
-                            "value": "1"
-                        },
-                        "query": null,
-                        "recordSelectedQuery": {
-                            "type": "JSON_LITERAL",
-                            "value": ""
-                        },
-                        "recordSelectedSysId": {
-                            "type": "JSON_LITERAL",
-                            "value": ""
-                        },
-                        "recordSelectedTable": {
-                            "type": "JSON_LITERAL",
-                            "value": ""
-                        },
-                        "recordSelectedView": {
-                            "type": "JSON_LITERAL",
-                            "value": ""
-                        },
-                        "selectedListId": {
-                            "type": "JSON_LITERAL",
-                            "value": ""
-                        },
-                        "table": {
-                            "type": "CONTEXT_BINDING",
-                            "binding": {
-                                "address": [
-                                    "table"
-                                ],
-                                "category": "props"
-                            }
-                        },
-                        "view": {
-                            "type": "CONTEXT_BINDING",
-                            "binding": {
-                                "address": [
-                                    "listView"
-                                ],
-                                "category": "props"
-                            }
-                        },
-                        "wordWrap": {
-                            "type": "STATE_BINDING",
-                            "binding": {
-                                "address": [
-                                    "wrapListText"
-                                ]
-                            }
-                        },
-                        "fixedQuery": {
-                            "type": "STATE_BINDING",
-                            "binding": {
-                                "address": [
-                                    "selectedFilter"
-                                ]
-                            }
-                        },
-                        "groupByField": {
-                            "type": "CLIENT_TRANSFORM_SCRIPT",
-                            "script": {
-                                "apiVersion": "2.0.0",
-                                "controllerElementId": null,
-                                "inlineScript": null,
-                                "scriptSysId": "5fc8067297ecd2100e69b22e6253af9a",
-                                "target": null
-                            }
-                        },
-                        "hideUnnecessaryRowSelectors": {
-                            "type": "JSON_LITERAL",
-                            "value": false
-                        },
-                        "hidePanelConditionDelete": {
-                            "type": "JSON_LITERAL",
-                            "value": false
-                        },
-                        "hideEmptyStateImage": {
-                            "type": "JSON_LITERAL",
-                            "value": false
-                        },
-                        "hideColumnReorder": {
-                            "type": "JSON_LITERAL",
-                            "value": false
-                        },
-                        "hideRowSelector": {
-                            "type": "JSON_LITERAL",
-                            "value": false
-                        },
-                        "hideCheckboxHover": {
-                            "type": "JSON_LITERAL",
-                            "value": false
-                        },
-                        "hideMenuButton": {
-                            "type": "JSON_LITERAL",
-                            "value": false
-                        },
-                        "allRecordsSelected": {
-                            "type": "JSON_LITERAL",
-                            "value": false
-                        },
-                        "hideLinks": {
-                            "type": "JSON_LITERAL",
-                            "value": false
-                        },
-                        "isRefList": {
+                        "hideTitleRowCount": {
                             "type": "JSON_LITERAL",
                             "value": true
                         },
-                        "hidePersonalization": {
+                        "hideLastRefreshedText": {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        },
+                        "hideDeclarativeActions": {
                             "type": "JSON_LITERAL",
                             "value": false
                         },
-                        "hideDotwalk": {
+                        "actionConfigId": {
+                            "type": "CONTEXT_BINDING",
+                            "binding": {
+                                "address": [
+                                    "actionConfigId"
+                                ],
+                                "category": "app"
+                            }
+                        },
+                        "columnPreferenceKey": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "hideRefreshButton": {
                             "type": "JSON_LITERAL",
                             "value": false
                         },
-                        "hideColumnGrouping": {
-                            "type": "JSON_LITERAL",
-                            "value": false
-                        },
-                        "hideSelectAll": {
-                            "type": "JSON_LITERAL",
-                            "value": false
-                        },
-                        "hideQuickEdit": {
+                        "hideOptionToSaveAs": {
                             "type": "JSON_LITERAL",
                             "value": false
                         },
@@ -1295,13 +1306,117 @@
                             "type": "JSON_LITERAL",
                             "value": true
                         },
-                        "hideDragDrop": {
+                        "hideFilterPanel": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hidePanelFooter": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hidePanelRestore": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hidePanelAdvanced": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hidePanelConditionDelete": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hidePagination": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideRange": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideRowCount": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "page": {
+                            "type": "JSON_LITERAL",
+                            "value": "1"
+                        },
+                        "hidePages": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideFirstPage": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hidePreviousPage": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideNextPage": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideLastPage": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideLimitSelector": {
                             "type": "JSON_LITERAL",
                             "value": false
                         },
                         "nrlLandmark": {
                             "type": "JSON_LITERAL",
                             "value": false
+                        },
+                        "limit": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "menuSelection": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "hideMenuButton": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "listMenuOpen": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideInlineEditing": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideDragDrop": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "allRecordsSelected": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "selectedListId": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "tiny": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "error": {
+                            "type": "JSON_LITERAL",
+                            "value": {}
+                        },
+                        "selectedRecords": {
+                            "type": "JSON_LITERAL",
+                            "value": []
+                        },
+                        "exceptedRecords": {
+                            "type": "JSON_LITERAL",
+                            "value": []
                         },
                         "refreshRequested": {
                             "type": "STATE_BINDING",
@@ -1311,17 +1426,34 @@
                                 ]
                             }
                         },
-                        "hideHeader": {
+                        "recordSelectedTable": {
                             "type": "JSON_LITERAL",
-                            "value": false
+                            "value": ""
                         },
-                        "hideTitleRowCount": {
+                        "recordSelectedSysId": {
                             "type": "JSON_LITERAL",
-                            "value": true
+                            "value": ""
                         },
-                        "hideLastRefreshedText": {
+                        "recordSelectedQuery": {
                             "type": "JSON_LITERAL",
-                            "value": true
+                            "value": ""
+                        },
+                        "recordSelectedView": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "daClientActionContract": {
+                            "type": "JSON_LITERAL",
+                            "value": null
+                        },
+                        "disableInlineEditing": {
+                            "binding": {
+                                "address": [
+                                    "disableInlineEditing"
+                                ],
+                                "category": "props"
+                            },
+                            "type": "CONTEXT_BINDING"
                         }
                     },
                     "slot": null,
@@ -4239,13 +4371,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-09-04 19:17:58</sys_created_on>
         <sys_id>ab4663f31bd092904929fc451a4bcbea</sys_id>
-        <sys_mod_count>6</sys_mod_count>
+        <sys_mod_count>9</sys_mod_count>
         <sys_name>List View copy (New Reparent)</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_ab4663f31bd092904929fc451a4bcbea</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-01-22 18:13:22</sys_updated_on>
+        <sys_updated_on>2025-01-24 16:33:34</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
