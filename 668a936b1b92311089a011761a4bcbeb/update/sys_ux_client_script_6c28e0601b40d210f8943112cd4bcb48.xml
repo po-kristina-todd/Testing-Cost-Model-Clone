@@ -5,9 +5,7 @@
         <macroponent display_value="Allocation Rule Record">d428ec201b40d210f8943112cd4bcbe5</macroponent>
         <name>validateAndSaveRecord</name>
         <preset/>
-        <required_translations>[
-    
-]</required_translations>
+        <required_translations>[]</required_translations>
         <script><![CDATA[/**
  * @param {params} params
  * @param {api} params.api
@@ -57,6 +55,8 @@ function handler({
                     'sysID': key,
                     'stateObj': allocations[key]
                 });
+
+                api.data.percentage_aggregation.execute();
             }
         }
     } else if (api.context.props.sysId == '-1'){
@@ -96,14 +96,14 @@ function handler({
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-12 16:51:08</sys_created_on>
         <sys_id>6c28e0601b40d210f8943112cd4bcb48</sys_id>
-        <sys_mod_count>23</sys_mod_count>
+        <sys_mod_count>29</sys_mod_count>
         <sys_name>validateAndSaveRecord</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_6c28e0601b40d210f8943112cd4bcb48</sys_update_name>
-        <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2024-09-18 17:55:56</sys_updated_on>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-01-30 17:58:35</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>
