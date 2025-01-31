@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Allocation Rule Record [viewport]">635b79461bbc5210f8943112cd4bcb0f</macroponent>
+        <name>setPercentObject</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    var total = 0;
+    var results = api.data.look_up_multiple_records_1.results;
+    var percentObj = {};
+    var clientObj = api.state.percentObj;
+
+    if (results.length > 0) {
+        for (var i = 0; i < results.length; i++) {
+            var percentage = results[i].percentage.value;
+            var costObj = results[i].to_cost_object.value;
+            var sysId = results[i].sys_id.value;
+            var updated = false;
+
+            if (clientObj[sysId]) {
+
+                if (clientObj[sysId].updated) {
+                    percentage = parseFloat(clientObj[sysId].percentage);
+                    costObj = (clientObj[sysId].to_cost_object != null) ? clientObj[sysId].to_cost_object : results[i].to_cost_object.value;
+                    updated = true;
+                }
+
+            } 
+
+            percentObj[sysId] = {
+                'percentage': percentage,
+                'to_cost_object': costObj,
+                'updated': updated
+            };
+            total = total + percentage;
+        }
+    }
+    api.setState('totalPercent', total);
+    api.setState('percentObj', percentObj);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-09-23 21:32:48</sys_created_on>
+        <sys_id>c46bf9461bbc5210f8943112cd4bcbcf</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>setPercentObject</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_c46bf9461bbc5210f8943112cd4bcbcf</sys_update_name>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-01-09 18:03:27</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>7919eef4db87589c9a4dcac5059619cc</instance_id>
+        <instance_name>ven03996</instance_name>
+        <name>sys_ux_client_script_c46bf9461bbc5210f8943112cd4bcbcf</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;
+    &lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;
+        &lt;controller_preset/&gt;
+        &lt;includes/&gt;
+        &lt;macroponent display_value="Allocation Rule Record [viewport]"&gt;635b79461bbc5210f8943112cd4bcb0f&lt;/macroponent&gt;
+        &lt;name&gt;setPercentObject&lt;/name&gt;
+        &lt;preset/&gt;
+        &lt;required_translations&gt;[]&lt;/required_translations&gt;
+        &lt;script&gt;&lt;![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    var total = 0;
+    var results = api.data.look_up_multiple_records_1.results;
+    var percentObj = {};
+    var clientObj = api.state.percentObj;
+
+    if (results.length &gt; 0) {
+        for (var i = 0; i &lt; results.length; i++) {
+            var percentage = results[i].percentage.value;
+            var costObj = results[i].to_cost_object.value;
+            var sysId = results[i].sys_id.value;
+            var updated = false;
+
+            if (clientObj[sysId]) {
+
+                if (clientObj[sysId].updated) {
+                    percentage = parseFloat(clientObj[sysId].percentage);
+                    costObj = (clientObj[sysId].to_cost_object != null) ? clientObj[sysId].to_cost_object : results[i].to_cost_object.value;
+                    updated = true;
+                }
+
+            } 
+
+            percentObj[sysId] = {
+                'percentage': percentage,
+                'to_cost_object': costObj,
+                'updated': updated
+            };
+            total = total + percentage;
+        }
+    }
+    api.setState('totalPercent', total);
+    api.setState('percentObj', percentObj);
+}]]&gt;&lt;/script&gt;
+        &lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;
+        &lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;kristina.todd&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2024-09-23 21:32:48&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;c46bf9461bbc5210f8943112cd4bcbcf&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;3&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;setPercentObject&lt;/sys_name&gt;
+        &lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_ux_client_script_c46bf9461bbc5210f8943112cd4bcbcf&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;Dana.Weiland&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2025-01-09 18:03:27&lt;/sys_updated_on&gt;
+        &lt;target&gt;macroponent&lt;/target&gt;
+        &lt;type&gt;default&lt;/type&gt;
+    &lt;/sys_ux_client_script&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>1374231978</payload_hash>
+        <record_name>setPercentObject</record_name>
+        <reverted_from/>
+        <source>81433a7b47171e101e26acad416d434c</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>current</state>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2025-01-31 18:43:34</sys_created_on>
+        <sys_id>9053fa7b47171e101e26acad416d4326</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>194bdacecfa0000001</sys_recorded_at>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-01-31 18:43:34</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>5c53fa7b12171e10d2847e333a024a25</update_guid>
+        <update_guid_history>5c53fa7b12171e10d2847e333a024a25:0,afc4263b2ed31e10a046079ba2aaa18a:0,cd136e7799d31e103c4359a021924932:0,d0bf82ffc6531e10f23798076b227ede:0,6793b82f9a531a10869c20644ab47fa4:0,00ecd45fa55f1a10a7a4c1162cb08fe0:0,ee1793a8c3179a10ead4f14d04a936ce:0,05d7ae6c9f5f5610bb61d872cbe460b6:0,a991ab52b08f12502a8665377c90f9d0:0,b2e422c2e84fda102d069da1d95ab3ed:0,9627d5b4874b96105046e2add9be5dc1:-2033246388,4e32e06eb6cdd210c7c80d7cb2405804:-1052883634</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2025-01-31 20:58:02</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>4f85920860134864b0b7600065087990</sys_id>
+        <sys_metadata>c46bf9461bbc5210f8943112cd4bcbcf</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>setPercentObject</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_c46bf9461bbc5210f8943112cd4bcbcf</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_c46bf9461bbc5210f8943112cd4bcbcf">9053fa7b47171e101e26acad416d4326</sys_update_version>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-01-31 20:58:02</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
