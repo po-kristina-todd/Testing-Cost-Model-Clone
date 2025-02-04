@@ -26,8 +26,9 @@ function handler({
     });
 
     var mainRecord = api.state.mainRecordObj;
-    
+    console.log("main record object " + JSON.stringify(mainRecord));
     if (api.context.props.sysId != '-1') {
+        console.log("sys id is not -1")
         var approve = api.state.approve;
         if (mainRecord.updated || approve) {
             delete mainRecord['updated'];
@@ -46,6 +47,7 @@ function handler({
         }
 
         let allocations = api.state.percentObj;
+        console.log("DEW::: percentobject " + JSON.stringify(allocations));
         for (let key in allocations) {
             if (allocations[key].updated) {
                 
@@ -97,14 +99,14 @@ function handler({
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-08-12 16:51:08</sys_created_on>
         <sys_id>6c28e0601b40d210f8943112cd4bcb48</sys_id>
-        <sys_mod_count>37</sys_mod_count>
+        <sys_mod_count>41</sys_mod_count>
         <sys_name>validateAndSaveRecord</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_6c28e0601b40d210f8943112cd4bcb48</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-01-31 19:13:11</sys_updated_on>
+        <sys_updated_on>2025-02-04 18:40:40</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>
