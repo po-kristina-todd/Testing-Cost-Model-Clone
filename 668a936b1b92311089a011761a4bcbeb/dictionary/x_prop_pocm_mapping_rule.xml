@@ -12,9 +12,9 @@
         <element default="true" label="Active" max_length="40" name="active" type="boolean"/>
         <element choice="3" default="user_created" label="Created Method" max_length="40" name="created_method" read_only="true" type="choice">
             <choice>
+                <element inactive_on_update="false" label="AI Generated" value="ai_generated"/>
                 <element inactive_on_update="false" label="Out of the Box" value="out_of_the_box"/>
                 <element inactive_on_update="false" label="User Created" value="user_created"/>
-                <element inactive_on_update="false" label="AI Generated" value="ai_generated"/>
             </choice>
         </element>
         <element choice="1" label="Priority" mandatory="true" max_length="40" name="priority" type="choice">
@@ -30,9 +30,9 @@
         <element default="0" label="Percent Mapped" max_length="40" name="percent_allocated" read_only="true" type="float"/>
         <element choice="1" label="Source" max_length="40" name="source" type="choice">
             <choice>
-                <element inactive_on_update="false" label="AI Generated" sequence="1" value="ai_generated"/>
-                <element inactive_on_update="false" label="User Created" sequence="2" value="user_created"/>
                 <element hint="Out of the Box" inactive_on_update="false" label="OOTB" sequence="0" value="ootb"/>
+                <element inactive_on_update="false" label="User Created" sequence="2" value="user_created"/>
+                <element inactive_on_update="false" label="AI Generated" sequence="1" value="ai_generated"/>
             </choice>
         </element>
         <element label="Last Run Total" max_length="20" name="last_run_total" read_only="true" type="currency"/>
