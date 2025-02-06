@@ -11,8 +11,7 @@
         <sandbox_callable>false</sandbox_callable>
         <script><![CDATA[var allocationUtil = Class.create();
 allocationUtil.prototype = {
-    initialize: function() {
-	},
+    initialize: function() {},
 
     /**SNDOC
     	@name calculatePercentage
@@ -197,8 +196,8 @@ allocationUtil.prototype = {
                 allRule.addQuery('cost_model', costModel);
                 allRule.addQuery('state', 'approved');
                 allRule.addQuery('from_cost_object', newSummaryRec.oldService);
-                allRule.addQuery('active_from.fiscal_start_date_time', "<=" ,fiscalStart);
-				allRule.addQuery('active_to.fiscal_end_date_time', ">=" ,fiscalEnd);
+                allRule.addQuery('active_from.fiscal_start_date_time', "<=", fiscalStart);
+                allRule.addQuery('active_to.fiscal_end_date_time', ">=", fiscalEnd);
                 allRule.query();
                 while (allRule.next()) {
 
@@ -291,12 +290,16 @@ allocationUtil.prototype = {
         costSummary.addQuery('fiscal_period', 'IN', fiscalPeriods);
         costSummary.addQuery('cost_object', cost_object);
         costSummary.groupBy('fiscal_period');
+		costSummary.addAggregate('COUNT(DISTINCT', 'transaction_category');
         costSummary.addAggregate('SUM', 'base_amount');
         costSummary.query();
 
         while (costSummary.next()) {
             var totalAmount = parseFloat(costSummary.getAggregate('SUM', 'base_amount'));
+			var divider = costSummary.getAggregate('COUNT(DISTINCT', 'transaction_category');
         }
+
+        var totalUnitCount = 0;
 
         var costSum = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
         costSum.addQuery('cost_model', costModel);
@@ -307,14 +310,21 @@ allocationUtil.prototype = {
         costSum.addAggregate('SUM', 'units');
         costSum.query();
         while (costSum.next()) {
-            var totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'units'));
+            //checking if unit type is percent.  Percent record is an application file
+            if (costSum.unit_type == "0d48015e1b94421089a011761a4bcb69") {
+                totalUnitCount = 100;
+            } 
+			if (divider == 0){
+				totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'units'));
+			}
+			else {
+                totalUnitCount = (parseFloat(costSum.getAggregate('SUM', 'units'))/divider);
+            }
         }
-		//checking if unit type is percent.  Percent record is an application file
-		if(costSum.unit_type == "0d48015e1b94421089a011761a4bcb69"){
-			totalUnitCount = 100;
-		}
+
 
         var unitCost = (totalAmount / totalUnitCount);
+
 
         var sumGr = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
         sumGr.addQuery('cost_model', costModel);
@@ -324,7 +334,7 @@ allocationUtil.prototype = {
         sumGr.query();
         while (sumGr.next()) {
 
-            sumGr.setValue('unit_cost', gs.getProperty('x_prop_enablement.proven_optics_default_currency') + unitCost);
+            sumGr.setValue('unit_cost', gs.getProperty('x_prop_enablement.proven_optics_default_currency') + ";" + unitCost);
             sumGr.update();
         }
 
@@ -573,14 +583,14 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>174</sys_mod_count>
+        <sys_mod_count>187</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-02-03 18:20:04</sys_updated_on>
+        <sys_updated_on>2025-02-06 20:41:43</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>48fb62ca1bf23d504929fc451a4bcb73</id>
