@@ -274,6 +274,7 @@ allocationUtil.prototype = {
         newSummary.cost_model = costModelRunRec.cost_model;
         newSummary.cost_model_run = costModelRunRec.sys_id;
         newSummary.units = newSummaryRec.units;
+		newSummary.quantity = newSummaryRec.units;
         newSummary.unit_type = newSummaryRec.allocationUnit;
         newSummary.direct_indirect = 'indirect';
         newSummary.transaction_category = costSummary.transaction_category;
@@ -296,7 +297,6 @@ allocationUtil.prototype = {
 
         while (costSummary.next()) {
             var totalAmount = parseFloat(costSummary.getAggregate('SUM', 'base_amount'));
-			var divider = costSummary.getAggregate('COUNT(DISTINCT', 'transaction_category');
         }
 
         var totalUnitCount = 0;
@@ -308,15 +308,10 @@ allocationUtil.prototype = {
         costSum.addQuery('cost_object', cost_object);
         costSum.groupBy('fiscal_period');
 		costSum.groupBy('unit_type');
-        costSum.addAggregate('SUM', 'units');
+		costSum.addAggregate('SUM', 'quantity');
         costSum.query();
         while (costSum.next()) {
-			if (divider == 0){
-				totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'units'));
-			}
-			else {
-                totalUnitCount = (parseFloat(costSum.getAggregate('SUM', 'units'))/divider);
-            }
+			totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'quantity'));
 			//checking if unit type is percent.  Percent record is an application file
 			if (costSum.unit_type == "0d48015e1b94421089a011761a4bcb69") {
                 totalUnitCount = 100;
@@ -584,14 +579,14 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>193</sys_mod_count>
+        <sys_mod_count>196</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-02-07 13:35:37</sys_updated_on>
+        <sys_updated_on>2025-02-07 21:47:04</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>48fb62ca1bf23d504929fc451a4bcb73</id>
