@@ -26,5 +26,5 @@ If you find yourself unable to import your repository due to the presence of fil
    Currently listed dependencies:
    * System Import Sets
    * Fiscal Calendar
-   * Proven Optics Enablement
    * System Import Sets
+   * Proven Optics Enablement
