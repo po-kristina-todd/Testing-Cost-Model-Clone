@@ -6,7 +6,9 @@
         <caller_access/>
         <client_callable>false</client_callable>
         <description/>
+        <mobile_callable>false</mobile_callable>
         <name>allocationUtil</name>
+        <sandbox_callable>false</sandbox_callable>
         <script><![CDATA[var allocationUtil = Class.create();
 allocationUtil.prototype = {
     initialize: function() {},
@@ -120,7 +122,7 @@ allocationUtil.prototype = {
             costSummary.initialize();
             costSummary.service = costObj; //to object
             costSummary.base_amount = agg;
-            costSummary.amount = agg;
+            costSummary.amount = gs.getProperty('x_prop_enablement.proven_optics_default_currency') + ";" + agg;
             costSummary.fiscal_period = preAggregate.getValue('fiscal_period');
             costSummary.cost_model = costModel;
             costSummary.cost_model_run = costModelRunRec.sys_id;
@@ -163,18 +165,17 @@ allocationUtil.prototype = {
             costSummary.groupBy('service'); //grouping by service -to object- to roll up to the next cost driver
             costSummary.groupBy('fiscal_period');
             costSummary.groupBy('transaction_category');
-            costSummary.addAggregate('SUM', 'amount');
+            costSummary.addAggregate('SUM', 'base_amount');
             costSummary.query();
 
             while (costSummary.next()) {
 
                 var fiscalStart = costSummary.fiscal_period.fiscal_start_date_time;
                 var fiscalEnd = costSummary.fiscal_period.fiscal_end_date_time;
-				gs.info('### fiscal start= ' + fiscalStart + " - - fiscal end= " + fiscalEnd);
                 var newSummaryRec = {};
                 newSummaryRec.oldService = costSummary.service; //now the from object
 
-                var agg = parseFloat(costSummary.getAggregate('SUM', 'amount'));
+                var agg = parseFloat(costSummary.getAggregate('SUM', 'base_amount'));
 
                 var allocationRule = new GlideRecord('x_prop_pocm_allocation_rule');
                 allocationRule.addQuery('cost_model', costModel);
@@ -195,8 +196,8 @@ allocationUtil.prototype = {
                 allRule.addQuery('cost_model', costModel);
                 allRule.addQuery('state', 'approved');
                 allRule.addQuery('from_cost_object', newSummaryRec.oldService);
-                allRule.addQuery('active_from.fiscal_start_date_time', "<=" ,fiscalStart);
-				allRule.addQuery('active_to.fiscal_end_date_time', ">=" ,fiscalEnd);
+                allRule.addQuery('active_from.fiscal_start_date_time', "<=", fiscalStart);
+                allRule.addQuery('active_to.fiscal_end_date_time', ">=", fiscalEnd);
                 allRule.query();
                 while (allRule.next()) {
 
@@ -268,11 +269,12 @@ allocationUtil.prototype = {
         newSummary.service = newSummaryRec.newService; //to object
         newSummary.cost_object = newSummaryRec.oldService; //from object
         newSummary.base_amount = newSummaryRec.cdTotal;
-        newSummary.amount = newSummaryRec.cdTotal;
+        newSummary.amount = gs.getProperty('x_prop_enablement.proven_optics_default_currency') + ";" + newSummaryRec.cdTotal;
         newSummary.fiscal_period = costSummary.fiscal_period;
         newSummary.cost_model = costModelRunRec.cost_model;
         newSummary.cost_model_run = costModelRunRec.sys_id;
         newSummary.units = newSummaryRec.units;
+		newSummary.quantity = newSummaryRec.units;
         newSummary.unit_type = newSummaryRec.allocationUnit;
         newSummary.direct_indirect = 'indirect';
         newSummary.transaction_category = costSummary.transaction_category;
@@ -289,12 +291,15 @@ allocationUtil.prototype = {
         costSummary.addQuery('fiscal_period', 'IN', fiscalPeriods);
         costSummary.addQuery('cost_object', cost_object);
         costSummary.groupBy('fiscal_period');
-        costSummary.addAggregate('SUM', 'amount');
+		costSummary.addAggregate('COUNT(DISTINCT', 'transaction_category');
+        costSummary.addAggregate('SUM', 'base_amount');
         costSummary.query();
 
         while (costSummary.next()) {
-            var totalAmount = parseFloat(costSummary.getAggregate('SUM', 'amount'));
+            var totalAmount = parseFloat(costSummary.getAggregate('SUM', 'base_amount'));
         }
+
+        var totalUnitCount = 0;
 
         var costSum = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
         costSum.addQuery('cost_model', costModel);
@@ -302,13 +307,20 @@ allocationUtil.prototype = {
         costSum.addQuery('fiscal_period', 'IN', fiscalPeriods);
         costSum.addQuery('cost_object', cost_object);
         costSum.groupBy('fiscal_period');
-        costSum.addAggregate('SUM', 'units');
+		costSum.groupBy('unit_type');
+		costSum.addAggregate('SUM', 'quantity');
         costSum.query();
         while (costSum.next()) {
-            var totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'units'));
+			totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'quantity'));
+			//checking if unit type is percent.  Percent record is an application file
+			if (costSum.unit_type == "0d48015e1b94421089a011761a4bcb69") {
+                totalUnitCount = 100;
+            } 
         }
 
+
         var unitCost = (totalAmount / totalUnitCount);
+
 
         var sumGr = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
         sumGr.addQuery('cost_model', costModel);
@@ -318,7 +330,7 @@ allocationUtil.prototype = {
         sumGr.query();
         while (sumGr.next()) {
 
-            sumGr.setValue('unit_cost', unitCost);
+            sumGr.setValue('unit_cost', gs.getProperty('x_prop_enablement.proven_optics_default_currency') + ";" + unitCost);
             sumGr.update();
         }
 
@@ -567,13 +579,24 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>166</sys_mod_count>
+        <sys_mod_count>196</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
-        <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2025-01-02 18:33:06</sys_updated_on>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-02-07 21:47:04</sys_updated_on>
     </sys_script_include>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>48fb62ca1bf23d504929fc451a4bcb73</id>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2024-10-23 19:42:57</sys_created_on>
+        <sys_id>67e148f347911a101e26acad416d4391</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2024-10-23 19:42:57</sys_updated_on>
+        <table>sys_script_include</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
 </record_update>

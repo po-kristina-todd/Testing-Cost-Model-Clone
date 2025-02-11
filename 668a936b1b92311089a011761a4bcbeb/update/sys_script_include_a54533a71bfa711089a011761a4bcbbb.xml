@@ -6,7 +6,9 @@
         <caller_access/>
         <client_callable>false</client_callable>
         <description/>
+        <mobile_callable>false</mobile_callable>
         <name>transactionMappingUtil</name>
+        <sandbox_callable>false</sandbox_callable>
         <script><![CDATA[var transactionMappingUtil = Class.create();
 transactionMappingUtil.prototype = {
     initialize: function() {
@@ -224,7 +226,7 @@ transactionMappingUtil.prototype = {
 
             var mapGr = new GlideRecord('x_prop_pocm_mapping_rule');
             if (mapGr.get(map)){
-                mapGr.setValue('last_run_total','USD;' + totalAmount);
+                mapGr.setValue('last_run_total',gs.getProperty('x_prop_enablement.proven_optics_default_currency') + totalAmount);
                 mapGr.update();
             }
         }
@@ -299,13 +301,24 @@ transactionMappingUtil.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2023-12-05 15:59:49</sys_created_on>
         <sys_id>a54533a71bfa711089a011761a4bcbbb</sys_id>
-        <sys_mod_count>67</sys_mod_count>
+        <sys_mod_count>68</sys_mod_count>
         <sys_name>transactionMappingUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_a54533a71bfa711089a011761a4bcbbb</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-07-16 22:54:33</sys_updated_on>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-01-14 15:33:40</sys_updated_on>
     </sys_script_include>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>a54533a71bfa711089a011761a4bcbbb</id>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2024-12-16 21:27:40</sys_created_on>
+        <sys_id>bfbf1ec147ae121066e221b4f16d43c5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2024-12-16 21:27:40</sys_updated_on>
+        <table>sys_script_include</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
 </record_update>
