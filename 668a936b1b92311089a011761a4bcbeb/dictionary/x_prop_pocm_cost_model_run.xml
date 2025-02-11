@@ -8,38 +8,38 @@
         <element default="0" label="Reporting Status Percent" max_length="15" name="reporting_status_percent" read_only="true" type="percent_complete"/>
         <element choice="3" default="waiting" label="Allocating Status" max_length="40" name="allocating_status" read_only="true" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Complete" value="complete"/>
-                <element inactive_on_update="false" label="In Progress" value="in_progress"/>
                 <element inactive_on_update="false" label="Waiting" value="waiting"/>
                 <element inactive_on_update="false" label="Error" value="error"/>
+                <element inactive_on_update="false" label="In Progress" value="in_progress"/>
+                <element inactive_on_update="false" label="Complete" value="complete"/>
             </choice>
         </element>
         <element default="0" label="Allocating Status Percent" max_length="15" name="allocating_status_percent" read_only="true" type="percent_complete"/>
         <element label="Fiscal Period" mandatory="true" max_length="4000" name="fiscal_period" reference="fiscal_period" reference_qual="fiscal_type=month^EQ" reference_qual_condition="fiscal_type=month^EQ" type="glide_list"/>
         <element choice="1" default="waiting" label="Dashboard Status" max_length="40" name="dashboard_status" read_only="true" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Waiting" sequence="0" value="waiting"/>
-                <element inactive_on_update="false" label="Complete" sequence="2" value="complete"/>
                 <element inactive_on_update="false" label="Error" sequence="3" value="error"/>
                 <element inactive_on_update="false" label="In Progress" sequence="1" value="in_progress"/>
+                <element inactive_on_update="false" label="Complete" sequence="2" value="complete"/>
+                <element inactive_on_update="false" label="Waiting" sequence="0" value="waiting"/>
             </choice>
         </element>
         <element label="Error Message" max_length="4000" name="error_message" read_only="true" type="string"/>
         <element default="0" label="Dashboard Status Percent" max_length="15" name="dashboard_status_percent" read_only="true" type="percent_complete"/>
         <element choice="1" default="waiting" label="Reporting Status" max_length="40" name="reporting_status" read_only="true" type="choice">
             <choice>
-                <element inactive_on_update="false" label="In Progress" sequence="1" value="in_progress"/>
-                <element inactive_on_update="false" label="Error" sequence="3" value="error"/>
-                <element inactive_on_update="false" label="Waiting" sequence="0" value="waiting"/>
                 <element inactive_on_update="false" label="Complete" sequence="2" value="complete"/>
+                <element inactive_on_update="false" label="Waiting" sequence="0" value="waiting"/>
+                <element inactive_on_update="false" label="Error" sequence="3" value="error"/>
+                <element inactive_on_update="false" label="In Progress" sequence="1" value="in_progress"/>
             </choice>
         </element>
         <element choice="1" default="waiting" label="Mapping Status" max_length="40" name="mapping_status" read_only="true" type="choice">
             <choice>
-                <element inactive_on_update="false" label="In Progress" sequence="2" value="in_progress"/>
-                <element inactive_on_update="false" label="Error" sequence="4" value="error"/>
-                <element inactive_on_update="false" label="Waiting" sequence="1" value="waiting"/>
                 <element inactive_on_update="false" label="Complete" sequence="3" value="complete"/>
+                <element inactive_on_update="false" label="Waiting" sequence="1" value="waiting"/>
+                <element inactive_on_update="false" label="Error" sequence="4" value="error"/>
+                <element inactive_on_update="false" label="In Progress" sequence="2" value="in_progress"/>
             </choice>
         </element>
         <index name="index">
