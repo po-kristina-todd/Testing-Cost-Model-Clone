@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_macroponent">
     <sys_ux_macroponent action="INSERT_OR_UPDATE">
         <associated_types/>
-        <bundles/>
+        <bundles>[]</bundles>
         <category>page</category>
         <component_dependencies/>
         <composition>[
@@ -76,11 +76,12 @@
         "styles": null
     },
     {
+        "elementId": "modalContainerViewport",
         "definition": {
             "id": "61c315e9ccb8970546c30f3e2da41a32",
             "type": "MACROPONENT_VIEWPORT"
         },
-        "elementId": "modalContainerViewport",
+        "preset": null,
         "elementLabel": "Modal Container (Viewport)",
         "eventMappings": [
             {
@@ -133,14 +134,33 @@
         "items": [],
         "overrides": null,
         "propertyValues": {
-            "bare": {
-                "binding": {
-                    "address": [
-                        "record",
-                        "bare"
-                    ]
-                },
-                "type": "DATA_OUTPUT_BINDING"
+            "size": {
+                "type": "JSON_LITERAL",
+                "value": "md"
+            },
+            "disableDismiss": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "enableResizable": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "resizableMinHeight": {
+                "type": "JSON_LITERAL",
+                "value": 133
+            },
+            "resizableMaxHeight": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "resizableMinWidth": {
+                "type": "JSON_LITERAL",
+                "value": 420
+            },
+            "resizableMaxWidth": {
+                "type": "JSON_LITERAL",
+                "value": null
             },
             "contents": {
                 "binding": {
@@ -151,10 +171,6 @@
                 },
                 "type": "DATA_OUTPUT_BINDING"
             },
-            "disableDismiss": {
-                "type": "JSON_LITERAL",
-                "value": false
-            },
             "displayOptions": {
                 "binding": {
                     "address": [
@@ -164,9 +180,18 @@
                 },
                 "type": "DATA_OUTPUT_BINDING"
             },
-            "size": {
+            "bare": {
+                "binding": {
+                    "address": [
+                        "record",
+                        "bare"
+                    ]
+                },
+                "type": "DATA_OUTPUT_BINDING"
+            },
+            "labelledby": {
                 "type": "JSON_LITERAL",
-                "value": "md"
+                "value": ""
             }
         },
         "slot": null,
@@ -3106,7 +3131,7 @@
                                         },
                                         {
                                             "definition": {
-                                                "id": "",
+                                                "id": "REPEATER",
                                                 "type": "REPEATER"
                                             },
                                             "elementId": "clbbkalijjhaabbggjjddfhhbbyjjjlzjia",
@@ -5542,11 +5567,13 @@
     }
 ]</data>
         <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
         <dispatched_events/>
         <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
+        <form_factors>{}</form_factors>
         <handled_events>b94818a0cc2cebbe41369181e4c8d6a6,e4e0800c1ba1521072d325cb234bcbb1</handled_events>
         <interactions/>
         <interfaces/>
@@ -5886,6 +5913,7 @@
 }</root_component_config>
         <root_component_definition/>
         <schema_version>1.0.0</schema_version>
+        <state_persistence_config/>
         <state_properties>[
     {
         "id": "",
@@ -5921,13 +5949,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-05-06 21:30:13</sys_created_on>
         <sys_id>893cb4891b8a4ad04929fc451a4bcbf4</sys_id>
-        <sys_mod_count>34</sys_mod_count>
+        <sys_mod_count>35</sys_mod_count>
         <sys_name>Default</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_893cb4891b8a4ad04929fc451a4bcbf4</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-10-24 15:00:02</sys_updated_on>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-02-11 18:31:52</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
