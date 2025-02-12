@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_fix">
+    <sys_script_fix action="INSERT_OR_UPDATE">
+        <before>false</before>
+        <description>Copies all historical quantity to the new Quantity(total) field on the Operational Data table</description>
+        <name>Transition Quantity on Operational Data</name>
+        <record_for_rollback>true</record_for_rollback>
+        <script><![CDATA[var opGr = new GlideRecord("x_prop_pocm_operational_data");
+var ec = "quantity!=0";
+opGr.addEncodedQuery(ec);
+opGr.query();
+while(opGr.next()){
+	opGr.total = opGr.quantity;
+	opGr.update();
+}]]></script>
+        <sys_class_name>sys_script_fix</sys_class_name>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2025-02-12 21:41:26</sys_created_on>
+        <sys_id>ef8e41ff472bd2101e26acad416d434b</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Transition Quantity on Operational Data</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_script_fix_ef8e41ff472bd2101e26acad416d434b</sys_update_name>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-02-12 21:48:03</sys_updated_on>
+        <unloadable>false</unloadable>
+    </sys_script_fix>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>ef8e41ff472bd2101e26acad416d434b</id>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2025-02-12 21:41:26</sys_created_on>
+        <sys_id>871fc1ff472bd2101e26acad416d43a0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-02-12 21:41:26</sys_updated_on>
+        <table>sys_script_fix</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>
