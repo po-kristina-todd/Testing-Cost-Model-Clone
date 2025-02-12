@@ -25,5 +25,5 @@ If you find yourself unable to import your repository due to the presence of fil
    2.3 Re-import the application from source control
    Currently listed dependencies:
    * Fiscal Calendar
-   * Proven Optics Enablement
    * System Import Sets
+   * Proven Optics Enablement
