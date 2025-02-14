@@ -246,9 +246,8 @@ allocationUtil.prototype = {
             var allocationUnit = '';
 
             var operationalData = new GlideRecord('x_prop_pocm_operational_data');
-            if (operationalData.get(allocation.operational_data)) {
-
-                units = operationalData.quantity;
+            if (operationalData.get(allocation.getValue('operational_data'))) {
+                units = operationalData.total;
                 newSummaryRec.allocationUnit = operationalData.allocation_unit;
             } else {
                 units = parseFloat(percent);
@@ -297,6 +296,7 @@ allocationUtil.prototype = {
 
         while (costSummary.next()) {
             var totalAmount = parseFloat(costSummary.getAggregate('SUM', 'base_amount'));
+			var divider = parseFloat(costSummary.getAggregate('COUNT(DISTINCT', 'transaction_category'));
         }
 
         var totalUnitCount = 0;
@@ -311,11 +311,18 @@ allocationUtil.prototype = {
 		costSum.addAggregate('SUM', 'quantity');
         costSum.query();
         while (costSum.next()) {
-			totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'quantity'));
+			
+			//totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'quantity'));
 			//checking if unit type is percent.  Percent record is an application file
-			if (costSum.unit_type == "0d48015e1b94421089a011761a4bcb69") {
+			if (divider == 0){
+                totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'quantity'));
+            }
+            else {
+                totalUnitCount = (parseFloat(costSum.getAggregate('SUM', 'quantity'))/divider);
+            }
+            if (costSum.unit_type == "0d48015e1b94421089a011761a4bcb69") {
                 totalUnitCount = 100;
-            } 
+            }
         }
 
 
@@ -417,14 +424,14 @@ allocationUtil.prototype = {
             allocationGA.addQuery('allocation_rule', allocation.allocation_rule);
             allocationGA.query();
             while (allocationGA.next()) {
-                totalQuantity += parseFloat(allocationGA.operational_data.quantity);
+                totalQuantity += parseFloat(allocationGA.operational_data.total);
             }
 
             var allocationGR = new GlideRecord('x_prop_pocm_allocations');
             allocationGR.addQuery('allocation_rule', allocation.allocation_rule);
             allocationGR.query();
             while (allocationGR.next()) {
-                var allPercent = (allocationGR.operational_data.quantity / totalQuantity) * 100;
+                var allPercent = (allocationGR.operational_data.total / totalQuantity) * 100;
                 allocationGR.percentage = Math.floor(allPercent * 10000000000) / 10000000000;
                 allocationGR.update();
                 ruleTotal += Math.floor(allPercent * 10000000000) / 10000000000;
@@ -579,14 +586,14 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>196</sys_mod_count>
+        <sys_mod_count>202</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-02-07 21:47:04</sys_updated_on>
+        <sys_updated_on>2025-02-12 21:10:00</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>48fb62ca1bf23d504929fc451a4bcb73</id>
