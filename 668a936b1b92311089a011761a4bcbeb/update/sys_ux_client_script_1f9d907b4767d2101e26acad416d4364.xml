@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Cost Object Record desperate attempt version">cb9ddc3b4767d2101e26acad416d4348</macroponent>
+        <name>cost_object_description/items</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+function evaluateProperty({api, helpers}) {
+	return [
+    {
+        "label": "Segment",
+        "value": {
+            "type": "string",
+            "value": api.data.get_cost_object_gr.result.segment.displayValue,
+        }
+    },
+    
+    {
+        "label": "Source Table",
+        "value": {
+            "type": "string",
+            "value": api.data.get_cost_object_gr.result.source_table.displayValue,
+        }
+    },
+    {
+        "label": "Cost Model",
+        "value": {
+            "type": "string",
+            "value": api.data.get_cost_object_gr.result.cost_model.displayValue,
+        }
+    },
+    {
+        "label": "Cost Model Category",
+        "value": {
+            "type": "string",
+            "value": api.data.get_cost_object_gr.result.cost_object_category.displayValue,
+        }
+    }
+  
+  ];
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2025-02-12 18:05:11</sys_created_on>
+        <sys_id>1f9d907b4767d2101e26acad416d4364</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>cost_object_description/items</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_1f9d907b4767d2101e26acad416d4364</sys_update_name>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-02-12 18:05:11</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>

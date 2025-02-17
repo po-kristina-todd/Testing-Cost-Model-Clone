@@ -2,6 +2,7 @@
     <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
         <acl_failure_result/>
         <api_name>x_prop_pocm.Get Options for field dropdown</api_name>
+        <batch_exclude>false</batch_exclude>
         <description>Used to return a list of fields from the sys_dictionary table only</description>
         <mutates_server_data>false</mutates_server_data>
         <name>Get Options for field dropdown</name>
@@ -91,7 +92,7 @@
 
     var recordGr = new GlideRecord('sys_dictionary');
     recordGr.addEncodedQuery(encQuery);
-	recordGr.orderBy(label)
+	recordGr.orderBy(label);
     recordGr.query();
 
     while (recordGr.next()) {
@@ -115,13 +116,25 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-06-11 15:04:47</sys_created_on>
         <sys_id>ca3df8a41bf2c29089a011761a4bcbd7</sys_id>
-        <sys_mod_count>21</sys_mod_count>
+        <sys_mod_count>24</sys_mod_count>
         <sys_name>Get Options for field dropdown</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_ca3df8a41bf2c29089a011761a4bcbd7</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-09-04 21:49:52</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2025-01-07 16:53:40</sys_updated_on>
     </sys_ux_data_broker_transform>
+    <sys_translated_text action="delete_multiple" query="documentkey=ca3df8a41bf2c29089a011761a4bcbd7"/>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>ca3df8a41bf2c29089a011761a4bcbd7</id>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2025-01-06 21:23:13</sys_created_on>
+        <sys_id>df18a2371b3e92102bbfca292a4bcbff</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2025-01-06 21:23:13</sys_updated_on>
+        <table>sys_ux_data_broker_transform</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
 </record_update>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Allocation Rule Record [viewport] copy">79c2a705476f9e1066e221b4f16d430c</macroponent>
+        <name>button_8/disabled</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+function evaluateProperty({api, helpers}) {
+  var updatedMain = api.state.mainRecordObj.updated;
+  var percentage = api.state.totalPercent;
+  var mappings = api.state.percentObj;
+  var updatedMap = false;
+  for(let key in mappings){
+    if(mappings[key].updated){
+      updatedMap = true;
+    }
+  }
+  if((updatedMain || updatedMap) && (percentage <= 100)){
+    return false;
+  }
+	return true;
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2025-02-04 19:23:21</sys_created_on>
+        <sys_id>dec2af05476f9e1066e221b4f16d4321</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>button_8/disabled</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_dec2af05476f9e1066e221b4f16d4321</sys_update_name>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-02-04 19:23:21</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>
