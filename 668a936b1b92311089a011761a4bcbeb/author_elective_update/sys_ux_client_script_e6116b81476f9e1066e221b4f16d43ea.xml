@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Allocation Rule Record [viewport]">96112b81476f9e1066e221b4f16d43f0</macroponent>
+        <name>Check for Conflict</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({api, event, helpers, imports}) {
+
+    var conflict = api.data.check_valid_record.output[0];
+    if(conflict.sys){
+        api.setState('noConflict', false);
+        api.setState('canSave', true);
+    } 
+ 
+}
+]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2025-02-04 19:15:59</sys_created_on>
+        <sys_id>e6116b81476f9e1066e221b4f16d43ea</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Check for Conflict</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_e6116b81476f9e1066e221b4f16d43ea</sys_update_name>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-02-04 19:15:59</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>71cdf44fdb043554ae4c9027c5961937</instance_id>
+        <instance_name>ven06717</instance_name>
+        <name>sys_ux_client_script_e6116b81476f9e1066e221b4f16d43ea</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;
+    &lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;
+        &lt;controller_preset/&gt;
+        &lt;includes/&gt;
+        &lt;macroponent display_value="Allocation Rule Record [viewport]"&gt;96112b81476f9e1066e221b4f16d43f0&lt;/macroponent&gt;
+        &lt;name&gt;Check for Conflict&lt;/name&gt;
+        &lt;preset/&gt;
+        &lt;required_translations&gt;[]&lt;/required_translations&gt;
+        &lt;script&gt;&lt;![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({api, event, helpers, imports}) {
+
+    var conflict = api.data.check_valid_record.output[0];
+    if(conflict.sys){
+        api.setState('noConflict', false);
+        api.setState('canSave', true);
+    } 
+ 
+}
+]]&gt;&lt;/script&gt;
+        &lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;
+        &lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;Dana.Weiland&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2025-02-04 19:15:59&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;e6116b81476f9e1066e221b4f16d43ea&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;Check for Conflict&lt;/sys_name&gt;
+        &lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_ux_client_script_e6116b81476f9e1066e221b4f16d43ea&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;Dana.Weiland&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2025-02-04 19:15:59&lt;/sys_updated_on&gt;
+        &lt;target&gt;macroponent&lt;/target&gt;
+        &lt;type&gt;default&lt;/type&gt;
+    &lt;/sys_ux_client_script&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>1572599633</payload_hash>
+        <record_name>Check for Conflict</record_name>
+        <reverted_from/>
+        <source>02e6218b87e3d2107acac3c2debb35b6</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2025-02-10 15:30:58</sys_created_on>
+        <sys_id>6c27e10f87e3d2107acac3c2debb35f3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>194f07c31860000001</sys_recorded_at>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-02-10 15:30:58</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>2827e10f99e3d210d000eff21aaab4f3</update_guid>
+        <update_guid_history>2827e10f99e3d210d000eff21aaab4f3:0,e04dd861002f12106bdbba5c7c2f2f76:-358715963,0f24b3dd5e2b1210e83c213d906358ed:0,72323b1d312b1210b701f1703b5898fe:-358715963,d8af7b05a6a79e90c270dca6735e6748:1572599633</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2025-03-04 18:00:39</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>53449fa4800b45ddb85ba2a0a8d460f1</sys_id>
+        <sys_metadata>e6116b81476f9e1066e221b4f16d43ea</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Check for Conflict</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_e6116b81476f9e1066e221b4f16d43ea</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_e6116b81476f9e1066e221b4f16d43ea">6c27e10f87e3d2107acac3c2debb35f3</sys_update_version>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-03-04 18:00:39</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
