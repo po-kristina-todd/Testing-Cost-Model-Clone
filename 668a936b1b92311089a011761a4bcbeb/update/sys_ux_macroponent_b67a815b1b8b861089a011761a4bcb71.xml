@@ -7291,7 +7291,7 @@
                                                                                     }
                                                                                 },
                                                                                 "slot": null,
-                                                                                "styles": {}
+                                                                                "styles": null
                                                                             },
                                                                             {
                                                                                 "definition": {
@@ -7555,7 +7555,7 @@
                                                                                     }
                                                                                 },
                                                                                 "slot": null,
-                                                                                "styles": {}
+                                                                                "styles": null
                                                                             }
                                                                         ],
                                                                         "layout": {
@@ -13130,7 +13130,122 @@
         },
         "elementId": "allocation_unit_dropdown",
         "elementLabel": "Get Available Allocation Units",
-        "eventMappings": [],
+        "eventMappings": [
+            {
+                "eventMappingId": "cmhhwktjgvaaddvccddffiiaacclvffbddbbm",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_INITIATED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "cmhhwktjgvaaddvddddffiiaaeejjpggiildb",
+                        "type": "EVENT",
+                        "declarativeAction": null,
+                        "event": {
+                            "sysId": "32408b42ff7a10109046e490703bf176",
+                            "payload": {
+                                "type": "CLIENT_TRANSFORM_SCRIPT",
+                                "script": {
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconsole.log(\"Get Allocation Units initiated: \" + new Date())\n}",
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "scriptSysId": null,
+                                    "target": null
+                                }
+                            },
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                        },
+                        "operation": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_FETCH_INITIATED",
+                    "type": "UXEVENT"
+                }
+            },
+            {
+                "eventMappingId": "cmhhwkwhhhhnaaddvfddffiiaajjguotzvd",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "cmhhwkwhhhhnaaddvgddffiiaajjbbexpjhhi",
+                        "type": "EVENT",
+                        "declarativeAction": null,
+                        "event": {
+                            "sysId": "32408b42ff7a10109046e490703bf176",
+                            "payload": {
+                                "type": "CLIENT_TRANSFORM_SCRIPT",
+                                "script": {
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconsole.log(\"Get allocation units succeeded\" + new Date())\n}",
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "scriptSysId": null,
+                                    "target": null
+                                }
+                            },
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                        },
+                        "operation": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "type": "UXEVENT"
+                }
+            },
+            {
+                "eventMappingId": "cmhhwkwrjaaaddvsddffiiaaggtwqggxdaa",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_FAILED",
+                "sourceEventCorrelationId": null,
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "targetId": "cmhhwkwrjaaaddvtddffiiaavwqmlhhyaa",
+                        "type": "EVENT",
+                        "declarativeAction": null,
+                        "event": {
+                            "sysId": "32408b42ff7a10109046e490703bf176",
+                            "payload": {
+                                "type": "CLIENT_TRANSFORM_SCRIPT",
+                                "script": {
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconsole.log(\"Get allocation units failed\" + new Date())\n}",
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "scriptSysId": null,
+                                    "target": null
+                                }
+                            },
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                        },
+                        "operation": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "broker": null
+                    }
+                ],
+                "sourceEventDefinition": {
+                    "id": null,
+                    "apiName": "sn_uxf.DATA_FETCH_FAILED",
+                    "type": "UXEVENT"
+                }
+            }
+        ],
         "inputValues": {
             "idField": {
                 "type": "JSON_LITERAL",
@@ -13336,6 +13451,7 @@
         <description/>
         <disable_auto_reflow>false</disable_auto_reflow>
         <dispatched_events>e6e888dc1bde4a1489a011761a4bcbec,033225811bae82504929fc451a4bcb39,3bc0e5981bdf4e504929fc451a4bcb71,bbc0e5981bdf4e504929fc451a4bcb71</dispatched_events>
+        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -14087,14 +14203,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 15:21:42</sys_created_on>
         <sys_id>b67a815b1b8b861089a011761a4bcb71</sys_id>
-        <sys_mod_count>589</sys_mod_count>
+        <sys_mod_count>592</sys_mod_count>
         <sys_name>Import-Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_b67a815b1b8b861089a011761a4bcb71</sys_update_name>
-        <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2025-02-26 00:01:47</sys_updated_on>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2025-03-06 00:09:32</sys_updated_on>
     </sys_ux_macroponent>
-    <sys_translated_text action="delete_multiple" query="documentkey=b67a815b1b8b861089a011761a4bcb71"/>
 </record_update>
