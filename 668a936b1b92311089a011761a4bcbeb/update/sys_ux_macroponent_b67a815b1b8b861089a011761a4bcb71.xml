@@ -1652,13 +1652,14 @@
                                                                             "value": false
                                                                         },
                                                                         "items": {
-                                                                            "binding": {
-                                                                                "address": [
-                                                                                    "allocation_unit_dropdown",
-                                                                                    "output"
-                                                                                ]
-                                                                            },
-                                                                            "type": "DATA_OUTPUT_BINDING"
+                                                                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                            "script": {
+                                                                                "apiVersion": "2.0.0",
+                                                                                "controllerElementId": null,
+                                                                                "inlineScript": null,
+                                                                                "scriptSysId": "745331ee1b0ce21072d325cb234bcbcb",
+                                                                                "target": null
+                                                                            }
                                                                         },
                                                                         "itemsListConstrain": {
                                                                             "type": "JSON_LITERAL",
@@ -7291,7 +7292,7 @@
                                                                                     }
                                                                                 },
                                                                                 "slot": null,
-                                                                                "styles": {}
+                                                                                "styles": null
                                                                             },
                                                                             {
                                                                                 "definition": {
@@ -7555,7 +7556,7 @@
                                                                                     }
                                                                                 },
                                                                                 "slot": null,
-                                                                                "styles": {}
+                                                                                "styles": null
                                                                             }
                                                                         ],
                                                                         "layout": {
@@ -13033,6 +13034,24 @@
                         },
                         "targetId": "cmaaclddddsaajjgdddffhhvxkmfffbbbh",
                         "type": "DATABROKER_OP"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": {
+                            "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                            "operationName": "REFRESH",
+                            "parentResourceId": "look_up_transform_mappings_records",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "targetId": "naaeeddteehhfYhhBaajjfjjwQPUXkeehhgGt",
+                        "type": "DATABROKER_OP"
                     }
                 ]
             }
@@ -13104,42 +13123,6 @@
             }
         },
         "readEvaluationMode": "EAGER"
-    },
-    {
-        "definition": {
-            "id": "86cab34c1b9e4a1489a011761a4bcb20",
-            "type": "TRANSFORM"
-        },
-        "elementId": "allocation_unit_dropdown",
-        "elementLabel": "Get Available Allocation Units",
-        "eventMappings": [],
-        "inputValues": {
-            "idField": {
-                "type": "JSON_LITERAL",
-                "value": "sys_id"
-            },
-            "includeEmpty": {
-                "type": "JSON_LITERAL",
-                "value": ""
-            },
-            "labelField": {
-                "type": "JSON_LITERAL",
-                "value": "name"
-            },
-            "query": {
-                "binding": {
-                    "address": [
-                        "allocationUnitQuery"
-                    ]
-                },
-                "type": "STATE_BINDING"
-            },
-            "tableName": {
-                "type": "JSON_LITERAL",
-                "value": "x_prop_pocm_allocation_unit"
-            }
-        },
-        "readEvaluationMode": "EXPLICIT"
     },
     {
         "definition": {
@@ -13313,13 +13296,67 @@
             }
         },
         "readEvaluationMode": "EXPLICIT"
+    },
+    {
+        "elementId": "get_allocation_units",
+        "elementLabel": "Get Allocation Units",
+        "readEvaluationMode": "EAGER",
+        "definition": {
+            "id": "b997a84053021010cbc2ddeeff7b1228",
+            "type": "COMPOSITE"
+        },
+        "inputValues": {
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_pocm_allocation_unit"
+            },
+            "encodedQuery": {
+                "type": "STATE_BINDING",
+                "binding": {
+                    "address": [
+                        "allocationUnitQuery"
+                    ]
+                }
+            },
+            "returnFields": {
+                "type": "JSON_LITERAL",
+                "value": "name,sys_id"
+            },
+            "orderBy": {
+                "type": "JSON_LITERAL"
+            },
+            "sortType": {
+                "type": "JSON_LITERAL",
+                "value": "asc"
+            },
+            "limit": {
+                "type": "JSON_LITERAL",
+                "value": "1000"
+            },
+            "offset": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "queryCategory": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "returnFieldMetadata": {
+                "type": "JSON_LITERAL",
+                "value": false
+            }
+        },
+        "eventMappings": []
     }
 ]</data>
         <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
         <dispatched_events>e6e888dc1bde4a1489a011761a4bcbec,033225811bae82504929fc451a4bcb39,3bc0e5981bdf4e504929fc451a4bcb71,bbc0e5981bdf4e504929fc451a4bcb71</dispatched_events>
+        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
+        <form_factors>{}</form_factors>
         <handled_events>282f2ca51bdac21089a011761a4bcbc9,c40ff3651bd0d6504929fc451a4bcbc5</handled_events>
         <interactions/>
         <interfaces/>
@@ -13780,6 +13817,7 @@
         <root_component_config/>
         <root_component_definition/>
         <schema_version>1.0.0</schema_version>
+        <state_persistence_config/>
         <state_properties>[
     {
         "fieldType": "boolean",
@@ -14066,14 +14104,13 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 15:21:42</sys_created_on>
         <sys_id>b67a815b1b8b861089a011761a4bcb71</sys_id>
-        <sys_mod_count>588</sys_mod_count>
+        <sys_mod_count>593</sys_mod_count>
         <sys_name>Import-Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_b67a815b1b8b861089a011761a4bcb71</sys_update_name>
-        <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2025-01-30 16:48:37</sys_updated_on>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2025-03-06 00:30:04</sys_updated_on>
     </sys_ux_macroponent>
-    <sys_translated_text action="delete_multiple" query="documentkey=b67a815b1b8b861089a011761a4bcb71"/>
 </record_update>

@@ -8,33 +8,33 @@
         <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" read_only="true" type="string"/>
         <element choice="1" label="Source" max_length="40" name="source" type="choice">
             <choice>
-                <element inactive_on_update="false" label="AI Generated" sequence="1" value="ai_generated"/>
                 <element inactive_on_update="false" label="User Created" sequence="2" value="user_created"/>
                 <element hint="Out of the Box" inactive_on_update="false" label="OOTB" sequence="0" value="ootb"/>
+                <element inactive_on_update="false" label="AI Generated" sequence="1" value="ai_generated"/>
             </choice>
         </element>
         <element choice="1" default="draft" label="State" max_length="40" name="state" read_only="true" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Approved" sequence="1" value="approved"/>
                 <element inactive_on_update="false" label="Draft" sequence="0" value="draft"/>
+                <element inactive_on_update="false" label="Approved" sequence="1" value="approved"/>
             </choice>
         </element>
         <element default="true" label="Active" max_length="40" name="active" type="boolean"/>
-        <element label="Cost Model" mandatory="true" max_length="32" name="cost_model" reference="x_prop_pocm_cost_model" reference_cascade_rule="cascade" type="reference"/>
+        <element attributes="readonly_clickthrough=true" label="Cost Model" mandatory="true" max_length="32" name="cost_model" reference="x_prop_pocm_cost_model" reference_cascade_rule="cascade" type="reference"/>
         <element default="0" label="Percent Mapped" max_length="40" name="percent_allocated" read_only="true" type="float"/>
         <element choice="1" label="Priority" mandatory="true" max_length="40" name="priority" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Fourth" sequence="3" value="4"/>
-                <element inactive_on_update="false" label="Second" sequence="1" value="2"/>
                 <element inactive_on_update="false" label="Third" sequence="2" value="3"/>
                 <element inactive_on_update="false" label="First" sequence="0" value="1"/>
+                <element inactive_on_update="false" label="Fourth" sequence="3" value="4"/>
+                <element inactive_on_update="false" label="Second" sequence="1" value="2"/>
             </choice>
         </element>
         <element choice="3" default="user_created" label="Created Method" max_length="40" name="created_method" read_only="true" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Out of the Box" value="out_of_the_box"/>
                 <element inactive_on_update="false" label="User Created" value="user_created"/>
                 <element inactive_on_update="false" label="AI Generated" value="ai_generated"/>
+                <element inactive_on_update="false" label="Out of the Box" value="out_of_the_box"/>
             </choice>
         </element>
         <index name="index">
