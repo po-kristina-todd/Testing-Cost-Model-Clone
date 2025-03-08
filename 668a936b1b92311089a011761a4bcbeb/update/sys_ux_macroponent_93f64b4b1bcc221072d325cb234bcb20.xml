@@ -1092,6 +1092,60 @@
                                                         "apiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#PREVIEW_RECORD",
                                                         "type": "UXEVENT"
                                                     }
+                                                },
+                                                {
+                                                    "eventMappingId": "eeddvxYHPxhhDEddeeeddPEKbbCrxVtqv",
+                                                    "isConfiguration": false,
+                                                    "offRowStorageId": null,
+                                                    "sourceEventApiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#CREATE_NEW_RECORD",
+                                                    "sourceEventCorrelationId": null,
+                                                    "sourceEventSysId": null,
+                                                    "targets": [
+                                                        {
+                                                            "targetId": "JYwiiOvfwDkywjjpEKiiiERiYKO",
+                                                            "type": "CLIENT_SCRIPT",
+                                                            "declarativeAction": null,
+                                                            "event": null,
+                                                            "operation": null,
+                                                            "clientScript": {
+                                                                "sysId": "56b884571b84621072d325cb234bcb3a",
+                                                                "payload": {
+                                                                    "type": "JSON_LITERAL",
+                                                                    "value": {}
+                                                                }
+                                                            },
+                                                            "conditional": null,
+                                                            "broker": null
+                                                        },
+                                                        {
+                                                            "targetId": "LlvjjjeehhVGCEeehhZjjVIJSoSjNldD",
+                                                            "type": "EVENT",
+                                                            "declarativeAction": null,
+                                                            "event": {
+                                                                "sysId": "bbf6cfc71bcc221072d325cb234bcb2a",
+                                                                "payload": {
+                                                                    "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                    "script": {
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: event.payload.table ,\n\t\t\tsysId: event.payload.sysId \n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: \"New Record\",\n\t\texternal: {\t},\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                        "apiVersion": "1.0.0",
+                                                                        "controllerElementId": null,
+                                                                        "scriptSysId": null,
+                                                                        "target": null
+                                                                    }
+                                                                },
+                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_93f64b4b1bcc221072d325cb234bcb20"
+                                                            },
+                                                            "operation": null,
+                                                            "clientScript": null,
+                                                            "conditional": null,
+                                                            "broker": null
+                                                        }
+                                                    ],
+                                                    "sourceEventDefinition": {
+                                                        "id": null,
+                                                        "apiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#CREATE_NEW_RECORD",
+                                                        "type": "UXEVENT"
+                                                    }
                                                 }
                                             ],
                                             "slot": null,
@@ -5628,13 +5682,13 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2025-03-07 19:01:09</sys_created_on>
         <sys_id>93f64b4b1bcc221072d325cb234bcb20</sys_id>
-        <sys_mod_count>17</sys_mod_count>
+        <sys_mod_count>20</sys_mod_count>
         <sys_name>Standard Record Template</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_93f64b4b1bcc221072d325cb234bcb20</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-03-08 00:07:32</sys_updated_on>
+        <sys_updated_on>2025-03-08 00:22:24</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
