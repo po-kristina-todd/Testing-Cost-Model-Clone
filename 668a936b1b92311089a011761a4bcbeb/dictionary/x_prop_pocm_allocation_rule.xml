@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element audit="true" db_object_id="5275e19d1b26f5104929fc451a4bcb83" label="Allocation Rule" max_length="40" name="x_prop_pocm_allocation_rule" type="collection">
-        <element label="Active To" max_length="32" name="active_to" reference="fiscal_period" type="reference"/>
-        <element attributes="readonly_clickthrough=true" label="From Cost Object" mandatory="true" max_length="32" name="from_cost_object" reference="x_prop_pocm_cost_object" reference_qual="javascript:'segment.cost_model=' + current.cost_model" type="reference" use_reference_qualifier="advanced"/>
-        <element label="Short Description" max_length="60" name="short_description" type="string"/>
         <element label="Active" max_length="40" name="active" read_only="true" type="boolean"/>
-        <element label="Allocation Unit" mandatory="true" max_length="32" name="allocation_unit" reference="x_prop_pocm_allocation_unit" reference_qual="javascript:'allocation_methodology=' +current.allocation_methodology" type="reference" use_reference_qualifier="advanced"/>
-        <element label="Allocation Methodology" mandatory="true" max_length="32" name="allocation_methodology" reference="x_prop_pocm_allocation_methodology" type="reference"/>
+        <element label="Confirmation Date" max_length="40" name="confirmation_date" read_only="true" type="glide_date"/>
         <element label="Import Source" max_length="80" name="import_source" read_only="true" type="string"/>
         <element choice="1" default="draft" label="State" max_length="40" name="state" read_only="true" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Draft" sequence="1" value="draft"/>
                 <element inactive_on_update="false" label="Approved" sequence="2" value="approved"/>
+                <element inactive_on_update="false" label="Draft" sequence="1" value="draft"/>
             </choice>
         </element>
-        <element label="Confirmation Date" max_length="40" name="confirmation_date" read_only="true" type="glide_date"/>
-        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" display="true" label="Allocation Rule ID" max_length="40" name="number" read_only="true" type="string"/>
-        <element label="Active From" max_length="32" name="active_from" reference="fiscal_period" type="reference"/>
+        <element label="Active To" max_length="32" name="active_to" reference="fiscal_period" type="reference"/>
         <element attributes="readonly_clickthrough=true" label="Cost Model" mandatory="true" max_length="32" name="cost_model" reference="x_prop_pocm_cost_model" reference_cascade_rule="cascade" type="reference"/>
+        <element attributes="readonly_clickthrough=true" label="From Cost Object" mandatory="true" max_length="32" name="from_cost_object" reference="x_prop_pocm_cost_object" reference_qual="javascript:'segment.cost_model=' + current.cost_model" type="reference" use_reference_qualifier="advanced"/>
+        <element label="Short Description" max_length="200" name="short_description" type="string"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" display="true" label="Allocation Rule ID" max_length="40" name="number" read_only="true" type="string"/>
+        <element label="Allocation Methodology" mandatory="true" max_length="32" name="allocation_methodology" reference="x_prop_pocm_allocation_methodology" type="reference"/>
+        <element label="Allocation Unit" mandatory="true" max_length="32" name="allocation_unit" reference="x_prop_pocm_allocation_unit" reference_qual="javascript:'allocation_methodology=' +current.allocation_methodology" type="reference" use_reference_qualifier="advanced"/>
+        <element label="Active From" max_length="32" name="active_from" reference="fiscal_period" type="reference"/>
         <element attributes="scale=7" label="Percent Allocated" max_length="40" name="percent_allocated" read_only="true" type="float"/>
         <index name="index">
             <element name="active_from"/>
