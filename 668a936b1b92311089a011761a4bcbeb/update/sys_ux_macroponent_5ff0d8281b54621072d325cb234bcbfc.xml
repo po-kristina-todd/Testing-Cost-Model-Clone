@@ -209,7 +209,7 @@
                                 "elementLabel": "Open Record Button",
                                 "eventMappings": [
                                     {
-                                        "eventMappingId": "cmffulwskbbaaaacceewhhiibfzmeehlpg",
+                                        "eventMappingId": "cmggabjggeejaaaaaaccnljjeegghhsmeegun",
                                         "isConfiguration": false,
                                         "offRowStorageId": null,
                                         "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
@@ -227,12 +227,12 @@
                                                 "conditional": null,
                                                 "declarativeAction": null,
                                                 "event": {
-                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_cb928bc01b1ca61072d325cb234bcb00",
+                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_5ff0d8281b54621072d325cb234bcbfc",
                                                     "payload": {
                                                         "script": {
                                                             "apiVersion": "1.0.0",
                                                             "controllerElementId": null,
-                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: api.data.record.popoverNavigation.payload.fields,\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Loading...\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: api.data.record.popoverNavigation.payload.fields,\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Loading...\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: \"current\",\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                             "scriptSysId": null,
                                                             "target": null
                                                         },
@@ -241,7 +241,7 @@
                                                     "sysId": "1e5a7e8083942210d44ee290ceaad383"
                                                 },
                                                 "operation": null,
-                                                "targetId": "cmiiddjccaaqiaaffmhhddffhhqddevnyffsee",
+                                                "targetId": "cveeddyWPfTDEcBjjjgOjggffggEnAu",
                                                 "type": "EVENT"
                                             }
                                         ]
@@ -254,7 +254,8 @@
                                 "preset": {
                                     "controllerElementId": "record",
                                     "disabledEventTargetIds": [
-                                        "cmffulwskbbaaaaccffwhhiibbbloccgrfii"
+                                        "cmffulwskbbaaaaccffwhhiibbbloccgrfii",
+                                        "cmggabjggeejaaaaaaddnljjeeeevcdhgon"
                                     ],
                                     "id": "2c9b775ba59d59482acacfd67c793517"
                                 },
@@ -1366,12 +1367,11 @@
                                 "overrides": {
                                     "composition": [
                                         {
-                                            "elementId": "list_related",
                                             "definition": {
                                                 "id": "3e6ce775e9b2140536acf1276b4d20bc",
                                                 "type": "MACROPONENT"
                                             },
-                                            "preset": null,
+                                            "elementId": "list_related",
                                             "elementLabel": "list Related",
                                             "eventMappings": [
                                                 {
@@ -1417,60 +1417,6 @@
                                                     ]
                                                 },
                                                 {
-                                                    "eventMappingId": "cmiiddjffbbsgaaffowddffhhqfndusssp",
-                                                    "isConfiguration": false,
-                                                    "offRowStorageId": null,
-                                                    "sourceEventApiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#CREATE_NEW_RECORD",
-                                                    "sourceEventCorrelationId": null,
-                                                    "sourceEventDefinition": {
-                                                        "apiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#CREATE_NEW_RECORD",
-                                                        "id": null,
-                                                        "type": "UXEVENT"
-                                                    },
-                                                    "sourceEventSysId": null,
-                                                    "targets": [
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": null,
-                                                            "conditional": null,
-                                                            "declarativeAction": null,
-                                                            "event": {
-                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_cb928bc01b1ca61072d325cb234bcb00",
-                                                                "payload": {
-                                                                    "script": {
-                                                                        "apiVersion": "1.0.0",
-                                                                        "controllerElementId": null,
-                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: event.payload.table,\n\t\t\tsysId: event.payload.sysId,\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
-                                                                        "scriptSysId": null,
-                                                                        "target": null
-                                                                    },
-                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
-                                                                },
-                                                                "sysId": "1e5a7e8083942210d44ee290ceaad383"
-                                                            },
-                                                            "operation": null,
-                                                            "targetId": "cmiiddjffbbsgaaffoxddffhhqenweetihaa",
-                                                            "type": "EVENT"
-                                                        },
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": {
-                                                                "payload": {
-                                                                    "type": "JSON_LITERAL",
-                                                                    "value": {}
-                                                                },
-                                                                "sysId": "93928fc01b1ca61072d325cb234bcb07"
-                                                            },
-                                                            "conditional": null,
-                                                            "declarativeAction": null,
-                                                            "event": null,
-                                                            "operation": null,
-                                                            "targetId": "cmiiddjggpbbvaaggaawddffhhqhheecaaccbrd",
-                                                            "type": "CLIENT_SCRIPT"
-                                                        }
-                                                    ]
-                                                },
-                                                {
                                                     "eventMappingId": "cmiiddjjjsiiiaaggddoddffhhqhheeekjjjmbb",
                                                     "isConfiguration": false,
                                                     "offRowStorageId": null,
@@ -1489,12 +1435,12 @@
                                                             "conditional": null,
                                                             "declarativeAction": null,
                                                             "event": {
-                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_cb928bc01b1ca61072d325cb234bcb00",
+                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_5ff0d8281b54621072d325cb234bcbfc",
                                                                 "payload": {
                                                                     "script": {
                                                                         "apiVersion": "1.0.0",
                                                                         "controllerElementId": null,
-                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: event.payload.table,\n\t\t\tsysId: event.payload.sys_id,\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Loading...\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: event.payload.table,\n\t\t\tsysId: event.payload.sys_id,\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Loading...\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: \"current\",\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                         "scriptSysId": null,
                                                                         "target": null
                                                                     },
@@ -1505,22 +1451,6 @@
                                                             "operation": null,
                                                             "targetId": "cmiiddjjjsiijaaggddpddffhhqggkgytkaahh",
                                                             "type": "EVENT"
-                                                        },
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": {
-                                                                "payload": {
-                                                                    "type": "JSON_LITERAL",
-                                                                    "value": {}
-                                                                },
-                                                                "sysId": "93928fc01b1ca61072d325cb234bcb07"
-                                                            },
-                                                            "conditional": null,
-                                                            "declarativeAction": null,
-                                                            "event": null,
-                                                            "operation": null,
-                                                            "targetId": "cmiiddjayoeaaggeewddffhhqliiqggggaal",
-                                                            "type": "CLIENT_SCRIPT"
                                                         }
                                                     ]
                                                 }
@@ -1534,11 +1464,180 @@
                                             "isNonDestructive": false,
                                             "items": [],
                                             "overrides": null,
+                                            "preset": null,
                                             "propertyValues": {
-                                                "table": {
+                                                "actionConfigId": {
                                                     "binding": {
                                                         "address": [
-                                                            "table"
+                                                            "actionConfigId"
+                                                        ],
+                                                        "category": "app"
+                                                    },
+                                                    "type": "CONTEXT_BINDING"
+                                                },
+                                                "columns": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": ""
+                                                },
+                                                "daClientActionContract": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": null
+                                                },
+                                                "fixedQuery": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "fixedQuery"
+                                                        ],
+                                                        "category": "value"
+                                                    },
+                                                    "type": "REPEATER_ITEM_BINDING"
+                                                },
+                                                "groupByField": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": ""
+                                                },
+                                                "hideCheckboxHover": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": true
+                                                },
+                                                "hideColumnGrouping": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "hideColumnReorder": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "hideColumnResizing": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": true
+                                                },
+                                                "hideDeclarativeActions": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "hideDotwalk": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "hideHighlightContent": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "hideHighlightedValues": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "hideInlineEditing": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "hideLinks": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "hideNextPage": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "hidePanelAdvanced": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "hidePanelConditionDelete": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "hidePanelFooter": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "hidePanelRestore": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "hidePersonalization": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "hidePreviousPage": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "hideSelectAll": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": true
+                                                },
+                                                "hideUnnecessaryRowSelectors": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": true
+                                                },
+                                                "highlightContent": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": {
+                                                        "color": "",
+                                                        "patterns": []
+                                                    }
+                                                },
+                                                "highlightedValueConfigId": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": ""
+                                                },
+                                                "isParentNewRecord": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "isParentNewRecord"
+                                                        ],
+                                                        "category": "value"
+                                                    },
+                                                    "type": "REPEATER_ITEM_BINDING"
+                                                },
+                                                "isParentReadOnly": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "isParentReadOnly"
+                                                        ],
+                                                        "category": "value"
+                                                    },
+                                                    "type": "REPEATER_ITEM_BINDING"
+                                                },
+                                                "limit": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": 20
+                                                },
+                                                "listTitle": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "displayName"
+                                                        ],
+                                                        "category": "value"
+                                                    },
+                                                    "type": "REPEATER_ITEM_BINDING"
+                                                },
+                                                "maxCharLimit": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": 4000
+                                                },
+                                                "maxColumns": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": 0
+                                                },
+                                                "nrlLandmark": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": true
+                                                },
+                                                "overrideWordWrapUserPref": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "page": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": 1
+                                                },
+                                                "parentRecordSysId": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "parentRecordSysId"
                                                         ],
                                                         "category": "value"
                                                     },
@@ -1552,41 +1651,6 @@
                                                         "category": "value"
                                                     },
                                                     "type": "REPEATER_ITEM_BINDING"
-                                                },
-                                                "parentRecordSysId": {
-                                                    "binding": {
-                                                        "address": [
-                                                            "parentRecordSysId"
-                                                        ],
-                                                        "category": "value"
-                                                    },
-                                                    "type": "REPEATER_ITEM_BINDING"
-                                                },
-                                                "fixedQuery": {
-                                                    "binding": {
-                                                        "address": [
-                                                            "fixedQuery"
-                                                        ],
-                                                        "category": "value"
-                                                    },
-                                                    "type": "REPEATER_ITEM_BINDING"
-                                                },
-                                                "view": {
-                                                    "binding": {
-                                                        "address": [
-                                                            "view"
-                                                        ],
-                                                        "category": "value"
-                                                    },
-                                                    "type": "REPEATER_ITEM_BINDING"
-                                                },
-                                                "columns": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": ""
-                                                },
-                                                "maxColumns": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": 0
                                                 },
                                                 "query": {
                                                     "transform": {
@@ -1621,134 +1685,21 @@
                                                     },
                                                     "type": "CLIENT_TRANSFORM"
                                                 },
-                                                "groupByField": {
+                                                "recordSelectedQuery": {
                                                     "type": "JSON_LITERAL",
                                                     "value": ""
                                                 },
-                                                "hideHighlightedValues": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "highlightedValueConfigId": {
+                                                "recordSelectedSysId": {
                                                     "type": "JSON_LITERAL",
                                                     "value": ""
                                                 },
-                                                "hideHighlightContent": {
+                                                "recordSelectedTable": {
                                                     "type": "JSON_LITERAL",
-                                                    "value": false
+                                                    "value": ""
                                                 },
-                                                "highlightContent": {
+                                                "recordSelectedView": {
                                                     "type": "JSON_LITERAL",
-                                                    "value": {
-                                                        "color": "",
-                                                        "patterns": []
-                                                    }
-                                                },
-                                                "hideLinks": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "wordWrap": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "overrideWordWrapUserPref": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "maxCharLimit": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": 4000
-                                                },
-                                                "hidePersonalization": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "hideDotwalk": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "hideColumnReorder": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "hideColumnGrouping": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "hideSelectAll": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": true
-                                                },
-                                                "hideCheckboxHover": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": true
-                                                },
-                                                "hideUnnecessaryRowSelectors": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": true
-                                                },
-                                                "hideColumnResizing": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": true
-                                                },
-                                                "nrlLandmark": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": true
-                                                },
-                                                "listTitle": {
-                                                    "binding": {
-                                                        "address": [
-                                                            "displayName"
-                                                        ],
-                                                        "category": "value"
-                                                    },
-                                                    "type": "REPEATER_ITEM_BINDING"
-                                                },
-                                                "hideDeclarativeActions": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "actionConfigId": {
-                                                    "binding": {
-                                                        "address": [
-                                                            "actionConfigId"
-                                                        ],
-                                                        "category": "app"
-                                                    },
-                                                    "type": "CONTEXT_BINDING"
-                                                },
-                                                "hidePanelFooter": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "hidePanelRestore": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "hidePanelAdvanced": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "hidePanelConditionDelete": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "hidePreviousPage": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "hideNextPage": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
-                                                },
-                                                "limit": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": 20
-                                                },
-                                                "hideInlineEditing": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": false
+                                                    "value": ""
                                                 },
                                                 "refreshRequested": {
                                                     "binding": {
@@ -1768,47 +1719,27 @@
                                                     },
                                                     "type": "REPEATER_ITEM_BINDING"
                                                 },
-                                                "isParentReadOnly": {
+                                                "table": {
                                                     "binding": {
                                                         "address": [
-                                                            "isParentReadOnly"
+                                                            "table"
                                                         ],
                                                         "category": "value"
                                                     },
                                                     "type": "REPEATER_ITEM_BINDING"
                                                 },
-                                                "isParentNewRecord": {
+                                                "view": {
                                                     "binding": {
                                                         "address": [
-                                                            "isParentNewRecord"
+                                                            "view"
                                                         ],
                                                         "category": "value"
                                                     },
                                                     "type": "REPEATER_ITEM_BINDING"
                                                 },
-                                                "daClientActionContract": {
+                                                "wordWrap": {
                                                     "type": "JSON_LITERAL",
-                                                    "value": null
-                                                },
-                                                "page": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": 1
-                                                },
-                                                "recordSelectedQuery": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": ""
-                                                },
-                                                "recordSelectedSysId": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": ""
-                                                },
-                                                "recordSelectedTable": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": ""
-                                                },
-                                                "recordSelectedView": {
-                                                    "type": "JSON_LITERAL",
-                                                    "value": ""
+                                                    "value": false
                                                 }
                                             },
                                             "slot": null,
@@ -1862,37 +1793,37 @@
                                                     "offRowStorageId": null,
                                                     "sourceEventApiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#PREVIEW_RECORD",
                                                     "sourceEventCorrelationId": null,
+                                                    "sourceEventDefinition": {
+                                                        "apiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#PREVIEW_RECORD",
+                                                        "id": null,
+                                                        "type": "UXEVENT"
+                                                    },
                                                     "sourceEventSysId": null,
                                                     "targets": [
                                                         {
-                                                            "targetId": "baaaKnfyWAUFjjjsiiAmWcejddCbb",
-                                                            "type": "EVENT",
-                                                            "declarativeAction": null,
-                                                            "event": {
-                                                                "sysId": "1e5a7e8083942210d44ee290ceaad383",
-                                                                "payload": {
-                                                                    "type": "CLIENT_TRANSFORM_SCRIPT",
-                                                                    "script": {
-                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: event.payload.table,\n\t\t\tsysId: event.payload.sys_id,\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Loading...\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
-                                                                        "apiVersion": "1.0.0",
-                                                                        "controllerElementId": null,
-                                                                        "scriptSysId": null,
-                                                                        "target": null
-                                                                    }
-                                                                },
-                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_cb928bc01b1ca61072d325cb234bcb00"
-                                                            },
-                                                            "operation": null,
+                                                            "broker": null,
                                                             "clientScript": null,
                                                             "conditional": null,
-                                                            "broker": null
+                                                            "declarativeAction": null,
+                                                            "event": {
+                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_5ff0d8281b54621072d325cb234bcbfc",
+                                                                "payload": {
+                                                                    "script": {
+                                                                        "apiVersion": "1.0.0",
+                                                                        "controllerElementId": null,
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: event.payload.table,\n\t\t\tsysId: event.payload.sys_id,\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Loading...\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: \"current\",\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                        "scriptSysId": null,
+                                                                        "target": null
+                                                                    },
+                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                },
+                                                                "sysId": "1e5a7e8083942210d44ee290ceaad383"
+                                                            },
+                                                            "operation": null,
+                                                            "targetId": "baaaKnfyWAUFjjjsiiAmWcejddCbb",
+                                                            "type": "EVENT"
                                                         }
-                                                    ],
-                                                    "sourceEventDefinition": {
-                                                        "id": null,
-                                                        "apiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#PREVIEW_RECORD",
-                                                        "type": "UXEVENT"
-                                                    }
+                                                    ]
                                                 }
                                             ],
                                             "extensionPoints": [],
@@ -3209,7 +3140,7 @@
                                 "apiVersion": "2.0.0",
                                 "controllerElementId": null,
                                 "inlineScript": null,
-                                "scriptSysId": "43928bc01b1ca61072d325cb234bcb05",
+                                "scriptSysId": "6ff01c281b54621072d325cb234bcb00",
                                 "target": null
                             },
                             "type": "CLIENT_TRANSFORM_SCRIPT"
@@ -3836,80 +3767,28 @@
                                                                 "sourceEventSysId": null,
                                                                 "targets": [
                                                                     {
-                                                                        "targetId": "cliicciikqfeeaabbggeeddbhhtsgloywfjj",
-                                                                        "type": "DATABROKER_OP",
+                                                                        "broker": null,
+                                                                        "clientScript": null,
+                                                                        "conditional": null,
                                                                         "declarativeAction": null,
                                                                         "event": null,
                                                                         "operation": {
                                                                             "dataBrokerId": "029f04e053610110ac9bddeeff7b1294",
-                                                                            "payload": {
-                                                                                "type": "MAP_CONTAINER",
-                                                                                "container": {
-                                                                                    "route": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": "standard-record"
-                                                                                    },
-                                                                                    "fields": {
-                                                                                        "container": {
-                                                                                            "sysId": {
-                                                                                                "binding": {
-                                                                                                    "address": [
-                                                                                                        "item",
-                                                                                                        "data",
-                                                                                                        "sysId"
-                                                                                                    ]
-                                                                                                },
-                                                                                                "type": "EVENT_PAYLOAD_BINDING"
-                                                                                            },
-                                                                                            "table": {
-                                                                                                "binding": {
-                                                                                                    "address": [
-                                                                                                        "item",
-                                                                                                        "data",
-                                                                                                        "table"
-                                                                                                    ]
-                                                                                                },
-                                                                                                "type": "EVENT_PAYLOAD_BINDING"
-                                                                                            }
-                                                                                        },
-                                                                                        "type": "MAP_CONTAINER"
-                                                                                    },
-                                                                                    "params": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "redirect": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "passiveNavigation": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "title": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "multiInstField": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "targetRoute": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "external": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    }
-                                                                                }
-                                                                            },
                                                                             "operationName": "RECORD#NAV_ITEM_SELECTED",
-                                                                            "parentResourceId": "record"
+                                                                            "parentResourceId": "record",
+                                                                            "payload": {
+                                                                                "script": {
+                                                                                    "apiVersion": "1.0.0",
+                                                                                    "controllerElementId": null,
+                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\tsysId: event.payload.item.data.sysId ,\n\t\t\ttable: event.payload.item.data.table \n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: \"current\",\n\t\texternal: null\n\t};\n}",
+                                                                                    "scriptSysId": null,
+                                                                                    "target": null
+                                                                                },
+                                                                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                            }
                                                                         },
-                                                                        "clientScript": null,
-                                                                        "conditional": null,
-                                                                        "broker": null
+                                                                        "targetId": "cliicciikqfeeaabbggeeddbhhtsgloywfjj",
+                                                                        "type": "DATABROKER_OP"
                                                                     }
                                                                 ]
                                                             }
@@ -5677,8 +5556,7 @@
 ]</data>
         <description/>
         <disable_auto_reflow>false</disable_auto_reflow>
-        <dispatched_events>17928fc01b1ca61072d325cb234bcb0c</dispatched_events>
-        <events/>
+        <dispatched_events>ebf01c281b54621072d325cb234bcb23</dispatched_events>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -5773,7 +5651,7 @@
     "version": "3.0.0"
 }</layout>
         <macroponent_dependencies/>
-        <name>Standard Record Template (Washington DC - Reparent)</name>
+        <name>Standard Record Template (Washington DC Reparent) </name>
         <output_prop_mapping/>
         <props>[
     {
@@ -5978,15 +5856,16 @@
         <state_properties>[]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>reece.poulsen</sys_created_by>
-        <sys_created_on>2025-03-10 21:15:56</sys_created_on>
-        <sys_id>cb928bc01b1ca61072d325cb234bcb00</sys_id>
+        <sys_created_on>2025-03-11 21:36:53</sys_created_on>
+        <sys_id>5ff0d8281b54621072d325cb234bcbfc</sys_id>
         <sys_mod_count>3</sys_mod_count>
-        <sys_name>Standard Record Template (Washington DC - Reparent)</sys_name>
+        <sys_name>Standard Record Template (Washington DC Reparent) </sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
-        <sys_update_name>sys_ux_macroponent_cb928bc01b1ca61072d325cb234bcb00</sys_update_name>
+        <sys_update_name>sys_ux_macroponent_5ff0d8281b54621072d325cb234bcbfc</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-03-10 21:17:14</sys_updated_on>
+        <sys_updated_on>2025-03-11 21:38:18</sys_updated_on>
     </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=5ff0d8281b54621072d325cb234bcbfc"/>
 </record_update>
