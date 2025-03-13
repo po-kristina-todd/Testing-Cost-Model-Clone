@@ -3652,7 +3652,7 @@
                     "script": {
                         "apiVersion": "1.0.0",
                         "controllerElementId": null,
-                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: api.context.props.table,\n\t\t\tsysId: \"-1\"\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Loading...\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: api.context.props.table,\n\t\t\tsysId: \"-1\"\n\t\t},\n\t\tparams: {\n\t\t\tquery: api.context.props.query\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Loading...\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                         "scriptSysId": null,
                         "target": null
                     },
@@ -4202,14 +4202,14 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-09-04 20:36:53</sys_created_on>
         <sys_id>2758f3bb1b1492904929fc451a4bcba0</sys_id>
-        <sys_mod_count>98</sys_mod_count>
+        <sys_mod_count>108</sys_mod_count>
         <sys_name>Filtered List View (New Reparent)</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_2758f3bb1b1492904929fc451a4bcba0</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-03-12 21:49:13</sys_updated_on>
+        <sys_updated_on>2025-03-13 20:55:40</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=2758f3bb1b1492904929fc451a4bcba0"/>
 </record_update>
