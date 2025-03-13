@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Allocation Rule Record copy [to reparent]">0132f0f82b50a61026e6f27df291bf61</macroponent>
+        <name>setPercentObject</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    var total = 0;
+    var results = api.data.look_up_multiple_records_3.results;
+    var percentObj = {};
+    var clientObj = api.state.percentObj;
+
+    if (results.length > 0) {
+        for (var i = 0; i < results.length; i++) {
+            var percentage = results[i].percentage.value || 0;
+            var costObj = results[i].to_cost_object.value;
+            var sysId = results[i].sys_id.value;
+            var updated = false;
+
+            if (clientObj[sysId]) {
+
+                if (clientObj[sysId].updated) {
+
+                    percentage = parseFloat(clientObj[sysId].percentage);
+                    costObj = (clientObj[sysId].to_cost_object != null) ? clientObj[sysId].to_cost_object : results[i].to_cost_object.value;
+                    updated = true;
+                }
+
+            } 
+
+            percentObj[sysId] = {
+                'percentage': percentage,
+                'to_cost_object': costObj,
+                'updated': updated
+            };
+            total = total + percentage;
+        }
+    }
+    api.setState('totalPercent', total);
+    api.setState('percentObj', percentObj);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2025-03-12 18:40:31</sys_created_on>
+        <sys_id>ed32f0f82b50a61026e6f27df291bf8c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>setPercentObject</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_ed32f0f82b50a61026e6f27df291bf8c</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2025-03-12 18:40:31</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>
