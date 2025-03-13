@@ -209,42 +209,42 @@
                                 "elementLabel": "Open Record Button",
                                 "eventMappings": [
                                     {
-                                        "eventMappingId": "cmffulwskbbaaaacceewhhiibfzmeehlpg",
+                                        "eventMappingId": "cmggabjggeejaaaaaaccnljjeegghhsmeegun",
                                         "isConfiguration": false,
                                         "offRowStorageId": null,
                                         "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
                                         "sourceEventCorrelationId": null,
-                                        "sourceEventDefinition": {
-                                            "apiName": "sn_button.NOW_BUTTON#CLICKED",
-                                            "id": null,
-                                            "type": "UXEVENT"
-                                        },
                                         "sourceEventSysId": null,
                                         "targets": [
                                             {
-                                                "broker": null,
-                                                "clientScript": null,
-                                                "conditional": null,
+                                                "targetId": "cveeddyWPfTDEcBjjjgOjggffggEnAu",
+                                                "type": "EVENT",
                                                 "declarativeAction": null,
                                                 "event": {
-                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_495a32c083942210d44ee290ceaad36f",
+                                                    "sysId": "1e5a7e8083942210d44ee290ceaad383",
                                                     "payload": {
+                                                        "type": "CLIENT_TRANSFORM_SCRIPT",
                                                         "script": {
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: api.data.record.popoverNavigation.payload.fields,\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Loading...\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: \"current\",\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                             "apiVersion": "1.0.0",
                                                             "controllerElementId": null,
-                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: api.data.record.popoverNavigation.payload.fields,\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Loading...\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                             "scriptSysId": null,
                                                             "target": null
-                                                        },
-                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                        }
                                                     },
-                                                    "sysId": "1e5a7e8083942210d44ee290ceaad383"
+                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_495a32c083942210d44ee290ceaad36f"
                                                 },
                                                 "operation": null,
-                                                "targetId": "cmiiddjccaaqiaaffmhhddffhhqddevnyffsee",
-                                                "type": "EVENT"
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "broker": null
                                             }
-                                        ]
+                                        ],
+                                        "sourceEventDefinition": {
+                                            "id": null,
+                                            "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                            "type": "UXEVENT"
+                                        }
                                     }
                                 ],
                                 "isHidden": {
@@ -254,7 +254,8 @@
                                 "preset": {
                                     "controllerElementId": "record",
                                     "disabledEventTargetIds": [
-                                        "cmffulwskbbaaaaccffwhhiibbbloccgrfii"
+                                        "cmffulwskbbaaaaccffwhhiibbbloccgrfii",
+                                        "cmggabjggeejaaaaaaddnljjeeeevcdhgon"
                                     ],
                                     "id": "2c9b775ba59d59482acacfd67c793517"
                                 },
@@ -1417,60 +1418,6 @@
                                                     ]
                                                 },
                                                 {
-                                                    "eventMappingId": "cmiiddjffbbsgaaffowddffhhqfndusssp",
-                                                    "isConfiguration": false,
-                                                    "offRowStorageId": null,
-                                                    "sourceEventApiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#CREATE_NEW_RECORD",
-                                                    "sourceEventCorrelationId": null,
-                                                    "sourceEventDefinition": {
-                                                        "apiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#CREATE_NEW_RECORD",
-                                                        "id": null,
-                                                        "type": "UXEVENT"
-                                                    },
-                                                    "sourceEventSysId": null,
-                                                    "targets": [
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": null,
-                                                            "conditional": null,
-                                                            "declarativeAction": null,
-                                                            "event": {
-                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_495a32c083942210d44ee290ceaad36f",
-                                                                "payload": {
-                                                                    "script": {
-                                                                        "apiVersion": "1.0.0",
-                                                                        "controllerElementId": null,
-                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: event.payload.table,\n\t\t\tsysId: event.payload.sysId,\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
-                                                                        "scriptSysId": null,
-                                                                        "target": null
-                                                                    },
-                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
-                                                                },
-                                                                "sysId": "1e5a7e8083942210d44ee290ceaad383"
-                                                            },
-                                                            "operation": null,
-                                                            "targetId": "cmiiddjffbbsgaaffoxddffhhqenweetihaa",
-                                                            "type": "EVENT"
-                                                        },
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": {
-                                                                "payload": {
-                                                                    "type": "JSON_LITERAL",
-                                                                    "value": {}
-                                                                },
-                                                                "sysId": "5e5a7e8083942210d44ee290ceaad383"
-                                                            },
-                                                            "conditional": null,
-                                                            "declarativeAction": null,
-                                                            "event": null,
-                                                            "operation": null,
-                                                            "targetId": "cmiiddjggpbbvaaggaawddffhhqhheecaaccbrd",
-                                                            "type": "CLIENT_SCRIPT"
-                                                        }
-                                                    ]
-                                                },
-                                                {
                                                     "eventMappingId": "cmiiddjjjsiiiaaggddoddffhhqhheeekjjjmbb",
                                                     "isConfiguration": false,
                                                     "offRowStorageId": null,
@@ -1484,27 +1431,27 @@
                                                     "sourceEventSysId": null,
                                                     "targets": [
                                                         {
-                                                            "broker": null,
-                                                            "clientScript": null,
-                                                            "conditional": null,
+                                                            "targetId": "cmiiddjjjsiijaaggddpddffhhqggkgytkaahh",
+                                                            "type": "EVENT",
                                                             "declarativeAction": null,
                                                             "event": {
-                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_495a32c083942210d44ee290ceaad36f",
+                                                                "sysId": "1e5a7e8083942210d44ee290ceaad383",
                                                                 "payload": {
+                                                                    "type": "CLIENT_TRANSFORM_SCRIPT",
                                                                     "script": {
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: event.payload.table,\n\t\t\tsysId: event.payload.sys_id,\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Loading...\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: \"current\",\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                         "apiVersion": "1.0.0",
                                                                         "controllerElementId": null,
-                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: event.payload.table,\n\t\t\tsysId: event.payload.sys_id,\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Loading...\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                         "scriptSysId": null,
                                                                         "target": null
-                                                                    },
-                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                    }
                                                                 },
-                                                                "sysId": "1e5a7e8083942210d44ee290ceaad383"
+                                                                "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_495a32c083942210d44ee290ceaad36f"
                                                             },
                                                             "operation": null,
-                                                            "targetId": "cmiiddjjjsiijaaggddpddffhhqggkgytkaahh",
-                                                            "type": "EVENT"
+                                                            "clientScript": null,
+                                                            "conditional": null,
+                                                            "broker": null
                                                         }
                                                     ]
                                                 }
@@ -1857,7 +1804,7 @@
                                                                 "payload": {
                                                                     "type": "CLIENT_TRANSFORM_SCRIPT",
                                                                     "script": {
-                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: event.payload.table,\n\t\t\tsysId: event.payload.sys_id,\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Loading...\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: event.payload.table,\n\t\t\tsysId: event.payload.sys_id,\n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Loading...\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: \"current\",\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                         "apiVersion": "1.0.0",
                                                                         "controllerElementId": null,
                                                                         "scriptSysId": null,
@@ -3827,65 +3774,13 @@
                                                                         "operation": {
                                                                             "dataBrokerId": "029f04e053610110ac9bddeeff7b1294",
                                                                             "payload": {
-                                                                                "type": "MAP_CONTAINER",
-                                                                                "container": {
-                                                                                    "route": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": "standard-record"
-                                                                                    },
-                                                                                    "fields": {
-                                                                                        "container": {
-                                                                                            "sysId": {
-                                                                                                "binding": {
-                                                                                                    "address": [
-                                                                                                        "item",
-                                                                                                        "data",
-                                                                                                        "sysId"
-                                                                                                    ]
-                                                                                                },
-                                                                                                "type": "EVENT_PAYLOAD_BINDING"
-                                                                                            },
-                                                                                            "table": {
-                                                                                                "binding": {
-                                                                                                    "address": [
-                                                                                                        "item",
-                                                                                                        "data",
-                                                                                                        "table"
-                                                                                                    ]
-                                                                                                },
-                                                                                                "type": "EVENT_PAYLOAD_BINDING"
-                                                                                            }
-                                                                                        },
-                                                                                        "type": "MAP_CONTAINER"
-                                                                                    },
-                                                                                    "params": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "redirect": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "passiveNavigation": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "title": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "multiInstField": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "targetRoute": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    },
-                                                                                    "external": {
-                                                                                        "type": "JSON_LITERAL",
-                                                                                        "value": null
-                                                                                    }
+                                                                                "type": "CLIENT_TRANSFORM_SCRIPT",
+                                                                                "script": {
+                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\tsysId: event.payload.item.data.sysId ,\n\t\t\ttable: event.payload.item.data.table \n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: \"current\",\n\t\texternal: null\n\t};\n}",
+                                                                                    "apiVersion": "1.0.0",
+                                                                                    "controllerElementId": null,
+                                                                                    "scriptSysId": null,
+                                                                                    "target": null
                                                                                 }
                                                                             },
                                                                             "operationName": "RECORD#NAV_ITEM_SELECTED",
@@ -5964,13 +5859,13 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2025-03-10 20:39:46</sys_created_on>
         <sys_id>495a32c083942210d44ee290ceaad36f</sys_id>
-        <sys_mod_count>14</sys_mod_count>
+        <sys_mod_count>25</sys_mod_count>
         <sys_name>Standard Record Template (Washington DC)</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_495a32c083942210d44ee290ceaad36f</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-03-10 21:18:32</sys_updated_on>
+        <sys_updated_on>2025-03-10 23:06:58</sys_updated_on>
     </sys_ux_macroponent>
 </record_update>
