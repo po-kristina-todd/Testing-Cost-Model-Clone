@@ -178,6 +178,144 @@
                                                 "operation": null,
                                                 "targetId": "bbeeddHqkvsbDkiiQjjffYKdCQvQggDF",
                                                 "type": "EVENT"
+                                            },
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "conditional": {
+                                                    "transform": {
+                                                        "operands": {
+                                                            "container": [
+                                                                {
+                                                                    "operation": {
+                                                                        "left": {
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "node"
+                                                                                ]
+                                                                            },
+                                                                            "type": "EVENT_PAYLOAD_BINDING"
+                                                                        },
+                                                                        "operator": "AND",
+                                                                        "right": {
+                                                                            "operation": {
+                                                                                "left": {
+                                                                                    "binding": {
+                                                                                        "address": [
+                                                                                            "node",
+                                                                                            "table"
+                                                                                        ]
+                                                                                    },
+                                                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                                                },
+                                                                                "operator": "EQUAL",
+                                                                                "right": {
+                                                                                    "type": "JSON_LITERAL",
+                                                                                    "value": "x_prop_pocm_cost_object"
+                                                                                }
+                                                                            },
+                                                                            "type": "BINARY"
+                                                                        }
+                                                                    },
+                                                                    "type": "BINARY"
+                                                                },
+                                                                {
+                                                                    "type": "JSON_LITERAL",
+                                                                    "value": true
+                                                                },
+                                                                {
+                                                                    "type": "JSON_LITERAL",
+                                                                    "value": false
+                                                                }
+                                                            ],
+                                                            "type": "LIST_CONTAINER"
+                                                        },
+                                                        "operator": "IF"
+                                                    },
+                                                    "type": "CLIENT_TRANSFORM"
+                                                },
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": {
+                                                    "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                                                    "operationName": "REFRESH",
+                                                    "parentResourceId": "get_allocations_into_cost_object",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {}
+                                                    }
+                                                },
+                                                "targetId": "DXdxzeehhTwCUSujjhENjiVNaakNeehh",
+                                                "type": "DATABROKER_OP"
+                                            },
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "conditional": {
+                                                    "transform": {
+                                                        "operands": {
+                                                            "container": [
+                                                                {
+                                                                    "operation": {
+                                                                        "left": {
+                                                                            "binding": {
+                                                                                "address": [
+                                                                                    "node"
+                                                                                ]
+                                                                            },
+                                                                            "type": "EVENT_PAYLOAD_BINDING"
+                                                                        },
+                                                                        "operator": "AND",
+                                                                        "right": {
+                                                                            "operation": {
+                                                                                "left": {
+                                                                                    "binding": {
+                                                                                        "address": [
+                                                                                            "node",
+                                                                                            "table"
+                                                                                        ]
+                                                                                    },
+                                                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                                                },
+                                                                                "operator": "EQUAL",
+                                                                                "right": {
+                                                                                    "type": "JSON_LITERAL",
+                                                                                    "value": "x_prop_pocm_cost_object"
+                                                                                }
+                                                                            },
+                                                                            "type": "BINARY"
+                                                                        }
+                                                                    },
+                                                                    "type": "BINARY"
+                                                                },
+                                                                {
+                                                                    "type": "JSON_LITERAL",
+                                                                    "value": true
+                                                                },
+                                                                {
+                                                                    "type": "JSON_LITERAL",
+                                                                    "value": false
+                                                                }
+                                                            ],
+                                                            "type": "LIST_CONTAINER"
+                                                        },
+                                                        "operator": "IF"
+                                                    },
+                                                    "type": "CLIENT_TRANSFORM"
+                                                },
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": {
+                                                    "dataBrokerId": "b997a84053021010cbc2ddeeff7b1228",
+                                                    "operationName": "REFRESH",
+                                                    "parentResourceId": "get_allocations_out_of_cost_object",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {}
+                                                    }
+                                                },
+                                                "targetId": "rudPHeehhqvDUCFjjqiiAiojjsnhhffl",
+                                                "type": "DATABROKER_OP"
                                             }
                                         ]
                                     },
@@ -649,6 +787,39 @@
                                                     },
                                                     "order": 100,
                                                     "type": "local"
+                                                },
+                                                {
+                                                    "conditional": {
+                                                        "operation": {
+                                                            "left": {
+                                                                "binding": {
+                                                                    "address": [
+                                                                        "selectedNode",
+                                                                        "table"
+                                                                    ]
+                                                                },
+                                                                "type": "STATE_BINDING"
+                                                            },
+                                                            "operator": "NOT_EQUAL",
+                                                            "right": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "x_prop_pocm_cost_object"
+                                                            }
+                                                        },
+                                                        "type": "BINARY"
+                                                    },
+                                                    "icon": "branch-fork-outline",
+                                                    "id": "allocations_tab",
+                                                    "label": {
+                                                        "type": "TRANSLATION_LITERAL",
+                                                        "value": {
+                                                            "code": null,
+                                                            "comment": "",
+                                                            "message": "Allocations"
+                                                        }
+                                                    },
+                                                    "order": 200,
+                                                    "type": "local"
                                                 }
                                             ],
                                             "overrides": {
@@ -1043,6 +1214,793 @@
                                                         },
                                                         "slot": "record_tab",
                                                         "styles": null
+                                                    },
+                                                    {
+                                                        "definition": {
+                                                            "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                            "type": "MACROPONENT"
+                                                        },
+                                                        "elementId": "allocations_tab",
+                                                        "elementLabel": "Allocations",
+                                                        "eventMappings": [],
+                                                        "isHidden": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": null
+                                                        },
+                                                        "name": "Allocations",
+                                                        "overrides": {
+                                                            "composition": [
+                                                                {
+                                                                    "definition": {
+                                                                        "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                                        "type": "MACROPONENT"
+                                                                    },
+                                                                    "elementId": "allocations_view_container",
+                                                                    "elementLabel": "Allocations View Container",
+                                                                    "eventMappings": [],
+                                                                    "isHidden": {
+                                                                        "type": "JSON_LITERAL",
+                                                                        "value": null
+                                                                    },
+                                                                    "overrides": {
+                                                                        "composition": [
+                                                                            {
+                                                                                "definition": {
+                                                                                    "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                                                    "type": "MACROPONENT"
+                                                                                },
+                                                                                "elementId": "allocations_in_container",
+                                                                                "elementLabel": "Allocations In Container",
+                                                                                "eventMappings": [],
+                                                                                "isHidden": {
+                                                                                    "type": "JSON_LITERAL",
+                                                                                    "value": null
+                                                                                },
+                                                                                "overrides": {
+                                                                                    "composition": [
+                                                                                        {
+                                                                                            "definition": {
+                                                                                                "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                                                                                                "type": "MACROPONENT"
+                                                                                            },
+                                                                                            "elementId": "allocations_in_header",
+                                                                                            "elementLabel": "Allocations In Header",
+                                                                                            "eventMappings": [],
+                                                                                            "isHidden": {
+                                                                                                "type": "JSON_LITERAL",
+                                                                                                "value": null
+                                                                                            },
+                                                                                            "preset": null,
+                                                                                            "propertyValues": {
+                                                                                                "configAria": {
+                                                                                                    "container": {},
+                                                                                                    "type": "MAP_CONTAINER"
+                                                                                                },
+                                                                                                "css": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "* { \r\n    margin: 0;\r\n}"
+                                                                                                },
+                                                                                                "tag": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "h3"
+                                                                                                },
+                                                                                                "text": {
+                                                                                                    "type": "TRANSLATION_LITERAL",
+                                                                                                    "value": {
+                                                                                                        "code": null,
+                                                                                                        "comment": "",
+                                                                                                        "message": "Allocations Coming In"
+                                                                                                    }
+                                                                                                }
+                                                                                            },
+                                                                                            "slot": null,
+                                                                                            "styles": null
+                                                                                        },
+                                                                                        {
+                                                                                            "definition": {
+                                                                                                "id": "16896fa0f6eed87cc23b4c1a4752a35f",
+                                                                                                "type": "MACROPONENT"
+                                                                                            },
+                                                                                            "elementId": "allocations_in_divider",
+                                                                                            "elementLabel": "Allocations In Divider",
+                                                                                            "eventMappings": [],
+                                                                                            "isHidden": {
+                                                                                                "type": "JSON_LITERAL",
+                                                                                                "value": null
+                                                                                            },
+                                                                                            "preset": null,
+                                                                                            "propertyValues": {
+                                                                                                "blockSpacing": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "md"
+                                                                                                },
+                                                                                                "fullWidth": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": false
+                                                                                                }
+                                                                                            },
+                                                                                            "slot": null,
+                                                                                            "styles": null
+                                                                                        },
+                                                                                        {
+                                                                                            "definition": {
+                                                                                                "id": "REPEATER",
+                                                                                                "type": "REPEATER"
+                                                                                            },
+                                                                                            "elementId": "allocations_in_repeater",
+                                                                                            "elementLabel": "Allocations In Repeater",
+                                                                                            "eventMappings": [],
+                                                                                            "isHidden": {
+                                                                                                "type": "JSON_LITERAL",
+                                                                                                "value": null
+                                                                                            },
+                                                                                            "overrides": {
+                                                                                                "composition": [
+                                                                                                    {
+                                                                                                        "definition": {
+                                                                                                            "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                                                                            "type": "MACROPONENT"
+                                                                                                        },
+                                                                                                        "elementId": "allocation_in_row_container",
+                                                                                                        "elementLabel": "Allocation In Row Container",
+                                                                                                        "eventMappings": [],
+                                                                                                        "isHidden": {
+                                                                                                            "type": "JSON_LITERAL",
+                                                                                                            "value": null
+                                                                                                        },
+                                                                                                        "overrides": {
+                                                                                                            "composition": [
+                                                                                                                {
+                                                                                                                    "definition": {
+                                                                                                                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                                                                                                                        "type": "MACROPONENT"
+                                                                                                                    },
+                                                                                                                    "elementId": "allocation_in",
+                                                                                                                    "elementLabel": "Allocation In",
+                                                                                                                    "eventMappings": [],
+                                                                                                                    "isHidden": {
+                                                                                                                        "type": "JSON_LITERAL",
+                                                                                                                        "value": null
+                                                                                                                    },
+                                                                                                                    "preset": null,
+                                                                                                                    "propertyValues": {
+                                                                                                                        "configAria": {
+                                                                                                                            "container": {},
+                                                                                                                            "type": "MAP_CONTAINER"
+                                                                                                                        },
+                                                                                                                        "css": {
+                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                            "value": "* { }"
+                                                                                                                        },
+                                                                                                                        "tag": {
+                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                            "value": "span"
+                                                                                                                        },
+                                                                                                                        "text": {
+                                                                                                                            "binding": {
+                                                                                                                                "address": [
+                                                                                                                                    "sys_id",
+                                                                                                                                    "value"
+                                                                                                                                ],
+                                                                                                                                "category": "value"
+                                                                                                                            },
+                                                                                                                            "type": "REPEATER_ITEM_BINDING"
+                                                                                                                        }
+                                                                                                                    },
+                                                                                                                    "slot": null,
+                                                                                                                    "styles": null
+                                                                                                                }
+                                                                                                            ],
+                                                                                                            "layout": {
+                                                                                                                "default": {
+                                                                                                                    "children": null,
+                                                                                                                    "items": [
+                                                                                                                        {
+                                                                                                                            "element_id": "allocation_in",
+                                                                                                                            "styles": {}
+                                                                                                                        }
+                                                                                                                    ],
+                                                                                                                    "root": null,
+                                                                                                                    "rules": null,
+                                                                                                                    "styles": {
+                                                                                                                        "align-items": "center",
+                                                                                                                        "display": "flex",
+                                                                                                                        "flex-direction": "row",
+                                                                                                                        "gap": "var(--now-scalable-space--sm)"
+                                                                                                                    },
+                                                                                                                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                                                                                                    "type": "flex"
+                                                                                                                },
+                                                                                                                "version": "3.0.0"
+                                                                                                            }
+                                                                                                        },
+                                                                                                        "preset": null,
+                                                                                                        "propertyValues": {
+                                                                                                            "ariaRegionHeadingLevel": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "1"
+                                                                                                            },
+                                                                                                            "ariaRegionName": {
+                                                                                                                "type": "TRANSLATION_LITERAL",
+                                                                                                                "value": {
+                                                                                                                    "code": null,
+                                                                                                                    "comment": "",
+                                                                                                                    "message": ""
+                                                                                                                }
+                                                                                                            },
+                                                                                                            "ariaRole": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": ""
+                                                                                                            },
+                                                                                                            "hideEmptyStateUi": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": true
+                                                                                                            },
+                                                                                                            "includeAriaHeading": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "slotWrapperBehavior": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "fullheight"
+                                                                                                            },
+                                                                                                            "type": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "section"
+                                                                                                            }
+                                                                                                        },
+                                                                                                        "slot": null,
+                                                                                                        "styles": null
+                                                                                                    }
+                                                                                                ],
+                                                                                                "layout": {
+                                                                                                    "default": {
+                                                                                                        "children": null,
+                                                                                                        "items": [
+                                                                                                            {
+                                                                                                                "element_id": "allocation_in_row_container",
+                                                                                                                "styles": {}
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "root": null,
+                                                                                                        "rules": null,
+                                                                                                        "styles": {
+                                                                                                            "display": "flex",
+                                                                                                            "flex-direction": "column",
+                                                                                                            "gap": "var(--now-scalable-space--xs)"
+                                                                                                        },
+                                                                                                        "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                                                                                        "type": "flex"
+                                                                                                    },
+                                                                                                    "version": "3.0.0"
+                                                                                                }
+                                                                                            },
+                                                                                            "preset": null,
+                                                                                            "propertyValues": {},
+                                                                                            "repeatWith": {
+                                                                                                "binding": {
+                                                                                                    "address": [
+                                                                                                        "get_allocations_into_cost_object",
+                                                                                                        "results"
+                                                                                                    ]
+                                                                                                },
+                                                                                                "type": "DATA_OUTPUT_BINDING"
+                                                                                            },
+                                                                                            "slot": null,
+                                                                                            "styles": null
+                                                                                        }
+                                                                                    ],
+                                                                                    "layout": {
+                                                                                        "default": {
+                                                                                            "children": null,
+                                                                                            "items": [
+                                                                                                {
+                                                                                                    "element_id": "allocations_in_header",
+                                                                                                    "styles": {}
+                                                                                                },
+                                                                                                {
+                                                                                                    "element_id": "allocations_in_divider",
+                                                                                                    "styles": {}
+                                                                                                },
+                                                                                                {
+                                                                                                    "element_id": "allocations_in_repeater",
+                                                                                                    "styles": {}
+                                                                                                }
+                                                                                            ],
+                                                                                            "root": null,
+                                                                                            "rules": null,
+                                                                                            "styles": {
+                                                                                                "display": "flex",
+                                                                                                "flex-direction": "column"
+                                                                                            },
+                                                                                            "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                                                                            "type": "flex"
+                                                                                        },
+                                                                                        "version": "3.0.0"
+                                                                                    }
+                                                                                },
+                                                                                "preset": null,
+                                                                                "propertyValues": {
+                                                                                    "ariaRegionHeadingLevel": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "1"
+                                                                                    },
+                                                                                    "ariaRegionName": {
+                                                                                        "type": "TRANSLATION_LITERAL",
+                                                                                        "value": {
+                                                                                            "code": null,
+                                                                                            "comment": "",
+                                                                                            "message": ""
+                                                                                        }
+                                                                                    },
+                                                                                    "ariaRole": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": ""
+                                                                                    },
+                                                                                    "hideEmptyStateUi": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": true
+                                                                                    },
+                                                                                    "includeAriaHeading": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": false
+                                                                                    },
+                                                                                    "slotWrapperBehavior": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "fullheight"
+                                                                                    },
+                                                                                    "type": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "section"
+                                                                                    }
+                                                                                },
+                                                                                "slot": null,
+                                                                                "styles": null
+                                                                            },
+                                                                            {
+                                                                                "definition": {
+                                                                                    "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                                                    "type": "MACROPONENT"
+                                                                                },
+                                                                                "elementId": "allocations_out_container",
+                                                                                "elementLabel": "Allocations Out Container",
+                                                                                "eventMappings": [],
+                                                                                "isHidden": {
+                                                                                    "type": "JSON_LITERAL",
+                                                                                    "value": null
+                                                                                },
+                                                                                "overrides": {
+                                                                                    "composition": [
+                                                                                        {
+                                                                                            "definition": {
+                                                                                                "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                                                                                                "type": "MACROPONENT"
+                                                                                            },
+                                                                                            "elementId": "allocations_out_header",
+                                                                                            "elementLabel": "Allocations Out Header",
+                                                                                            "eventMappings": [],
+                                                                                            "isHidden": {
+                                                                                                "type": "JSON_LITERAL",
+                                                                                                "value": null
+                                                                                            },
+                                                                                            "preset": null,
+                                                                                            "propertyValues": {
+                                                                                                "configAria": {
+                                                                                                    "container": {},
+                                                                                                    "type": "MAP_CONTAINER"
+                                                                                                },
+                                                                                                "css": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "* { \r\n    margin: 0;\r\n}"
+                                                                                                },
+                                                                                                "tag": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "h3"
+                                                                                                },
+                                                                                                "text": {
+                                                                                                    "type": "TRANSLATION_LITERAL",
+                                                                                                    "value": {
+                                                                                                        "code": null,
+                                                                                                        "comment": "",
+                                                                                                        "message": "Allocations Going Out"
+                                                                                                    }
+                                                                                                }
+                                                                                            },
+                                                                                            "slot": null,
+                                                                                            "styles": null
+                                                                                        },
+                                                                                        {
+                                                                                            "definition": {
+                                                                                                "id": "16896fa0f6eed87cc23b4c1a4752a35f",
+                                                                                                "type": "MACROPONENT"
+                                                                                            },
+                                                                                            "elementId": "allocations_out_divider",
+                                                                                            "elementLabel": "Allocations Out Divider",
+                                                                                            "eventMappings": [],
+                                                                                            "isHidden": {
+                                                                                                "type": "JSON_LITERAL",
+                                                                                                "value": null
+                                                                                            },
+                                                                                            "preset": null,
+                                                                                            "propertyValues": {
+                                                                                                "blockSpacing": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "md"
+                                                                                                },
+                                                                                                "fullWidth": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": false
+                                                                                                }
+                                                                                            },
+                                                                                            "slot": null,
+                                                                                            "styles": null
+                                                                                        },
+                                                                                        {
+                                                                                            "definition": {
+                                                                                                "id": "REPEATER",
+                                                                                                "type": "REPEATER"
+                                                                                            },
+                                                                                            "elementId": "allocations_out_repeater",
+                                                                                            "elementLabel": "Allocations Out Repeater",
+                                                                                            "eventMappings": [],
+                                                                                            "isHidden": {
+                                                                                                "type": "JSON_LITERAL",
+                                                                                                "value": null
+                                                                                            },
+                                                                                            "overrides": {
+                                                                                                "composition": [
+                                                                                                    {
+                                                                                                        "definition": {
+                                                                                                            "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                                                                            "type": "MACROPONENT"
+                                                                                                        },
+                                                                                                        "elementId": "allocation_out_row",
+                                                                                                        "elementLabel": "Allocation Out Row",
+                                                                                                        "eventMappings": [],
+                                                                                                        "isHidden": {
+                                                                                                            "type": "JSON_LITERAL",
+                                                                                                            "value": null
+                                                                                                        },
+                                                                                                        "overrides": {
+                                                                                                            "composition": [
+                                                                                                                {
+                                                                                                                    "definition": {
+                                                                                                                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                                                                                                                        "type": "MACROPONENT"
+                                                                                                                    },
+                                                                                                                    "elementId": "allocation_out",
+                                                                                                                    "elementLabel": "Allocation Out",
+                                                                                                                    "eventMappings": [],
+                                                                                                                    "isHidden": {
+                                                                                                                        "type": "JSON_LITERAL",
+                                                                                                                        "value": null
+                                                                                                                    },
+                                                                                                                    "preset": null,
+                                                                                                                    "propertyValues": {
+                                                                                                                        "configAria": {
+                                                                                                                            "container": {},
+                                                                                                                            "type": "MAP_CONTAINER"
+                                                                                                                        },
+                                                                                                                        "css": {
+                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                            "value": "* { }"
+                                                                                                                        },
+                                                                                                                        "tag": {
+                                                                                                                            "type": "JSON_LITERAL",
+                                                                                                                            "value": "span"
+                                                                                                                        },
+                                                                                                                        "text": {
+                                                                                                                            "binding": {
+                                                                                                                                "address": [
+                                                                                                                                    "sys_id",
+                                                                                                                                    "value"
+                                                                                                                                ],
+                                                                                                                                "category": "value"
+                                                                                                                            },
+                                                                                                                            "type": "REPEATER_ITEM_BINDING"
+                                                                                                                        }
+                                                                                                                    },
+                                                                                                                    "slot": null,
+                                                                                                                    "styles": null
+                                                                                                                }
+                                                                                                            ],
+                                                                                                            "layout": {
+                                                                                                                "default": {
+                                                                                                                    "children": null,
+                                                                                                                    "items": [
+                                                                                                                        {
+                                                                                                                            "element_id": "allocation_out",
+                                                                                                                            "styles": {}
+                                                                                                                        }
+                                                                                                                    ],
+                                                                                                                    "root": null,
+                                                                                                                    "rules": null,
+                                                                                                                    "styles": {
+                                                                                                                        "align-items": "center",
+                                                                                                                        "display": "flex",
+                                                                                                                        "flex-direction": "row",
+                                                                                                                        "gap": "var(--now-scalable-space--sm)"
+                                                                                                                    },
+                                                                                                                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                                                                                                    "type": "flex"
+                                                                                                                },
+                                                                                                                "version": "3.0.0"
+                                                                                                            }
+                                                                                                        },
+                                                                                                        "preset": null,
+                                                                                                        "propertyValues": {
+                                                                                                            "ariaRegionHeadingLevel": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "1"
+                                                                                                            },
+                                                                                                            "ariaRegionName": {
+                                                                                                                "type": "TRANSLATION_LITERAL",
+                                                                                                                "value": {
+                                                                                                                    "code": null,
+                                                                                                                    "comment": "",
+                                                                                                                    "message": ""
+                                                                                                                }
+                                                                                                            },
+                                                                                                            "ariaRole": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": ""
+                                                                                                            },
+                                                                                                            "hideEmptyStateUi": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": true
+                                                                                                            },
+                                                                                                            "includeAriaHeading": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": false
+                                                                                                            },
+                                                                                                            "slotWrapperBehavior": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "fullheight"
+                                                                                                            },
+                                                                                                            "type": {
+                                                                                                                "type": "JSON_LITERAL",
+                                                                                                                "value": "section"
+                                                                                                            }
+                                                                                                        },
+                                                                                                        "slot": null,
+                                                                                                        "styles": null
+                                                                                                    }
+                                                                                                ],
+                                                                                                "layout": {
+                                                                                                    "default": {
+                                                                                                        "children": null,
+                                                                                                        "items": [
+                                                                                                            {
+                                                                                                                "element_id": "allocation_out_row",
+                                                                                                                "styles": {}
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "root": null,
+                                                                                                        "rules": null,
+                                                                                                        "styles": {
+                                                                                                            "display": "flex",
+                                                                                                            "flex-direction": "column",
+                                                                                                            "gap": "var(--now-scalable-space--xs)"
+                                                                                                        },
+                                                                                                        "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                                                                                        "type": "flex"
+                                                                                                    },
+                                                                                                    "version": "3.0.0"
+                                                                                                }
+                                                                                            },
+                                                                                            "preset": null,
+                                                                                            "propertyValues": {},
+                                                                                            "repeatWith": {
+                                                                                                "binding": {
+                                                                                                    "address": [
+                                                                                                        "get_allocations_out_of_cost_object",
+                                                                                                        "results"
+                                                                                                    ]
+                                                                                                },
+                                                                                                "type": "DATA_OUTPUT_BINDING"
+                                                                                            },
+                                                                                            "slot": null,
+                                                                                            "styles": null
+                                                                                        }
+                                                                                    ],
+                                                                                    "layout": {
+                                                                                        "default": {
+                                                                                            "children": null,
+                                                                                            "items": [
+                                                                                                {
+                                                                                                    "element_id": "allocations_out_header",
+                                                                                                    "styles": {}
+                                                                                                },
+                                                                                                {
+                                                                                                    "element_id": "allocations_out_divider",
+                                                                                                    "styles": {}
+                                                                                                },
+                                                                                                {
+                                                                                                    "element_id": "allocations_out_repeater",
+                                                                                                    "styles": {}
+                                                                                                }
+                                                                                            ],
+                                                                                            "root": null,
+                                                                                            "rules": null,
+                                                                                            "styles": {
+                                                                                                "display": "flex",
+                                                                                                "flex-direction": "column"
+                                                                                            },
+                                                                                            "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                                                                            "type": "flex"
+                                                                                        },
+                                                                                        "version": "3.0.0"
+                                                                                    }
+                                                                                },
+                                                                                "preset": null,
+                                                                                "propertyValues": {
+                                                                                    "ariaRegionHeadingLevel": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "1"
+                                                                                    },
+                                                                                    "ariaRegionName": {
+                                                                                        "type": "TRANSLATION_LITERAL",
+                                                                                        "value": {
+                                                                                            "code": null,
+                                                                                            "comment": "",
+                                                                                            "message": ""
+                                                                                        }
+                                                                                    },
+                                                                                    "ariaRole": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": ""
+                                                                                    },
+                                                                                    "hideEmptyStateUi": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": true
+                                                                                    },
+                                                                                    "includeAriaHeading": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": false
+                                                                                    },
+                                                                                    "slotWrapperBehavior": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "fullheight"
+                                                                                    },
+                                                                                    "type": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "section"
+                                                                                    }
+                                                                                },
+                                                                                "slot": null,
+                                                                                "styles": null
+                                                                            }
+                                                                        ],
+                                                                        "layout": {
+                                                                            "default": {
+                                                                                "children": null,
+                                                                                "items": [
+                                                                                    {
+                                                                                        "element_id": "allocations_in_container",
+                                                                                        "styles": {}
+                                                                                    },
+                                                                                    {
+                                                                                        "element_id": "allocations_out_container",
+                                                                                        "styles": {}
+                                                                                    }
+                                                                                ],
+                                                                                "root": null,
+                                                                                "rules": null,
+                                                                                "styles": {
+                                                                                    "display": "flex",
+                                                                                    "flex-direction": "column",
+                                                                                    "gap": "var(--now-scalable-space--lg)"
+                                                                                },
+                                                                                "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                                                                "type": "flex"
+                                                                            },
+                                                                            "version": "3.0.0"
+                                                                        }
+                                                                    },
+                                                                    "preset": null,
+                                                                    "propertyValues": {
+                                                                        "ariaRegionHeadingLevel": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "1"
+                                                                        },
+                                                                        "ariaRegionName": {
+                                                                            "type": "TRANSLATION_LITERAL",
+                                                                            "value": {
+                                                                                "code": null,
+                                                                                "comment": "",
+                                                                                "message": ""
+                                                                            }
+                                                                        },
+                                                                        "ariaRole": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": ""
+                                                                        },
+                                                                        "hideEmptyStateUi": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": true
+                                                                        },
+                                                                        "includeAriaHeading": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "slotWrapperBehavior": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "fullheight"
+                                                                        },
+                                                                        "type": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "section"
+                                                                        }
+                                                                    },
+                                                                    "slot": null,
+                                                                    "styles": null
+                                                                }
+                                                            ],
+                                                            "layout": {
+                                                                "default": {
+                                                                    "children": null,
+                                                                    "items": [
+                                                                        {
+                                                                            "element_id": "allocations_view_container",
+                                                                            "styles": {
+                                                                                "padding": "var(--now-scalable-space--md)",
+                                                                                "padding-bottom": "var(--now-scalable-space--md)",
+                                                                                "padding-left": "var(--now-scalable-space--md)",
+                                                                                "padding-right": "var(--now-scalable-space--md)",
+                                                                                "padding-top": "var(--now-scalable-space--md)"
+                                                                            }
+                                                                        }
+                                                                    ],
+                                                                    "root": null,
+                                                                    "rules": null,
+                                                                    "styles": {
+                                                                        "flex-direction": "column",
+                                                                        "min-height": "300px",
+                                                                        "width": "100%"
+                                                                    },
+                                                                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                                                    "type": "flex"
+                                                                },
+                                                                "version": "3.0.0"
+                                                            }
+                                                        },
+                                                        "preset": null,
+                                                        "propertyValues": {
+                                                            "ariaRegionHeadingLevel": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "1"
+                                                            },
+                                                            "ariaRegionName": {
+                                                                "type": "TRANSLATION_LITERAL",
+                                                                "value": {
+                                                                    "code": null,
+                                                                    "comment": "",
+                                                                    "message": ""
+                                                                }
+                                                            },
+                                                            "ariaRole": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": ""
+                                                            },
+                                                            "hideEmptyStateUi": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": true
+                                                            },
+                                                            "includeAriaHeading": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "slotWrapperBehavior": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "fullheight"
+                                                            },
+                                                            "type": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "section"
+                                                            }
+                                                        },
+                                                        "slot": "allocations_tab",
+                                                        "styles": null
                                                     }
                                                 ],
                                                 "layout": null
@@ -1050,17 +2008,36 @@
                                             "preset": null,
                                             "propertyValues": {
                                                 "activeRoute": {
-                                                    "icon": "document-blank-outline",
-                                                    "id": "untitled_tab_1",
+                                                    "conditional": {
+                                                        "operation": {
+                                                            "left": {
+                                                                "binding": {
+                                                                    "address": [
+                                                                        "selectedNode",
+                                                                        "table"
+                                                                    ]
+                                                                },
+                                                                "type": "STATE_BINDING"
+                                                            },
+                                                            "operator": "NOT_EQUAL",
+                                                            "right": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "x_prop_pocm_cost_object"
+                                                            }
+                                                        },
+                                                        "type": "BINARY"
+                                                    },
+                                                    "icon": "branch-fork-outline",
+                                                    "id": "allocations_tab",
                                                     "label": {
                                                         "type": "TRANSLATION_LITERAL",
                                                         "value": {
                                                             "code": null,
                                                             "comment": "",
-                                                            "message": "Untitled tab"
+                                                            "message": "Allocations"
                                                         }
                                                     },
-                                                    "order": 100,
+                                                    "order": 200,
                                                     "type": "local"
                                                 },
                                                 "ariaLabel": {
@@ -1700,6 +2677,142 @@
             }
         },
         "readEvaluationMode": "EAGER"
+    },
+    {
+        "definition": {
+            "id": "b997a84053021010cbc2ddeeff7b1228",
+            "type": "COMPOSITE"
+        },
+        "elementId": "get_allocations_into_cost_object",
+        "elementLabel": "Get Allocations Into Cost Object",
+        "eventMappings": [],
+        "inputValues": {
+            "encodedQuery": {
+                "transform": {
+                    "operands": {
+                        "container": [
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "to_cost_object="
+                            },
+                            {
+                                "binding": {
+                                    "address": [
+                                        "selectedNode",
+                                        "id"
+                                    ]
+                                },
+                                "type": "STATE_BINDING"
+                            }
+                        ],
+                        "type": "LIST_CONTAINER"
+                    },
+                    "operator": "CONCAT"
+                },
+                "type": "CLIENT_TRANSFORM"
+            },
+            "limit": {
+                "type": "JSON_LITERAL",
+                "value": "1000"
+            },
+            "offset": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "orderBy": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "queryCategory": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "returnFieldMetadata": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "returnFields": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "sortType": {
+                "type": "JSON_LITERAL",
+                "value": "asc"
+            },
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_pocm_allocations"
+            }
+        },
+        "readEvaluationMode": "EXPLICIT"
+    },
+    {
+        "definition": {
+            "id": "b997a84053021010cbc2ddeeff7b1228",
+            "type": "COMPOSITE"
+        },
+        "elementId": "get_allocations_out_of_cost_object",
+        "elementLabel": "Get Allocations Out of Cost Object",
+        "eventMappings": [],
+        "inputValues": {
+            "encodedQuery": {
+                "transform": {
+                    "operands": {
+                        "container": [
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "allocation_rule.from_cost_object="
+                            },
+                            {
+                                "binding": {
+                                    "address": [
+                                        "selectedNode",
+                                        "id"
+                                    ]
+                                },
+                                "type": "STATE_BINDING"
+                            }
+                        ],
+                        "type": "LIST_CONTAINER"
+                    },
+                    "operator": "CONCAT"
+                },
+                "type": "CLIENT_TRANSFORM"
+            },
+            "limit": {
+                "type": "JSON_LITERAL",
+                "value": "1000"
+            },
+            "offset": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "orderBy": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "queryCategory": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "returnFieldMetadata": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "returnFields": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "sortType": {
+                "type": "JSON_LITERAL",
+                "value": "asc"
+            },
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_pocm_allocations"
+            }
+        },
+        "readEvaluationMode": "EXPLICIT"
     }
 ]</data>
         <description/>
@@ -1751,6 +2864,15 @@
     }
 ]</props>
         <required_translations>[ {
+  "message" : "Allocations",
+  "comment" : ""
+}, {
+  "message" : "Allocations Coming In",
+  "comment" : ""
+}, {
+  "message" : "Allocations Going Out",
+  "comment" : ""
+}, {
   "message" : "Bottom pane",
   "comment" : ""
 }, {
@@ -1785,9 +2907,6 @@
   "comment" : ""
 }, {
   "message" : "Top pane",
-  "comment" : ""
-}, {
-  "message" : "Untitled tab",
   "comment" : ""
 } ]</required_translations>
         <root_component/>
@@ -1907,14 +3026,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2025-03-20 14:22:41</sys_created_on>
         <sys_id>32e34ddb1b946e1072d325cb234bcbe0</sys_id>
-        <sys_mod_count>40</sys_mod_count>
+        <sys_mod_count>49</sys_mod_count>
         <sys_name>Cost Model Diagram</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_32e34ddb1b946e1072d325cb234bcbe0</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-03-20 18:53:23</sys_updated_on>
+        <sys_updated_on>2025-03-20 23:06:31</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=32e34ddb1b946e1072d325cb234bcbe0"/>
 </record_update>
