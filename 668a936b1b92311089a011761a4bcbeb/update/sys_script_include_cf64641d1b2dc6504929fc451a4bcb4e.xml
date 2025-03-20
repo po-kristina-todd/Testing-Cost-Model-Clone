@@ -206,18 +206,18 @@ costModelWorkspaceHelper.prototype = {
 			segmentNode.isGroup = numCostObjects > 0;
 			segmentNode.viewData.groupCount = numCostObjects;
 			segmentNode.viewData.primaryLabel = segmentGR.getValue("name");
-			segmentNode.viewData.secondaryLabel = `Segment (${segmentGR.order})`;
+			segmentNode.viewData.secondaryLabel = `Segment (level ${segmentGR.order})`;
 			segmentNode.tooltipContent = segmentGR.getValue("short_description");
 			segmentNode.viewData.icon = "chart-sankey-outline";
-			segmentNode.viewData.status = "blue";
+			segmentNode.viewData.status = "teal";
 			addNode(segmentNode);
 		
 			// Add an edge between this segment and its parent
 			const parentId = segmentGR.getValue("parent") || segmentGR.getValue("cost_model");
 			const segmentEdge = {...edgeTemplate};
 			segmentEdge.id = `${segmentGR.sys_id} to ${parentId}`;
-			segmentEdge.sourceId = segmentGR.getValue("sys_id");
-			segmentEdge.targetId = parentId;
+			segmentEdge.targetId = segmentGR.getValue("sys_id");
+			segmentEdge.sourceId = parentId;
 			addEdge(segmentEdge);
 		
 			// Get all cost objects attached to this segment
@@ -239,7 +239,7 @@ costModelWorkspaceHelper.prototype = {
 				costObjectNode.viewData.secondaryLabel = "Cost Object";
 				costObjectNode.tooltipContent = costObjectGR.getValue("short_description");
 				costObjectNode.viewData.icon = "contract-history-outline";
-				costObjectNode.viewData.status = "green";
+				costObjectNode.viewData.status = "pink";
 				addNode(costObjectNode);
 
 				// Don't need edges for cost objects because they are grouped in their parent segment
@@ -259,14 +259,14 @@ costModelWorkspaceHelper.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-04-12 18:16:28</sys_created_on>
         <sys_id>cf64641d1b2dc6504929fc451a4bcb4e</sys_id>
-        <sys_mod_count>12</sys_mod_count>
+        <sys_mod_count>21</sys_mod_count>
         <sys_name>costModelWorkspaceHelper</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_cf64641d1b2dc6504929fc451a4bcb4e</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-03-20 15:17:16</sys_updated_on>
+        <sys_updated_on>2025-03-20 19:15:06</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>cf64641d1b2dc6504929fc451a4bcb4e</id>
