@@ -1,0 +1,1284 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_macroponent">
+    <sys_ux_macroponent action="INSERT_OR_UPDATE">
+        <associated_types/>
+        <bundles>[]</bundles>
+        <category>page</category>
+        <component_dependencies/>
+        <composition>[
+    {
+        "definition": {
+            "id": "d356d14b6e293a3020a244b63d278d8f",
+            "type": "MACROPONENT"
+        },
+        "elementId": "content_container",
+        "elementLabel": "Content Container",
+        "eventMappings": [],
+        "isHidden": {
+            "type": "JSON_LITERAL",
+            "value": null
+        },
+        "overrides": {
+            "composition": [
+                {
+                    "definition": {
+                        "id": "07b0bb09419d26f0af681796bc548f19",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "resizable_panes",
+                    "elementLabel": "Resizable panes",
+                    "eventMappings": [
+                        {
+                            "eventMappingId": "WffLxnveUDksddjjeegFMZccrgeeddOi",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "now_resizable_pane.NOW_RESIZABLE_PANES#PANE_SIZES#CHANGED",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "now_resizable_pane.NOW_RESIZABLE_PANES#PANE_SIZES#CHANGED",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": {
+                                        "operation": {
+                                            "left": {
+                                                "binding": {
+                                                    "address": [
+                                                        "dividerPosition"
+                                                    ]
+                                                },
+                                                "type": "EVENT_PAYLOAD_BINDING"
+                                            },
+                                            "operator": "&lt;",
+                                            "right": {
+                                                "type": "JSON_LITERAL",
+                                                "value": 99
+                                            }
+                                        },
+                                        "type": "BINARY"
+                                    },
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                        "payload": {
+                                            "container": {
+                                                "propName": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": "panePosition"
+                                                },
+                                                "value": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "dividerPosition"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                }
+                                            },
+                                            "type": "MAP_CONTAINER"
+                                        },
+                                        "sysId": "32408b42ff7a10109046e490703bf176"
+                                    },
+                                    "operation": null,
+                                    "targetId": "eeddiiddnaavffddBkghhjjbbYOXJKWhhHCh",
+                                    "type": "EVENT"
+                                }
+                            ]
+                        }
+                    ],
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "overrides": {
+                        "composition": [
+                            {
+                                "definition": {
+                                    "id": "a390c948e0e524bcca0f787dbec2a691",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "cost_model_diagram_node_map",
+                                "elementLabel": "Cost Model Diagram Node Map",
+                                "eventMappings": [
+                                    {
+                                        "eventMappingId": "HeeQeDvUJCklfjjUYJUJTYeeddxJh",
+                                        "isConfiguration": false,
+                                        "offRowStorageId": null,
+                                        "sourceEventApiName": "sn_node_map.SN_NODE_MAP#ELEMENT_SELECTED",
+                                        "sourceEventCorrelationId": null,
+                                        "sourceEventDefinition": {
+                                            "apiName": "sn_node_map.SN_NODE_MAP#ELEMENT_SELECTED",
+                                            "id": null,
+                                            "type": "UXEVENT"
+                                        },
+                                        "sourceEventSysId": null,
+                                        "targets": [
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": {
+                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                                    "payload": {
+                                                        "script": {
+                                                            "apiVersion": "1.0.0",
+                                                            "controllerElementId": null,
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tpropName: \"selectedNode\",\n\t\tvalue: event.payload.node || {}\n\t};\n}",
+                                                            "scriptSysId": null,
+                                                            "target": null
+                                                        },
+                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                    },
+                                                    "sysId": "32408b42ff7a10109046e490703bf176"
+                                                },
+                                                "operation": null,
+                                                "targetId": "LayggddeehhaabbDaaeRjjjjiiHacSDrlRD",
+                                                "type": "EVENT"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "eventMappingId": "eeddddjjcceeehhwbBkDEjjbbYADuJvXcclP",
+                                        "isConfiguration": false,
+                                        "offRowStorageId": null,
+                                        "sourceEventApiName": "sn_node_map.SN_NODE_MAP#COLLAPSE_REQUESTED",
+                                        "sourceEventCorrelationId": null,
+                                        "sourceEventDefinition": {
+                                            "apiName": "sn_node_map.SN_NODE_MAP#COLLAPSE_REQUESTED",
+                                            "id": null,
+                                            "type": "UXEVENT"
+                                        },
+                                        "sourceEventSysId": null,
+                                        "targets": [
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": {
+                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                                    "payload": {
+                                                        "script": {
+                                                            "apiVersion": "1.0.0",
+                                                            "controllerElementId": null,
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst node = event.payload.node;\n\tconst expandedNodeIDs = [...api.state.expandedNodeIDs];\n\n\treturn {\n\t\tpropName: \"expandedNodeIDs\",\n\t\tvalue: expandedNodeIDs.filter(id =&gt; id != node.id)\n\t};\n}",
+                                                            "scriptSysId": null,
+                                                            "target": null
+                                                        },
+                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                    },
+                                                    "sysId": "32408b42ff7a10109046e490703bf176"
+                                                },
+                                                "operation": null,
+                                                "targetId": "MHFWTPPjDaaJneeddLAPuYbbxXhkO",
+                                                "type": "EVENT"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "eventMappingId": "OeeehhEYPSFAkaggjjyMHoffIVLQoi",
+                                        "isConfiguration": false,
+                                        "offRowStorageId": null,
+                                        "sourceEventApiName": "sn_node_map.SN_NODE_MAP#EXPAND_REQUESTED",
+                                        "sourceEventCorrelationId": null,
+                                        "sourceEventDefinition": {
+                                            "apiName": "sn_node_map.SN_NODE_MAP#EXPAND_REQUESTED",
+                                            "id": null,
+                                            "type": "UXEVENT"
+                                        },
+                                        "sourceEventSysId": null,
+                                        "targets": [
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": {
+                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                                    "payload": {
+                                                        "script": {
+                                                            "apiVersion": "1.0.0",
+                                                            "controllerElementId": null,
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst node = event.payload.node;\n\tconst expandedNodeIDs = [...api.state.expandedNodeIDs];\n\texpandedNodeIDs.push(node.id);\n\n\treturn {\n\t\tpropName: \"expandedNodeIDs\",\n\t\tvalue: expandedNodeIDs\n\t};\n}",
+                                                            "scriptSysId": null,
+                                                            "target": null
+                                                        },
+                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                    },
+                                                    "sysId": "32408b42ff7a10109046e490703bf176"
+                                                },
+                                                "operation": null,
+                                                "targetId": "izChhMeehhQhhAEbajjgaaBYniibhhdWi",
+                                                "type": "EVENT"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "eventMappingId": "aajNeehhCPcciDUbbRjjaUDggscxIcceel",
+                                        "isConfiguration": false,
+                                        "offRowStorageId": null,
+                                        "sourceEventApiName": "sn_node_map.SN_NODE_MAP#CONTROL_PANEL_CUSTOM_BUTTON_CLICKED",
+                                        "sourceEventCorrelationId": null,
+                                        "sourceEventDefinition": {
+                                            "apiName": "sn_node_map.SN_NODE_MAP#CONTROL_PANEL_CUSTOM_BUTTON_CLICKED",
+                                            "id": null,
+                                            "type": "UXEVENT"
+                                        },
+                                        "sourceEventSysId": null,
+                                        "targets": [
+                                            {
+                                                "broker": null,
+                                                "clientScript": {
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {}
+                                                    },
+                                                    "sysId": "4fe3459b1b946e1072d325cb234bcb80"
+                                                },
+                                                "conditional": {
+                                                    "operation": {
+                                                        "left": {
+                                                            "binding": {
+                                                                "address": [
+                                                                    "buttonId"
+                                                                ]
+                                                            },
+                                                            "type": "EVENT_PAYLOAD_BINDING"
+                                                        },
+                                                        "operator": "EQUAL",
+                                                        "right": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": "expandAll"
+                                                        }
+                                                    },
+                                                    "type": "BINARY"
+                                                },
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": null,
+                                                "targetId": "eeLMCbbPfpAkwejjziiIpzeeToaaE",
+                                                "type": "CLIENT_SCRIPT"
+                                            },
+                                            {
+                                                "broker": null,
+                                                "clientScript": {
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {}
+                                                    },
+                                                    "sysId": "8fe3459b1b946e1072d325cb234bcb80"
+                                                },
+                                                "conditional": {
+                                                    "operation": {
+                                                        "left": {
+                                                            "binding": {
+                                                                "address": [
+                                                                    "buttonId"
+                                                                ]
+                                                            },
+                                                            "type": "EVENT_PAYLOAD_BINDING"
+                                                        },
+                                                        "operator": "EQUAL",
+                                                        "right": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": "collapseAll"
+                                                        }
+                                                    },
+                                                    "type": "BINARY"
+                                                },
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": null,
+                                                "targetId": "qglmRfbMAEpggjjwEJEdmOHPLy",
+                                                "type": "CLIENT_SCRIPT"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "preset": null,
+                                "propertyValues": {
+                                    "alignToNodeId": {
+                                        "binding": {
+                                            "address": [
+                                                "selectedNode",
+                                                "id"
+                                            ]
+                                        },
+                                        "type": "STATE_BINDING"
+                                    },
+                                    "canLabelScale": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "contextualActions": {
+                                        "container": [],
+                                        "type": "LIST_CONTAINER"
+                                    },
+                                    "controlPanelButtons": {
+                                        "script": {
+                                            "apiVersion": "2.0.0",
+                                            "controllerElementId": null,
+                                            "inlineScript": null,
+                                            "scriptSysId": "df0ac9931bd46e1072d325cb234bcb18",
+                                            "target": null
+                                        },
+                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                    },
+                                    "controlsPosition": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {
+                                            "controlPanel": "end",
+                                            "find": "top-start",
+                                            "minimap": "bottom-end"
+                                        }
+                                    },
+                                    "disableAlignHomeNode": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "disableCollapseAll": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "disableControlPanel": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "disableEdgesContextMenu": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "disableExpand": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "disableFind": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "disableHiddenConnections": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "disableHome": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "disableMapContextMenu": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "disableMinimap": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "disableNodesContextMenu": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "edgeType": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "curved"
+                                    },
+                                    "edges": {
+                                        "binding": {
+                                            "address": [
+                                                "edges"
+                                            ]
+                                        },
+                                        "type": "STATE_BINDING"
+                                    },
+                                    "emptyMessage": {
+                                        "type": "JSON_LITERAL",
+                                        "value": ""
+                                    },
+                                    "enableMagnificationEffect": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "errorMessage": {
+                                        "type": "JSON_LITERAL",
+                                        "value": ""
+                                    },
+                                    "expandedGroupNodeIds": {
+                                        "binding": {
+                                            "address": [
+                                                "expandedNodeIDs"
+                                            ]
+                                        },
+                                        "type": "STATE_BINDING"
+                                    },
+                                    "findData": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {}
+                                    },
+                                    "fitToScreen": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "hiddenEdgeIds": {
+                                        "type": "JSON_LITERAL",
+                                        "value": []
+                                    },
+                                    "hiddenNodeIds": {
+                                        "type": "JSON_LITERAL",
+                                        "value": []
+                                    },
+                                    "hideEdgeArrows": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "homeNodeId": {
+                                        "type": "JSON_LITERAL",
+                                        "value": ""
+                                    },
+                                    "inactiveEdgeIds": {
+                                        "type": "JSON_LITERAL",
+                                        "value": []
+                                    },
+                                    "inactiveNodeIds": {
+                                        "type": "JSON_LITERAL",
+                                        "value": []
+                                    },
+                                    "isEmpty": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "isError": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "isLoading": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "layout": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "layered-groups"
+                                    },
+                                    "loadingMessage": {
+                                        "type": "JSON_LITERAL",
+                                        "value": ""
+                                    },
+                                    "manageAutoGroupEdges": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "manageElementSelection": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "mapContextualActions": {
+                                        "container": [],
+                                        "type": "LIST_CONTAINER"
+                                    },
+                                    "maxNodeHeight": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "maxNodeWidth": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "mergeEdgeSegments": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "mergePortsThreshold": {
+                                        "type": "JSON_LITERAL",
+                                        "value": 0
+                                    },
+                                    "nodeHeight": {
+                                        "type": "JSON_LITERAL",
+                                        "value": 123
+                                    },
+                                    "nodeHeightMode": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "nodeHeight"
+                                    },
+                                    "nodeMacroponent": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "b6e01a3f88f6f797ce96442b4776bc5e"
+                                    },
+                                    "nodeSize": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "sm"
+                                    },
+                                    "nodeWidth": {
+                                        "type": "JSON_LITERAL",
+                                        "value": 150
+                                    },
+                                    "nodeWidthMode": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "nodeWidth"
+                                    },
+                                    "nodes": {
+                                        "script": {
+                                            "apiVersion": "2.0.0",
+                                            "controllerElementId": null,
+                                            "inlineScript": null,
+                                            "scriptSysId": "0fe3459b1b946e1072d325cb234bcb80",
+                                            "target": null
+                                        },
+                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                    },
+                                    "reLayoutRequested": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {
+                                            "timestamp": 1699889486659
+                                        }
+                                    },
+                                    "reduceMotion": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "reduceNodeSpacing": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "selectedElementId": {
+                                        "type": "JSON_LITERAL",
+                                        "value": ""
+                                    },
+                                    "selectedElements": {
+                                        "type": "JSON_LITERAL",
+                                        "value": []
+                                    },
+                                    "selectionMode": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "single"
+                                    },
+                                    "showHiddenControls": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "suspendReLayout": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    }
+                                },
+                                "slot": "left",
+                                "styles": null
+                            },
+                            {
+                                "definition": {
+                                    "id": "d356d14b6e293a3020a244b63d278d8f",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "contextual_panel_container",
+                                "elementLabel": "Contextual Panel Container",
+                                "eventMappings": [],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "overrides": {
+                                    "composition": [],
+                                    "layout": {
+                                        "default": {
+                                            "children": null,
+                                            "items": [],
+                                            "root": null,
+                                            "rules": null,
+                                            "styles": {
+                                                "display": "flex",
+                                                "flex-direction": "column"
+                                            },
+                                            "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                            "type": "flex"
+                                        },
+                                        "version": "3.0.0"
+                                    }
+                                },
+                                "preset": null,
+                                "propertyValues": {
+                                    "ariaRegionHeadingLevel": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "1"
+                                    },
+                                    "ariaRegionName": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": ""
+                                        }
+                                    },
+                                    "ariaRole": {
+                                        "type": "JSON_LITERAL",
+                                        "value": ""
+                                    },
+                                    "hideEmptyStateUi": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "includeAriaHeading": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "slotWrapperBehavior": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "fullheight"
+                                    },
+                                    "type": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "section"
+                                    }
+                                },
+                                "slot": "right",
+                                "styles": null
+                            }
+                        ]
+                    },
+                    "preset": null,
+                    "propertyValues": {
+                        "actionBar": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "actionBarConfig": {
+                            "container": {
+                                "leftIcon": {
+                                    "type": "JSON_LITERAL",
+                                    "value": "record-activity-details-fill"
+                                },
+                                "leftTooltip": {
+                                    "type": "TRANSLATION_LITERAL",
+                                    "value": {
+                                        "code": null,
+                                        "comment": "",
+                                        "message": "Display left pane only"
+                                    }
+                                },
+                                "middleIcon": {
+                                    "type": "JSON_LITERAL",
+                                    "value": "record-activity-stream-outline"
+                                },
+                                "middleTooltip": {
+                                    "type": "TRANSLATION_LITERAL",
+                                    "value": {
+                                        "code": null,
+                                        "comment": "",
+                                        "message": "Display both panes"
+                                    }
+                                },
+                                "rightIcon": {
+                                    "type": "JSON_LITERAL",
+                                    "value": "record-activity-outline"
+                                },
+                                "rightTooltip": {
+                                    "type": "TRANSLATION_LITERAL",
+                                    "value": {
+                                        "code": null,
+                                        "comment": "",
+                                        "message": "Display right pane only"
+                                    }
+                                }
+                            },
+                            "type": "MAP_CONTAINER"
+                        },
+                        "bare": {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        },
+                        "bottomPaneAriaLabel": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "Bottom pane"
+                            }
+                        },
+                        "bottomPaneConstraints": {
+                            "type": "JSON_LITERAL",
+                            "value": "{\"minRatio\": 20, \"minPixels\": 100}"
+                        },
+                        "defaultDisplayedPane": {
+                            "type": "JSON_LITERAL",
+                            "value": "both"
+                        },
+                        "defaultDividerPosition": {
+                            "script": {
+                                "apiVersion": "2.0.0",
+                                "controllerElementId": null,
+                                "inlineScript": null,
+                                "scriptSysId": "4be3459b1b946e1072d325cb234bcb80",
+                                "target": null
+                            },
+                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                        },
+                        "disabled": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "displayDividerButton": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "dividerAriaLabel": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "Resizable panes divider"
+                            }
+                        },
+                        "dividerButtonConfig": {
+                            "script": {
+                                "apiVersion": "2.0.0",
+                                "controllerElementId": null,
+                                "inlineScript": null,
+                                "scriptSysId": "8be3459b1b946e1072d325cb234bcb80",
+                                "target": null
+                            },
+                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                        },
+                        "dividerHandleTooltip": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "Resizable panes divider handle"
+                            }
+                        },
+                        "dividerStyles": {
+                            "type": "JSON_LITERAL",
+                            "value": {}
+                        },
+                        "leftPaneAriaLabel": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "Cost Model Diagram"
+                            }
+                        },
+                        "leftPaneConstraints": {
+                            "type": "JSON_LITERAL",
+                            "value": "{\"minRatio\": 30, \"minPixels\": 100}"
+                        },
+                        "panesPosition": {
+                            "type": "JSON_LITERAL",
+                            "value": "left-right"
+                        },
+                        "rightPaneAriaLabel": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "Contextual Information"
+                            }
+                        },
+                        "rightPaneConstraints": {
+                            "type": "JSON_LITERAL",
+                            "value": "{\"minRatio\": 0, \"minPixels\": 0}"
+                        },
+                        "topPaneAriaLabel": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "Top pane"
+                            }
+                        },
+                        "topPaneConstraints": {
+                            "type": "JSON_LITERAL",
+                            "value": "{\"minRatio\": 20, \"minPixels\": 100}"
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                }
+            ],
+            "layout": {
+                "default": {
+                    "children": null,
+                    "items": [
+                        {
+                            "element_id": "resizable_panes",
+                            "styles": {
+                                "flex": "none",
+                                "height": "90vh"
+                            }
+                        }
+                    ],
+                    "root": null,
+                    "rules": null,
+                    "styles": {
+                        "display": "flex",
+                        "flex-direction": "column"
+                    },
+                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                    "type": "flex"
+                },
+                "version": "3.0.0"
+            }
+        },
+        "preset": null,
+        "propertyValues": {
+            "ariaRegionHeadingLevel": {
+                "type": "JSON_LITERAL",
+                "value": "1"
+            },
+            "ariaRegionName": {
+                "type": "TRANSLATION_LITERAL",
+                "value": {
+                    "code": null,
+                    "comment": "",
+                    "message": ""
+                }
+            },
+            "ariaRole": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "hideEmptyStateUi": {
+                "type": "JSON_LITERAL",
+                "value": true
+            },
+            "includeAriaHeading": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "slotWrapperBehavior": {
+                "type": "JSON_LITERAL",
+                "value": "fullheight"
+            },
+            "type": {
+                "type": "JSON_LITERAL",
+                "value": "section"
+            }
+        },
+        "slot": null,
+        "styles": null
+    }
+]</composition>
+        <da_relay_models/>
+        <data>[
+    {
+        "definition": {
+            "id": "463e015b1bd46e1072d325cb234bcbc0",
+            "type": "TRANSFORM"
+        },
+        "elementId": "convert_cost_model_to_node_map",
+        "elementLabel": "Convert Cost Model to Node Map",
+        "eventMappings": [
+            {
+                "eventMappingId": "wzAueADXAaaqHjjckBHQiiQfobbT",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_INITIATED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_FETCH_INITIATED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf_page.NOW_UXF_PAGE#SET_LOADING_STATE",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {
+                                    "action": null,
+                                    "label": "Building Node Map",
+                                    "loading": true,
+                                    "nonBlocking": false
+                                }
+                            },
+                            "sysId": "0404f68486f1baab1dc7ef2a27a3de50"
+                        },
+                        "operation": null,
+                        "targetId": "jIeehhVcPddjDEEOjjbIBKhPVTaddgg",
+                        "type": "EVENT"
+                    }
+                ]
+            },
+            {
+                "eventMappingId": "pMZImeehhZxCEeehhKjjuAGthFbbQtLhh",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_FAILED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_FETCH_FAILED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf_page.NOW_UXF_PAGE#SET_LOADING_STATE",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {
+                                    "action": null,
+                                    "label": null,
+                                    "loading": false,
+                                    "nonBlocking": false
+                                }
+                            },
+                            "sysId": "0404f68486f1baab1dc7ef2a27a3de50"
+                        },
+                        "operation": null,
+                        "targetId": "MeeddhQPHPCkcchhjjvwFQZyKxtbbl",
+                        "type": "EVENT"
+                    }
+                ]
+            },
+            {
+                "eventMappingId": "noHVbbfccfAaaVfjjjjiiEbbPtCUYHjj",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf_page.NOW_UXF_PAGE#SET_LOADING_STATE",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {
+                                    "action": null,
+                                    "label": null,
+                                    "loading": false,
+                                    "nonBlocking": false
+                                }
+                            },
+                            "sysId": "0404f68486f1baab1dc7ef2a27a3de50"
+                        },
+                        "operation": null,
+                        "targetId": "yggzLfQAUDkggQjjaaAKDIpeeddsIAH",
+                        "type": "EVENT"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                            "payload": {
+                                "container": {
+                                    "propName": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "nodes"
+                                    },
+                                    "value": {
+                                        "binding": {
+                                            "address": [
+                                                "convert_cost_model_to_node_map",
+                                                "output",
+                                                "nodes"
+                                            ]
+                                        },
+                                        "type": "DATA_OUTPUT_BINDING"
+                                    }
+                                },
+                                "type": "MAP_CONTAINER"
+                            },
+                            "sysId": "32408b42ff7a10109046e490703bf176"
+                        },
+                        "operation": null,
+                        "targetId": "BNznFeehhSeeddCERmjjooCkoLryKnl",
+                        "type": "EVENT"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                            "payload": {
+                                "container": {
+                                    "propName": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "edges"
+                                    },
+                                    "value": {
+                                        "binding": {
+                                            "address": [
+                                                "convert_cost_model_to_node_map",
+                                                "output",
+                                                "edges"
+                                            ]
+                                        },
+                                        "type": "DATA_OUTPUT_BINDING"
+                                    }
+                                },
+                                "type": "MAP_CONTAINER"
+                            },
+                            "sysId": "32408b42ff7a10109046e490703bf176"
+                        },
+                        "operation": null,
+                        "targetId": "tbzjjnfmrBkpdjjUQEwffsFZhhaaG",
+                        "type": "EVENT"
+                    },
+                    {
+                        "broker": null,
+                        "clientScript": {
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            },
+                            "sysId": "4fe3459b1b946e1072d325cb234bcb80"
+                        },
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "targetId": "RHeehhICPiccAUkcceeddCEIaRwyZquH",
+                        "type": "CLIENT_SCRIPT"
+                    }
+                ]
+            }
+        ],
+        "inputValues": {
+            "costModelSysId": {
+                "binding": {
+                    "address": [
+                        "sysId"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            }
+        },
+        "readEvaluationMode": "EAGER"
+    }
+]</data>
+        <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
+        <dispatched_events/>
+        <ext_controller_dep/>
+        <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
+        <extension_point/>
+        <form_factors>{}</form_factors>
+        <handled_events/>
+        <interactions/>
+        <interfaces/>
+        <internal_event_mappings>{}</internal_event_mappings>
+        <layout>{
+    "default": {
+        "children": null,
+        "items": [
+            {
+                "element_id": "content_container",
+                "styles": {}
+            }
+        ],
+        "root": null,
+        "rules": null,
+        "styles": {
+            "flex-direction": "column"
+        },
+        "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+        "type": "flex"
+    },
+    "version": "3.0.0"
+}</layout>
+        <macroponent_dependencies/>
+        <name>Cost Model Diagram</name>
+        <output_prop_mapping/>
+        <props>[
+    {
+        "defaultValue": "",
+        "description": null,
+        "disabled": false,
+        "fieldType": "string",
+        "label": "sysId",
+        "mandatory": false,
+        "name": "sysId",
+        "readOnly": true,
+        "selectable": false,
+        "typeMetadata": null,
+        "valueType": "string"
+    }
+]</props>
+        <required_translations>[ {
+  "message" : "Bottom pane",
+  "comment" : ""
+}, {
+  "message" : "Contextual Information",
+  "comment" : ""
+}, {
+  "message" : "Cost Model Diagram",
+  "comment" : ""
+}, {
+  "message" : "Display both panes",
+  "comment" : ""
+}, {
+  "message" : "Display left pane only",
+  "comment" : ""
+}, {
+  "message" : "Display right pane only",
+  "comment" : ""
+}, {
+  "message" : "Resizable panes divider",
+  "comment" : ""
+}, {
+  "message" : "Resizable panes divider handle",
+  "comment" : ""
+}, {
+  "message" : "Top pane",
+  "comment" : ""
+} ]</required_translations>
+        <root_component/>
+        <root_component_config/>
+        <root_component_definition/>
+        <schema_version>1.0.0</schema_version>
+        <state_persistence_config/>
+        <state_properties>[
+    {
+        "fieldType": "json",
+        "id": "JNFcW47dDBUk49cYKmmNzNicC",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": []
+        },
+        "name": "nodes",
+        "shape": "",
+        "valueType": "json"
+    },
+    {
+        "fieldType": "json",
+        "id": "a47pCHPGiA09X9tMB3oKgVuMx",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": []
+        },
+        "name": "edges",
+        "shape": "",
+        "valueType": "json"
+    },
+    {
+        "fieldType": "json",
+        "id": "b43zW7fxrDUDK9iIK5xrJfdze",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": {
+                "fixedLayer": null,
+                "groupIds": [],
+                "height": null,
+                "hideExpandCollapse": false,
+                "id": "",
+                "isGroup": false,
+                "isInactive": false,
+                "partition": 0,
+                "table": "",
+                "tooltipContent": "",
+                "viewData": {
+                    "borderStyle": "",
+                    "fillColor": "",
+                    "groupCount": 0,
+                    "icon": "home-outline",
+                    "iconColor": "",
+                    "image": "",
+                    "primaryLabel": "",
+                    "secondaryLabel": "",
+                    "size": "",
+                    "status": "",
+                    "statusMessage": "",
+                    "userName": ""
+                },
+                "width": null
+            }
+        },
+        "name": "selectedNode",
+        "shape": "",
+        "valueType": "json"
+    },
+    {
+        "fieldType": "json",
+        "id": "qARHE472PCki69aEEYHP6Xf9T",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": []
+        },
+        "name": "expandedNodeIDs",
+        "shape": "",
+        "valueType": "json"
+    },
+    {
+        "fieldType": "boolean",
+        "id": "rEy1xP0TBEVg9z0FI3WaFtc7",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": false
+        },
+        "name": "paneExpanded",
+        "shape": "",
+        "valueType": "boolean"
+    },
+    {
+        "fieldType": "number",
+        "id": "tCvvefzlAUzs9sUOZsA6paY8",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": 70
+        },
+        "name": "panePosition",
+        "shape": "",
+        "valueType": "number"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "",
+        "shape": "",
+        "valueType": "string"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "",
+        "shape": "",
+        "valueType": "string"
+    }
+]</state_properties>
+        <sys_class_name>sys_ux_macroponent</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2025-03-20 14:22:41</sys_created_on>
+        <sys_id>32e34ddb1b946e1072d325cb234bcbe0</sys_id>
+        <sys_mod_count>15</sys_mod_count>
+        <sys_name>Cost Model Diagram</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_macroponent_32e34ddb1b946e1072d325cb234bcbe0</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2025-03-20 15:25:14</sys_updated_on>
+    </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=32e34ddb1b946e1072d325cb234bcbe0"/>
+</record_update>
