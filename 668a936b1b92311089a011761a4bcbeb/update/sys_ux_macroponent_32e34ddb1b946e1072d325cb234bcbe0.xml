@@ -142,22 +142,6 @@
                                             },
                                             {
                                                 "broker": null,
-                                                "clientScript": {
-                                                    "payload": {
-                                                        "type": "JSON_LITERAL",
-                                                        "value": {}
-                                                    },
-                                                    "sysId": "cbe3459b1b946e1072d325cb234bcb80"
-                                                },
-                                                "conditional": null,
-                                                "declarativeAction": null,
-                                                "event": null,
-                                                "operation": null,
-                                                "targetId": "DwxRfffttCaavbjjtwNDbbgyIccXt",
-                                                "type": "CLIENT_SCRIPT"
-                                            },
-                                            {
-                                                "broker": null,
                                                 "clientScript": null,
                                                 "conditional": null,
                                                 "declarativeAction": null,
@@ -505,7 +489,7 @@
                                                             "displayOptions": null,
                                                             "headerLabel": "Settings",
                                                             "modalId": "[component-id$='settings_modal']",
-                                                            "preserveState": null,
+                                                            "preserveState": true,
                                                             "showModal": true,
                                                             "viewportElementId": null,
                                                             "viewportFields": null,
@@ -3032,53 +3016,7 @@
         },
         "elementId": "settings_modal",
         "elementLabel": "Settings Modal",
-        "eventMappings": [
-            {
-                "eventMappingId": "GhUAKgAdAEbbZjjpwIccSIGzEihh",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_uxf_page.CANVAS_MODAL#OPENED",
-                "sourceEventCorrelationId": null,
-                "sourceEventDefinition": {
-                    "apiName": "sn_uxf_page.CANVAS_MODAL#OPENED",
-                    "id": null,
-                    "type": "UXEVENT"
-                },
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "broker": null,
-                        "clientScript": null,
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": {
-                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
-                            "payload": {
-                                "container": {
-                                    "propName": {
-                                        "type": "JSON_LITERAL",
-                                        "value": "stagedSettings"
-                                    },
-                                    "value": {
-                                        "binding": {
-                                            "address": [
-                                                "settings"
-                                            ]
-                                        },
-                                        "type": "STATE_BINDING"
-                                    }
-                                },
-                                "type": "MAP_CONTAINER"
-                            },
-                            "sysId": "32408b42ff7a10109046e490703bf176"
-                        },
-                        "operation": null,
-                        "targetId": "CgoeehhovoQBUlggjjbMAzuBNPkgW",
-                        "type": "EVENT"
-                    }
-                ]
-            }
-        ],
+        "eventMappings": [],
         "isHidden": {
             "type": "JSON_LITERAL",
             "value": null
@@ -3108,7 +3046,7 @@
                                 "elementLabel": "Merge Edges Toggle",
                                 "eventMappings": [
                                     {
-                                        "eventMappingId": "sbedZvjjmBEmpeeddIiiJeehhAEeehhASbR",
+                                        "eventMappingId": "weehhuhReehhJcBEaapjjgYHjjGiitkBfS",
                                         "isConfiguration": false,
                                         "offRowStorageId": null,
                                         "sourceEventApiName": "sn_toggle.NOW_TOGGLE#CHECKED_SET",
@@ -3131,7 +3069,7 @@
                                                         "script": {
                                                             "apiVersion": "1.0.0",
                                                             "controllerElementId": null,
-                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst stagedSettings = {...api.state.stagedSettings};\n\tstagedSettings.mergeEdges = event.payload.value;\n\n\treturn {\n\t\tpropName: \"stagedSettings\",\n\t\tvalue: stagedSettings\n\t};\n}",
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst settings = {...api.state.settings};\n\tsettings.mergeEdges = event.payload.value;\n\treturn {\n\t\tpropName: \"settings\",\n\t\tvalue: settings\n\t};\n}",
                                                             "scriptSysId": null,
                                                             "target": null
                                                         },
@@ -3140,7 +3078,7 @@
                                                     "sysId": "32408b42ff7a10109046e490703bf176"
                                                 },
                                                 "operation": null,
-                                                "targetId": "iiXddnaafPiiDUyffeeddBoJhhyhhhhqDmeehh",
+                                                "targetId": "RKOHhPjjdCkbbXjjeeddUJNmkjjeeddoccu",
                                                 "type": "EVENT"
                                             }
                                         ]
@@ -3158,7 +3096,7 @@
                                     "checked": {
                                         "binding": {
                                             "address": [
-                                                "stagedSettings",
+                                                "settings",
                                                 "mergeEdges"
                                             ]
                                         },
@@ -3199,138 +3137,6 @@
                                 },
                                 "slot": null,
                                 "styles": null
-                            },
-                            {
-                                "definition": {
-                                    "id": "d37ce8abca89d02905fed903c8e34d8e",
-                                    "type": "MACROPONENT"
-                                },
-                                "elementId": "save_settings_button",
-                                "elementLabel": "Save Settings Button",
-                                "eventMappings": [
-                                    {
-                                        "eventMappingId": "taaINQeehhHeBkyejjjYKzeehhlFzfMl",
-                                        "isConfiguration": false,
-                                        "offRowStorageId": null,
-                                        "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
-                                        "sourceEventCorrelationId": null,
-                                        "sourceEventDefinition": {
-                                            "apiName": "sn_button.NOW_BUTTON#CLICKED",
-                                            "id": null,
-                                            "type": "UXEVENT"
-                                        },
-                                        "sourceEventSysId": null,
-                                        "targets": [
-                                            {
-                                                "broker": null,
-                                                "clientScript": null,
-                                                "conditional": null,
-                                                "declarativeAction": null,
-                                                "event": {
-                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
-                                                    "payload": {
-                                                        "container": {
-                                                            "propName": {
-                                                                "type": "JSON_LITERAL",
-                                                                "value": "settings"
-                                                            },
-                                                            "value": {
-                                                                "binding": {
-                                                                    "address": [
-                                                                        "stagedSettings"
-                                                                    ]
-                                                                },
-                                                                "type": "STATE_BINDING"
-                                                            }
-                                                        },
-                                                        "type": "MAP_CONTAINER"
-                                                    },
-                                                    "sysId": "32408b42ff7a10109046e490703bf176"
-                                                },
-                                                "operation": null,
-                                                "targetId": "HgUEeeddeehhyACkccbbjjfEEjIwAjjcggc",
-                                                "type": "EVENT"
-                                            },
-                                            {
-                                                "broker": null,
-                                                "clientScript": null,
-                                                "conditional": null,
-                                                "declarativeAction": null,
-                                                "event": {
-                                                    "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_32e34ddb1b946e1072d325cb234bcbe0",
-                                                    "payload": {
-                                                        "type": "JSON_LITERAL",
-                                                        "value": {
-                                                            "bare": false,
-                                                            "displayOptions": null,
-                                                            "headerLabel": null,
-                                                            "modalId": "[component-id$='settings_modal']",
-                                                            "preserveState": null,
-                                                            "showModal": false,
-                                                            "viewportElementId": null,
-                                                            "viewportFields": null,
-                                                            "viewportParams": null,
-                                                            "viewportRoute": null
-                                                        }
-                                                    },
-                                                    "sysId": "fb1e56eb1b9cae1072d325cb234bcb7f"
-                                                },
-                                                "operation": null,
-                                                "targetId": "veehhNjjnPccnDaaSOjjffIKOrGOeeSSV",
-                                                "type": "EVENT"
-                                            }
-                                        ]
-                                    }
-                                ],
-                                "isHidden": {
-                                    "type": "JSON_LITERAL",
-                                    "value": null
-                                },
-                                "preset": null,
-                                "propertyValues": {
-                                    "configAria": {
-                                        "type": "JSON_LITERAL",
-                                        "value": null
-                                    },
-                                    "disabled": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
-                                    },
-                                    "icon": {
-                                        "type": "JSON_LITERAL",
-                                        "value": null
-                                    },
-                                    "label": {
-                                        "type": "TRANSLATION_LITERAL",
-                                        "value": {
-                                            "code": null,
-                                            "comment": "",
-                                            "message": "Save"
-                                        }
-                                    },
-                                    "landmark": {
-                                        "type": "JSON_LITERAL",
-                                        "value": null
-                                    },
-                                    "size": {
-                                        "type": "JSON_LITERAL",
-                                        "value": "md"
-                                    },
-                                    "tooltipContent": {
-                                        "type": "TRANSLATION_LITERAL",
-                                        "value": {
-                                            "code": null,
-                                            "comment": "",
-                                            "message": "Save settings"
-                                        }
-                                    },
-                                    "variant": {
-                                        "type": "JSON_LITERAL",
-                                        "value": "primary"
-                                    }
-                                },
-                                "slot": null,
-                                "styles": null
                             }
                         ],
                         "layout": {
@@ -3340,12 +3146,6 @@
                                     {
                                         "element_id": "merge_edges_toggle",
                                         "styles": {}
-                                    },
-                                    {
-                                        "element_id": "save_settings_button",
-                                        "styles": {
-                                            "align-self": "flex-end"
-                                        }
                                     }
                                 ],
                                 "root": null,
@@ -3651,22 +3451,6 @@
                         "operation": null,
                         "targetId": "tbzjjnfmrBkpdjjUQEwffsFZhhaaG",
                         "type": "EVENT"
-                    },
-                    {
-                        "broker": null,
-                        "clientScript": {
-                            "payload": {
-                                "type": "JSON_LITERAL",
-                                "value": {}
-                            },
-                            "sysId": "4fe3459b1b946e1072d325cb234bcb80"
-                        },
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": null,
-                        "targetId": "tGeeddNMPfmCEaaddeeddAYHMiiccjMPoR",
-                        "type": "CLIENT_SCRIPT"
                     }
                 ]
             }
@@ -3984,12 +3768,6 @@
   "message" : "Resizable panes divider handle",
   "comment" : ""
 }, {
-  "message" : "Save",
-  "comment" : ""
-}, {
-  "message" : "Save settings",
-  "comment" : ""
-}, {
   "message" : "Top pane",
   "comment" : ""
 }, {
@@ -4096,7 +3874,7 @@
     },
     {
         "fieldType": "json",
-        "id": "B47OiyfNhBUul94gNIohi4B8o",
+        "id": "i0Mvr47dCC0CP9e0Lu5QAC4zm",
         "initialValue": {
             "type": "JSON_LITERAL",
             "value": {
@@ -4104,19 +3882,6 @@
             }
         },
         "name": "settings",
-        "shape": "",
-        "valueType": "json"
-    },
-    {
-        "fieldType": "json",
-        "id": "",
-        "initialValue": {
-            "type": "JSON_LITERAL",
-            "value": {
-                "mergeEdges": true
-            }
-        },
-        "name": "stagedSettings",
         "shape": "",
         "valueType": "json"
     },
@@ -4132,14 +3897,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2025-03-20 14:22:41</sys_created_on>
         <sys_id>32e34ddb1b946e1072d325cb234bcbe0</sys_id>
-        <sys_mod_count>90</sys_mod_count>
+        <sys_mod_count>102</sys_mod_count>
         <sys_name>Cost Model Diagram</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_32e34ddb1b946e1072d325cb234bcbe0</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-03-21 21:35:56</sys_updated_on>
+        <sys_updated_on>2025-03-21 21:51:45</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=32e34ddb1b946e1072d325cb234bcbe0"/>
 </record_update>
