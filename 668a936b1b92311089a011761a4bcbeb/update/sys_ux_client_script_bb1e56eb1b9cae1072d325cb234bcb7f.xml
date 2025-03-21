@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Cost Model Diagram">32e34ddb1b946e1072d325cb234bcbe0</macroponent>
+        <name>cost_model_diagram_node_map/edges</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+function evaluateProperty({api, helpers}) {
+	const nodes = api.state.nodes;
+  const expandedNodeIDs = api.state.expandedNodeIDs;
+  // collapsed node id -> group node id
+  const collapsedNodesToGroupNodeIDMap = {};
+
+  // Shown nodes = ungrouped nodes or grouped nodes where the parent is expanded
+  const shownNodeIDs = {}; // Create a map for quick lookup, can't use sets in UIB
+  nodes.forEach(node => {
+    // If this node doesn't have a groupIds field or the list is empty then its not a grouped node, therefore it should always be displayed
+    if (!node.groupIds || node.groupIds.length == 0) {
+      shownNodeIDs[node.id] = node.id;
+      return;
+    };
+
+    // If not then this node should be shown if the expandedNodeIDs includes the parent group node's ID
+    const groupNodeID = node.groupIds[0];
+    if (expandedNodeIDs.includes(groupNodeID)) {
+      shownNodeIDs[node.id] = node.id;
+    } else {
+      collapsedNodesToGroupNodeIDMap[node.id] = groupNodeID;
+    }
+  });
+
+  const edges = api.state.edges;
+  const smartEdges = [];
+  edges.forEach(edge => {
+    const sourceNode = edge.sourceId;
+    const targetNode = edge.targetId;
+
+    const sourceCollapsed = collapsedNodesToGroupNodeIDMap[sourceNode] != undefined;
+    const targetCollapsed = collapsedNodesToGroupNodeIDMap[targetNode] != undefined;
+
+    // If both the edge's target and source nodes are part of a group AND both groups are collapsed -> remove the edge
+    if (sourceCollapsed && targetCollapsed) {
+      return; // Don't add the edge to smart edges
+    } else if (sourceCollapsed) {
+      // If an edge's source node is part of a group AND that group is collapsed -> change the source node id to the group node id
+      edge.sourceId = collapsedNodesToGroupNodeIDMap[sourceNode]; 
+    } else if (targetCollapsed) {
+      // If an edge's target node is part of a group AND that group is collapsed -> change the target node id to the group node id
+      edge.targetId = collapsedNodesToGroupNodeIDMap[targetNode];
+    }
+
+    smartEdges.push(edge);
+  });
+  
+
+  return smartEdges;
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2025-03-21 15:53:02</sys_created_on>
+        <sys_id>bb1e56eb1b9cae1072d325cb234bcb7f</sys_id>
+        <sys_mod_count>19</sys_mod_count>
+        <sys_name>cost_model_diagram_node_map/edges</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_bb1e56eb1b9cae1072d325cb234bcb7f</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2025-03-21 18:01:54</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>
