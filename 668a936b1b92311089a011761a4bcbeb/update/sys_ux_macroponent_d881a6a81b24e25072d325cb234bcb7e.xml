@@ -128,7 +128,7 @@
                                                         "script": {
                                                             "apiVersion": "1.0.0",
                                                             "controllerElementId": null,
-                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tpropName: \"selectedNode\",\n\t\tvalue: event.payload.node || {}\n\t};\n}",
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst nodeSelected = event.payload.node;\n\tconst edgeSelected = event.payload.edge;\n\n\tlet focusNode = {};\n\t// If a node is selected then select that node\n\tif (nodeSelected) {\n\t\tfocusNode = nodeSelected;\n\t} else if (edgeSelected) {\n\t\tconst nodes = api.state.nodes;\n\t\tfocusNode = nodes.find(node =&gt; node.id == edgeSelected.targetId);\n\t} \n\n\treturn {\n\t\tpropName: \"selectedNode\",\n\t\tvalue: focusNode || {}\n\t};\n\n}",
                                                             "scriptSysId": null,
                                                             "target": null
                                                         },
@@ -399,7 +399,7 @@
                                                         "type": "JSON_LITERAL",
                                                         "value": {}
                                                     },
-                                                    "sysId": "f0b5c4b31b94ee1072d325cb234bcbaa"
+                                                    "sysId": "ac812ea81b24e25072d325cb234bcbe7"
                                                 },
                                                 "conditional": {
                                                     "operation": {
@@ -432,7 +432,7 @@
                                                         "type": "JSON_LITERAL",
                                                         "value": {}
                                                     },
-                                                    "sysId": "70b5c4b31b94ee1072d325cb234bcbb8"
+                                                    "sysId": "74816ea81b24e25072d325cb234bcb06"
                                                 },
                                                 "conditional": {
                                                     "operation": {
@@ -481,7 +481,7 @@
                                                 },
                                                 "declarativeAction": null,
                                                 "event": {
-                                                    "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_e8b5c4b31b94ee1072d325cb234bcb91",
+                                                    "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_d881a6a81b24e25072d325cb234bcb7e",
                                                     "payload": {
                                                         "type": "JSON_LITERAL",
                                                         "value": {
@@ -607,7 +607,7 @@
                                             "apiVersion": "2.0.0",
                                             "controllerElementId": null,
                                             "inlineScript": null,
-                                            "scriptSysId": "30b5c4b31b94ee1072d325cb234bcbd7",
+                                            "scriptSysId": "74816ea81b24e25072d325cb234bcb18",
                                             "target": null
                                         },
                                         "type": "CLIENT_TRANSFORM_SCRIPT"
@@ -673,7 +673,7 @@
                                             "apiVersion": "2.0.0",
                                             "controllerElementId": null,
                                             "inlineScript": null,
-                                            "scriptSysId": "f8b5c4b31b94ee1072d325cb234bcbbc",
+                                            "scriptSysId": "7c816ea81b24e25072d325cb234bcb0a",
                                             "target": null
                                         },
                                         "type": "CLIENT_TRANSFORM_SCRIPT"
@@ -816,7 +816,7 @@
                                             "apiVersion": "2.0.0",
                                             "controllerElementId": null,
                                             "inlineScript": null,
-                                            "scriptSysId": "b8b5c4b31b94ee1072d325cb234bcb96",
+                                            "scriptSysId": "e0812ea81b24e25072d325cb234bcbc8",
                                             "target": null
                                         },
                                         "type": "CLIENT_TRANSFORM_SCRIPT"
@@ -1065,7 +1065,7 @@
                                                                                                 "conditional": null,
                                                                                                 "declarativeAction": null,
                                                                                                 "event": {
-                                                                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_e8b5c4b31b94ee1072d325cb234bcb91",
+                                                                                                    "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d881a6a81b24e25072d325cb234bcb7e",
                                                                                                     "payload": {
                                                                                                         "container": {
                                                                                                             "external": {
@@ -1634,7 +1634,7 @@
                                                                                                                                 "apiVersion": "2.0.0",
                                                                                                                                 "controllerElementId": null,
                                                                                                                                 "inlineScript": null,
-                                                                                                                                "scriptSysId": "fcb5c4b31b94ee1072d325cb234bcba0",
+                                                                                                                                "scriptSysId": "e4812ea81b24e25072d325cb234bcbd2",
                                                                                                                                 "target": null
                                                                                                                             },
                                                                                                                             "type": "CLIENT_TRANSFORM_SCRIPT"
@@ -1670,7 +1670,7 @@
                                                                                                                                 "apiVersion": "2.0.0",
                                                                                                                                 "controllerElementId": null,
                                                                                                                                 "inlineScript": null,
-                                                                                                                                "scriptSysId": "74b5c4b31b94ee1072d325cb234bcbc1",
+                                                                                                                                "scriptSysId": "74816ea81b24e25072d325cb234bcb0f",
                                                                                                                                 "target": null
                                                                                                                             },
                                                                                                                             "type": "CLIENT_TRANSFORM_SCRIPT"
@@ -1714,7 +1714,7 @@
                                                                                                                                     "conditional": null,
                                                                                                                                     "declarativeAction": null,
                                                                                                                                     "event": {
-                                                                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_e8b5c4b31b94ee1072d325cb234bcb91",
+                                                                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d881a6a81b24e25072d325cb234bcb7e",
                                                                                                                                         "payload": {
                                                                                                                                             "script": {
                                                                                                                                                 "apiVersion": "1.0.0",
@@ -2242,7 +2242,7 @@
                                                                                                                                 "apiVersion": "2.0.0",
                                                                                                                                 "controllerElementId": null,
                                                                                                                                 "inlineScript": null,
-                                                                                                                                "scriptSysId": "7cb5c4b31b94ee1072d325cb234bcbae",
+                                                                                                                                "scriptSysId": "ac812ea81b24e25072d325cb234bcbf0",
                                                                                                                                 "target": null
                                                                                                                             },
                                                                                                                             "type": "CLIENT_TRANSFORM_SCRIPT"
@@ -2278,7 +2278,7 @@
                                                                                                                                 "apiVersion": "2.0.0",
                                                                                                                                 "controllerElementId": null,
                                                                                                                                 "inlineScript": null,
-                                                                                                                                "scriptSysId": "b8b5c4b31b94ee1072d325cb234bcbdb",
+                                                                                                                                "scriptSysId": "7c816ea81b24e25072d325cb234bcb1c",
                                                                                                                                 "target": null
                                                                                                                             },
                                                                                                                             "type": "CLIENT_TRANSFORM_SCRIPT"
@@ -2322,7 +2322,7 @@
                                                                                                                                     "conditional": null,
                                                                                                                                     "declarativeAction": null,
                                                                                                                                     "event": {
-                                                                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_e8b5c4b31b94ee1072d325cb234bcb91",
+                                                                                                                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_d881a6a81b24e25072d325cb234bcb7e",
                                                                                                                                         "payload": {
                                                                                                                                             "script": {
                                                                                                                                                 "apiVersion": "1.0.0",
@@ -2572,6 +2572,122 @@
                                                                                 },
                                                                                 "slot": null,
                                                                                 "styles": null
+                                                                            },
+                                                                            {
+                                                                                "definition": {
+                                                                                    "id": "6f51fcc407363e5a52ac464315713ee9",
+                                                                                    "type": "MACROPONENT"
+                                                                                },
+                                                                                "elementId": "no_allocations",
+                                                                                "elementLabel": "No Allocations",
+                                                                                "eventMappings": [],
+                                                                                "isHidden": {
+                                                                                    "operation": {
+                                                                                        "operand": {
+                                                                                            "operation": {
+                                                                                                "left": {
+                                                                                                    "operation": {
+                                                                                                        "left": {
+                                                                                                            "transform": {
+                                                                                                                "operands": {
+                                                                                                                    "container": [
+                                                                                                                        {
+                                                                                                                            "binding": {
+                                                                                                                                "address": [
+                                                                                                                                    "get_allocations_into_cost_object",
+                                                                                                                                    "results"
+                                                                                                                                ]
+                                                                                                                            },
+                                                                                                                            "type": "DATA_OUTPUT_BINDING"
+                                                                                                                        }
+                                                                                                                    ],
+                                                                                                                    "type": "LIST_CONTAINER"
+                                                                                                                },
+                                                                                                                "operator": "LEN"
+                                                                                                            },
+                                                                                                            "type": "CLIENT_TRANSFORM"
+                                                                                                        },
+                                                                                                        "operator": "EQUAL",
+                                                                                                        "right": {
+                                                                                                            "type": "JSON_LITERAL",
+                                                                                                            "value": 0
+                                                                                                        }
+                                                                                                    },
+                                                                                                    "type": "BINARY"
+                                                                                                },
+                                                                                                "operator": "AND",
+                                                                                                "right": {
+                                                                                                    "operation": {
+                                                                                                        "left": {
+                                                                                                            "transform": {
+                                                                                                                "operands": {
+                                                                                                                    "container": [
+                                                                                                                        {
+                                                                                                                            "binding": {
+                                                                                                                                "address": [
+                                                                                                                                    "get_allocations_out_of_cost_object",
+                                                                                                                                    "results"
+                                                                                                                                ]
+                                                                                                                            },
+                                                                                                                            "type": "DATA_OUTPUT_BINDING"
+                                                                                                                        }
+                                                                                                                    ],
+                                                                                                                    "type": "LIST_CONTAINER"
+                                                                                                                },
+                                                                                                                "operator": "LEN"
+                                                                                                            },
+                                                                                                            "type": "CLIENT_TRANSFORM"
+                                                                                                        },
+                                                                                                        "operator": "EQUAL",
+                                                                                                        "right": {
+                                                                                                            "type": "JSON_LITERAL",
+                                                                                                            "value": 0
+                                                                                                        }
+                                                                                                    },
+                                                                                                    "type": "BINARY"
+                                                                                                }
+                                                                                            },
+                                                                                            "type": "BINARY"
+                                                                                        },
+                                                                                        "operator": "NOT"
+                                                                                    },
+                                                                                    "type": "UNARY"
+                                                                                },
+                                                                                "preset": null,
+                                                                                "propertyValues": {
+                                                                                    "actions": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": null
+                                                                                    },
+                                                                                    "alignment": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "vertical-centered"
+                                                                                    },
+                                                                                    "content": {
+                                                                                        "type": "TRANSLATION_LITERAL",
+                                                                                        "value": {
+                                                                                            "code": null,
+                                                                                            "comment": "",
+                                                                                            "message": "Add allocations to this cost object to view them here"
+                                                                                        }
+                                                                                    },
+                                                                                    "heading": {
+                                                                                        "script": {
+                                                                                            "apiVersion": "2.0.0",
+                                                                                            "controllerElementId": null,
+                                                                                            "inlineScript": null,
+                                                                                            "scriptSysId": "a4812ea81b24e25072d325cb234bcbec",
+                                                                                            "target": null
+                                                                                        },
+                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                    },
+                                                                                    "illustration": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "no-search-results"
+                                                                                    }
+                                                                                },
+                                                                                "slot": null,
+                                                                                "styles": null
                                                                             }
                                                                         ],
                                                                         "layout": {
@@ -2585,6 +2701,12 @@
                                                                                     {
                                                                                         "element_id": "allocations_out_container",
                                                                                         "styles": {}
+                                                                                    },
+                                                                                    {
+                                                                                        "element_id": "no_allocations",
+                                                                                        "styles": {
+                                                                                            "height": "350px"
+                                                                                        }
                                                                                     }
                                                                                 ],
                                                                                 "root": null,
@@ -2962,7 +3084,7 @@
                                 "apiVersion": "2.0.0",
                                 "controllerElementId": null,
                                 "inlineScript": null,
-                                "scriptSysId": "78b5c4b31b94ee1072d325cb234bcba5",
+                                "scriptSysId": "a4812ea81b24e25072d325cb234bcbe3",
                                 "target": null
                             },
                             "type": "CLIENT_TRANSFORM_SCRIPT"
@@ -2988,7 +3110,7 @@
                                 "apiVersion": "2.0.0",
                                 "controllerElementId": null,
                                 "inlineScript": null,
-                                "scriptSysId": "f4b5c4b31b94ee1072d325cb234bcbb3",
+                                "scriptSysId": "a4812ea81b24e25072d325cb234bcbf5",
                                 "target": null
                             },
                             "type": "CLIENT_TRANSFORM_SCRIPT"
@@ -3919,7 +4041,7 @@
                                 "type": "JSON_LITERAL",
                                 "value": {}
                             },
-                            "sysId": "f0b5c4b31b94ee1072d325cb234bcbaa"
+                            "sysId": "ac812ea81b24e25072d325cb234bcbe7"
                         },
                         "conditional": {
                             "binding": {
@@ -3980,7 +4102,7 @@
                                 "type": "JSON_LITERAL",
                                 "value": {}
                             },
-                            "sysId": "74b5c4b31b94ee1072d325cb234bcb9c"
+                            "sysId": "ec812ea81b24e25072d325cb234bcbcd"
                         },
                         "conditional": null,
                         "declarativeAction": null,
@@ -4046,6 +4168,10 @@
                                     ]
                                 },
                                 "type": "STATE_BINDING"
+                            },
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "^percentage&gt;0"
                             }
                         ],
                         "type": "LIST_CONTAINER"
@@ -4114,6 +4240,10 @@
                                     ]
                                 },
                                 "type": "STATE_BINDING"
+                            },
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "^percentage&gt;0"
                             }
                         ],
                         "type": "LIST_CONTAINER"
@@ -4184,7 +4314,7 @@
                         "conditional": null,
                         "declarativeAction": null,
                         "event": {
-                            "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_e8b5c4b31b94ee1072d325cb234bcb91",
+                            "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_d881a6a81b24e25072d325cb234bcb7e",
                             "payload": {
                                 "type": "JSON_LITERAL",
                                 "value": {
@@ -4334,7 +4464,7 @@
 ]</data>
         <description/>
         <disable_auto_reflow>false</disable_auto_reflow>
-        <dispatched_events>78b5c4b31b94ee1072d325cb234bcbe0,cdb5c4b31b94ee1072d325cb234bcbe3</dispatched_events>
+        <dispatched_events>70816ea81b24e25072d325cb234bcb2e,b4816ea81b24e25072d325cb234bcb31</dispatched_events>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -4381,6 +4511,9 @@
     }
 ]</props>
         <required_translations>[ {
+  "message" : "Add allocations to this cost object to view them here",
+  "comment" : ""
+}, {
   "message" : "Allocations",
   "comment" : ""
 }, {
@@ -4603,20 +4736,62 @@
         "name": "",
         "shape": "",
         "valueType": "string"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "",
+        "shape": "",
+        "valueType": "string"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "",
+        "shape": "",
+        "valueType": "string"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "",
+        "shape": "",
+        "valueType": "string"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "",
+        "shape": "",
+        "valueType": "string"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "",
+        "shape": "",
+        "valueType": "string"
+    },
+    {
+        "id": "",
+        "initialValue": null,
+        "name": "",
+        "shape": "",
+        "valueType": "string"
     }
 ]</state_properties>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>reece.poulsen</sys_created_by>
-        <sys_created_on>2025-03-21 23:07:47</sys_created_on>
-        <sys_id>e8b5c4b31b94ee1072d325cb234bcb91</sys_id>
+        <sys_created_on>2025-03-24 18:23:59</sys_created_on>
+        <sys_id>d881a6a81b24e25072d325cb234bcb7e</sys_id>
         <sys_mod_count>4</sys_mod_count>
         <sys_name>Cost Model Diagram (Reparent)</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
-        <sys_update_name>sys_ux_macroponent_e8b5c4b31b94ee1072d325cb234bcb91</sys_update_name>
+        <sys_update_name>sys_ux_macroponent_d881a6a81b24e25072d325cb234bcb7e</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-03-21 23:09:04</sys_updated_on>
+        <sys_updated_on>2025-03-24 18:25:39</sys_updated_on>
     </sys_ux_macroponent>
-    <sys_translated_text action="delete_multiple" query="documentkey=e8b5c4b31b94ee1072d325cb234bcb91"/>
+    <sys_translated_text action="delete_multiple" query="documentkey=d881a6a81b24e25072d325cb234bcb7e"/>
 </record_update>

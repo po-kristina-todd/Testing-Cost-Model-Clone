@@ -2,35 +2,38 @@
     <sys_ux_client_script action="INSERT_OR_UPDATE">
         <controller_preset/>
         <includes/>
-        <macroponent display_value="Cost Model Diagram (Reparent)">e8b5c4b31b94ee1072d325cb234bcb91</macroponent>
-        <name>allocation_out/text</name>
+        <macroponent display_value="Cost Model Diagram (Reparent)">d881a6a81b24e25072d325cb234bcb7e</macroponent>
+        <name>Update Tab Title</name>
         <preset/>
         <required_translations>[]</required_translations>
         <script><![CDATA[/**
-  * @param {params} params
-  * @param {api} params.api
-  * @param {TransformApiHelpers} params.helpers
-  */
-function evaluateProperty({api, helpers}) {
-  const allocation = api.item.value;
-  const toCostObject = allocation.to_cost_object.displayValue;
-  
-  return toCostObject;
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+    const costModel = api.data.get_cost_model_details.result;
+    const name = costModel.name.displayValue;
+    helpers.screen.updateStatus({
+        title: `Diagram: ${name}`
+    });
 }]]></script>
         <script_api_version>2.0.0</script_api_version>
         <sys_class_name>sys_ux_client_script</sys_class_name>
         <sys_created_by>reece.poulsen</sys_created_by>
-        <sys_created_on>2025-03-21 23:07:48</sys_created_on>
-        <sys_id>7cb5c4b31b94ee1072d325cb234bcbae</sys_id>
+        <sys_created_on>2025-03-24 18:23:59</sys_created_on>
+        <sys_id>ec812ea81b24e25072d325cb234bcbcd</sys_id>
         <sys_mod_count>1</sys_mod_count>
-        <sys_name>allocation_out/text</sys_name>
+        <sys_name>Update Tab Title</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
-        <sys_update_name>sys_ux_client_script_7cb5c4b31b94ee1072d325cb234bcbae</sys_update_name>
+        <sys_update_name>sys_ux_client_script_ec812ea81b24e25072d325cb234bcbcd</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-03-21 23:07:48</sys_updated_on>
+        <sys_updated_on>2025-03-24 18:23:59</sys_updated_on>
         <target>macroponent</target>
-        <type>transform</type>
+        <type>default</type>
     </sys_ux_client_script>
 </record_update>
