@@ -27,4 +27,3 @@ If you find yourself unable to import your repository due to the presence of fil
    * Fiscal Calendar
    * Proven Optics Enablement
    * System Import Sets
-   * Asset Management
