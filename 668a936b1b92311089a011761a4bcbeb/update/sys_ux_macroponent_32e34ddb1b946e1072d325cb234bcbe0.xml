@@ -2572,6 +2572,122 @@
                                                                                 },
                                                                                 "slot": null,
                                                                                 "styles": null
+                                                                            },
+                                                                            {
+                                                                                "definition": {
+                                                                                    "id": "6f51fcc407363e5a52ac464315713ee9",
+                                                                                    "type": "MACROPONENT"
+                                                                                },
+                                                                                "elementId": "no_allocations",
+                                                                                "elementLabel": "No Allocations",
+                                                                                "eventMappings": [],
+                                                                                "isHidden": {
+                                                                                    "operation": {
+                                                                                        "operand": {
+                                                                                            "operation": {
+                                                                                                "left": {
+                                                                                                    "operation": {
+                                                                                                        "left": {
+                                                                                                            "transform": {
+                                                                                                                "operands": {
+                                                                                                                    "container": [
+                                                                                                                        {
+                                                                                                                            "binding": {
+                                                                                                                                "address": [
+                                                                                                                                    "get_allocations_into_cost_object",
+                                                                                                                                    "results"
+                                                                                                                                ]
+                                                                                                                            },
+                                                                                                                            "type": "DATA_OUTPUT_BINDING"
+                                                                                                                        }
+                                                                                                                    ],
+                                                                                                                    "type": "LIST_CONTAINER"
+                                                                                                                },
+                                                                                                                "operator": "LEN"
+                                                                                                            },
+                                                                                                            "type": "CLIENT_TRANSFORM"
+                                                                                                        },
+                                                                                                        "operator": "EQUAL",
+                                                                                                        "right": {
+                                                                                                            "type": "JSON_LITERAL",
+                                                                                                            "value": 0
+                                                                                                        }
+                                                                                                    },
+                                                                                                    "type": "BINARY"
+                                                                                                },
+                                                                                                "operator": "AND",
+                                                                                                "right": {
+                                                                                                    "operation": {
+                                                                                                        "left": {
+                                                                                                            "transform": {
+                                                                                                                "operands": {
+                                                                                                                    "container": [
+                                                                                                                        {
+                                                                                                                            "binding": {
+                                                                                                                                "address": [
+                                                                                                                                    "get_allocations_out_of_cost_object",
+                                                                                                                                    "results"
+                                                                                                                                ]
+                                                                                                                            },
+                                                                                                                            "type": "DATA_OUTPUT_BINDING"
+                                                                                                                        }
+                                                                                                                    ],
+                                                                                                                    "type": "LIST_CONTAINER"
+                                                                                                                },
+                                                                                                                "operator": "LEN"
+                                                                                                            },
+                                                                                                            "type": "CLIENT_TRANSFORM"
+                                                                                                        },
+                                                                                                        "operator": "EQUAL",
+                                                                                                        "right": {
+                                                                                                            "type": "JSON_LITERAL",
+                                                                                                            "value": 0
+                                                                                                        }
+                                                                                                    },
+                                                                                                    "type": "BINARY"
+                                                                                                }
+                                                                                            },
+                                                                                            "type": "BINARY"
+                                                                                        },
+                                                                                        "operator": "NOT"
+                                                                                    },
+                                                                                    "type": "UNARY"
+                                                                                },
+                                                                                "preset": null,
+                                                                                "propertyValues": {
+                                                                                    "actions": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": null
+                                                                                    },
+                                                                                    "alignment": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "vertical-centered"
+                                                                                    },
+                                                                                    "content": {
+                                                                                        "type": "TRANSLATION_LITERAL",
+                                                                                        "value": {
+                                                                                            "code": null,
+                                                                                            "comment": "",
+                                                                                            "message": "Add allocations to this cost object to view them here"
+                                                                                        }
+                                                                                    },
+                                                                                    "heading": {
+                                                                                        "script": {
+                                                                                            "apiVersion": "2.0.0",
+                                                                                            "controllerElementId": null,
+                                                                                            "inlineScript": null,
+                                                                                            "scriptSysId": "612c46a01be0e25072d325cb234bcbe0",
+                                                                                            "target": null
+                                                                                        },
+                                                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                    },
+                                                                                    "illustration": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "no-search-results"
+                                                                                    }
+                                                                                },
+                                                                                "slot": null,
+                                                                                "styles": null
                                                                             }
                                                                         ],
                                                                         "layout": {
@@ -2585,6 +2701,12 @@
                                                                                     {
                                                                                         "element_id": "allocations_out_container",
                                                                                         "styles": {}
+                                                                                    },
+                                                                                    {
+                                                                                        "element_id": "no_allocations",
+                                                                                        "styles": {
+                                                                                            "height": "350px"
+                                                                                        }
                                                                                     }
                                                                                 ],
                                                                                 "root": null,
@@ -4046,6 +4168,10 @@
                                     ]
                                 },
                                 "type": "STATE_BINDING"
+                            },
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "^percentage&gt;0"
                             }
                         ],
                         "type": "LIST_CONTAINER"
@@ -4114,6 +4240,10 @@
                                     ]
                                 },
                                 "type": "STATE_BINDING"
+                            },
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "^percentage&gt;0"
                             }
                         ],
                         "type": "LIST_CONTAINER"
@@ -4381,6 +4511,9 @@
     }
 ]</props>
         <required_translations>[ {
+  "message" : "Add allocations to this cost object to view them here",
+  "comment" : ""
+}, {
   "message" : "Allocations",
   "comment" : ""
 }, {
@@ -4609,14 +4742,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2025-03-20 14:22:41</sys_created_on>
         <sys_id>32e34ddb1b946e1072d325cb234bcbe0</sys_id>
-        <sys_mod_count>126</sys_mod_count>
+        <sys_mod_count>133</sys_mod_count>
         <sys_name>Cost Model Diagram</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_32e34ddb1b946e1072d325cb234bcbe0</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-03-21 23:05:08</sys_updated_on>
+        <sys_updated_on>2025-03-24 17:37:43</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=32e34ddb1b946e1072d325cb234bcbe0"/>
 </record_update>
