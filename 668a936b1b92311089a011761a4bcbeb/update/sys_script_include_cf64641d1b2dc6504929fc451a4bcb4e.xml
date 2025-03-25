@@ -9,98 +9,288 @@
         <name>costModelWorkspaceHelper</name>
         <script><![CDATA[var costModelWorkspaceHelper = Class.create();
 costModelWorkspaceHelper.prototype = {
-	initialize: function () {
-	},
+    initialize: function() {},
 
-	checkForRecords: function (tableName) {
-		var result = true;
-		var recordCheck = new GlideRecord(tableName);
-		recordCheck.query();
-		if (recordCheck.next()) {
-			result = false;
-		}
-		return result;
+    checkForRecords: function(tableName) {
+        var result = true;
+        var recordCheck = new GlideRecord(tableName);
+        recordCheck.query();
+        if (recordCheck.next()) {
+            result = false;
+        }
+        return result;
 
-	},
+    },
 
-	formatToCurrencyAmount: function (amount, currencySymbol) {
-		// Convert input to a number
-		let number = parseFloat(amount);
-		if (!currencySymbol) currencySymbol = "";
+    formatToCurrencyAmount: function(amount, currencySymbol) {
+        // Convert input to a number
+        let number = parseFloat(amount);
+        if (!currencySymbol) currencySymbol = "";
 
-		// Check if the input is a valid number
-		if (isNaN(number)) {
-			throw new Error(`Input must be a valid number or a string representing a number, received ${amount}`);
-		}
+        // Check if the input is a valid number
+        if (isNaN(number)) {
+            throw new Error(`Input must be a valid number or a string representing a number, received ${amount}`);
+        }
 
-		// Convert the number to a string with two decimal places
-		let formattedNumber = number.toFixed(2);
+        // Convert the number to a string with two decimal places
+        let formattedNumber = number.toFixed(2);
 
-		// Split the number into the integer and decimal parts
-		let parts = formattedNumber.split('.');
-		let integerPart = parts[0];
-		let decimalPart = parts[1];
+        // Split the number into the integer and decimal parts
+        let parts = formattedNumber.split('.');
+        let integerPart = parts[0];
+        let decimalPart = parts[1];
 
-		// Add commas to the integer part
-		let withCommas = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        // Add commas to the integer part
+        let withCommas = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-		// Combine the integer part with the decimal part
-		let dollarAmount = `${currencySymbol}${withCommas}.${decimalPart}`;
+        // Combine the integer part with the decimal part
+        let dollarAmount = `${currencySymbol}${withCommas}.${decimalPart}`;
 
-		return dollarAmount;
-	},
+        return dollarAmount;
+    },
 
-	convertToUnixEpochMs: function (timestamp) {
-		// Validate the input format using a regular expression
-		const regex = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/;
-		const match = timestamp.match(regex);
+    convertToUnixEpochMs: function(timestamp) {
+        // Validate the input format using a regular expression
+        const regex = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/;
+        const match = timestamp.match(regex);
 
-		if (!match) {
-			throw new Error(`Error: Invalid timestamp format. Expected format is YYYYMMDDTHHMMSS, received: ${timestamp}`);
-		}
+        if (!match) {
+            throw new Error(`Error: Invalid timestamp format. Expected format is YYYYMMDDTHHMMSS, received: ${timestamp}`);
+        }
 
-		// Extract the date and time components from the matched groups
-		const [, year, month, day, hour, minute, second] = match;
+        // Extract the date and time components from the matched groups
+        const [, year, month, day, hour, minute, second] = match;
 
-		// Convert to integers
-		const y = parseInt(year, 10);
-		const m = parseInt(month, 10) - 1; // JavaScript months are 0-based
-		const d = parseInt(day, 10);
-		const h = parseInt(hour, 10);
-		const min = parseInt(minute, 10);
-		const s = parseInt(second, 10);
+        // Convert to integers
+        const y = parseInt(year, 10);
+        const m = parseInt(month, 10) - 1; // JavaScript months are 0-based
+        const d = parseInt(day, 10);
+        const h = parseInt(hour, 10);
+        const min = parseInt(minute, 10);
+        const s = parseInt(second, 10);
 
-		// Check if the date components form a valid date
-		if (m < 0 || m > 11 || d < 1 || d > 31 || h < 0 || h > 23 || min < 0 || min > 59 || s < 0 || s > 59) {
-			throw new Error(`Error: Invalid date components for timestamp: ${timestamp}`);
-		}
+        // Check if the date components form a valid date
+        if (m < 0 || m > 11 || d < 1 || d > 31 || h < 0 || h > 23 || min < 0 || min > 59 || s < 0 || s > 59) {
+            throw new Error(`Error: Invalid date components for timestamp: ${timestamp}`);
+        }
 
-		// Create a Date object using the extracted components
-		const date = new Date(Date.UTC(y, m, d, h, min, s));
+        // Create a Date object using the extracted components
+        const date = new Date(Date.UTC(y, m, d, h, min, s));
 
-		// Additional validation to ensure the date is correctly formed
-		if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m || date.getUTCDate() !== d ||
-			date.getUTCHours() !== h || date.getUTCMinutes() !== min || date.getUTCSeconds() !== s) {
-			throw new Error(`Error: Invalid date components for timestamp: ${timestamp}`);
-		}
+        // Additional validation to ensure the date is correctly formed
+        if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m || date.getUTCDate() !== d ||
+            date.getUTCHours() !== h || date.getUTCMinutes() !== min || date.getUTCSeconds() !== s) {
+            throw new Error(`Error: Invalid date components for timestamp: ${timestamp}`);
+        }
 
-		// Return the Unix epoch time in milliseconds
-		return date.getTime();
-	},
+        // Return the Unix epoch time in milliseconds
+        return date.getTime();
+    },
 
-	type: 'costModelWorkspaceHelper'
+    /**
+     * Converts a cost model and its structure into an object that can be digested by the node map component
+     * @param {string} costModelSysId The sys_id of the cost model record to convert to a node map
+     * @returns {{nodes: object[], edges: object[]}}
+     * @throws error if the cost model sys_id is missing or if something else goes wrong
+     * @name convertCostModelToNodeMap
+     */
+    convertCostModelToNodeMap: function(costModelSysId) {
+        if (!costModelSysId) throw new Error("Missing required param 'costModelSysId'");
+
+        const nodeTemplate = {
+            id: "",
+            table: "",
+            partition: 0,
+            isInactive: false,
+            isGroup: false,
+            groupIds: [],
+            hideExpandCollapse: false,
+            width: null,
+            height: null,
+            fixedLayer: null,
+            tooltipContent: "",
+            viewData: {
+                primaryLabel: "",
+                secondaryLabel: "",
+                icon: "home-outline",
+                userName: "",
+                size: "",
+                groupCount: 0,
+                status: "",
+                statusMessage: "",
+                fillColor: "",
+                iconColor: "",
+                image: "",
+                borderStyle: ""
+            }
+        };
+
+        const edgeTemplate = {
+            id: "",
+            sourceId: "",
+            targetId: "",
+			type: "",
+			style: "",
+			status: "",
+			direction: "reverse",
+			label: "",
+			tooltipContent: ""
+        };
+
+        const costModelGR = new GlideRecord("x_prop_pocm_cost_model");
+        if (!costModelGR.get(costModelSysId)) throw new Error(`Unable to locate a cost model with sys_id ${costModelSysId}`);
+
+        // Create a set for node IDs (sys_id) and a set for edge IDs (sys_id to sys_id) to inforce uniqueness
+        const nodeIDs = new Set();
+        const edgeIDs = new Set();
+        const nodes = [];
+        const edges = [];
+
+        // Helper function for adding nodes
+        const addNode = (node) => {
+            // Check to see if the node ID is already present
+            const exists = nodeIDs.has(node.id);
+
+            // If it doesn't exist
+            if (!exists) {
+                // Add it to the set of node IDs
+                nodeIDs.add(node.id);
+
+                // Push it to the nodes array
+                nodes.push(node);
+            }
+        };
+
+        // Helper function for adding edges
+        const addEdge = (edge) => {
+            // Check to see if the edge ID is already present
+            const exists = edgeIDs.has(edge.id);
+
+            // If it doesn't exist
+            if (!exists) {
+                // Add it to the set of edge IDs
+                edgeIDs.add(edge.id);
+
+                // Push it to the edges array
+                edges.push(edge);
+            }
+        };
+
+        // Add the cost model as a node
+        const costModelNode = {...nodeTemplate, viewData: {...nodeTemplate.viewData}}; // Have to spread each nested obj to break references because of SN ES6 weirdness
+        costModelNode.id = costModelGR.getValue("sys_id");
+        costModelNode.table = "x_prop_pocm_cost_model";
+        costModelNode.viewData.primaryLabel = costModelGR.getValue("name");
+        costModelNode.viewData.secondaryLabel = "Cost Model";
+        costModelNode.tooltipContent = costModelGR.getValue("short_description");
+        costModelNode.viewData.icon = "chart-funnel-outline";
+        costModelNode.viewData.status = "purple";
+        addNode(costModelNode);
+
+        // Get all segments attached to this cost model
+        const segmentGR = new GlideRecord("x_prop_pocm_segment");
+        segmentGR.addQuery("cost_model", costModelGR.getValue("sys_id"));
+        segmentGR.orderBy("order");
+        segmentGR.query();
+
+        while (segmentGR.next()) {
+            let numCostObjects = 0;
+            // Get the number of cost objects under this segment for the groupCount
+            const costObjectGA = new GlideAggregate("x_prop_pocm_cost_object");
+            costObjectGA.addQuery("segment", segmentGR.getValue("sys_id"));
+            costObjectGA.addAggregate("COUNT");
+            costObjectGA.query();
+            if (costObjectGA.next()) numCostObjects = costObjectGA.getAggregate("COUNT");
+
+            // Add this segment as a node
+            const segmentNode = {...nodeTemplate,viewData: {...nodeTemplate.viewData}};
+            segmentNode.id = segmentGR.getValue("sys_id");
+            segmentNode.table = "x_prop_pocm_segment";
+            segmentNode.isGroup = numCostObjects > 0;
+            segmentNode.viewData.groupCount = numCostObjects;
+            segmentNode.viewData.primaryLabel = segmentGR.getValue("name");
+            segmentNode.viewData.secondaryLabel = `Segment (level ${segmentGR.order})`;
+            segmentNode.tooltipContent = segmentGR.getValue("short_description");
+            segmentNode.viewData.icon = "chart-sankey-outline";
+            segmentNode.viewData.status = "teal";
+            addNode(segmentNode);
+
+            // Add an edge between this segment and its parent
+            const parentSegmentId = segmentGR.getValue("parent") || segmentGR.getValue("cost_model");
+            const segmentEdge = {...edgeTemplate};
+            segmentEdge.id = `${segmentGR.sys_id} to ${parentSegmentId}`;
+			segmentEdge.type = "segment";
+            segmentEdge.targetId = segmentGR.getValue("sys_id");
+            segmentEdge.sourceId = parentSegmentId;
+			segmentEdge.style = "dashed";
+			segmentEdge.status = "teal";
+            addEdge(segmentEdge);
+
+            // Get all cost objects attached to this segment
+            const costObjectGR = new GlideRecord("x_prop_pocm_cost_object");
+            costObjectGR.addQuery("segment", segmentGR.getValue("sys_id"));
+            costObjectGR.query();
+
+            const segmentChildren = [];
+            while (costObjectGR.next()) {
+                segmentChildren.push(costObjectGR.getValue("sys_id"));
+
+                // Add this cost object as a node
+                const costObjectNode = {...nodeTemplate,viewData: {...nodeTemplate.viewData}};
+                costObjectNode.id = costObjectGR.getValue("sys_id");
+                costObjectNode.table = "x_prop_pocm_cost_object";
+                costObjectNode.partition = segmentGR.getValue("order");
+                costObjectNode.groupIds = [segmentGR.getValue("sys_id")];
+                costObjectNode.viewData.primaryLabel = costObjectGR.getValue("name");
+                costObjectNode.viewData.secondaryLabel = "Cost Object";
+                costObjectNode.tooltipContent = costObjectGR.getValue("short_description");
+                costObjectNode.viewData.icon = "contract-history-outline";
+                costObjectNode.viewData.status = "green";
+                addNode(costObjectNode);
+
+				// Create edges for all of the allocations related to this cost object
+                const allocationGR = new GlideRecord("x_prop_pocm_allocations");
+                allocationGR.addQuery("to_cost_object", costObjectGR.getValue("sys_id"));
+				allocationGR.addQuery("allocation_rule.from_cost_object", "!=", "");
+                allocationGR.query();
+
+                while (allocationGR.next()) {
+                    const fromCostObject = allocationGR.allocation_rule.from_cost_object + "";
+					const toCostObject = costObjectGR.sys_id + "";
+
+                    const allocationEdge = {...edgeTemplate};
+                    allocationEdge.id = `${fromCostObject} to ${toCostObject}`;
+					allocationEdge.type = "allocation";
+                    allocationEdge.targetId = fromCostObject;
+                    allocationEdge.sourceId = toCostObject;
+					allocationEdge.style = "solid";
+					allocationEdge.status = "green";
+					allocationEdge.label = parseFloat(allocationGR.getValue("percentage") || "0").toFixed(2) + "%";
+					addEdge(allocationEdge);
+                }
+            }
+        }
+
+        // Return the node map's nodes and edges
+        return {
+            nodes: nodes,
+            edges: edges
+        };
+    },
+
+    type: 'costModelWorkspaceHelper'
 };]]></script>
         <sys_class_name>sys_script_include</sys_class_name>
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-04-12 18:16:28</sys_created_on>
         <sys_id>cf64641d1b2dc6504929fc451a4bcb4e</sys_id>
-        <sys_mod_count>10</sys_mod_count>
+        <sys_mod_count>52</sys_mod_count>
         <sys_name>costModelWorkspaceHelper</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_cf64641d1b2dc6504929fc451a4bcb4e</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-10-15 15:29:23</sys_updated_on>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2025-03-24 21:20:59</sys_updated_on>
     </sys_script_include>
 </record_update>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Cost Model Diagram">e8b5c4b31b94ee1072d325cb234bcb91</macroponent>
+        <name>cost_model_diagram_node_map/edges</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+function evaluateProperty({api, helpers}) {
+	const nodes = api.state.nodes;
+  const expandedNodeIDs = api.state.expandedNodeIDs;
+  const {showLabels} = api.state.settings;
+
+  // collapsed node id -> group node id
+  const collapsedNodesToGroupNodeIDMap = {};
+
+  // Shown nodes = ungrouped nodes or grouped nodes where the parent is expanded
+  const shownNodeIDs = {}; // Create a map for quick lookup, can't use sets in UIB
+  nodes.forEach(node => {
+    // If this node doesn't have a groupIds field or the list is empty then its not a grouped node, therefore it should always be displayed
+    if (!node.groupIds || node.groupIds.length == 0) {
+      shownNodeIDs[node.id] = node.id;
+      return;
+    };
+
+    // If not then this node should be shown if the expandedNodeIDs includes the parent group node's ID
+    const groupNodeID = node.groupIds[0];
+    if (expandedNodeIDs.includes(groupNodeID)) {
+      shownNodeIDs[node.id] = node.id;
+    } else {
+      collapsedNodesToGroupNodeIDMap[node.id] = groupNodeID;
+    }
+  });
+
+  const edges = api.state.edges;
+  const smartEdges = [];
+  edges.forEach(edge => {
+    const sourceNode = edge.sourceId;
+    const targetNode = edge.targetId;
+
+    const sourceCollapsed = collapsedNodesToGroupNodeIDMap[sourceNode] != undefined;
+    const targetCollapsed = collapsedNodesToGroupNodeIDMap[targetNode] != undefined;
+
+    // If both the edge's target and source nodes are part of a group AND both groups are collapsed -> remove the edge
+    if (sourceCollapsed && targetCollapsed) {
+      return; // Don't add the edge to smart edges
+    } else if (sourceCollapsed) {
+      // If an edge's source node is part of a group AND that group is collapsed -> change the source node id to the group node id
+      edge.sourceId = collapsedNodesToGroupNodeIDMap[sourceNode]; 
+    } else if (targetCollapsed) {
+      // If an edge's target node is part of a group AND that group is collapsed -> change the target node id to the group node id
+      edge.targetId = collapsedNodesToGroupNodeIDMap[targetNode];
+    }
+
+    // Remove the label if we don't want it shown
+    if (!showLabels) {
+      edge.label = "";
+    }
+
+    smartEdges.push(edge);
+  });
+  
+
+  return smartEdges;
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2025-03-21 23:07:48</sys_created_on>
+        <sys_id>f8b5c4b31b94ee1072d325cb234bcbbc</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>cost_model_diagram_node_map/edges</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_f8b5c4b31b94ee1072d325cb234bcbbc</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2025-03-21 23:07:48</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>cf19ae38db479c9ce03ad7c8f4961998</instance_id>
+        <instance_name>ven03997</instance_name>
+        <name>sys_ux_client_script_f8b5c4b31b94ee1072d325cb234bcbbc</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;&lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;&lt;controller_preset/&gt;&lt;includes/&gt;&lt;macroponent display_value="Cost Model Diagram"&gt;e8b5c4b31b94ee1072d325cb234bcb91&lt;/macroponent&gt;&lt;name&gt;cost_model_diagram_node_map/edges&lt;/name&gt;&lt;preset/&gt;&lt;required_translations&gt;[]&lt;/required_translations&gt;&lt;script&gt;&lt;![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+function evaluateProperty({api, helpers}) {
+	const nodes = api.state.nodes;
+  const expandedNodeIDs = api.state.expandedNodeIDs;
+  const {showLabels} = api.state.settings;
+
+  // collapsed node id -&gt; group node id
+  const collapsedNodesToGroupNodeIDMap = {};
+
+  // Shown nodes = ungrouped nodes or grouped nodes where the parent is expanded
+  const shownNodeIDs = {}; // Create a map for quick lookup, can't use sets in UIB
+  nodes.forEach(node =&gt; {
+    // If this node doesn't have a groupIds field or the list is empty then its not a grouped node, therefore it should always be displayed
+    if (!node.groupIds || node.groupIds.length == 0) {
+      shownNodeIDs[node.id] = node.id;
+      return;
+    };
+
+    // If not then this node should be shown if the expandedNodeIDs includes the parent group node's ID
+    const groupNodeID = node.groupIds[0];
+    if (expandedNodeIDs.includes(groupNodeID)) {
+      shownNodeIDs[node.id] = node.id;
+    } else {
+      collapsedNodesToGroupNodeIDMap[node.id] = groupNodeID;
+    }
+  });
+
+  const edges = api.state.edges;
+  const smartEdges = [];
+  edges.forEach(edge =&gt; {
+    const sourceNode = edge.sourceId;
+    const targetNode = edge.targetId;
+
+    const sourceCollapsed = collapsedNodesToGroupNodeIDMap[sourceNode] != undefined;
+    const targetCollapsed = collapsedNodesToGroupNodeIDMap[targetNode] != undefined;
+
+    // If both the edge's target and source nodes are part of a group AND both groups are collapsed -&gt; remove the edge
+    if (sourceCollapsed &amp;&amp; targetCollapsed) {
+      return; // Don't add the edge to smart edges
+    } else if (sourceCollapsed) {
+      // If an edge's source node is part of a group AND that group is collapsed -&gt; change the source node id to the group node id
+      edge.sourceId = collapsedNodesToGroupNodeIDMap[sourceNode]; 
+    } else if (targetCollapsed) {
+      // If an edge's target node is part of a group AND that group is collapsed -&gt; change the target node id to the group node id
+      edge.targetId = collapsedNodesToGroupNodeIDMap[targetNode];
+    }
+
+    // Remove the label if we don't want it shown
+    if (!showLabels) {
+      edge.label = "";
+    }
+
+    smartEdges.push(edge);
+  });
+  
+
+  return smartEdges;
+}]]&gt;&lt;/script&gt;&lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;&lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;reece.poulsen&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-03-21 23:07:48&lt;/sys_created_on&gt;&lt;sys_id&gt;f8b5c4b31b94ee1072d325cb234bcbbc&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;cost_model_diagram_node_map/edges&lt;/sys_name&gt;&lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ux_client_script_f8b5c4b31b94ee1072d325cb234bcbbc&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;reece.poulsen&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-03-21 23:07:48&lt;/sys_updated_on&gt;&lt;target&gt;macroponent&lt;/target&gt;&lt;type&gt;transform&lt;/type&gt;&lt;/sys_ux_client_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-2105115642</payload_hash>
+        <record_name>cost_model_diagram_node_map/edges</record_name>
+        <reverted_from/>
+        <source>6b424f9f1bdc6e1072d325cb234bcbd5</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2025-03-21 23:07:48</sys_created_on>
+        <sys_id>78b5c4b31b94ee1072d325cb234bcbbf</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>195baf675200000001</sys_recorded_at>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2025-03-21 23:07:48</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>7cb5c4b39594ee1057fd118e52648cbe</update_guid>
+        <update_guid_history>7cb5c4b39594ee1057fd118e52648cbe:-2105115642</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2025-03-24 18:25:07</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>08f38eeccced4d109a88f6384c482d41</sys_id>
+        <sys_metadata>f8b5c4b31b94ee1072d325cb234bcbbc</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>cost_model_diagram_node_map/edges</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_f8b5c4b31b94ee1072d325cb234bcbbc</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_f8b5c4b31b94ee1072d325cb234bcbbc">78b5c4b31b94ee1072d325cb234bcbbf</sys_update_version>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2025-03-24 18:25:07</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
