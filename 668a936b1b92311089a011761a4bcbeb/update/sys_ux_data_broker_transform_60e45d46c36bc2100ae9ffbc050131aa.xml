@@ -2,6 +2,7 @@
     <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
         <acl_failure_result/>
         <api_name>x_prop_pocm.Get Cost Per Unit Data </api_name>
+        <batch_exclude>false</batch_exclude>
         <description>Returns the data necessary for the custom report used in the 'Unit Cost' tile on the Cost Model Dashboard Cost Object page</description>
         <mutates_server_data>false</mutates_server_data>
         <name>Get Cost Per Unit Data </name>
@@ -47,27 +48,37 @@
         const costObjectSysId = inputs.costObjectSysId;
         const fiscalPeriods = inputs.fiscalPeriods + "";
         if (!costObjectSysId) return;
-
+ 
         const costGA = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
         costGA.addQuery("cost_object", costObjectSysId);
         if (fiscalPeriods) costGA.addQuery("fiscal_period", "IN", fiscalPeriods);
         costGA.query();
         const costResult = {};
-		var count = 0;
-		var amount = 0;
+        var count = 0;
+        var amount = 0;
         while (costGA.next()) {
-            amount += parseFloat(costGA.unit_cost); 
-			count += 1;
+            amount += parseFloat(costGA.unit_cost);
+            count += 1;
             costResult.unit = costGA.unit_type.getDisplayValue();
         }
-		const currencySymbol = costGA.amount.getDisplayValue()[0];
-		var totalUnitCost;
-		if(count == 0){
-			totalUnitCost = '';
-		} else {
-			totalUnitCost = amount/count;
-		}
-		costResult.amount = currencySymbol + totalUnitCost.toFixed(2);
+        const currencyCode = costGA.amount.getCurrencyCode();
+		gs.info('DEW::: currency code ' + currencyCode );
+		var currencySymbol = '';
+        var fxGR = new GlideRecord('fx_currency');
+        fxGR.addQuery('code', currencyCode);
+        fxGR.query();
+        if (fxGR.next()){
+			gs.info("DEW::: in currency query")
+            currencySymbol = fxGR.getValue('symbol');
+        }
+        var totalUnitCost;
+        if(count == 0){
+            totalUnitCost = '';
+        } else {
+            totalUnitCost = amount/count;
+        }
+		gs.info("DEW::: currency symbol " + currencySymbol);
+        costResult.amount = currencySymbol + totalUnitCost.toFixed(2);
         return costResult;
     } catch (e) {
         gs.error(`Error in the 'Get Cost Per Unit Data' Data Broker ${e}`);
@@ -77,13 +88,24 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-23 15:39:20</sys_created_on>
         <sys_id>60e45d46c36bc2100ae9ffbc050131aa</sys_id>
-        <sys_mod_count>22</sys_mod_count>
+        <sys_mod_count>24</sys_mod_count>
         <sys_name>Get Cost Per Unit Data </sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_60e45d46c36bc2100ae9ffbc050131aa</sys_update_name>
-        <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-02-06 17:31:13</sys_updated_on>
+        <sys_updated_by>dana.weiland</sys_updated_by>
+        <sys_updated_on>2025-04-16 13:39:12</sys_updated_on>
     </sys_ux_data_broker_transform>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>60e45d46c36bc2100ae9ffbc050131aa</id>
+        <sys_created_by>dana.weiland</sys_created_by>
+        <sys_created_on>2025-04-16 13:32:48</sys_created_on>
+        <sys_id>eb6bb37b4770e65066e221b4f16d4381</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>dana.weiland</sys_updated_by>
+        <sys_updated_on>2025-04-16 13:32:48</sys_updated_on>
+        <table>sys_ux_data_broker_transform</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
 </record_update>
