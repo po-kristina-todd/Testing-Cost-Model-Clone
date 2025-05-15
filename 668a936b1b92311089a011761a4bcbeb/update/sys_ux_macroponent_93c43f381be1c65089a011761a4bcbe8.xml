@@ -512,96 +512,6 @@
                                                             "operation": null,
                                                             "targetId": "clyxiiahxeaabbvyddbhhpsbhkvfffdd",
                                                             "type": "EVENT"
-                                                        },
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": null,
-                                                            "conditional": null,
-                                                            "declarativeAction": null,
-                                                            "event": null,
-                                                            "operation": {
-                                                                "dataBrokerId": "16704abfc3d7021022c4d41d050131c9",
-                                                                "operationName": "REFRESH",
-                                                                "parentResourceId": "get_money_flow_blockers_list_data",
-                                                                "payload": {
-                                                                    "type": "JSON_LITERAL",
-                                                                    "value": {}
-                                                                }
-                                                            },
-                                                            "targetId": "clziixhhqcccaabbygddbhhoeeaazsjviiw",
-                                                            "type": "DATABROKER_OP"
-                                                        },
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": null,
-                                                            "conditional": null,
-                                                            "declarativeAction": null,
-                                                            "event": null,
-                                                            "operation": {
-                                                                "dataBrokerId": "f3280344c3ab42100ae9ffbc05013148",
-                                                                "operationName": "REFRESH",
-                                                                "parentResourceId": "get_unit_cost_data_list",
-                                                                "payload": {
-                                                                    "type": "JSON_LITERAL",
-                                                                    "value": {}
-                                                                }
-                                                            },
-                                                            "targetId": "clziixiiffckaabbyhddbhhoffffbfhxlgg",
-                                                            "type": "DATABROKER_OP"
-                                                        },
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": null,
-                                                            "conditional": null,
-                                                            "declarativeAction": null,
-                                                            "event": null,
-                                                            "operation": {
-                                                                "dataBrokerId": "6b5e0dfdc3ab42100ae9ffbc0501312e",
-                                                                "operationName": "REFRESH",
-                                                                "parentResourceId": "get_segment_allocation_data",
-                                                                "payload": {
-                                                                    "type": "JSON_LITERAL",
-                                                                    "value": {}
-                                                                }
-                                                            },
-                                                            "targetId": "clziixiibeeoaabbyiddbhhoanftyiib",
-                                                            "type": "DATABROKER_OP"
-                                                        },
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": null,
-                                                            "conditional": null,
-                                                            "declarativeAction": null,
-                                                            "event": null,
-                                                            "operation": {
-                                                                "dataBrokerId": "60e45d46c36bc2100ae9ffbc050131aa",
-                                                                "operationName": "REFRESH",
-                                                                "parentResourceId": "get_cost_per_unit_data",
-                                                                "payload": {
-                                                                    "type": "JSON_LITERAL",
-                                                                    "value": {}
-                                                                }
-                                                            },
-                                                            "targetId": "clziixiifhhggaabbyjddbhhoxggrzhggbbs",
-                                                            "type": "DATABROKER_OP"
-                                                        },
-                                                        {
-                                                            "broker": null,
-                                                            "clientScript": null,
-                                                            "conditional": null,
-                                                            "declarativeAction": null,
-                                                            "event": null,
-                                                            "operation": {
-                                                                "dataBrokerId": "0a27adcac3ebc2100ae9ffbc0501316b",
-                                                                "operationName": "REFRESH",
-                                                                "parentResourceId": "get_cost_object_allocating_list_data",
-                                                                "payload": {
-                                                                    "type": "JSON_LITERAL",
-                                                                    "value": {}
-                                                                }
-                                                            },
-                                                            "targetId": "clziixiikjwaabbykddbhhopuuaaffldd",
-                                                            "type": "DATABROKER_OP"
                                                         }
                                                     ]
                                                 }
@@ -654,9 +564,8 @@
                                                     "type": "JSON_LITERAL",
                                                     "value": {
                                                         "encodedQuery": "fiscal_type=month^ORDERBYend_date_time",
-                                                        "table": {
-                                                            "id": "fiscal_period",
-                                                            "label": "Fiscal period"
+                                                        "payload": {
+                                                            "table": "fiscal_period"
                                                         },
                                                         "type": "table"
                                                     }
@@ -745,31 +654,25 @@
                                                     "type": "JSON_LITERAL",
                                                     "value": [
                                                         {
-                                                            "field": {
-                                                                "id": "fiscal_period",
-                                                                "reference": "fiscal_period",
-                                                                "type": "reference"
-                                                            },
-                                                            "table": {
-                                                                "id": "x_prop_pocm_cost_summary_by_cost_object"
+                                                            "payload": {
+                                                                "field": "fiscal_period",
+                                                                "fieldType": "reference",
+                                                                "table": "x_prop_pocm_cost_summary_by_cost_object"
                                                             },
                                                             "type": "table"
                                                         },
                                                         {
-                                                            "field": {
-                                                                "id": "fiscal_period",
-                                                                "reference": "fiscal_period",
-                                                                "type": "reference"
-                                                            },
-                                                            "table": {
-                                                                "id": "x_prop_enablement_financial_transaction"
+                                                            "payload": {
+                                                                "field": "fiscal_period",
+                                                                "fieldType": "reference",
+                                                                "table": "x_prop_enablement_financial_transaction"
                                                             },
                                                             "type": "table"
                                                         },
                                                         {
-                                                            "primaryKey": "sys_id",
-                                                            "table": {
-                                                                "id": "fiscal_period"
+                                                            "payload": {
+                                                                "primaryKey": "sys_id",
+                                                                "table": "fiscal_period"
                                                             },
                                                             "type": "table"
                                                         }
@@ -27206,9 +27109,6 @@
   "message" : "Financial Transaction",
   "comment" : ""
 }, {
-  "message" : "Fiscal period",
-  "comment" : ""
-}, {
   "message" : "General Ledger Cost Drivers",
   "comment" : ""
 }, {
@@ -27408,14 +27308,14 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-04-11 19:46:51</sys_created_on>
         <sys_id>93c43f381be1c65089a011761a4bcbe8</sys_id>
-        <sys_mod_count>692</sys_mod_count>
+        <sys_mod_count>693</sys_mod_count>
         <sys_name>Dashboard</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_93c43f381be1c65089a011761a4bcbe8</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-05-15 22:50:59</sys_updated_on>
+        <sys_updated_on>2025-05-15 22:59:36</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=93c43f381be1c65089a011761a4bcbe8"/>
 </record_update>
