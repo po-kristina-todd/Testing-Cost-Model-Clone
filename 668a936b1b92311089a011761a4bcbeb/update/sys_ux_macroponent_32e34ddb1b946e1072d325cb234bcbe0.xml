@@ -664,8 +664,14 @@
                                         "value": false
                                     },
                                     "errorMessage": {
-                                        "type": "JSON_LITERAL",
-                                        "value": ""
+                                        "script": {
+                                            "apiVersion": "2.0.0",
+                                            "controllerElementId": null,
+                                            "inlineScript": null,
+                                            "scriptSysId": "ba4c983d97a122100e69b22e6253afad",
+                                            "target": null
+                                        },
+                                        "type": "CLIENT_TRANSFORM_SCRIPT"
                                     },
                                     "expandedGroupNodeIds": {
                                         "binding": {
@@ -716,8 +722,27 @@
                                         "value": false
                                     },
                                     "isError": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
+                                        "operation": {
+                                            "left": {
+                                                "binding": {
+                                                    "address": [
+                                                        "get_cost_object_count",
+                                                        "output"
+                                                    ]
+                                                },
+                                                "type": "DATA_OUTPUT_BINDING"
+                                            },
+                                            "operator": "&gt;",
+                                            "right": {
+                                                "binding": {
+                                                    "address": [
+                                                        "costObjectLimit"
+                                                    ]
+                                                },
+                                                "type": "STATE_BINDING"
+                                            }
+                                        },
+                                        "type": "BINARY"
                                     },
                                     "isLoading": {
                                         "type": "JSON_LITERAL",
@@ -736,6 +761,10 @@
                                         "value": false
                                     },
                                     "manageElementSelection": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "manageFind": {
                                         "type": "JSON_LITERAL",
                                         "value": false
                                     },
@@ -4049,7 +4078,7 @@
                 "type": "CONTEXT_BINDING"
             }
         },
-        "readEvaluationMode": "EAGER"
+        "readEvaluationMode": "EXPLICIT"
     },
     {
         "definition": {
@@ -4437,14 +4466,116 @@
             }
         },
         "readEvaluationMode": "EAGER"
+    },
+    {
+        "definition": {
+            "id": "6b3085a81b1a02104929fc451a4bcb2a",
+            "type": "TRANSFORM"
+        },
+        "elementId": "get_cost_object_count",
+        "elementLabel": "Get Cost Object Count",
+        "eventMappings": [
+            {
+                "eventMappingId": "laaovbvSiiBkHhjjiiYFPDeeddbVuAj",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "clientTransformScript": "",
+                        "conditional": {
+                            "operation": {
+                                "left": {
+                                    "binding": {
+                                        "address": [
+                                            "get_cost_object_count",
+                                            "output"
+                                        ]
+                                    },
+                                    "type": "DATA_OUTPUT_BINDING"
+                                },
+                                "operator": "&lt;=",
+                                "right": {
+                                    "binding": {
+                                        "address": [
+                                            "costObjectLimit"
+                                        ]
+                                    },
+                                    "type": "STATE_BINDING"
+                                }
+                            },
+                            "type": "BINARY"
+                        },
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": {
+                            "dataBrokerId": "463e015b1bd46e1072d325cb234bcbc0",
+                            "operationName": "REFRESH",
+                            "parentResourceId": "convert_cost_model_to_node_map",
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            }
+                        },
+                        "targetId": "iiEdoaPeeeddCEJKjjpYBQlAGGNVu",
+                        "type": "DATABROKER_OP"
+                    }
+                ]
+            }
+        ],
+        "inputValues": {
+            "query": {
+                "transform": {
+                    "operands": {
+                        "container": [
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "cost_model="
+                            },
+                            {
+                                "binding": {
+                                    "address": [
+                                        "sysId"
+                                    ],
+                                    "category": "props"
+                                },
+                                "type": "CONTEXT_BINDING"
+                            }
+                        ],
+                        "type": "LIST_CONTAINER"
+                    },
+                    "operator": "CONCAT"
+                },
+                "type": "CLIENT_TRANSFORM"
+            },
+            "recordCount": {
+                "type": "JSON_LITERAL",
+                "value": "0"
+            },
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_pocm_cost_object"
+            }
+        },
+        "readEvaluationMode": "EAGER"
     }
 ]</data>
         <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
         <dispatched_events>530ac9931bd46e1072d325cb234bcb19,fb1e56eb1b9cae1072d325cb234bcb7f</dispatched_events>
-        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
+        <form_factors>{}</form_factors>
         <handled_events/>
         <interactions/>
         <interfaces/>
@@ -4557,13 +4688,18 @@
         <root_component_config/>
         <root_component_definition/>
         <schema_version>1.0.0</schema_version>
+        <state_persistence_config/>
         <state_properties>[
     {
         "fieldType": "json",
         "id": "JNFcW47dDBUk49cYKmmNzNicC",
         "initialValue": {
             "type": "JSON_LITERAL",
-            "value": []
+            "value": [
+                {
+                    "id": "placeholder"
+                }
+            ]
         },
         "name": "nodes",
         "shape": "",
@@ -4690,19 +4826,33 @@
         "name": "stagedSettings",
         "shape": "",
         "valueType": "json"
+    },
+    {
+        "description": null,
+        "fieldType": "number",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": 5000
+        },
+        "label": "newClientStateParam1",
+        "name": "costObjectLimit",
+        "shape": "",
+        "valueType": "number"
     }
 ]</state_properties>
+        <style_config>{}</style_config>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2025-03-20 14:22:41</sys_created_on>
         <sys_id>32e34ddb1b946e1072d325cb234bcbe0</sys_id>
-        <sys_mod_count>141</sys_mod_count>
+        <sys_mod_count>146</sys_mod_count>
         <sys_name>Cost Model Diagram</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_32e34ddb1b946e1072d325cb234bcbe0</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-03-24 20:52:17</sys_updated_on>
+        <sys_updated_on>2025-05-16 22:57:49</sys_updated_on>
     </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=32e34ddb1b946e1072d325cb234bcbe0"/>
 </record_update>
