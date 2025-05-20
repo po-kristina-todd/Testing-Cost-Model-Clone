@@ -6,7 +6,9 @@
         <caller_access/>
         <client_callable>false</client_callable>
         <description/>
+        <mobile_callable>false</mobile_callable>
         <name>costModelWorkspaceHelper</name>
+        <sandbox_callable>false</sandbox_callable>
         <script><![CDATA[var costModelWorkspaceHelper = Class.create();
 costModelWorkspaceHelper.prototype = {
     initialize: function() {},
@@ -87,13 +89,13 @@ costModelWorkspaceHelper.prototype = {
         return date.getTime();
     },
 
-    /**
-     * Converts a cost model and its structure into an object that can be digested by the node map component
-     * @param {string} costModelSysId The sys_id of the cost model record to convert to a node map
-     * @returns {{nodes: object[], edges: object[]}}
-     * @throws error if the cost model sys_id is missing or if something else goes wrong
-     * @name convertCostModelToNodeMap
-     */
+    /**SNDOC
+        @name convertCostModelToNodeMapV2
+        @description Converts a cost model and its structure into an object that can be digested by the node map component
+        @param {string} [costModelSysId] - The sys_id of the cost model record to convert to a node map
+        @returns {{nodes: object[], edges: object[]}} 
+        @throws error if the cost model sys_id is missing or if something else goes wrong
+    */
     convertCostModelToNodeMap: function(costModelSysId) {
         if (!costModelSysId) throw new Error("Missing required param 'costModelSysId'");
 
@@ -177,17 +179,20 @@ costModelWorkspaceHelper.prototype = {
         };
 
         // Add the cost model as a node
-        const costModelNode = {...nodeTemplate, viewData: {...nodeTemplate.viewData}}; // Have to spread each nested obj to break references because of SN ES6 weirdness
-        costModelNode.id = costModelGR.getValue("sys_id");
-        costModelNode.table = "x_prop_pocm_cost_model";
-        costModelNode.viewData.primaryLabel = costModelGR.getValue("name");
-        costModelNode.viewData.secondaryLabel = "Cost Model";
-        costModelNode.tooltipContent = costModelGR.getValue("short_description");
-        costModelNode.viewData.icon = "chart-funnel-outline";
-        costModelNode.viewData.status = "purple";
+        const costModelNode = {
+            id: costModelGR.getValue("sys_id"),
+            table: "x_prop_pocm_cost_model",
+            tooltipContent: costModelGR.getValue("short_description"),
+            viewData: {
+                primaryLabel: costModelGR.getValue("name"),
+                secondaryLabel: "Cost Model",
+                icon: "chart-funnel-outline",
+                status: "purple"
+            }
+        };
         addNode(costModelNode);
 
-        // Get all segments attached to this cost model
+        // Get all segments related to this cost model
         const segmentGR = new GlideRecord("x_prop_pocm_segment");
         segmentGR.addQuery("cost_model", costModelGR.getValue("sys_id"));
         segmentGR.orderBy("order");
@@ -203,72 +208,82 @@ costModelWorkspaceHelper.prototype = {
             if (costObjectGA.next()) numCostObjects = costObjectGA.getAggregate("COUNT");
 
             // Add this segment as a node
-            const segmentNode = {...nodeTemplate,viewData: {...nodeTemplate.viewData}};
-            segmentNode.id = segmentGR.getValue("sys_id");
-            segmentNode.table = "x_prop_pocm_segment";
-            segmentNode.isGroup = numCostObjects > 0;
-            segmentNode.viewData.groupCount = numCostObjects;
-            segmentNode.viewData.primaryLabel = segmentGR.getValue("name");
-            segmentNode.viewData.secondaryLabel = `Segment (level ${segmentGR.order})`;
-            segmentNode.tooltipContent = segmentGR.getValue("short_description");
-            segmentNode.viewData.icon = "chart-sankey-outline";
-            segmentNode.viewData.status = "teal";
+            const segmentNode = {
+                id: segmentGR.getValue("sys_id"),
+                table: "x_prop_pocm_segment",
+                isGroup: numCostObjects > 0,
+                tooltipContent: segmentGR.getValue("short_description"),
+                viewData: {
+                    groupCount: numCostObjects,
+                    primaryLabel: segmentGR.getValue("name"),
+                    secondaryLabel: `Segment (level ${segmentGR.order})`,
+                    icon: "chart-sankey-outline",
+                    status: "teal"
+                }
+            };
             addNode(segmentNode);
 
             // Add an edge between this segment and its parent
             const parentSegmentId = segmentGR.getValue("parent") || segmentGR.getValue("cost_model");
-            const segmentEdge = {...edgeTemplate};
-            segmentEdge.id = `${segmentGR.sys_id} to ${parentSegmentId}`;
-			segmentEdge.type = "segment";
-            segmentEdge.targetId = segmentGR.getValue("sys_id");
-            segmentEdge.sourceId = parentSegmentId;
-			segmentEdge.style = "dashed";
-			segmentEdge.status = "teal";
+            const segmentEdge = {
+                id: `${segmentGR.sys_id} to ${parentSegmentId}`,
+                type: "segment",
+                targetId: segmentGR.getValue("sys_id"),
+                sourceId: parentSegmentId,
+                style: "dashed",
+                status: "teal",
+                direction: "reverse"
+            };
             addEdge(segmentEdge);
+        }
 
-            // Get all cost objects attached to this segment
-            const costObjectGR = new GlideRecord("x_prop_pocm_cost_object");
-            costObjectGR.addQuery("segment", segmentGR.getValue("sys_id"));
-            costObjectGR.query();
+        // Get all cost objects related to this cost model
+        const costObjectGR = new GlideRecord("x_prop_pocm_cost_object");
+        costObjectGR.addQuery("cost_model", costModelGR.getValue("sys_id"));
+        costObjectGR.query();
 
-            const segmentChildren = [];
-            while (costObjectGR.next()) {
-                segmentChildren.push(costObjectGR.getValue("sys_id"));
-
-                // Add this cost object as a node
-                const costObjectNode = {...nodeTemplate,viewData: {...nodeTemplate.viewData}};
-                costObjectNode.id = costObjectGR.getValue("sys_id");
-                costObjectNode.table = "x_prop_pocm_cost_object";
-                costObjectNode.partition = segmentGR.getValue("order");
-                costObjectNode.groupIds = [segmentGR.getValue("sys_id")];
-                costObjectNode.viewData.primaryLabel = costObjectGR.getValue("name");
-                costObjectNode.viewData.secondaryLabel = "Cost Object";
-                costObjectNode.tooltipContent = costObjectGR.getValue("short_description");
-                costObjectNode.viewData.icon = "contract-history-outline";
-                costObjectNode.viewData.status = "green";
-                addNode(costObjectNode);
-
-				// Create edges for all of the allocations related to this cost object
-                const allocationGR = new GlideRecord("x_prop_pocm_allocations");
-                allocationGR.addQuery("to_cost_object", costObjectGR.getValue("sys_id"));
-				allocationGR.addQuery("allocation_rule.from_cost_object", "!=", "");
-                allocationGR.query();
-
-                while (allocationGR.next()) {
-                    const fromCostObject = allocationGR.allocation_rule.from_cost_object + "";
-					const toCostObject = costObjectGR.sys_id + "";
-
-                    const allocationEdge = {...edgeTemplate};
-                    allocationEdge.id = `${fromCostObject} to ${toCostObject}`;
-					allocationEdge.type = "allocation";
-                    allocationEdge.targetId = fromCostObject;
-                    allocationEdge.sourceId = toCostObject;
-					allocationEdge.style = "solid";
-					allocationEdge.status = "green";
-					allocationEdge.label = parseFloat(allocationGR.getValue("percentage") || "0").toFixed(2) + "%";
-					addEdge(allocationEdge);
+        const costObjectSysIds = [];
+        while (costObjectGR.next()) {
+            costObjectSysIds.push(costObjectGR.getValue("sys_id"));
+            // Add this cost object as a node
+            const costObjectNode = {
+                id: costObjectGR.getValue("sys_id"),
+                table: "x_prop_pocm_cost_object",
+                partition: costObjectGR.segment.order + "",
+                groupIds: [costObjectGR.getValue("segment")],
+                tooltipContent: costObjectGR.getValue("short_description"),
+                viewData: {
+                    primaryLabel: costObjectGR.getValue("name"),
+                    secondaryLabel: "Cost Object",
+                    icon: "contract-history-outline",
+                    status: "green"
                 }
-            }
+            };
+            addNode(costObjectNode);
+        }
+
+        // Create edges for all of the allocations related to this cost model
+        const allocationGR = new GlideRecord("x_prop_pocm_allocations");
+        // allocationGR.addQuery("to_cost_object.cost_model", costModelGR.getValue("sys_id"));
+        allocationGR.addQuery("to_cost_object", "IN", costObjectSysIds);
+        allocationGR.addQuery("allocation_rule.from_cost_object", "!=", "");
+        allocationGR.query();
+
+        while (allocationGR.next()) {
+            const fromCostObject = allocationGR.allocation_rule.from_cost_object + "";
+            const toCostObject = allocationGR.getValue("to_cost_object");
+
+            const allocationEdge = {
+                id: `${fromCostObject} to ${toCostObject}`,
+                type: "allocation",
+                targetId: fromCostObject,
+                sourceId: toCostObject,
+                style: "solid",
+                status: "green",
+                label: parseFloat(allocationGR.getValue("percentage") || "0").toFixed(2) + "%",
+                direction: "reverse"
+            };
+            addEdge(allocationEdge);
         }
 
         // Return the node map's nodes and edges
@@ -284,13 +299,24 @@ costModelWorkspaceHelper.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-04-12 18:16:28</sys_created_on>
         <sys_id>cf64641d1b2dc6504929fc451a4bcb4e</sys_id>
-        <sys_mod_count>52</sys_mod_count>
+        <sys_mod_count>61</sys_mod_count>
         <sys_name>costModelWorkspaceHelper</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_cf64641d1b2dc6504929fc451a4bcb4e</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-03-24 21:20:59</sys_updated_on>
+        <sys_updated_on>2025-05-16 21:56:33</sys_updated_on>
     </sys_script_include>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>cf64641d1b2dc6504929fc451a4bcb4e</id>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2025-03-20 15:07:02</sys_created_on>
+        <sys_id>a81e05d31bd46e1072d325cb234bcb00</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2025-03-20 15:07:02</sys_updated_on>
+        <table>sys_script_include</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
 </record_update>
