@@ -26,7 +26,46 @@
                     },
                     "elementId": "cost_model_run_list",
                     "elementLabel": "Cost Model Run List",
-                    "eventMappings": [],
+                    "eventMappings": [
+                        {
+                            "eventMappingId": "PWAnLfiijDUeehhCeeddBALTeeddTtTHMf",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#ROW_CLICKED",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "targetId": "jjRjjjBvIffCErBjjxsMblXeeddBNLu",
+                                    "type": "EVENT",
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "sysId": "c80fc4d71bc4621072d325cb234bcb60",
+                                        "payload": {
+                                            "type": "CLIENT_TRANSFORM_SCRIPT",
+                                            "script": {
+                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\troute: \"standard-record\",\n\t\tfields: {\n\t\t\ttable: event.payload.table ,\n\t\t\tsysId: event.payload.sys_id \n\t\t},\n\t\tparams: null,\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: \"Loading...\",\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: {\t},\n\t\tnavigationOptions: null\n\t};\n}",
+                                                "apiVersion": "1.0.0",
+                                                "controllerElementId": null,
+                                                "scriptSysId": null,
+                                                "target": null
+                                            }
+                                        },
+                                        "apiName": "x_prop_pocm.NAV_ITEM_SELECTED_RELAY_2a3084abdb1bca1047e2c58a1396199c"
+                                    },
+                                    "operation": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "broker": null
+                                }
+                            ],
+                            "sourceEventDefinition": {
+                                "id": null,
+                                "apiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#ROW_CLICKED",
+                                "type": "UXEVENT"
+                            }
+                        }
+                    ],
                     "isHidden": {
                         "type": "JSON_LITERAL",
                         "value": null
@@ -417,12 +456,11 @@
         <da_relay_models/>
         <data>[]</data>
         <description/>
-        <disable_auto_reflow>false</disable_auto_reflow>
-        <dispatched_events/>
+        <dispatched_events>c80fc4d71bc4621072d325cb234bcb60</dispatched_events>
+        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
-        <form_factors>{}</form_factors>
         <handled_events/>
         <interactions/>
         <interfaces/>
@@ -498,7 +536,6 @@
         <root_component_config/>
         <root_component_definition/>
         <schema_version>1.0.0</schema_version>
-        <state_persistence_config/>
         <state_properties>[
     {
         "id": "",
@@ -512,14 +549,13 @@
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-07-15 14:51:28</sys_created_on>
         <sys_id>2a3084abdb1bca1047e2c58a1396199c</sys_id>
-        <sys_mod_count>19</sys_mod_count>
+        <sys_mod_count>20</sys_mod_count>
         <sys_name>Cost Model Run Report</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_2a3084abdb1bca1047e2c58a1396199c</sys_update_name>
-        <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2025-01-10 17:43:50</sys_updated_on>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2025-03-08 00:16:43</sys_updated_on>
     </sys_ux_macroponent>
-    <sys_translated_text action="delete_multiple" query="documentkey=2a3084abdb1bca1047e2c58a1396199c"/>
 </record_update>

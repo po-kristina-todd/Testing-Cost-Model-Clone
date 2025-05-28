@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Allocation Rule Record copy [to reparent]">0132f0f82b50a61026e6f27df291bf61</macroponent>
+        <name>validateAndSaveRecord</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
+        id: "page_load_blocker",
+        loading: true,
+        label: "Saving..."
+    });
+
+    var mainRecord = api.state.mainRecordObj;
+    console.log("main record object " + JSON.stringify(mainRecord));
+    if (api.context.props.sysId != '-1') {
+        console.log("sys id is not -1")
+        var approve = api.state.approve;
+        if (mainRecord.updated || approve) {
+            delete mainRecord['updated'];
+            delete mainRecord['sys_id'];
+
+            if (approve){
+                mainRecord['state'] = 'approved';
+            }
+            
+            api.data.updaterecordpocm_1.execute({
+                'table': 'x_prop_pocm_allocation_rule',
+                'sysID': api.context.props.sysId,
+                'stateObj': mainRecord
+            });
+
+        }
+
+        let allocations = api.state.percentObj;
+        console.log("DEW::: percentobject " + JSON.stringify(allocations));
+        for (let key in allocations) {
+            if (allocations[key].updated) {
+                
+                delete allocations[key]['updated'];
+               
+                api.data.updaterecordpocm_1.execute({
+                    'table': 'x_prop_pocm_allocations',
+                    'sysID': key,
+                    'stateObj': allocations[key]
+                });
+
+            }
+        }
+    } else if (api.context.props.sysId == '-1'){
+        if (mainRecord.updated) {
+            delete mainRecord['updated'];
+            delete mainRecord['sys_id'];
+
+            api.data.insertrecordpocm_1.execute({
+                'table': 'x_prop_pocm_allocation_rule',
+                'sysID': api.context.props.sysId,
+                'stateObj': mainRecord
+            });
+        }
+    }
+
+    api.emit("NOW_UXF_PAGE#ADD_NOTIFICATIONS", {
+        items: [{
+            id: "alert1",
+            status: "positive",
+            icon: "circle-check-outline",
+            content: {
+                type: "html",
+                value: "<span>Saved<span>"
+            },
+            action: {
+                type: "dismiss"
+            },
+        }]
+    });
+
+    api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
+        id: "page_load_blocker",
+        loading: false
+    });
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2025-03-12 18:40:31</sys_created_on>
+        <sys_id>7d32f0f82b50a61026e6f27df291bfdb</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>validateAndSaveRecord</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_7d32f0f82b50a61026e6f27df291bfdb</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2025-03-12 18:40:31</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>
