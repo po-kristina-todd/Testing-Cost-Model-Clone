@@ -273,7 +273,7 @@ allocationUtil.prototype = {
         newSummary.cost_model = costModelRunRec.cost_model;
         newSummary.cost_model_run = costModelRunRec.sys_id;
         newSummary.units = newSummaryRec.units;
-		newSummary.quantity = newSummaryRec.units;
+        newSummary.quantity = newSummaryRec.units;
         newSummary.unit_type = newSummaryRec.allocationUnit;
         newSummary.direct_indirect = 'indirect';
         newSummary.transaction_category = costSummary.transaction_category;
@@ -290,13 +290,19 @@ allocationUtil.prototype = {
         costSummary.addQuery('fiscal_period', 'IN', fiscalPeriods);
         costSummary.addQuery('cost_object', cost_object);
         costSummary.groupBy('fiscal_period');
-		costSummary.addAggregate('COUNT(DISTINCT', 'transaction_category');
+        costSummary.addAggregate('COUNT', 'transaction_category');
+        costSummary.addAggregate('COUNT(DISTINCT', 'transaction_category');
         costSummary.addAggregate('SUM', 'base_amount');
         costSummary.query();
 
         while (costSummary.next()) {
             var totalAmount = parseFloat(costSummary.getAggregate('SUM', 'base_amount'));
-			var divider = parseFloat(costSummary.getAggregate('COUNT(DISTINCT', 'transaction_category'));
+            var emptyCategory = costSummary.getAggregate('COUNT', 'transaction_category');
+            var divider = parseFloat(costSummary.getAggregate('COUNT(DISTINCT', 'transaction_category'));
+            if (parseFloat(emptyCategory) > 0) {
+                divider += 1;
+            }
+
         }
 
         var totalUnitCount = 0;
@@ -307,19 +313,19 @@ allocationUtil.prototype = {
         costSum.addQuery('fiscal_period', 'IN', fiscalPeriods);
         costSum.addQuery('cost_object', cost_object);
         costSum.groupBy('fiscal_period');
-		costSum.groupBy('unit_type');
-		costSum.addAggregate('SUM', 'quantity');
+        costSum.groupBy('unit_type');
+        costSum.addAggregate('SUM', 'quantity');
         costSum.query();
         while (costSum.next()) {
-			
-			//totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'quantity'));
-			//checking if unit type is percent.  Percent record is an application file
-			if (divider == 0){
-                totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'quantity'));
-            }
-            else {
-                totalUnitCount = (parseFloat(costSum.getAggregate('SUM', 'quantity'))/divider);
-            }
+
+            //totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'quantity'));
+            //checking if unit type is percent.  Percent record is an application file
+            // if (divider == 0) {
+            //     totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'quantity'));
+            // } else {
+            //     totalUnitCount = (parseFloat(costSum.getAggregate('SUM', 'quantity')) / divider);
+            // }
+            totalUnitCount = (parseFloat(costSum.getAggregate('SUM', 'quantity')) / divider);
             if (costSum.unit_type == "0d48015e1b94421089a011761a4bcb69") {
                 totalUnitCount = 100;
             }
@@ -587,7 +593,7 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>203</sys_mod_count>
+        <sys_mod_count>204</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
