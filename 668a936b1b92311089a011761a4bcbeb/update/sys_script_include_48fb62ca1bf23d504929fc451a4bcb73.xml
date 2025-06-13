@@ -174,6 +174,7 @@ allocationUtil.prototype = {
     rollUpAggregate: function(costModelId, fiscalPeriods, costModelRunRec) {
         const $ = this;
         const modelCurrency = gs.getProperty('x_prop_enablement.proven_optics_default_currency');
+        var fiscalArray = fiscalPeriods.split(',');
         const segmentGR = new GlideRecord('x_prop_pocm_segment');
         segmentGR.addQuery('cost_model', costModelId);
         segmentGR.orderByDesc('order');
@@ -182,9 +183,9 @@ allocationUtil.prototype = {
         while (segmentGR.next()) {
             let segmentObj = [];
 
-            for (let i = 0; i < fiscalPeriods.length; i++) {
+            for (let i = 0; i < fiscalArray.length; i++) {
                 const fiscalPeriod = new GlideRecord('fiscal_period');
-                if (!fiscalPeriod.get(fiscalPeriods[i])) continue;
+                if (!fiscalPeriod.get(fiscalArray[i])) continue;
 
                 new global.GlideQuery($.OBJ_TBL)
                     .where('segment', segmentGR.sys_id)
@@ -204,7 +205,7 @@ allocationUtil.prototype = {
                         const fromSumTotal = new GlideAggregate($.SUM_TBL);
                         fromSumTotal.addQuery('cost_model', costModelId);
                         fromSumTotal.addQuery('service', costObject.sys_id);
-                        fromSumTotal.addQuery('fiscal_period', fiscalPeriods[i]);
+                        fromSumTotal.addQuery('fiscal_period', fiscalArray[i]);
                         fromSumTotal.addAggregate('SUM', 'base_amount');
                         fromSumTotal.query();
                         
@@ -227,7 +228,7 @@ allocationUtil.prototype = {
                     const costSummary = new GlideAggregate($.SUM_TBL);
                     costSummary.addQuery('cost_model', costModelId);
                     costSummary.addQuery('service', costObj.objectId);
-                    costSummary.addQuery('fiscal_period', fiscalPeriods[i]);
+                    costSummary.addQuery('fiscal_period', fiscalArray[i]);
                     costSummary.groupBy('transaction_category');
                     costSummary.addAggregate('SUM', 'base_amount');
                     costSummary.query();
@@ -712,14 +713,14 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>208</sys_mod_count>
+        <sys_mod_count>209</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2025-06-13 17:23:57</sys_updated_on>
+        <sys_updated_on>2025-06-13 19:30:03</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>48fb62ca1bf23d504929fc451a4bcb73</id>
