@@ -6,7 +6,9 @@
         <caller_access/>
         <client_callable>false</client_callable>
         <description/>
+        <mobile_callable>false</mobile_callable>
         <name>transactionMappingUtil</name>
+        <sandbox_callable>false</sandbox_callable>
         <script><![CDATA[var transactionMappingUtil = Class.create();
 transactionMappingUtil.prototype = {
     initialize: function() {
@@ -65,21 +67,27 @@ transactionMappingUtil.prototype = {
         mapGr.addActiveQuery();
         mapGr.addQuery('cost_model',costModel);
         mapGr.addQuery('state','approved');
-        mapGr.addNotNullQuery('conditions');
+        //mapGr.addNotNullQuery('conditions');
         mapGr.query();
 
         var mappingAr = [];
 
         while (mapGr.next()) {
             var condition = mapGr.getValue('conditions');
-            var count = condition.split('^').length - 1;
-
+            var count = 0;
+            if(condition){
+            count = condition.split('^').length - 1;
+            }    
             var mapObj = {
                 "condition": condition,
                 "id": mapGr.getValue('sys_id'),
                 "condition_count": count,
                 "priority": (parseInt(mapGr.getValue('priority'))),
             };
+
+            if (tableName == 'x_prop_pocm_mapping_rule'){
+                mapObj['is_scripted'] = mapGr.getValue('is_scripted');
+            }
 
             if (tableName == 'x_prop_enablement_category_mapping_rules'){
                 mapObj['category'] = mapGr.getValue('category');
@@ -299,13 +307,24 @@ transactionMappingUtil.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2023-12-05 15:59:49</sys_created_on>
         <sys_id>a54533a71bfa711089a011761a4bcbbb</sys_id>
-        <sys_mod_count>68</sys_mod_count>
+        <sys_mod_count>69</sys_mod_count>
         <sys_name>transactionMappingUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_a54533a71bfa711089a011761a4bcbbb</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-01-14 15:33:40</sys_updated_on>
+        <sys_updated_on>2025-06-17 20:18:10</sys_updated_on>
     </sys_script_include>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>a54533a71bfa711089a011761a4bcbbb</id>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2024-12-16 21:27:40</sys_created_on>
+        <sys_id>bfbf1ec147ae121066e221b4f16d43c5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2024-12-16 21:27:40</sys_updated_on>
+        <table>sys_script_include</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
 </record_update>
