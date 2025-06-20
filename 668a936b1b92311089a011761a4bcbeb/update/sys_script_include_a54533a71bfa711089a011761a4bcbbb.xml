@@ -224,6 +224,11 @@ transactionMappingUtil.prototype = {
             allocationGr.query();
 
             while (allocationGr.next()) {
+				if(allocationGr.is_scripted == '1'){
+					var evaluate = new GlideScopedEvaluator();
+					evaluate.putVariable('total', totalAmount);
+					evaluate.evaluateScript(allocationGr, 'script');
+				} else {
 				//get the percentage of the amount using the allocations
                 var percent = allocationGr.getValue('percentage');
                 var amount = (totalAmount * percent) / 100;
@@ -238,7 +243,7 @@ transactionMappingUtil.prototype = {
                 aggGr.setValue('transaction_category', transactionsGa.transaction_category);
                 aggGr.insert();
             }
-
+			}
             var mapGr = new GlideRecord('x_prop_pocm_mapping_rule');
             if (mapGr.get(map)) {
                 mapGr.setValue('last_run_total', gs.getProperty('x_prop_enablement.proven_optics_default_currency') + totalAmount);
@@ -316,14 +321,14 @@ transactionMappingUtil.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2023-12-05 15:59:49</sys_created_on>
         <sys_id>a54533a71bfa711089a011761a4bcbbb</sys_id>
-        <sys_mod_count>76</sys_mod_count>
+        <sys_mod_count>78</sys_mod_count>
         <sys_name>transactionMappingUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_a54533a71bfa711089a011761a4bcbbb</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-06-19 20:22:25</sys_updated_on>
+        <sys_updated_on>2025-06-20 15:42:33</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>a54533a71bfa711089a011761a4bcbbb</id>
