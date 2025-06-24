@@ -3,7 +3,7 @@
         <element attributes="readonly_clickthrough=true" label="Transaction Mapping Rule" max_length="32" name="transaction_mapping_rule" read_only="true" reference="x_prop_pocm_mapping_rule" reference_cascade_rule="delete" type="reference"/>
         <element label="Percentage" max_length="40" name="percentage" type="float"/>
         <element default="/*&#13;&#10;Input:&#13;&#10;total: is the total amount that is being allocated by the mapping rule&#13;&#10;&#13;&#10;Return:&#13;&#10;allocationsArr:&#13;&#10;[{&#13;&#10;'amount' : value,&#13;&#10;'percent': value,&#13;&#10;'to_cost_object' : value&#13;&#10;}]&#13;&#10;*/&#13;&#10;&#13;&#10;" label="Script" max_length="8000" name="script" type="script"/>
-        <element attributes="readonly_clickthrough=true" label="To Cost Object" mandatory="true" max_length="32" name="cost_object" reference="x_prop_pocm_cost_object" reference_qual="javascript:&quot;segment.cost_model=&quot; + current.transaction_mapping_rule.cost_model" type="reference" use_reference_qualifier="advanced"/>
+        <element attributes="readonly_clickthrough=true" label="To Cost Object" max_length="32" name="cost_object" reference="x_prop_pocm_cost_object" reference_qual="javascript:&quot;segment.cost_model=&quot; + current.transaction_mapping_rule.cost_model" type="reference" use_reference_qualifier="advanced"/>
         <element label="Is Scripted?" max_length="40" name="is_scripted" type="boolean"/>
         <index name="index">
             <element name="cost_object"/>
