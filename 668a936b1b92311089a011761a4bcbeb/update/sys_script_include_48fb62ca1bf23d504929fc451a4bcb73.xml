@@ -172,7 +172,7 @@ allocationUtil.prototype = {
     
     	*/
     rollUpAggregate: function(costModelId, fiscalPeriods, costModelRunRec) {
-        const $ = this;
+        var $ = this;
         const modelCurrency = gs.getProperty('x_prop_enablement.proven_optics_default_currency');
         var fiscalArray = fiscalPeriods.split(',');
         const segmentGR = new GlideRecord('x_prop_pocm_segment');
@@ -253,7 +253,6 @@ allocationUtil.prototype = {
                                 base_amount: percentTotal,
                                 amount: `${modelCurrency};${percentTotal}`,
                                 quantity: alloc.units,
-                                units: alloc.units,
                                 service: alloc.toObject
                             });
 
@@ -273,7 +272,8 @@ allocationUtil.prototype = {
     },
 
     _insertCostSummary: function(summaryObj) {
-        new global.GlideQuery(this.SUM_TBL).insert(summaryObj);
+        const $ = this;
+        new global.GlideQuery($.SUM_TBL).insert(summaryObj);
     },
 
     /**SNDOC
@@ -299,7 +299,7 @@ allocationUtil.prototype = {
         ];
 
         for (const buildQuery of allocationQueries) {
-            const gqAllocationRule = new global.GlideQuery(this.ALR_TBL)
+            const gqAllocationRule = new global.GlideQuery($.ALR_TBL)
                 .where('from_cost_object', costObjectObj.objectId)
                 .where('state', 'approved')
                 .where('cost_model', costModelId);
@@ -713,14 +713,14 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>210</sys_mod_count>
+        <sys_mod_count>213</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2025-06-23 21:23:03</sys_updated_on>
+        <sys_updated_on>2025-06-25 17:22:36</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>48fb62ca1bf23d504929fc451a4bcb73</id>
