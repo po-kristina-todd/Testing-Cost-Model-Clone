@@ -131,19 +131,17 @@ transactionMappingUtil.prototype = {
         */
     mapFinancialTransactions: function(costModel, fiscalPeriods, runSysId) {
         var maps = this.getMappingOrder('x_prop_pocm_mapping_rule', costModel);
-
         if (maps.length > 0) {
             for (var i = 0; i < maps.length; i++) {
 
                 var finGr = new GlideRecord('x_prop_enablement_financial_transaction');
-                if (maps[i].scripted == '0') {
+                if (maps[i].is_scripted == '0') {
                     finGr.addEncodedQuery(maps[i].condition);
-                } else if (maps[i].scripted == '1') {
+                } else if (maps[i].is_scripted == '1') {
                     var ruleGR = new GlideRecord('x_prop_pocm_mapping_rule');
-                    if (ruleGR.get(mapObj[i].id)) {
+                    if (ruleGR.get(maps[i].id)) {
                         var evaluator = new GlideScopedEvaluator();
-                        evaluator.evaluateScript(ruleGR, 'script');
-                        var transactionIDs = evaluator.getVariable('transactionIDs');
+                        var transactionIDs = evaluator.evaluateScript(ruleGR, 'script');
                         finGr.addEncodedQuery("sys_idIN" + transactionIDs);
                     }
                 }
@@ -174,12 +172,12 @@ transactionMappingUtil.prototype = {
             'mapping_status': 'in_progress',
             'mapping_status_percent': 0,
 
-        })
+        });
         var mappingCheck = gs.getProperty('x_prop_pocm.use_catergory_mapping');
         var finGr = new GlideRecord('x_prop_enablement_financial_transaction');
         finGr.addQuery('fiscal_period', 'IN', fiscalPeriod);
         finGr.addQuery('cost_model', costModel);
-        //finGr.addNotNullQuery('transaction_mapping');
+        finGr.addNotNullQuery('transaction_mapping');
         finGr.query();
 
         while (finGr.next()) {
@@ -193,7 +191,7 @@ transactionMappingUtil.prototype = {
 
         this._updatCostModelRun(runSysId, {
             'mapping_status_percent': 20,
-        })
+        });
     },
 
     /**SNDOC
@@ -231,8 +229,7 @@ transactionMappingUtil.prototype = {
                 if (allocationGr.is_scripted == '1') {
                     var evaluate = new GlideScopedEvaluator();
                     evaluate.putVariable('total', totalAmount);
-                    evaluate.evaluateScript(allocationGr, 'script');
-                    var allocations = evaluate.getVariable('allocationsArr');
+                    var allocations = evaluate.evaluateScript(allocationGr, 'script');
                     for (var i = 0; i < allocations.length; i++) {
                         aggGr.initialize();
                         aggGr.setValue('to_cost_object', allocations[i].to_cost_object);
@@ -257,17 +254,18 @@ transactionMappingUtil.prototype = {
                     aggGr.setValue('transaction_category', transactionsGa.transaction_category);
                     aggGr.insert();
                 }
-            }
+            
             var mapGr = new GlideRecord('x_prop_pocm_mapping_rule');
             if (mapGr.get(map)) {
-                mapGr.setValue('last_run_total', gs.getProperty('x_prop_enablement.proven_optics_default_currency') + totalAmount);
+                mapGr.setValue('last_run_total', gs.getProperty('x_prop_enablement.proven_optics_default_currency') + ";" + totalAmount);
                 mapGr.update();
             }
+			}
         }
         this._updatCostModelRun(runSysId, {
             'mapping_status_percent': 100,
             'mapping_status': 'complete'
-        })
+        });
     },
 
     /**SNDOC
@@ -335,14 +333,14 @@ transactionMappingUtil.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2023-12-05 15:59:49</sys_created_on>
         <sys_id>a54533a71bfa711089a011761a4bcbbb</sys_id>
-        <sys_mod_count>84</sys_mod_count>
+        <sys_mod_count>101</sys_mod_count>
         <sys_name>transactionMappingUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_a54533a71bfa711089a011761a4bcbbb</sys_update_name>
         <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-06-24 16:11:48</sys_updated_on>
+        <sys_updated_on>2025-06-26 20:22:59</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>a54533a71bfa711089a011761a4bcbbb</id>
