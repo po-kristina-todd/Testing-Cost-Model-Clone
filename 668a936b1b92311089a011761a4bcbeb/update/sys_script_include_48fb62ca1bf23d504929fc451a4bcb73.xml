@@ -64,22 +64,22 @@ allocationUtil.prototype = {
         return percentAllocatedGr;
     },
 
-	/**SNDOC
+    /**SNDOC
     	@name setUnitsOnAllocation
     	@description Set the appriopriate units on the allocation record
         @param {GlideRecord} [allocationGr] - Allocation GlideRecord
     	@example
             allocationHelper.setUnitsOnAllocation(allocationGr);
     	*/
-	setUnitsOnAllocation: function(allocationGr){
-		var units = parseFloat(allocationGr.percentage) || 0;
+    setUnitsOnAllocation: function(allocationGr) {
+        var units = parseFloat(allocationGr.percentage) || 0;
 
-		if (!gs.nil(allocationGr.operational_data)){
-			units = parseFloat(allocationGr.operational_data.total);
-		}
-		
-		return units;
-	},
+        if (!gs.nil(allocationGr.operational_data)) {
+            units = parseFloat(allocationGr.operational_data.total);
+        }
+
+        return units;
+    },
 
     /**SNDOC
     	@name clearCostSummaries
@@ -192,15 +192,7 @@ allocationUtil.prototype = {
                     .select()
                     .forEach(costObject => {
                         let costFound = false;
-                        let costObjectObj = {
-                            objectId: costObject.sys_id,
-                            totalUnits: 0,
-                            totalCost: 0,
-                            unitCost: 0,
-                            allocations: []
-                        };
-
-                        costObjectObj = $._getAllocationRule(costObjectObj, costModelId, fiscalPeriod);
+                        let totalAmount = 0;
 
                         const fromSumTotal = new GlideAggregate($.SUM_TBL);
                         fromSumTotal.addQuery('cost_model', costModelId);
@@ -208,15 +200,26 @@ allocationUtil.prototype = {
                         fromSumTotal.addQuery('fiscal_period', fiscalArray[i]);
                         fromSumTotal.addAggregate('SUM', 'base_amount');
                         fromSumTotal.query();
-                        
+
                         while (fromSumTotal.next()) {
                             costFound = true;
-                            const totalAmount = parseFloat(fromSumTotal.getAggregate('SUM', 'base_amount'));
+                            totalAmount = parseFloat(fromSumTotal.getAggregate('SUM', 'base_amount'));
+
+                        }
+
+                        if (costFound) {
+                            let costObjectObj = {
+                                objectId: costObject.sys_id,
+                                totalUnits: 0,
+                                totalCost: 0,
+                                unitCost: 0,
+                                allocations: []
+                            };
+
+                            costObjectObj = $._getAllocationRule(costObjectObj, costModelId, fiscalPeriod);
+
                             costObjectObj.totalCost = totalAmount;
                             costObjectObj.unitCost = costObjectObj.totalUnits > 0 ? totalAmount / costObjectObj.totalUnits : 0;
-                        }
-                        
-                        if(costFound){
                             segmentObj.push(costObjectObj);
                         }
                     });
@@ -248,7 +251,7 @@ allocationUtil.prototype = {
                         };
 
                         allocations.forEach(alloc => {
-                            const percentTotal = Math.floor(((categoryTotal * alloc.percentage) / 100)* 1000) / 1000;
+                            const percentTotal = Math.floor(((categoryTotal * alloc.percentage) / 100) * 1000) / 1000;
                             const summaryObj = Object.assign({}, summaryObjTemplate, {
                                 base_amount: percentTotal,
                                 amount: `${modelCurrency};${percentTotal}`,
@@ -713,14 +716,14 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>213</sys_mod_count>
+        <sys_mod_count>215</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2025-06-25 17:22:36</sys_updated_on>
+        <sys_updated_on>2025-06-26 17:44:20</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>48fb62ca1bf23d504929fc451a4bcb73</id>
