@@ -452,6 +452,24 @@ allocationUtil.prototype = {
         }
     },
 
+	 /**SNDOC
+    	@name updateAllocationToObj
+    	@description Triggered from Update Allocations on to Object Update BR on Operational Data if to object changes. Takes the Op Data record to find the associated Allocation Rule and Allocations to update the to cost object on those records  
+    	@example
+			new x_prop_pocm.allocationUtil().updateAllocationToObj(current);
+    	@param {GlideRecord} [opDataRec] - Operational Data record from the triggered Business Rule
+    	*/
+    updateAllocationToObj: function(opDataRec) {
+
+        var allocation = new GlideRecord('x_prop_pocm_allocations');
+        allocation.addQuery('operational_data', opDataRec.sys_id);
+        allocation.query();
+        while (allocation.next()) {
+            allocation.to_cost_object = current.to_cost_object;
+			allocation.update();
+        }
+    },
+
     /**SNDOC
         	@name spreadAllocation
         	@description Triggered from Evenly Spread UI Action on Allocation Rule table to evenly spread the cost object across a segment
@@ -593,14 +611,14 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>205</sys_mod_count>
+        <sys_mod_count>206</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2025-06-12 20:12:07</sys_updated_on>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-07-16 15:03:18</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>48fb62ca1bf23d504929fc451a4bcb73</id>
