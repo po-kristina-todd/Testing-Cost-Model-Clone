@@ -138,7 +138,6 @@ allocationUtil.prototype = {
 
             var costObj = preAggregate.to_cost_object;
             var agg = parseFloat(preAggregate.getAggregate('SUM', 'amount'));
-
             //create a new Cost Summary record with the aggregate
             var costSummary = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
             costSummary.initialize();
@@ -206,7 +205,6 @@ allocationUtil.prototype = {
                             totalAmount = parseFloat(fromSumTotal.getAggregate('SUM', 'base_amount'));
 
                         }
-
                         if (costFound) {
                             let costObjectObj = {
                                 objectId: costObject.sys_id,
@@ -251,7 +249,9 @@ allocationUtil.prototype = {
                         };
 
                         allocations.forEach(alloc => {
+							var str = alloc.percentage
                             const percentTotal = Math.floor(((categoryTotal * alloc.percentage) / 100) * 1000) / 1000;
+
                             const summaryObj = Object.assign({}, summaryObjTemplate, {
                                 base_amount: percentTotal,
                                 amount: `${modelCurrency};${percentTotal}`,
@@ -341,11 +341,11 @@ allocationUtil.prototype = {
             const individualUnits = parseFloat(allocationGA.getAggregate('SUM', 'units') || 0);
 
             const allObj = {
-                percentage: parseFloat(allocationGA.getAggregate('SUM', 'percentage')),
+                //percentage: parseFloat(allocationGA.getAggregate('SUM', 'percentage')),
+				percentage: allocationGA.getAggregate('SUM', 'percentage'),
                 toObject: allocationGA.to_cost_object,
                 units: individualUnits
             };
-
             costObjectObj.allocations.push(allObj);
             costObjectObj.totalUnits += individualUnits;
         }
@@ -716,14 +716,14 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>215</sys_mod_count>
+        <sys_mod_count>227</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2025-06-26 17:44:20</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2025-07-23 14:48:23</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>48fb62ca1bf23d504929fc451a4bcb73</id>
