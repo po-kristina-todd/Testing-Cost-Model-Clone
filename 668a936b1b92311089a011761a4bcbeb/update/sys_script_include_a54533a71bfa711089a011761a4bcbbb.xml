@@ -65,17 +65,19 @@ transactionMappingUtil.prototype = {
     getMappingOrder: function(tableName, costModel) {
         var mapGr = new GlideRecord(tableName);
         mapGr.addActiveQuery();
-        mapGr.addQuery('cost_model',costModel);
-        mapGr.addQuery('state','approved');
-        mapGr.addNotNullQuery('conditions');
+        mapGr.addQuery('cost_model', costModel);
+        mapGr.addQuery('state', 'approved');
+        //mapGr.addNotNullQuery('conditions');
         mapGr.query();
 
         var mappingAr = [];
 
         while (mapGr.next()) {
             var condition = mapGr.getValue('conditions');
-            var count = condition.split('^').length - 1;
-
+            var count = 0;
+            if (condition) {
+                count = condition.split('^').length - 1;
+            }
             var mapObj = {
                 "condition": condition,
                 "id": mapGr.getValue('sys_id'),
@@ -83,17 +85,20 @@ transactionMappingUtil.prototype = {
                 "priority": (parseInt(mapGr.getValue('priority'))),
             };
 
-            if (tableName == 'x_prop_enablement_category_mapping_rules'){
+            if (tableName == 'x_prop_pocm_mapping_rule') {
+                mapObj['is_scripted'] = mapGr.getValue('is_scripted');
+            }
+
+            if (tableName == 'x_prop_enablement_category_mapping_rules') {
                 mapObj['category'] = mapGr.getValue('category');
             }
             mappingAr.push(mapObj);
         }
 
         mappingAr.sort(this._sortMappings);
-
         return mappingAr;
     },
-    
+
     /**SNDOC
 		@name _sortMappings
         @private
@@ -124,28 +129,36 @@ transactionMappingUtil.prototype = {
         @param {Object} [fiscalPeriods] - collection of fiscal period sys ids
         @param {String} [runSysId] - Run record sys id
         */
-    mapFinancialTransactions: function(costModel, fiscalPeriods,runSysId) {
+    mapFinancialTransactions: function(costModel, fiscalPeriods, runSysId) {
         var maps = this.getMappingOrder('x_prop_pocm_mapping_rule', costModel);
-    
         if (maps.length > 0) {
             for (var i = 0; i < maps.length; i++) {
+
                 var finGr = new GlideRecord('x_prop_enablement_financial_transaction');
-                finGr.addEncodedQuery(maps[i].condition);
-                finGr.addQuery('fiscal_period','IN', fiscalPeriods);
-                finGr.addQuery('cost_model',costModel);
+                if (maps[i].is_scripted == '0') {
+                    finGr.addEncodedQuery(maps[i].condition);
+                } else if (maps[i].is_scripted == '1') {
+                    var ruleGR = new GlideRecord('x_prop_pocm_mapping_rule');
+                    if (ruleGR.get(maps[i].id)) {
+                        var evaluator = new GlideScopedEvaluator();
+                        var transactionIDs = evaluator.evaluateScript(ruleGR, 'script');
+                        finGr.addEncodedQuery("sys_idIN" + transactionIDs);
+                    }
+                }
+                finGr.addQuery('fiscal_period', 'IN', fiscalPeriods);
+                finGr.addQuery('cost_model', costModel);
                 finGr.addNullQuery('transaction_mapping');
                 finGr.query();
 
-                while (finGr.next()){
-                    finGr.setValue('transaction_mapping',maps[i].id);
+                while (finGr.next()) {
+                    finGr.setValue('transaction_mapping', maps[i].id);
                     finGr.update();
                 }
             }
         }
-
-        this._updatCostModelRun(runSysId,{
+        this._updatCostModelRun(runSysId, {
             'mapping_status_percent': 60,
-        })    
+        });
     },
 
     /**SNDOC
@@ -154,31 +167,31 @@ transactionMappingUtil.prototype = {
         @param {string} [costModel] - Sys id of the cost model to get the correct mapping transactions
         @param {Object} [fiscalPeriods] - collection of fiscal period sys ids
         */
-    clearFinancialTransactions: function(costModel, fiscalPeriod, runSysId){
-        this._updatCostModelRun(runSysId,{
+    clearFinancialTransactions: function(costModel, fiscalPeriod, runSysId) {
+        this._updatCostModelRun(runSysId, {
             'mapping_status': 'in_progress',
             'mapping_status_percent': 0,
 
-        })
+        });
         var mappingCheck = gs.getProperty('x_prop_pocm.use_catergory_mapping');
         var finGr = new GlideRecord('x_prop_enablement_financial_transaction');
-        finGr.addQuery('fiscal_period','IN', fiscalPeriod);
-        finGr.addQuery('cost_model',costModel);
-        //finGr.addNotNullQuery('transaction_mapping');
+        finGr.addQuery('fiscal_period', 'IN', fiscalPeriod);
+        finGr.addQuery('cost_model', costModel);
+        finGr.addNotNullQuery('transaction_mapping');
         finGr.query();
-        
-        while (finGr.next()){
-            finGr.setValue('transaction_mapping','');
-            
-            if(mappingCheck == "true"){
-                finGr.setValue('transaction_category','');
+
+        while (finGr.next()) {
+            finGr.setValue('transaction_mapping', '');
+
+            if (mappingCheck == "true") {
+                finGr.setValue('transaction_category', '');
             }
-            finGr.update(); 
+            finGr.update();
         }
 
-        this._updatCostModelRun(runSysId,{
+        this._updatCostModelRun(runSysId, {
             'mapping_status_percent': 20,
-        })
+        });
     },
 
     /**SNDOC
@@ -188,54 +201,73 @@ transactionMappingUtil.prototype = {
         @param {Object} [fiscalPeriods] - collection of fiscal period sys ids
         @param {string} [runSysId] - cost model run sys id
         */
-    aggragateFinancialTransaction: function(costModel, fiscalPeriods, runSysId){
-
+    aggragateFinancialTransaction: function(costModel, fiscalPeriods, runSysId) {
+        //get all the mapped financial transactions for the run period(s) grouped by mapping rule and transaction category
         var transactionsGa = new GlideAggregate('x_prop_enablement_financial_transaction');
-        transactionsGa.addQuery('cost_model',costModel);
-        transactionsGa.addQuery('fiscal_period','IN',fiscalPeriods);
+        transactionsGa.addQuery('cost_model', costModel);
+        transactionsGa.addQuery('fiscal_period', 'IN', fiscalPeriods);
+        transactionsGa.orderBy('is_scripted');
         transactionsGa.addNotNullQuery('amount');
         transactionsGa.addNotNullQuery('transaction_mapping');
         transactionsGa.groupBy('transaction_mapping');
         transactionsGa.groupBy('transaction_category');
         transactionsGa.groupBy('fiscal_period');
-        transactionsGa.addAggregate('SUM','amount');
+        transactionsGa.addAggregate('SUM', 'amount');
         transactionsGa.query();
-        
-        while(transactionsGa.next()){
-            var totalAmount = parseFloat(transactionsGa.getAggregate('SUM','amount'));
+
+        while (transactionsGa.next()) {
+            //get the sum of amounts associated with the transaction mapping rule
+            var totalAmount = parseFloat(transactionsGa.getAggregate('SUM', 'amount'));
             var map = transactionsGa.getValue('transaction_mapping');
-            
+            //get the transaction mapping allocation for the rule
             var allocationGr = new GlideRecord('x_prop_pocm_transaction_mapping_allocation');
-            allocationGr.addQuery('transaction_mapping_rule',map);
+            allocationGr.addQuery('transaction_mapping_rule', map);
             allocationGr.query();
 
-            while(allocationGr.next()){
-                var percent = allocationGr.getValue('percentage');
-                var amount = (totalAmount*percent)/100;
-
+            while (allocationGr.next()) {
                 var aggGr = new GlideRecord('x_prop_pocm_transaction_cost_object_assignment');
-                aggGr.initialize();
-                aggGr.setValue('to_cost_object',allocationGr.getValue('cost_object'));
-                aggGr.setValue('fiscal_period',transactionsGa.getValue('fiscal_period'));
-                aggGr.setValue('cost_model',costModel);
-                aggGr.setValue('amount',amount);
-                aggGr.setValue('transaction_mapping_rule',map);
-                aggGr.setValue('transaction_category',transactionsGa.transaction_category);
-                aggGr.insert();
-            }
-
+                if (allocationGr.is_scripted == '1') {
+                    var evaluate = new GlideScopedEvaluator();
+                    evaluate.putVariable('total', totalAmount);
+                    var allocations = evaluate.evaluateScript(allocationGr, 'script');
+                    for (var i = 0; i < allocations.length; i++) {
+                        aggGr.initialize();
+                        aggGr.setValue('to_cost_object', allocations[i].to_cost_object);
+                        aggGr.setValue('fiscal_period', transactionsGa.getValue('fiscal_period'));
+                        aggGr.setValue('cost_model', costModel);
+                        aggGr.setValue('amount', allocations[i].amount);
+                        aggGr.setValue('transaction_mapping_rule', map);
+                        aggGr.setValue('transaction_category', transactionsGa.transaction_category);
+                        aggGr.insert();
+                    }
+                } else {
+                    //get the percentage of the amount using the allocations
+                    var percent = allocationGr.getValue('percentage');
+                    var amount = (totalAmount * percent) / 100;
+                    //create entries in the transaction cost object assignment
+                    aggGr.initialize();
+                    aggGr.setValue('to_cost_object', allocationGr.getValue('cost_object'));
+                    aggGr.setValue('fiscal_period', transactionsGa.getValue('fiscal_period'));
+                    aggGr.setValue('cost_model', costModel);
+                    aggGr.setValue('amount', amount);
+                    aggGr.setValue('transaction_mapping_rule', map);
+                    aggGr.setValue('transaction_category', transactionsGa.transaction_category);
+                    aggGr.insert();
+                }
+            
             var mapGr = new GlideRecord('x_prop_pocm_mapping_rule');
-            if (mapGr.get(map)){
-                mapGr.setValue('last_run_total',gs.getProperty('x_prop_enablement.proven_optics_default_currency') + ";" + totalAmount);
+            if (mapGr.get(map)) {
+                mapGr.setValue('last_run_total', gs.getProperty('x_prop_enablement.proven_optics_default_currency') + ";" + totalAmount);
                 mapGr.update();
             }
+			}
         }
-        this._updatCostModelRun(runSysId,{
+        this._updatCostModelRun(runSysId, {
             'mapping_status_percent': 100,
             'mapping_status': 'complete'
-        })
+        });
     },
-    
+
     /**SNDOC
         @name deleteCostObjectAggregates
         @description deletes all cost object aggregates for the fiscal periond and cost model before recalculating the cost model
@@ -243,15 +275,15 @@ transactionMappingUtil.prototype = {
         @param {Object} [fiscalPeriods] - collection of fiscal period sys ids
         @param {string} [runSysId] - cost model run sys id
         */
-    deleteCostObjectAggregates: function(costModel, fiscalPeriods, runSysId){
-        var aggGr = new GlideRecord('x_prop_pocm_transaction_cost_object_assignment');                    
-        aggGr.addQuery('fiscal_period','IN',fiscalPeriods);
-        aggGr.addQuery('cost_model',costModel);
+    deleteCostObjectAggregates: function(costModel, fiscalPeriods, runSysId) {
+        var aggGr = new GlideRecord('x_prop_pocm_transaction_cost_object_assignment');
+        aggGr.addQuery('fiscal_period', 'IN', fiscalPeriods);
+        aggGr.addQuery('cost_model', costModel);
         aggGr.query();
-        while(aggGr.next()){
+        while (aggGr.next()) {
             aggGr.deleteRecord();
         }
-        this._updatCostModelRun(runSysId,{
+        this._updatCostModelRun(runSysId, {
             'mapping_status_percent': 80,
         })
     },
@@ -263,17 +295,17 @@ transactionMappingUtil.prototype = {
         @param {Object} [fiscalPeriods] - collection of fiscal period sys ids
         @param {string} [runSysId] - cost model run sys id
         */
-    mapTransactionCategories: function(costModel, fiscalPeriods, runSysId){
+    mapTransactionCategories: function(costModel, fiscalPeriods, runSysId) {
         var mappingCheck = gs.getProperty('x_prop_pocm.use_catergory_mapping');
-        
-        if(mappingCheck =="true"){
+
+        if (mappingCheck == "true") {
             var enablementHelper = new x_prop_enablement.enablementUtilPublic();
             enablementHelper.mapTransactionCategories(costModel, fiscalPeriods);
-        }        
+        }
 
-        this._updatCostModelRun(runSysId,{
+        this._updatCostModelRun(runSysId, {
             'mapping_status_percent': 40,
-        });    
+        });
     },
 
     /**SNDOC
@@ -301,14 +333,14 @@ transactionMappingUtil.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2023-12-05 15:59:49</sys_created_on>
         <sys_id>a54533a71bfa711089a011761a4bcbbb</sys_id>
-        <sys_mod_count>69</sys_mod_count>
+        <sys_mod_count>101</sys_mod_count>
         <sys_name>transactionMappingUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_a54533a71bfa711089a011761a4bcbbb</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2025-07-25 22:54:13</sys_updated_on>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2025-06-26 20:22:59</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>a54533a71bfa711089a011761a4bcbbb</id>

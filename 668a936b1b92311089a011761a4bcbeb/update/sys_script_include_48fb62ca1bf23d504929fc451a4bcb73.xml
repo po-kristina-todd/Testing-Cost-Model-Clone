@@ -616,6 +616,24 @@ allocationUtil.prototype = {
         }
     },
 
+	 /**SNDOC
+    	@name updateAllocationToObj
+    	@description Triggered from Update Allocations on to Object Update BR on Operational Data if to object changes. Takes the Op Data record to find the associated Allocation Rule and Allocations to update the to cost object on those records  
+    	@example
+			new x_prop_pocm.allocationUtil().updateAllocationToObj(current);
+    	@param {GlideRecord} [opDataRec] - Operational Data record from the triggered Business Rule
+    	*/
+    updateAllocationToObj: function(opDataRec) {
+
+        var allocation = new GlideRecord('x_prop_pocm_allocations');
+        allocation.addQuery('operational_data', opDataRec.sys_id);
+        allocation.query();
+        while (allocation.next()) {
+            allocation.to_cost_object = current.to_cost_object;
+			allocation.update();
+        }
+    },
+
     /**SNDOC
         	@name spreadAllocation
         	@description Triggered from Evenly Spread UI Action on Allocation Rule table to evenly spread the cost object across a segment
