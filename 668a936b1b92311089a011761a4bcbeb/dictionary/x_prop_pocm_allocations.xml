@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="380f73391b22791089a011761a4bcbca" label="Allocation" max_length="40" name="x_prop_pocm_allocations" type="collection">
-        <element attributes="readonly_clickthrough=true" label="To Cost Object" mandatory="true" max_length="32" name="to_cost_object" reference="x_prop_pocm_cost_object" reference_qual="javascript:'cost_model=' + current.allocation_rule.cost_model" type="reference" use_reference_qualifier="advanced"/>
-        <element attributes="readonly_clickthrough=true" label="Operational Data" max_length="32" name="operational_data" reference="x_prop_pocm_operational_data" reference_qual="javascript:'cost_model=' + current.allocation_rule.cost_model + '^allocation_unit=' + current.allocation_rule.allocation_unit" type="reference" use_reference_qualifier="advanced"/>
-        <element attributes="readonly_clickthrough=true" label="Allocation Rule" mandatory="true" max_length="32" name="allocation_rule" read_only="true" reference="x_prop_pocm_allocation_rule" reference_cascade_rule="delete" type="reference"/>
         <element label="Units" max_length="20" name="units" read_only="true" type="decimal"/>
+        <element attributes="readonly_clickthrough=true" label="Operational Data" max_length="32" name="operational_data" reference="x_prop_pocm_operational_data" reference_qual="javascript:'cost_model=' + current.allocation_rule.cost_model + '^allocation_unit=' + current.allocation_rule.allocation_unit" type="reference" use_reference_qualifier="advanced"/>
         <element attributes="scale=15" label="Percentage" max_length="25" name="percentage" type="decimal"/>
+        <element attributes="readonly_clickthrough=true" label="To Cost Object" mandatory="true" max_length="32" name="to_cost_object" reference="x_prop_pocm_cost_object" reference_qual="javascript:'cost_model=' + current.allocation_rule.cost_model" type="reference" use_reference_qualifier="advanced"/>
+        <element attributes="readonly_clickthrough=true" label="Allocation Rule" mandatory="true" max_length="32" name="allocation_rule" read_only="true" reference="x_prop_pocm_allocation_rule" reference_cascade_rule="delete" type="reference"/>
         <index name="index">
             <element name="allocation_rule"/>
         </index>
