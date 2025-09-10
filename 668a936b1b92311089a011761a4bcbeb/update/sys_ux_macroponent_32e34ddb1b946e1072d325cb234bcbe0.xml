@@ -894,6 +894,21 @@
                                             },
                                             "items": [
                                                 {
+                                                    "conditional": {
+                                                        "operation": {
+                                                            "operand": {
+                                                                "binding": {
+                                                                    "address": [
+                                                                        "selectedNode",
+                                                                        "table"
+                                                                    ]
+                                                                },
+                                                                "type": "STATE_BINDING"
+                                                            },
+                                                            "operator": "NOT"
+                                                        },
+                                                        "type": "UNARY"
+                                                    },
                                                     "icon": "form-outline",
                                                     "id": "record_tab",
                                                     "label": {
@@ -3567,6 +3582,105 @@
                             },
                             {
                                 "definition": {
+                                    "id": "aad020b8b826fc5b585082458b66ea33",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "show_category_cost_objects_toggle",
+                                "elementLabel": "Show Category Cost Objects Toggle",
+                                "eventMappings": [
+                                    {
+                                        "eventMappingId": "weehhuhReehhJcBEaapjjgYHjjGiitkBfS",
+                                        "isConfiguration": false,
+                                        "offRowStorageId": null,
+                                        "sourceEventApiName": "sn_toggle.NOW_TOGGLE#CHECKED_SET",
+                                        "sourceEventCorrelationId": null,
+                                        "sourceEventDefinition": {
+                                            "apiName": "sn_toggle.NOW_TOGGLE#CHECKED_SET",
+                                            "id": null,
+                                            "type": "UXEVENT"
+                                        },
+                                        "sourceEventSysId": null,
+                                        "targets": [
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "clientTransformScript": "javascript(/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst stagedSettings = {...api.state.stagedSettings};\n\tstagedSettings.showCategoryCostObjects = event.payload.value;\n\treturn {\n\t\tpropName: \"stagedSettings\",\n\t\tvalue: stagedSettings\n\t};\n})",
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": {
+                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                                    "payload": {
+                                                        "script": {
+                                                            "apiVersion": "1.0.0",
+                                                            "controllerElementId": null,
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst stagedSettings = {...api.state.stagedSettings};\n\tstagedSettings.showCategoryCostObjects = event.payload.value;\n\treturn {\n\t\tpropName: \"stagedSettings\",\n\t\tvalue: stagedSettings\n\t};\n}",
+                                                            "scriptSysId": null,
+                                                            "target": null
+                                                        },
+                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                    },
+                                                    "sysId": "32408b42ff7a10109046e490703bf176"
+                                                },
+                                                "operation": null,
+                                                "targetId": "RKOHhPjjdCkbbXjjeeddUJNmkjjeeddoccu",
+                                                "type": "EVENT"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "preset": null,
+                                "propertyValues": {
+                                    "checked": {
+                                        "binding": {
+                                            "address": [
+                                                "stagedSettings",
+                                                "showCategoryCostObjects"
+                                            ]
+                                        },
+                                        "type": "STATE_BINDING"
+                                    },
+                                    "configAria": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "disabled": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "fullWidth": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "label": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": "Show category cost objects"
+                                        }
+                                    },
+                                    "labelPosition": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "end"
+                                    },
+                                    "manageChecked": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "size": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "md"
+                                    }
+                                },
+                                "slot": null,
+                                "styles": null
+                            },
+                            {
+                                "definition": {
                                     "id": "d37ce8abca89d02905fed903c8e34d8e",
                                     "type": "MACROPONENT"
                                 },
@@ -3726,6 +3840,10 @@
                                     },
                                     {
                                         "element_id": "show_allocation_labels_toggle",
+                                        "styles": {}
+                                    },
+                                    {
+                                        "element_id": "show_category_cost_objects_toggle",
                                         "styles": {}
                                     },
                                     {
@@ -4381,6 +4499,7 @@
                     {
                         "broker": null,
                         "clientScript": null,
+                        "clientTransformScript": "javascript(/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet settings = {};\n\ttry {\n\t\tsettings = JSON.parse(api.data.get_user_preference.results[0].value.value);\n\t} catch (e) {\n\t\tconsole.warn(\"Failed to parse user's cost model diagram settings\");\n\t}\n\t\n\treturn {\n\t\tpropName: \"settings\",\n\t\tvalue: settings\n\t};\n})",
                         "conditional": null,
                         "declarativeAction": null,
                         "event": {
@@ -4389,7 +4508,7 @@
                                 "script": {
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tpropName: \"settings\",\n\t\tvalue: JSON.parse(api.data.get_user_preference.results[0].value.value)\n\t};\n}",
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet settings = {};\n\ttry {\n\t\tsettings = JSON.parse(api.data.get_user_preference.results[0].value.value);\n\t} catch (e) {\n\t\tconsole.warn(\"Failed to parse user's cost model diagram settings\");\n\t}\n\t\n\treturn {\n\t\tpropName: \"settings\",\n\t\tvalue: settings\n\t};\n}",
                                     "scriptSysId": null,
                                     "target": null
                                 },
@@ -4404,6 +4523,7 @@
                     {
                         "broker": null,
                         "clientScript": null,
+                        "clientTransformScript": "javascript(/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet settings = {};\n\ttry {\n\t\tsettings = JSON.parse(api.data.get_user_preference.results[0].value.value);\n\t} catch (e) {\n\t\tconsole.warn(\"Failed to parse user's cost model diagram settings\");\n\t}\n\t\n\treturn {\n\t\tpropName: \"stagedSettings\",\n\t\tvalue: settings\n\t};\n})",
                         "conditional": null,
                         "declarativeAction": null,
                         "event": {
@@ -4412,7 +4532,7 @@
                                 "script": {
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tpropName: \"stagedSettings\",\n\t\tvalue: JSON.parse(api.data.get_user_preference.results[0].value.value)\n\t};\n}",
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet settings = {};\n\ttry {\n\t\tsettings = JSON.parse(api.data.get_user_preference.results[0].value.value);\n\t} catch (e) {\n\t\tconsole.warn(\"Failed to parse user's cost model diagram settings\");\n\t}\n\t\n\treturn {\n\t\tpropName: \"stagedSettings\",\n\t\tvalue: settings\n\t};\n}",
                                     "scriptSysId": null,
                                     "target": null
                                 },
@@ -4678,6 +4798,9 @@
   "message" : "Show allocation line labels",
   "comment" : ""
 }, {
+  "message" : "Show category cost objects",
+  "comment" : ""
+}, {
   "message" : "Top pane",
   "comment" : ""
 }, {
@@ -4845,14 +4968,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2025-03-20 14:22:41</sys_created_on>
         <sys_id>32e34ddb1b946e1072d325cb234bcbe0</sys_id>
-        <sys_mod_count>146</sys_mod_count>
+        <sys_mod_count>149</sys_mod_count>
         <sys_name>Cost Model Diagram</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_32e34ddb1b946e1072d325cb234bcbe0</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-05-16 22:57:49</sys_updated_on>
+        <sys_updated_on>2025-09-10 21:14:39</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=32e34ddb1b946e1072d325cb234bcbe0"/>
 </record_update>
