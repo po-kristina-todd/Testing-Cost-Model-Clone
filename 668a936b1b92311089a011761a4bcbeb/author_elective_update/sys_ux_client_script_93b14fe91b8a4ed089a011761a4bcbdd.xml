@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Data Translation Rules">12a6ecbe1b39ce904929fc451a4bcb76</macroponent>
+        <name>On Load Filter Cost Model</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+    if(api.context.props.costModel){
+    api.setState('filterModel', api.context.props.costModel);
+
+    var filterString = 'cost_modelIN' + api.context.props.costModel;
+    api.setState('applyFilter', filterString);
+    }
+
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-05-08 20:41:26</sys_created_on>
+        <sys_id>93b14fe91b8a4ed089a011761a4bcbdd</sys_id>
+        <sys_mod_count>15</sys_mod_count>
+        <sys_name>On Load Filter Cost Model</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_93b14fe91b8a4ed089a011761a4bcbdd</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-05-15 14:26:54</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</application>
+        <file_path/>
+        <instance_id>e5ca3537db80d454e26fd7c8f496195a</instance_id>
+        <instance_name>ven03659</instance_name>
+        <name>sys_ux_client_script_93b14fe91b8a4ed089a011761a4bcbdd</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;
+    &lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;
+        &lt;controller_preset/&gt;
+        &lt;includes/&gt;
+        &lt;macroponent display_value="Data Translation Rules"&gt;12a6ecbe1b39ce904929fc451a4bcb76&lt;/macroponent&gt;
+        &lt;name&gt;On Load Filter Cost Model&lt;/name&gt;
+        &lt;preset/&gt;
+        &lt;required_translations&gt;[
+    
+]&lt;/required_translations&gt;
+        &lt;script&gt;&lt;![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+    if(api.context.props.costModel){
+    api.setState('filterModel', api.context.props.costModel);
+
+    var filterString = 'cost_modelIN' + api.context.props.costModel;
+    api.setState('applyFilter', filterString);
+    }
+
+}]]&gt;&lt;/script&gt;
+        &lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;
+        &lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;kristina.todd&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2024-05-08 20:41:26&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;93b14fe91b8a4ed089a011761a4bcbdd&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;15&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;On Load Filter Cost Model&lt;/sys_name&gt;
+        &lt;sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="Proven Optics Cost Model"&gt;668a936b1b92311089a011761a4bcbeb&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_ux_client_script_93b14fe91b8a4ed089a011761a4bcbdd&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;kristina.todd&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2024-05-15 14:26:54&lt;/sys_updated_on&gt;
+        &lt;target&gt;macroponent&lt;/target&gt;
+        &lt;type&gt;default&lt;/type&gt;
+    &lt;/sys_ux_client_script&gt;
+&lt;/record_update&gt;</payload>
+        <payload_hash>-2027614080</payload_hash>
+        <record_name>On Load Filter Cost Model</record_name>
+        <reverted_from/>
+        <source>0e87c5d81b7b02902bbfca292a4bcbad</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2024-07-30 14:14:47</sys_created_on>
+        <sys_id>a7a7c11c1b7b02902bbfca292a4bcbc9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19103fe5e650000001</sys_recorded_at>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2024-07-30 14:14:47</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>63a7c11c737b0290f50cbed1e22443c9</update_guid>
+        <update_guid_history>63a7c11c737b0290f50cbed1e22443c9:0,7758b8d40b3b0290be13b8a5d72a308b:2146205278,7eb2e1888dbbce501516dccb5819f233:-1086594190,d16320547053c210a59b7c577346447c:-2027614080</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2025-08-14 19:47:21</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>0411324c20be4b6c848ae80b4992fc81</sys_id>
+        <sys_metadata>93b14fe91b8a4ed089a011761a4bcbdd</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>On Load Filter Cost Model</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_scope_delete display_value="">190d79c31c8e44d1be64325e2c2c7d19</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_93b14fe91b8a4ed089a011761a4bcbdd</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_93b14fe91b8a4ed089a011761a4bcbdd">a7a7c11c1b7b02902bbfca292a4bcbc9</sys_update_version>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2025-08-14 19:47:21</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
