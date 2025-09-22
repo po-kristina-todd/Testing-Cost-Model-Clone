@@ -514,6 +514,52 @@
                                                 },
                                                 "targetId": "EVhhtnPVcBaaNRjjnEDZNHkRyDg",
                                                 "type": "DATABROKER_OP"
+                                            },
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "clientTransformScript": "",
+                                                "conditional": {
+                                                    "operation": {
+                                                        "left": {
+                                                            "binding": {
+                                                                "address": [
+                                                                    "buttonId"
+                                                                ]
+                                                            },
+                                                            "type": "EVENT_PAYLOAD_BINDING"
+                                                        },
+                                                        "operator": "EQUAL",
+                                                        "right": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": "filter"
+                                                        }
+                                                    },
+                                                    "type": "BINARY"
+                                                },
+                                                "declarativeAction": null,
+                                                "event": {
+                                                    "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_32e34ddb1b946e1072d325cb234bcbe0",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {
+                                                            "bare": false,
+                                                            "displayOptions": null,
+                                                            "headerLabel": "Filter Cost Objects",
+                                                            "modalId": "[component-id$='filter_modal']",
+                                                            "preserveState": true,
+                                                            "showModal": true,
+                                                            "viewportElementId": null,
+                                                            "viewportFields": null,
+                                                            "viewportParams": null,
+                                                            "viewportRoute": null
+                                                        }
+                                                    },
+                                                    "sysId": "fb1e56eb1b9cae1072d325cb234bcb7f"
+                                                },
+                                                "operation": null,
+                                                "targetId": "jjqmffuPReeddBESSeeddNcKwYeeeMvcV",
+                                                "type": "EVENT"
                                             }
                                         ]
                                     },
@@ -3973,6 +4019,397 @@
         },
         "slot": null,
         "styles": null
+    },
+    {
+        "definition": {
+            "id": "9c2e3b0978b3250ef3081204f151026a",
+            "type": "MACROPONENT"
+        },
+        "elementId": "filter_modal",
+        "elementLabel": "Filter Modal",
+        "eventMappings": [],
+        "isHidden": {
+            "type": "JSON_LITERAL",
+            "value": null
+        },
+        "overrides": {
+            "composition": [
+                {
+                    "definition": {
+                        "id": "d356d14b6e293a3020a244b63d278d8f",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "filter_modal_body",
+                    "elementLabel": "Filter Modal Body",
+                    "eventMappings": [],
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "overrides": {
+                        "composition": [
+                            {
+                                "definition": {
+                                    "id": "24ad99aee9a2277b5ab2a269fa3aaa57",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "predicate_builder",
+                                "elementLabel": "Predicate Builder",
+                                "eventMappings": [],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "preset": {
+                                    "controllerElementId": "predicate_builder_controller",
+                                    "disabledEventTargetIds": [],
+                                    "id": "27996849eb4fb4b778ec306da6713ac3"
+                                },
+                                "propertyValues": {
+                                    "componentTag": {
+                                        "type": "JSON_LITERAL",
+                                        "value": ""
+                                    },
+                                    "customComponents": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {}
+                                    },
+                                    "displayLabelOptions": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "labelsOn"
+                                    },
+                                    "fieldOperatorRelationship": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {}
+                                    },
+                                    "groupedPredicateConfig": {
+                                        "type": "JSON_LITERAL",
+                                        "value": []
+                                    },
+                                    "macroponentSysId": {
+                                        "type": "JSON_LITERAL",
+                                        "value": ""
+                                    },
+                                    "maxContentHeight": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "sm"
+                                    },
+                                    "predicateComposition": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {}
+                                    },
+                                    "showAddConditionSet": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "showGroupBy": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "showLoadFilter": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "showReferenceLookup": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "showRelatedListConditions": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "showSaveFilter": {
+                                        "type": "JSON_LITERAL",
+                                        "value": true
+                                    },
+                                    "showSortBy": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "variablesSource": {
+                                        "type": "JSON_LITERAL",
+                                        "value": {}
+                                    }
+                                },
+                                "slot": null,
+                                "styles": null
+                            },
+                            {
+                                "definition": {
+                                    "id": "d37ce8abca89d02905fed903c8e34d8e",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "apply_filter_button",
+                                "elementLabel": "Apply Filter Button",
+                                "eventMappings": [
+                                    {
+                                        "eventMappingId": "eehhffheeddaafIACEAoeeddKsKYeehhqJxqcj",
+                                        "isConfiguration": false,
+                                        "offRowStorageId": null,
+                                        "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                                        "sourceEventCorrelationId": null,
+                                        "sourceEventDefinition": {
+                                            "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                            "id": null,
+                                            "type": "UXEVENT"
+                                        },
+                                        "sourceEventSysId": null,
+                                        "targets": [
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "clientTransformScript": "",
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": {
+                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                                    "payload": {
+                                                        "container": {
+                                                            "propName": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "encodedQuery"
+                                                            },
+                                                            "value": {
+                                                                "binding": {
+                                                                    "address": [
+                                                                        "stagedEncodedQuery"
+                                                                    ]
+                                                                },
+                                                                "type": "STATE_BINDING"
+                                                            }
+                                                        },
+                                                        "type": "MAP_CONTAINER"
+                                                    },
+                                                    "sysId": "32408b42ff7a10109046e490703bf176"
+                                                },
+                                                "operation": null,
+                                                "targetId": "usCQiPiggDaaLeeeddDIAeehhoYbbddeeddaii",
+                                                "type": "EVENT"
+                                            },
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "clientTransformScript": "",
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": {
+                                                    "apiName": "x_prop_pocm.MODAL_SELECTED_RELAY_32e34ddb1b946e1072d325cb234bcbe0",
+                                                    "payload": {
+                                                        "type": "JSON_LITERAL",
+                                                        "value": {
+                                                            "bare": true,
+                                                            "displayOptions": null,
+                                                            "headerLabel": null,
+                                                            "modalId": "[component-id$='filter_modal']",
+                                                            "preserveState": false,
+                                                            "showModal": false,
+                                                            "viewportElementId": null,
+                                                            "viewportFields": null,
+                                                            "viewportParams": null,
+                                                            "viewportRoute": null
+                                                        }
+                                                    },
+                                                    "sysId": "fb1e56eb1b9cae1072d325cb234bcb7f"
+                                                },
+                                                "operation": null,
+                                                "targetId": "gUlXQeehhbbkCaaHPjjlQLjjUeehhsffBcct",
+                                                "type": "EVENT"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "preset": null,
+                                "propertyValues": {
+                                    "animatedIcon": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "configAria": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "disabled": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "icon": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "label": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": "Apply"
+                                        }
+                                    },
+                                    "landmark": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "size": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "md"
+                                    },
+                                    "tooltipContent": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": ""
+                                        }
+                                    },
+                                    "variant": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "primary"
+                                    }
+                                },
+                                "slot": null,
+                                "styles": null
+                            }
+                        ],
+                        "layout": {
+                            "default": {
+                                "children": null,
+                                "items": [
+                                    {
+                                        "element_id": "predicate_builder",
+                                        "styles": {
+                                            "box-sizing": "border-box"
+                                        }
+                                    },
+                                    {
+                                        "element_id": "apply_filter_button",
+                                        "styles": {
+                                            "align-self": "flex-end"
+                                        }
+                                    }
+                                ],
+                                "root": null,
+                                "rules": null,
+                                "styles": {
+                                    "display": "flex",
+                                    "flex-direction": "column",
+                                    "gap": "var(--now-scalable-space--xl)"
+                                },
+                                "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                "type": "flex"
+                            },
+                            "version": "3.0.0"
+                        }
+                    },
+                    "preset": null,
+                    "propertyValues": {
+                        "ariaRegionHeadingLevel": {
+                            "type": "JSON_LITERAL",
+                            "value": "1"
+                        },
+                        "ariaRegionName": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": ""
+                            }
+                        },
+                        "ariaRole": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "hideEmptyStateUi": {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        },
+                        "includeAriaHeading": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "slotWrapperBehavior": {
+                            "type": "JSON_LITERAL",
+                            "value": "fullheight"
+                        },
+                        "type": {
+                            "type": "JSON_LITERAL",
+                            "value": "section"
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                }
+            ],
+            "layout": {
+                "default": {
+                    "children": null,
+                    "items": [
+                        {
+                            "element_id": "filter_modal_body",
+                            "styles": {}
+                        }
+                    ],
+                    "root": null,
+                    "rules": null,
+                    "styles": {
+                        "display": "flex",
+                        "flex-direction": "column",
+                        "gap": "var(--now-static-space--lg)",
+                        "overflow": "hidden"
+                    },
+                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                    "type": "flex"
+                },
+                "version": "3.0.0"
+            }
+        },
+        "preset": null,
+        "propertyValues": {
+            "bare": {
+                "type": "JSON_LITERAL",
+                "value": true
+            },
+            "defer": {
+                "type": "JSON_LITERAL",
+                "value": true
+            },
+            "disableDismiss": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "enableResizable": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "labelledby": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "resizableMaxHeight": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "resizableMaxWidth": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "resizableMinHeight": {
+                "type": "JSON_LITERAL",
+                "value": 133
+            },
+            "resizableMinWidth": {
+                "type": "JSON_LITERAL",
+                "value": 420
+            },
+            "size": {
+                "type": "JSON_LITERAL",
+                "value": "lg"
+            }
+        },
+        "slot": null,
+        "styles": null
     }
 ]</composition>
         <da_relay_models/>
@@ -4194,6 +4631,14 @@
                     "category": "props"
                 },
                 "type": "CONTEXT_BINDING"
+            },
+            "encodedQuery": {
+                "binding": {
+                    "address": [
+                        "encodedQuery"
+                    ]
+                },
+                "type": "STATE_BINDING"
             }
         },
         "readEvaluationMode": "EXPLICIT"
@@ -4687,6 +5132,134 @@
             }
         },
         "readEvaluationMode": "EAGER"
+    },
+    {
+        "definition": {
+            "id": "c3b08b8fa3dba110f8546721c31e6189",
+            "type": "CONTROLLER"
+        },
+        "dependencies": {},
+        "elementId": "predicate_builder_controller",
+        "elementLabel": "Predicate Builder Controller",
+        "eventMappings": [
+            {
+                "eventMappingId": "gIPTggPVZAaaYddjjaQCeehhvsOmTyN",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "now_predicate_buil.NOW_PREDICATE_BUILDER_CTRL#ENCODED_QUERY_UPDATED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "now_predicate_buil.NOW_PREDICATE_BUILDER_CTRL#ENCODED_QUERY_UPDATED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "clientTransformScript": "javascript(/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet encodedQuery = event.payload.encodedQuery;\n\tif (!encodedQuery) {\n\t\tencodedQuery = `cost_model=${api.context.props.sysId}`;\n\t}\n\n\treturn {\n\t\tpropName: \"stagedEncodedQuery\",\n\t\tvalue: encodedQuery\n\t};\n})",
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                            "payload": {
+                                "script": {
+                                    "apiVersion": "1.0.0",
+                                    "controllerElementId": null,
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet encodedQuery = event.payload.encodedQuery;\n\tif (!encodedQuery) {\n\t\tencodedQuery = `cost_model=${api.context.props.sysId}`;\n\t}\n\n\treturn {\n\t\tpropName: \"stagedEncodedQuery\",\n\t\tvalue: encodedQuery\n\t};\n}",
+                                    "scriptSysId": null,
+                                    "target": null
+                                },
+                                "type": "CLIENT_TRANSFORM_SCRIPT"
+                            },
+                            "sysId": "32408b42ff7a10109046e490703bf176"
+                        },
+                        "operation": null,
+                        "targetId": "ynaaXUvXhBkCyeeddOAIpIoXGbiii",
+                        "type": "EVENT"
+                    }
+                ]
+            }
+        ],
+        "inputValues": {
+            "enableDotwalking": {
+                "type": "JSON_LITERAL",
+                "value": true
+            },
+            "encodedQuery": {
+                "transform": {
+                    "operands": {
+                        "container": [
+                            {
+                                "binding": {
+                                    "address": [
+                                        "encodedQuery"
+                                    ]
+                                },
+                                "type": "STATE_BINDING"
+                            },
+                            {
+                                "binding": {
+                                    "address": [
+                                        "encodedQuery"
+                                    ]
+                                },
+                                "type": "STATE_BINDING"
+                            },
+                            {
+                                "transform": {
+                                    "operands": {
+                                        "container": [
+                                            {
+                                                "type": "JSON_LITERAL",
+                                                "value": "cost_model="
+                                            },
+                                            {
+                                                "binding": {
+                                                    "address": [
+                                                        "sysId"
+                                                    ],
+                                                    "category": "props"
+                                                },
+                                                "type": "CONTEXT_BINDING"
+                                            }
+                                        ],
+                                        "type": "LIST_CONTAINER"
+                                    },
+                                    "operator": "CONCAT"
+                                },
+                                "type": "CLIENT_TRANSFORM"
+                            }
+                        ],
+                        "type": "LIST_CONTAINER"
+                    },
+                    "operator": "IF"
+                },
+                "type": "CLIENT_TRANSFORM"
+            },
+            "fieldExclusionList": {
+                "type": "JSON_LITERAL",
+                "value": []
+            },
+            "fieldInclusionList": {
+                "type": "JSON_LITERAL",
+                "value": []
+            },
+            "includeExcludedOperators": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "tableName": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_pocm_cost_object"
+            },
+            "useHasItemVariableSyntax": {
+                "type": "JSON_LITERAL",
+                "value": false
+            }
+        },
+        "readEvaluationMode": "EAGER"
     }
 ]</data>
         <description/>
@@ -4748,6 +5321,9 @@
   "comment" : ""
 }, {
   "message" : "Allocations Going Out",
+  "comment" : ""
+}, {
+  "message" : "Apply",
   "comment" : ""
 }, {
   "message" : "Auto-expand groups on open",
@@ -4961,6 +5537,30 @@
         "name": "costObjectLimit",
         "shape": "",
         "valueType": "number"
+    },
+    {
+        "description": null,
+        "fieldType": "string",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": null
+        },
+        "label": "newClientStateParam1",
+        "name": "stagedEncodedQuery",
+        "shape": "",
+        "valueType": "string"
+    },
+    {
+        "description": null,
+        "fieldType": "string",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": ""
+        },
+        "label": "newClientStateParam1",
+        "name": "encodedQuery",
+        "shape": "",
+        "valueType": "string"
     }
 ]</state_properties>
         <style_config>{}</style_config>
@@ -4968,14 +5568,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2025-03-20 14:22:41</sys_created_on>
         <sys_id>32e34ddb1b946e1072d325cb234bcbe0</sys_id>
-        <sys_mod_count>149</sys_mod_count>
+        <sys_mod_count>174</sys_mod_count>
         <sys_name>Cost Model Diagram</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_32e34ddb1b946e1072d325cb234bcbe0</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-09-10 21:14:39</sys_updated_on>
+        <sys_updated_on>2025-09-22 23:28:52</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=32e34ddb1b946e1072d325cb234bcbe0"/>
 </record_update>
