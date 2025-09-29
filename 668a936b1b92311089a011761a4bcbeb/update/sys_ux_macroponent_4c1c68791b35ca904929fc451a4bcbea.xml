@@ -1811,6 +1811,7 @@
                                                                 "version": "3.0.0"
                                                             }
                                                         },
+                                                        "preset": null,
                                                         "propertyValues": {
                                                             "ariaRegionHeadingLevel": {
                                                                 "type": "JSON_LITERAL",
@@ -9236,6 +9237,7 @@
                     {
                         "broker": null,
                         "clientScript": null,
+                        "clientTransformScript": "javascript(/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar target = event.payload.data.output.data.GlideRecord_Mutation.insert_x_prop_enablement_data_import_definition._row_data.uniqueValue;\n\treturn {\n\t\tpropName: 'newDataImportSetupID',\n\t\tvalue: target\n\t};\n})",
                         "conditional": null,
                         "declarativeAction": null,
                         "event": {
@@ -9244,7 +9246,7 @@
                                 "script": {
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar target = event.payload.data.output.data.GlideRecord_Mutation.insert_x_prop_enablement_data_import_definition.sys_id.value;\n\tconsole.log(\"DEW::: sys id for sys prop param \" + target);\n\treturn {\n\t\tpropName: 'newDataImportSetupID',\n\t\tvalue: target\n\t};\n}",
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tvar target = event.payload.data.output.data.GlideRecord_Mutation.insert_x_prop_enablement_data_import_definition._row_data.uniqueValue;\n\treturn {\n\t\tpropName: 'newDataImportSetupID',\n\t\tvalue: target\n\t};\n}",
                                     "scriptSysId": null,
                                     "target": null
                                 },
@@ -9259,6 +9261,7 @@
                     {
                         "broker": null,
                         "clientScript": null,
+                        "clientTransformScript": "javascript(/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({ api, event }) {\n  console.log('##### ', event).payload.value;\n  var target =\n    event.payload.data.output.data.GlideRecord_Mutation\n      .insert_x_prop_enablement_data_import_definition._row_data.uniqueValue;\n  // api.setState('newDataImportSetupID', target);\n  // console.log(\"target: \" + target + \" newDataImportSetup \" + api.state.newDataImportSetupID);\n  return {\n    route: \"data-import-set-up\",\n    fields: { table: \"x_prop_pocm_cost_object\", source:\"external\" },\n    params: { sys: target, tarTable: \"x_prop_pocm_cost_object\" },\n    redirect: null,\n    passiveNavigation: null,\n    title: null,\n    multiInstField: null,\n    targetRoute: null,\n    external: null,\n    navigationOptions: null,\n  };\n})",
                         "conditional": null,
                         "declarativeAction": null,
                         "event": {
@@ -9267,7 +9270,7 @@
                                 "script": {
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({ api, event }) {\n  var target =\n    event.payload.data.output.data.GlideRecord_Mutation\n      .insert_x_prop_enablement_data_import_definition.sys_id.value;\n  // api.setState('newDataImportSetupID', target);\n  // console.log(\"target: \" + target + \" newDataImportSetup \" + api.state.newDataImportSetupID);\n  return {\n    route: \"data-import-set-up\",\n    fields: { table: \"x_prop_pocm_cost_object\", source:\"external\" },\n    params: { sys: target, tarTable: \"x_prop_pocm_cost_object\" },\n    redirect: null,\n    passiveNavigation: null,\n    title: null,\n    multiInstField: null,\n    targetRoute: null,\n    external: null,\n    navigationOptions: null,\n  };\n}",
+                                    "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({ api, event }) {\n  console.log('##### ', event).payload.value;\n  var target =\n    event.payload.data.output.data.GlideRecord_Mutation\n      .insert_x_prop_enablement_data_import_definition._row_data.uniqueValue;\n  // api.setState('newDataImportSetupID', target);\n  // console.log(\"target: \" + target + \" newDataImportSetup \" + api.state.newDataImportSetupID);\n  return {\n    route: \"data-import-set-up\",\n    fields: { table: \"x_prop_pocm_cost_object\", source:\"external\" },\n    params: { sys: target, tarTable: \"x_prop_pocm_cost_object\" },\n    redirect: null,\n    passiveNavigation: null,\n    title: null,\n    multiInstField: null,\n    targetRoute: null,\n    external: null,\n    navigationOptions: null,\n  };\n}",
                                     "scriptSysId": null,
                                     "target": null
                                 },
@@ -9835,6 +9838,7 @@
                     {
                         "broker": null,
                         "clientScript": null,
+                        "clientTransformScript": "javascript(/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tpropName: 'attachmentFileName',\n\t\tvalue: event.payload.data.output\n\t};\n})",
                         "conditional": null,
                         "declarativeAction": null,
                         "event": {
@@ -9843,7 +9847,7 @@
                                 "script": {
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconsole.log(\"copy attachment file name output \" + event.payload.data.output)\n\treturn {\n\t\tpropName: 'attachmentFileName',\n\t\tvalue: event.payload.data.output\n\t};\n}",
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tpropName: 'attachmentFileName',\n\t\tvalue: event.payload.data.output\n\t};\n}",
                                     "scriptSysId": null,
                                     "target": null
                                 },
@@ -10105,7 +10109,6 @@
         <description/>
         <disable_auto_reflow>false</disable_auto_reflow>
         <dispatched_events>e6e888dc1bde4a1489a011761a4bcbec,033225811bae82504929fc451a4bcb39</dispatched_events>
-        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -10734,17 +10737,19 @@
         "valueType": "string"
     }
 ]</state_properties>
+        <style_config>{}</style_config>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-04-26 17:59:27</sys_created_on>
         <sys_id>4c1c68791b35ca904929fc451a4bcbea</sys_id>
-        <sys_mod_count>826</sys_mod_count>
+        <sys_mod_count>830</sys_mod_count>
         <sys_name>Data Import Set up</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_4c1c68791b35ca904929fc451a4bcbea</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2025-01-30 21:04:38</sys_updated_on>
+        <sys_updated_on>2025-09-25 20:20:14</sys_updated_on>
     </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=4c1c68791b35ca904929fc451a4bcbea"/>
 </record_update>
