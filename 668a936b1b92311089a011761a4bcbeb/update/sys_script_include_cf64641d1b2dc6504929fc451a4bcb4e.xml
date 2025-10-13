@@ -113,17 +113,30 @@ costModelWorkspaceHelper.prototype = {
         // Create a set for node IDs (sys_id) and a set for edge IDs (sys_id to sys_id) to inforce uniqueness
         const nodeIDs = new Set();
         const edgeIDs = new Set();
+
+		// Arrays of edges and nodes for the node map to render
         const nodes = [];
         const edges = [];
 
+		// A map for quick node lookup by table name then sysId
+		const nodesByTableMap = {};
+
         // Helper function for adding nodes
         const addNode = (node) => {
+			const {id, table} = node;
+
             // Check to see if the node ID is already present, if so then don't add it
-            const exists = nodeIDs.has(node.id);
+            const exists = nodeIDs.has(id);
 			if (exists) return;
 
+			// Add this node to the node by table map so that the node can be easily retrieved by table -> sysId
+			if (table) {
+				if (!nodesByTableMap[table]) nodesByTableMap[table] = {};
+				nodesByTableMap[table][id] = node;
+			}
+
 			// Add it to the set of node IDs
-			nodeIDs.add(node.id);
+			nodeIDs.add(id);
 
 			// Push it to the nodes array
 			nodes.push(node);
@@ -182,6 +195,7 @@ costModelWorkspaceHelper.prototype = {
                 table: "x_prop_pocm_segment",
                 isGroup: numCostObjects > 0,
                 tooltipContent: segmentGR.getValue("short_description"),
+				order: segmentGR.getValue("order"),
                 viewData: {
                     groupCount: numCostObjects,
                     primaryLabel: segmentGR.getValue("name"),
@@ -226,16 +240,18 @@ costModelWorkspaceHelper.prototype = {
                 partition: costObjectGR.segment.order + "",
                 groupIds: [costObjectGR.getValue("segment")],
                 tooltipContent: costObjectGR.getValue("short_description"),
+				segmentOrder: costObjectGR.segment.order + "",
                 viewData: {
                     primaryLabel: costObjectGR.getValue("name"),
                     secondaryLabel: "Cost Object",
                     icon: "contract-history-outline",
-                    status: "green"
+                    status: "green",
+					statusIcon: "check-outline"
                 }
             };
 
 			// Modify the cost object node if its a category node instead
-			const isCategoryCostObject = !costObjectGR.getValue("segment") || costObjectGR.getValue("segment") == "null";
+			const isCategoryCostObject = gs.nil(costObjectGR.getValue("segment"));
 			if (isCategoryCostObject) {
 				categoryCostObjectCount++;
 
@@ -270,9 +286,19 @@ costModelWorkspaceHelper.prototype = {
         allocationGR.addQuery("allocation_rule.from_cost_object", "!=", "");
         allocationGR.query();
 
+		const allocatedCostObjectsSet = new Set();
         while (allocationGR.next()) {
             const fromCostObject = allocationGR.allocation_rule.from_cost_object + "";
             const toCostObject = allocationGR.getValue("to_cost_object");
+			allocatedCostObjectsSet.add(fromCostObject);
+
+			const allocationGA = new GlideAggregate("x_prop_pocm_allocations");
+			allocationGA.addQuery("to_cost_object", toCostObject);
+			allocationGA.addQuery("allocation_rule.from_cost_object", fromCostObject);
+			allocationGA.addAggregate("SUM", "percentage");
+			allocationGA.query();
+
+			const totalPercent = allocationGA.next() ? parseFloat(allocationGA.getAggregate("SUM", "percentage") || "0").toFixed(2) : 0;
 
             const allocationEdge = {
                 id: `${fromCostObject} to ${toCostObject}`,
@@ -281,11 +307,21 @@ costModelWorkspaceHelper.prototype = {
                 sourceId: toCostObject,
                 style: "solid",
                 status: "green",
-                label: parseFloat(allocationGR.getValue("percentage") || "0").toFixed(2) + "%",
+                label: totalPercent + "%",
                 direction: "reverse"
             };
             addEdge(allocationEdge);
         }
+
+		// Color any unallocated cost objects red
+		for (const costObjectSysId of costObjectSysIds) {
+			const costObjectNode = nodesByTableMap["x_prop_pocm_cost_object"][costObjectSysId];
+			if (!allocatedCostObjectsSet.has(costObjectSysId) && costObjectNode.segmentOrder != "1") {
+				costObjectNode.viewData.status = "critical";
+				costObjectNode.viewData.statusIcon = "triangle-exclamation-outline";
+				costObjectNode.viewData.secondaryLabel += " (Unallocated)";
+			}
+		}
 
         // Return the node map's nodes and edges
         return {
@@ -300,14 +336,14 @@ costModelWorkspaceHelper.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-04-12 18:16:28</sys_created_on>
         <sys_id>cf64641d1b2dc6504929fc451a4bcb4e</sys_id>
-        <sys_mod_count>70</sys_mod_count>
+        <sys_mod_count>85</sys_mod_count>
         <sys_name>costModelWorkspaceHelper</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_cf64641d1b2dc6504929fc451a4bcb4e</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-09-22 23:03:01</sys_updated_on>
+        <sys_updated_on>2025-10-13 19:54:08</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>cf64641d1b2dc6504929fc451a4bcb4e</id>
