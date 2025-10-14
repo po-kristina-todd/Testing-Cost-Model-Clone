@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.Get Cost Object Allocations</api_name>
+        <batch_exclude>false</batch_exclude>
+        <description>Gets the aggregated allocations in and out of a given cost object</description>
+        <mutates_server_data>false</mutates_server_data>
+        <name>Get Cost Object Allocations</name>
+        <output_schema/>
+        <private>false</private>
+        <props> [&#13;
+    {&#13;
+        "name": "costObjectSysId",&#13;
+        "label": "Cost Object sys_id",&#13;
+        "description": "The sys_id of the cost object to allocations for",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    }&#13;
+  ]</props>
+        <required_translations>[ {
+  "message" : "Cost Object sys_id",
+  "comment" : ""
+}, {
+  "message" : "The sys_id of the cost object to allocations for",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform({ costObjectSysId }) {
+  const lib = "Data Broker";
+  const func = "Get Cost Object Allocations";
+  try {
+    if (!costObjectSysId) throw new Error("Missing required param 'costObjectSysId'");
+
+	const costObjectGR = new GlideRecord("x_prop_pocm_cost_object");
+	if (!costObjectGR.get(costObjectSysId)) throw new Error(`${lib} - ${func}: unable to find a cost object with sys_id ${costObjectSysId}`);
+
+	const allocationsInGA = new GlideAggregate("x_prop_pocm_allocations");
+	allocationsInGA.addQuery("to_cost_object", costObjectSysId);
+	allocationsInGA.groupBy("allocation_rule.from_cost_object");
+	allocationsInGA.addAggregate("SUM", "percentage");
+	allocationsInGA.orderByAggregate("SUM", "percentage");
+	allocationsInGA.query();
+
+	const allocationsIn = [];
+	while(allocationsInGA.next()) {
+		const query = allocationsInGA.getAggregateEncodedQuery();
+		const fromCostObjectSysId = query.split("from_cost_object=")[1];
+
+		const fromCostObjectGR = new GlideRecord("x_prop_pocm_cost_object");
+		if (!fromCostObjectGR.get(fromCostObjectSysId)) throw new Error(`${lib} - ${func}: unable to find a cost object with sys_id ${fromCostObjectSysId}`);
+
+		const fromCostObjectName = fromCostObjectGR.getValue("name");
+		const percentage = parseFloat(allocationsInGA.getAggregate("SUM", "percentage") || "0");
+
+		allocationsIn.push({
+			name: fromCostObjectName,
+			costObjectSysId: fromCostObjectSysId,
+			percentage
+		});
+	}
+
+	const allocationsOutGA = new GlideAggregate("x_prop_pocm_allocations");
+	allocationsOutGA.addQuery("allocation_rule.from_cost_object", costObjectSysId);
+	allocationsOutGA.groupBy("to_cost_object");
+	allocationsOutGA.addAggregate("SUM", "percentage");
+	allocationsOutGA.orderByAggregate("SUM", "percentage");
+	allocationsOutGA.query();
+
+	const allocationsOut = [];
+	while(allocationsOutGA.next()) {
+		const toCostObjectName = allocationsOutGA.getDisplayValue("to_cost_object");
+		const toCostObjectSysId = allocationsOutGA.getValue("to_cost_object");
+		const percentage = parseFloat(allocationsOutGA.getAggregate("SUM", "percentage") || "0");
+
+		allocationsOut.push({
+			name: toCostObjectName,
+			costObjectSysId: toCostObjectSysId,
+			percentage
+		});
+	}
+
+	return {allocationsIn, allocationsOut};
+
+  } catch (e) {
+    gs.error(`${lib} ${func} - ${e}`);
+    throw e;
+  }
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2025-10-13 22:35:04</sys_created_on>
+        <sys_id>f315b4c297a8be100e69b22e6253afd7</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>Get Cost Object Allocations</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_f315b4c297a8be100e69b22e6253afd7</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2025-10-14 00:50:32</sys_updated_on>
+    </sys_ux_data_broker_transform>
+    <sys_translated_text action="delete_multiple" query="documentkey=f315b4c297a8be100e69b22e6253afd7"/>
+</record_update>
