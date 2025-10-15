@@ -93,89 +93,70 @@ costModelWorkspaceHelper.prototype = {
         @name convertCostModelToNodeMapV2
         @description Converts a cost model and its structure into an object that can be digested by the node map component
         @param {string} [costModelSysId] - The sys_id of the cost model record to convert to a node map
+        @param {string} [encodedQuery] - An optional encoded query to filter the cost objects
         @returns {{nodes: object[], edges: object[]}} 
         @throws error if the cost model sys_id is missing or if something else goes wrong
     */
-    convertCostModelToNodeMap: function(costModelSysId) {
-        if (!costModelSysId) throw new Error("Missing required param 'costModelSysId'");
-
-        const nodeTemplate = {
-            id: "",
-            table: "",
-            partition: 0,
-            isInactive: false,
-            isGroup: false,
-            groupIds: [],
-            hideExpandCollapse: false,
-            width: null,
-            height: null,
-            fixedLayer: null,
-            tooltipContent: "",
-            viewData: {
-                primaryLabel: "",
-                secondaryLabel: "",
-                icon: "home-outline",
-                userName: "",
-                size: "",
-                groupCount: 0,
-                status: "",
-                statusMessage: "",
-                fillColor: "",
-                iconColor: "",
-                image: "",
-                borderStyle: ""
-            }
-        };
-
-        const edgeTemplate = {
-            id: "",
-            sourceId: "",
-            targetId: "",
-			type: "",
-			style: "",
-			status: "",
-			direction: "reverse",
-			label: "",
-			tooltipContent: ""
-        };
+    convertCostModelToNodeMap: function(costModelSysId, encodedQuery) {
+		const lib = this.type;
+		const func = "convertCostModelToNodeMap";
+        if (!costModelSysId) throw new Error(`${lib} - ${func}: Missing required param 'costModelSysId'`);
 
         const costModelGR = new GlideRecord("x_prop_pocm_cost_model");
-        if (!costModelGR.get(costModelSysId)) throw new Error(`Unable to locate a cost model with sys_id ${costModelSysId}`);
+        if (!costModelGR.get(costModelSysId)) throw new Error(`${lib} - ${func}: Unable to locate a cost model with sys_id ${costModelSysId}`);
+
+		if (encodedQuery) {
+			const costObjectGR = new GlideRecord("x_prop_pocm_cost_object");
+			if (!costObjectGR.isValidEncodedQuery(encodedQuery)) throw new Error(`$${lib} - ${func}: invalid encoded query detected: '${encodedQuery}'`);
+		}
 
         // Create a set for node IDs (sys_id) and a set for edge IDs (sys_id to sys_id) to inforce uniqueness
         const nodeIDs = new Set();
         const edgeIDs = new Set();
+
+		// Arrays of edges and nodes for the node map to render
         const nodes = [];
         const edges = [];
 
+		// A map for quick node lookup by table name then sysId
+		const nodesByTableMap = {};
+
         // Helper function for adding nodes
         const addNode = (node) => {
-            // Check to see if the node ID is already present
-            const exists = nodeIDs.has(node.id);
+			const {id, table} = node;
 
-            // If it doesn't exist
-            if (!exists) {
-                // Add it to the set of node IDs
-                nodeIDs.add(node.id);
+            // Check to see if the node ID is already present, if so then don't add it
+            const exists = nodeIDs.has(id);
+			if (exists) return;
 
-                // Push it to the nodes array
-                nodes.push(node);
-            }
+			// Add this node to the node by table map so that the node can be easily retrieved by table -> sysId
+			if (table) {
+				if (!nodesByTableMap[table]) nodesByTableMap[table] = {};
+				nodesByTableMap[table][id] = node;
+			}
+
+			// Add it to the set of node IDs
+			nodeIDs.add(id);
+
+			// Push it to the nodes array
+			nodes.push(node);
         };
 
         // Helper function for adding edges
         const addEdge = (edge) => {
-            // Check to see if the edge ID is already present
+			// Check to make sure that both the source and target nodes exist, if not then don't add this edge
+			const [sourceNodeId, targetNodeId] = edge.id.split(" to ");
+			if (!nodeIDs.has(sourceNodeId) || !nodeIDs.has(targetNodeId)) return;
+
+            // Check to see if the edge ID is already present, if so then don't add it
             const exists = edgeIDs.has(edge.id);
+			if (exists) return;
 
-            // If it doesn't exist
-            if (!exists) {
-                // Add it to the set of edge IDs
-                edgeIDs.add(edge.id);
+			// Add it to the set of edge IDs
+			edgeIDs.add(edge.id);
 
-                // Push it to the edges array
-                edges.push(edge);
-            }
+			// Push it to the edges array
+			edges.push(edge);
         };
 
         // Add the cost model as a node
@@ -202,6 +183,7 @@ costModelWorkspaceHelper.prototype = {
             let numCostObjects = 0;
             // Get the number of cost objects under this segment for the groupCount
             const costObjectGA = new GlideAggregate("x_prop_pocm_cost_object");
+			if (encodedQuery) costObjectGA.addEncodedQuery(encodedQuery);
             costObjectGA.addQuery("segment", segmentGR.getValue("sys_id"));
             costObjectGA.addAggregate("COUNT");
             costObjectGA.query();
@@ -213,6 +195,7 @@ costModelWorkspaceHelper.prototype = {
                 table: "x_prop_pocm_segment",
                 isGroup: numCostObjects > 0,
                 tooltipContent: segmentGR.getValue("short_description"),
+				order: segmentGR.getValue("order"),
                 viewData: {
                     groupCount: numCostObjects,
                     primaryLabel: segmentGR.getValue("name"),
@@ -239,39 +222,84 @@ costModelWorkspaceHelper.prototype = {
 
         // Get all cost objects related to this cost model
         const costObjectGR = new GlideRecord("x_prop_pocm_cost_object");
+		if (encodedQuery) costObjectGR.addEncodedQuery(encodedQuery);
         costObjectGR.addQuery("cost_model", costModelGR.getValue("sys_id"));
+		costObjectGR.orderBy("name");
         costObjectGR.query();
 
+		let categoryCostObjectCount = 0;
         const costObjectSysIds = [];
         while (costObjectGR.next()) {
             costObjectSysIds.push(costObjectGR.getValue("sys_id"));
+
             // Add this cost object as a node
             const costObjectNode = {
                 id: costObjectGR.getValue("sys_id"),
                 table: "x_prop_pocm_cost_object",
+				type: "cost_object", 
                 partition: costObjectGR.segment.order + "",
                 groupIds: [costObjectGR.getValue("segment")],
                 tooltipContent: costObjectGR.getValue("short_description"),
+				segmentOrder: costObjectGR.segment.order + "",
                 viewData: {
                     primaryLabel: costObjectGR.getValue("name"),
                     secondaryLabel: "Cost Object",
                     icon: "contract-history-outline",
-                    status: "green"
+                    status: "green",
+					statusIcon: "check-outline"
                 }
             };
+
+			// Modify the cost object node if its a category node instead
+			const isCategoryCostObject = gs.nil(costObjectGR.getValue("segment"));
+			if (isCategoryCostObject) {
+				categoryCostObjectCount++;
+
+				costObjectNode.type = "category";
+				costObjectNode.groupIds = ["cost_object_categories"];
+				costObjectNode.viewData.secondaryLabel = "Category";
+				costObjectNode.viewData.icon = "box-outline";
+				costObjectNode.viewData.status = "info";
+				costObjectNode.viewData.statusIcon = "";
+			}
+
             addNode(costObjectNode);
         }
 
+		// Add a group for the cost object category cost objects
+		const costObjectCategoryGroupNode = {
+			id: "cost_object_categories",
+			type: "category", // <- This is so that this node will filter out if the preference is turned off
+			isGroup: categoryCostObjectCount > 0,
+			tooltipContent: "Cost Object Categories",
+			viewData: {
+				groupCount: categoryCostObjectCount,
+				primaryLabel: "Cost Object Categories",
+				icon: "boxes-outline",
+				status: "info"
+			}
+		};
+		if (categoryCostObjectCount > 0) addNode(costObjectCategoryGroupNode);
+
         // Create edges for all of the allocations related to this cost model
         const allocationGR = new GlideRecord("x_prop_pocm_allocations");
-        // allocationGR.addQuery("to_cost_object.cost_model", costModelGR.getValue("sys_id"));
         allocationGR.addQuery("to_cost_object", "IN", costObjectSysIds);
         allocationGR.addQuery("allocation_rule.from_cost_object", "!=", "");
         allocationGR.query();
 
+		const allocatedCostObjectsSet = new Set();
         while (allocationGR.next()) {
             const fromCostObject = allocationGR.allocation_rule.from_cost_object + "";
             const toCostObject = allocationGR.getValue("to_cost_object");
+			allocatedCostObjectsSet.add(fromCostObject);
+
+			const allocationGA = new GlideAggregate("x_prop_pocm_allocations");
+			allocationGA.addQuery("to_cost_object", toCostObject);
+			allocationGA.addQuery("allocation_rule.from_cost_object", fromCostObject);
+			allocationGA.addAggregate("SUM", "percentage");
+			allocationGA.query();
+
+			const totalPercent = allocationGA.next() ? parseFloat(allocationGA.getAggregate("SUM", "percentage") || "0").toFixed(2) : 0;
 
             const allocationEdge = {
                 id: `${fromCostObject} to ${toCostObject}`,
@@ -280,11 +308,26 @@ costModelWorkspaceHelper.prototype = {
                 sourceId: toCostObject,
                 style: "solid",
                 status: "green",
-                label: parseFloat(allocationGR.getValue("percentage") || "0").toFixed(2) + "%",
+                label: totalPercent + "%",
                 direction: "reverse"
             };
             addEdge(allocationEdge);
         }
+
+		// Color any unallocated cost objects red
+		for (const costObjectSysId of costObjectSysIds) {
+			const costObjectNode = nodesByTableMap["x_prop_pocm_cost_object"][costObjectSysId];
+
+			const allocated = allocatedCostObjectsSet.has(costObjectSysId);
+			const inTopSegment = costObjectNode.segmentOrder == "1";
+			const categoryObject = costObjectNode.type == "category";
+
+			if (!allocated && !inTopSegment && !categoryObject) {
+				costObjectNode.viewData.status = "critical";
+				costObjectNode.viewData.statusIcon = "triangle-exclamation-outline";
+				costObjectNode.viewData.secondaryLabel += " (Unallocated)";
+			}
+		}
 
         // Return the node map's nodes and edges
         return {
@@ -299,14 +342,14 @@ costModelWorkspaceHelper.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-04-12 18:16:28</sys_created_on>
         <sys_id>cf64641d1b2dc6504929fc451a4bcb4e</sys_id>
-        <sys_mod_count>61</sys_mod_count>
+        <sys_mod_count>88</sys_mod_count>
         <sys_name>costModelWorkspaceHelper</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_cf64641d1b2dc6504929fc451a4bcb4e</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-05-16 21:56:33</sys_updated_on>
+        <sys_updated_on>2025-10-14 15:52:24</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>cf64641d1b2dc6504929fc451a4bcb4e</id>
