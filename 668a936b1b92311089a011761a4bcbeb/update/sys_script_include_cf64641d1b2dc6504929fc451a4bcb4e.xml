@@ -281,38 +281,40 @@ costModelWorkspaceHelper.prototype = {
 		};
 		if (categoryCostObjectCount > 0) addNode(costObjectCategoryGroupNode);
 
-        // Create edges for all of the allocations related to this cost model
-        const allocationGR = new GlideRecord("x_prop_pocm_allocations");
-        allocationGR.addQuery("to_cost_object", "IN", costObjectSysIds);
-        allocationGR.addQuery("allocation_rule.from_cost_object", "!=", "");
-        allocationGR.query();
+		// Create edges for all allocations for this cost model 
+		const allocationRuleGR = new GlideRecord("x_prop_pocm_allocation_rule");
+		allocationRuleGR.addQuery("cost_model", costModelSysId);
+		allocationRuleGR.query();
 
 		const allocatedCostObjectsSet = new Set();
-        while (allocationGR.next()) {
-            const fromCostObject = allocationGR.allocation_rule.from_cost_object + "";
-            const toCostObject = allocationGR.getValue("to_cost_object");
-			allocatedCostObjectsSet.add(fromCostObject);
+		while (allocationRuleGR.next()) {
+			const fromCostObject = allocationRuleGR.getValue("from_cost_object");
 
 			const allocationGA = new GlideAggregate("x_prop_pocm_allocations");
-			allocationGA.addQuery("to_cost_object", toCostObject);
-			allocationGA.addQuery("allocation_rule.from_cost_object", fromCostObject);
+			allocationGA.addQuery("allocation_rule", allocationRuleGR.getValue("sys_id"));
+			allocationGA.groupBy("to_cost_object");
 			allocationGA.addAggregate("SUM", "percentage");
 			allocationGA.query();
 
-			const totalPercent = allocationGA.next() ? parseFloat(allocationGA.getAggregate("SUM", "percentage") || "0").toFixed(2) : 0;
+			while (allocationGA.next()) {
+				const toCostObject = allocationGA.getValue("to_cost_object");
+				allocatedCostObjectsSet.add(fromCostObject);
 
-            const allocationEdge = {
-                id: `${fromCostObject} to ${toCostObject}`,
-                type: "allocation",
-                targetId: fromCostObject,
-                sourceId: toCostObject,
-                style: "solid",
-                status: "green",
-                label: totalPercent + "%",
-                direction: "reverse"
-            };
-            addEdge(allocationEdge);
-        }
+				const totalPercent = parseFloat(allocationGA.getAggregate("SUM", "percentage") || "0").toFixed(2);
+
+				const allocationEdge = {
+					id: `${fromCostObject} to ${toCostObject}`,
+					type: "allocation",
+					targetId: fromCostObject,
+					sourceId: toCostObject,
+					style: "solid",
+					status: "green",
+					label: totalPercent + "%",
+					direction: "reverse"
+				};
+				addEdge(allocationEdge);
+			}
+		}
 
 		// Color any unallocated cost objects red
 		for (const costObjectSysId of costObjectSysIds) {
@@ -342,14 +344,14 @@ costModelWorkspaceHelper.prototype = {
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-04-12 18:16:28</sys_created_on>
         <sys_id>cf64641d1b2dc6504929fc451a4bcb4e</sys_id>
-        <sys_mod_count>88</sys_mod_count>
+        <sys_mod_count>93</sys_mod_count>
         <sys_name>costModelWorkspaceHelper</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_cf64641d1b2dc6504929fc451a4bcb4e</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-10-14 15:52:24</sys_updated_on>
+        <sys_updated_on>2025-10-17 15:26:11</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>cf64641d1b2dc6504929fc451a4bcb4e</id>
