@@ -3917,12 +3917,11 @@
                     "overrides": {
                         "composition": [
                             {
-                                "elementId": "condition_builder",
                                 "definition": {
                                     "id": "9954dccfd63d28785f1b8392b19a73a2",
                                     "type": "MACROPONENT"
                                 },
-                                "preset": null,
+                                "elementId": "condition_builder",
                                 "elementLabel": "Condition Builder",
                                 "eventMappings": [
                                     {
@@ -3931,80 +3930,73 @@
                                         "offRowStorageId": null,
                                         "sourceEventApiName": "now-condition-buil.NOW_CONDITION_BUILDER#ENCODED_QUERY_SET",
                                         "sourceEventCorrelationId": null,
+                                        "sourceEventDefinition": {
+                                            "apiName": "now-condition-buil.NOW_CONDITION_BUILDER#ENCODED_QUERY_SET",
+                                            "id": null,
+                                            "type": "UXEVENT"
+                                        },
                                         "sourceEventSysId": null,
                                         "targets": [
                                             {
-                                                "targetId": "nhhbiAfsiiCUSJjjQwIRaccsDUZjj",
-                                                "type": "EVENT",
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "conditional": null,
                                                 "declarativeAction": null,
                                                 "event": {
-                                                    "sysId": "32408b42ff7a10109046e490703bf176",
+                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
                                                     "payload": {
-                                                        "type": "MAP_CONTAINER",
                                                         "container": {
                                                             "propName": {
                                                                 "type": "JSON_LITERAL",
                                                                 "value": "stagedEncodedQuery"
                                                             },
                                                             "value": {
-                                                                "type": "EVENT_PAYLOAD_BINDING",
                                                                 "binding": {
                                                                     "address": [
                                                                         "value"
                                                                     ]
-                                                                }
+                                                                },
+                                                                "type": "EVENT_PAYLOAD_BINDING"
                                                             }
-                                                        }
+                                                        },
+                                                        "type": "MAP_CONTAINER"
                                                     },
-                                                    "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED"
+                                                    "sysId": "32408b42ff7a10109046e490703bf176"
                                                 },
                                                 "operation": null,
-                                                "clientScript": null,
-                                                "conditional": null,
-                                                "broker": null
+                                                "targetId": "nhhbiAfsiiCUSJjjQwIRaccsDUZjj",
+                                                "type": "EVENT"
                                             }
-                                        ],
-                                        "sourceEventDefinition": {
-                                            "id": null,
-                                            "apiName": "now-condition-buil.NOW_CONDITION_BUILDER#ENCODED_QUERY_SET",
-                                            "type": "UXEVENT"
-                                        }
+                                        ]
                                     }
                                 ],
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "preset": null,
                                 "propertyValues": {
-                                    "tableName": {
+                                    "componentVersion": {
                                         "type": "JSON_LITERAL",
-                                        "value": "x_prop_pocm_cost_object"
+                                        "value": 1
                                     },
                                     "encodedQuery": {
-                                        "type": "STATE_BINDING",
                                         "binding": {
                                             "address": [
                                                 "encodedQuery"
                                             ]
-                                        }
+                                        },
+                                        "type": "STATE_BINDING"
+                                    },
+                                    "fieldExclusionList": {
+                                        "type": "JSON_LITERAL",
+                                        "value": []
+                                    },
+                                    "fieldInclusionList": {
+                                        "type": "JSON_LITERAL",
+                                        "value": []
                                     },
                                     "hideActionBar": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
-                                    },
-                                    "hideLoadFilter": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
-                                    },
-                                    "hideSaveFilter": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
-                                    },
-                                    "hideRecordCount": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
-                                    },
-                                    "hideFilterOverview": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
-                                    },
-                                    "hideEditorDescription": {
                                         "type": "JSON_LITERAL",
                                         "value": false
                                     },
@@ -4012,11 +4004,35 @@
                                         "type": "JSON_LITERAL",
                                         "value": false
                                     },
-                                    "hideSets": {
+                                    "hideEditorDescription": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "hideErrors": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "hideFilterOverview": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "hideLoadFilter": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "hideRecordCount": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "hideRelatedListQueryConditions": {
                                         "type": "JSON_LITERAL",
                                         "value": true
                                     },
-                                    "hideRelatedListQueryConditions": {
+                                    "hideSaveFilter": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "hideSets": {
                                         "type": "JSON_LITERAL",
                                         "value": true
                                     },
@@ -4028,22 +4044,10 @@
                                         "type": "JSON_LITERAL",
                                         "value": false
                                     },
-                                    "fieldInclusionList": {
+                                    "tableName": {
                                         "type": "JSON_LITERAL",
-                                        "value": []
-                                    },
-                                    "fieldExclusionList": {
-                                        "type": "JSON_LITERAL",
-                                        "value": []
-                                    },
-                                    "hideErrors": {
-                                        "type": "JSON_LITERAL",
-                                        "value": false
+                                        "value": "x_prop_pocm_cost_object"
                                     }
-                                },
-                                "isHidden": {
-                                    "type": "JSON_LITERAL",
-                                    "value": null
                                 },
                                 "slot": null,
                                 "styles": null
@@ -4959,7 +4963,6 @@
         <description/>
         <disable_auto_reflow>false</disable_auto_reflow>
         <dispatched_events>530ac9931bd46e1072d325cb234bcb19,fb1e56eb1b9cae1072d325cb234bcb7f</dispatched_events>
-        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -5258,17 +5261,19 @@
         "valueType": "string"
     }
 ]</state_properties>
+        <style_config>{}</style_config>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2025-03-20 14:22:41</sys_created_on>
         <sys_id>32e34ddb1b946e1072d325cb234bcbe0</sys_id>
-        <sys_mod_count>190</sys_mod_count>
+        <sys_mod_count>193</sys_mod_count>
         <sys_name>Cost Model Diagram</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_32e34ddb1b946e1072d325cb234bcbe0</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-10-17 14:48:07</sys_updated_on>
+        <sys_updated_on>2025-10-17 14:53:50</sys_updated_on>
     </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=32e34ddb1b946e1072d325cb234bcbe0"/>
 </record_update>
