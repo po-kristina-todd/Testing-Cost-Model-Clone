@@ -179,6 +179,7 @@ costModelWorkspaceHelper.prototype = {
         segmentGR.orderBy("order");
         segmentGR.query();
 
+		let highestSegmentOrder = 0;
         while (segmentGR.next()) {
             let numCostObjects = 0;
             // Get the number of cost objects under this segment for the groupCount
@@ -189,13 +190,16 @@ costModelWorkspaceHelper.prototype = {
             costObjectGA.query();
             if (costObjectGA.next()) numCostObjects = costObjectGA.getAggregate("COUNT");
 
+			const segmentOrder = segmentGR.getValue("order");
+			if (segmentOrder > highestSegmentOrder) highestSegmentOrder = segmentOrder;
+
             // Add this segment as a node
             const segmentNode = {
                 id: segmentGR.getValue("sys_id"),
                 table: "x_prop_pocm_segment",
                 isGroup: numCostObjects > 0,
                 tooltipContent: segmentGR.getValue("short_description"),
-				order: segmentGR.getValue("order"),
+				order: segmentOrder,
                 viewData: {
                     groupCount: numCostObjects,
                     primaryLabel: segmentGR.getValue("name"),
@@ -227,10 +231,10 @@ costModelWorkspaceHelper.prototype = {
 		costObjectGR.orderBy("name");
         costObjectGR.query();
 
-		let categoryCostObjectCount = 0;
         const costObjectSysIds = [];
         while (costObjectGR.next()) {
             costObjectSysIds.push(costObjectGR.getValue("sys_id"));
+			const hasSegment = !gs.nil(costObjectGR.getValue("segment"));
 
             // Add this cost object as a node
             const costObjectNode = {
@@ -240,7 +244,7 @@ costModelWorkspaceHelper.prototype = {
                 partition: costObjectGR.segment.order + "",
                 groupIds: [costObjectGR.getValue("segment")],
                 tooltipContent: costObjectGR.getValue("short_description"),
-				segmentOrder: costObjectGR.segment.order + "",
+				segmentOrder: hasSegment ? costObjectGR.segment.order + "" : "0",
                 viewData: {
                     primaryLabel: costObjectGR.getValue("name"),
                     secondaryLabel: "Cost Object",
@@ -250,36 +254,9 @@ costModelWorkspaceHelper.prototype = {
                 }
             };
 
-			// Modify the cost object node if its a category node instead
-			const isCategoryCostObject = gs.nil(costObjectGR.getValue("segment"));
-			if (isCategoryCostObject) {
-				categoryCostObjectCount++;
-
-				costObjectNode.type = "category";
-				costObjectNode.groupIds = ["cost_object_categories"];
-				costObjectNode.viewData.secondaryLabel = "Category";
-				costObjectNode.viewData.icon = "box-outline";
-				costObjectNode.viewData.status = "info";
-				costObjectNode.viewData.statusIcon = "";
-			}
-
-            addNode(costObjectNode);
+			// Filter out all financial category cost objects
+            if(hasSegment) addNode(costObjectNode);
         }
-
-		// Add a group for the cost object category cost objects
-		const costObjectCategoryGroupNode = {
-			id: "cost_object_categories",
-			type: "category", // <- This is so that this node will filter out if the preference is turned off
-			isGroup: categoryCostObjectCount > 0,
-			tooltipContent: "Cost Object Categories",
-			viewData: {
-				groupCount: categoryCostObjectCount,
-				primaryLabel: "Cost Object Categories",
-				icon: "boxes-outline",
-				status: "info"
-			}
-		};
-		if (categoryCostObjectCount > 0) addNode(costObjectCategoryGroupNode);
 
 		// Create edges for all allocations for this cost model 
 		const allocationRuleGR = new GlideRecord("x_prop_pocm_allocation_rule");
@@ -319,17 +296,131 @@ costModelWorkspaceHelper.prototype = {
 		// Color any unallocated cost objects red
 		for (const costObjectSysId of costObjectSysIds) {
 			const costObjectNode = nodesByTableMap["x_prop_pocm_cost_object"][costObjectSysId];
+			if (!costObjectNode) continue;
 
 			const allocated = allocatedCostObjectsSet.has(costObjectSysId);
 			const inTopSegment = costObjectNode.segmentOrder == "1";
-			const categoryObject = costObjectNode.type == "category";
 
-			if (!allocated && !inTopSegment && !categoryObject) {
+			if (!allocated && !inTopSegment) {
 				costObjectNode.viewData.status = "critical";
 				costObjectNode.viewData.statusIcon = "triangle-exclamation-outline";
 				costObjectNode.viewData.secondaryLabel += " (Unallocated)";
 			}
 		}
+
+		// Add a single node to represent all financail transactions
+		let numTransactions = 0;
+		let totalAmount = 0;
+		const finTranGA = new GlideAggregate("x_prop_enablement_financial_transaction");
+		finTranGA.addQuery("cost_model", costModelSysId);
+		finTranGA.addAggregate("COUNT");
+		finTranGA.addAggregate("SUM", "amount");
+		finTranGA.query();
+
+		while (finTranGA.next()) {
+			numTransactions += parseInt(finTranGA.getAggregate("COUNT") || "0");
+			totalAmount += parseFloat(finTranGA.getAggregate("SUM", "amount") || "0");
+		}
+		totalAmount = totalAmount.toFixed(2);
+
+		const finTranNode = {
+			id: "financial_transactions",
+			type: "financial_transaction",
+			tooltipContent: `$${totalAmount}, ${numTransactions} transactions`,
+			viewData: {
+				primaryLabel: "Financial Transactions",
+				secondaryLabel: `$${totalAmount}`,
+				icon: "currency-outline",
+				status: "purple"
+			}
+		};
+		addNode(finTranNode);
+
+		// Add nodes and edges for mapping rules
+		const mappingRuleGR = new GlideRecord("x_prop_pocm_mapping_rule");
+		mappingRuleGR.addQuery("cost_model", costModelSysId);
+		mappingRuleGR.orderBy("name");
+		mappingRuleGR.query();
+
+		let numMappingRules = 0;
+		while (mappingRuleGR.next()) {
+			let numMatchingTransactions = 0;
+			const conditions = mappingRuleGR.getValue("conditions");
+			if (conditions && conditions != "null") {
+				const transactionGA = new GlideAggregate("x_prop_enablement_financial_transaction");
+				transactionGA.addEncodedQuery(conditions);
+				transactionGA.addQuery("cost_model", costModelSysId);
+				transactionGA.addAggregate("COUNT");
+				transactionGA.query();
+
+				if (transactionGA.next()) numMatchingTransactions = parseInt(transactionGA.getAggregate("COUNT") || "0");
+			}
+
+			const mappingRuleNode = {
+				id: mappingRuleGR.getValue("sys_id"),
+				table: "x_prop_pocm_mapping_rule",
+				type: "mapping_rule",
+				groupIds: ["mapping_rules"],
+				partition: parseInt(highestSegmentOrder) + 1,
+				tooltipContent: mappingRuleGR.getDisplayValue("conditions"),
+				viewData: {
+					primaryLabel: mappingRuleGR.getValue("number"),
+					secondaryLabel: `${numMatchingTransactions} transactions`,
+					icon: "score-list-lightning-outline",
+					status: "yellow"
+				}
+			};
+			addNode(mappingRuleNode);
+
+			// Add an edge from the financial transaction node to this mapping rule
+			const mappingRuleEdge = {
+				id: `${finTranNode.id} to ${mappingRuleNode.id}`,
+				type: "financial_transaction",
+				targetId: finTranNode.id,
+				sourceId: mappingRuleNode.id,
+				style: "solid",
+				direction: "reverse",
+				status: "purple"
+			};
+			addEdge(mappingRuleEdge);
+
+			numMappingRules++;
+
+			const mappingAllocationGA = new GlideAggregate("x_prop_pocm_transaction_mapping_allocation");
+			mappingAllocationGA.addQuery("transaction_mapping_rule", mappingRuleGR.getValue("sys_id"));
+			mappingAllocationGA.groupBy("cost_object");
+			mappingAllocationGA.addAggregate("SUM", "percentage");
+			mappingAllocationGA.query();
+
+			while (mappingAllocationGA.next()) {
+				const totalPercent = parseFloat(mappingAllocationGA.getAggregate("SUM", "percentage") || "0").toFixed(2);
+
+				const mappingAllocationEdge = {
+					id: `${mappingRuleNode.id} to ${mappingAllocationGA.getValue("cost_object")}`,
+					type: "mappingAllocation",
+					targetId: mappingRuleNode.id,
+					sourceId: mappingAllocationGA.getValue("cost_object"),
+					style: "solid",
+					status: "yellow",
+					label: totalPercent + "%",
+					direction: "reverse"
+				};
+				addEdge(mappingAllocationEdge);
+			}
+		}
+
+		const mappingRuleGroupNode = {
+			id: "mapping_rules",
+			type: "mapping_rule",
+			isGroup: numMappingRules > 0,
+			viewData: {
+				groupCount: numMappingRules,
+				primaryLabel: "Mapping Rules",
+				icon: "score-list-lightning-outline",
+				status: "yellow"
+			}
+		};
+		addNode(mappingRuleGroupNode);
 
         // Return the node map's nodes and edges
         return {
@@ -338,20 +429,137 @@ costModelWorkspaceHelper.prototype = {
         };
     },
 
+	/**SNDOC
+		@name getCostObjectAllocationTrees
+		@description Gets allocations in and out of a cost object in a content tree format
+		@param {string} [costObjectSysId] - The sys_id of the cost object
+		@returns {{allocationsIn: object[], allocationsOut: object[]}} An object containing content tree json for allocations in and out
+	*/
+	getCostObjectAllocationTrees: function(costObjectSysId) {
+		const lib = this.type;
+		const func = 'getCostObjectAllocationTrees';
+		if (!costObjectSysId) throw new Error(`${lib} - ${func}: missing required param 'costObjectSysId'`);
+	
+		const costObjectGR = new GlideRecord("x_prop_pocm_cost_object");
+        if (!costObjectGR.get(costObjectSysId)) throw new Error(`${lib} - ${func}: unable to find a cost object with sys_id ${costObjectSysId}`);
+
+		// Helper to convert an allocation rule to content tree JSON 
+        const getRuleJSON = (allocationRuleGR, children = []) => {
+            const fromName = allocationRuleGR.getDisplayValue("from_cost_object");
+            const state = allocationRuleGR.getValue("state");
+            const active = allocationRuleGR.getValue("active") === "1";
+			const percentAllocated = parseFloat(allocationRuleGR.getValue("percent_allocated") || "0");
+
+			const ruleJSON = {
+                id: allocationRuleGR.getUniqueValue(),
+                label: allocationRuleGR.getValue("number"),
+				highlightedValueProps : [],
+				actions: [{id: "view_rule", label: "View Rule", icon: "open-link-right-outline"}],
+                children
+            };
+
+			// Add situational flags
+			if (state == "draft") ruleJSON.highlightedValueProps.push({color: "low", label: "Draft", variant: "tertiary", icon: "flag-outline"});
+			else if (!active) ruleJSON.highlightedValueProps.push({color: "high", label: "Inactive", variant: "tertiary", icon: "flag-outline"});
+
+			// Always add the percent allocated highlighted value last so percents are lined up visually
+			ruleJSON.highlightedValueProps.push({color: percentAllocated >= 99.9 ? "positive" : "warning", label: `${percentAllocated.toFixed(2)}%`, variant: "tertiary", showIcon: false});
+
+            return ruleJSON;
+        };
+
+		// Helper to convert an allocation to content tree JSON
+        const getAllocationJSON = (id, label, percent) => {
+            return {
+                id,
+                label,
+                highlightedValueProps: [{ label: percent.toFixed(2) + "%", color: "none", variant: "tertiary", showIcon: false}]
+            };
+        };
+
+        // ---------- Allocations IN ----------
+        const allocationsIn = [];
+
+        const allocationsInGA = new GlideAggregate("x_prop_pocm_allocations");
+        allocationsInGA.addQuery("to_cost_object", costObjectSysId);
+        allocationsInGA.groupBy("allocation_rule");
+        allocationsInGA.addAggregate("SUM", "percentage");
+        allocationsInGA.query();
+
+        while (allocationsInGA.next()) {
+            const ruleSysId = allocationsInGA.getValue("allocation_rule");
+            if (!ruleSysId) continue;
+
+            const allocationRuleGR = new GlideRecord("x_prop_pocm_allocation_rule");
+            if (!allocationRuleGR.get(ruleSysId)) continue;
+
+            const childAllocationGA = new GlideAggregate("x_prop_pocm_allocations");
+            childAllocationGA.addQuery("allocation_rule", ruleSysId);
+            childAllocationGA.addQuery("to_cost_object", costObjectSysId);
+            childAllocationGA.addAggregate("SUM", "percentage");
+			childAllocationGA.orderByAggregate("SUM", "percentage");
+            childAllocationGA.query();
+
+            let percent = 0;
+            if (childAllocationGA.next()) {
+                percent = parseFloat(childAllocationGA.getAggregate("SUM", "percentage") || "0");
+            }
+
+            const fromName = allocationRuleGR.getDisplayValue("from_cost_object");
+            const child = getAllocationJSON(`${ruleSysId}:in:${costObjectSysId}`, fromName, percent);
+            const ruleItem = getRuleJSON(allocationRuleGR, [child]);
+
+            allocationsIn.push(ruleItem);
+        }
+
+        // ---------- Allocations OUT ----------
+        const allocationsOut = [];
+
+        const allocationRuleGR = new GlideRecord("x_prop_pocm_allocation_rule");
+        allocationRuleGR.addQuery("from_cost_object", costObjectSysId);
+        allocationRuleGR.query();
+
+        while (allocationRuleGR.next()) {
+            const ruleSysId = allocationRuleGR.getUniqueValue();
+
+            const allocationsOutGA = new GlideAggregate("x_prop_pocm_allocations");
+            allocationsOutGA.addQuery("allocation_rule", ruleSysId);
+            allocationsOutGA.groupBy("to_cost_object");
+            allocationsOutGA.addAggregate("SUM", "percentage");
+			allocationsOutGA.orderByAggregate("SUM", "percentage");
+            allocationsOutGA.query();
+
+            const children = [];
+            while (allocationsOutGA.next()) {
+                const toCostObjectSysId = allocationsOutGA.getValue("to_cost_object");
+                const toCostObjectName = allocationsOutGA.getDisplayValue("to_cost_object") || "(to unknown)";
+                const percent = parseFloat(allocationsOutGA.getAggregate("SUM", "percentage") || "0");
+
+                children.push(getAllocationJSON(`${ruleSysId}:out:${toCostObjectSysId}`, toCostObjectName, percent));
+            }
+
+            const ruleItem = getRuleJSON(allocationRuleGR, children);
+            allocationsOut.push(ruleItem);
+        }
+
+        // ---------- Final Output ----------
+        return {allocationsIn, allocationsOut};
+	},
+
     type: 'costModelWorkspaceHelper'
 };]]></script>
         <sys_class_name>sys_script_include</sys_class_name>
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2024-04-12 18:16:28</sys_created_on>
         <sys_id>cf64641d1b2dc6504929fc451a4bcb4e</sys_id>
-        <sys_mod_count>93</sys_mod_count>
+        <sys_mod_count>140</sys_mod_count>
         <sys_name>costModelWorkspaceHelper</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_cf64641d1b2dc6504929fc451a4bcb4e</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-10-17 15:26:11</sys_updated_on>
+        <sys_updated_on>2025-10-18 00:12:08</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>cf64641d1b2dc6504929fc451a4bcb4e</id>

@@ -29,15 +29,6 @@ function evaluateProperty({api, helpers}) {
       return expandedNodeIDs.includes(groupNodeID);
     });
 
-    // Filter out category cost objects unless the setting is on
-    const showCategoryCostObjects = settings.showCategoryCostObjects;
-    if (!showCategoryCostObjects) {
-      shownNodes = shownNodes.filter(node => {
-        if (node.type && node.type == "category") return false;
-        else return true;
-      });
-    }
-
     return shownNodes;
   } catch (e) {
     console.error(`${lib} - ${func}: error`, e);
@@ -49,14 +40,14 @@ function evaluateProperty({api, helpers}) {
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2025-10-17 14:41:38</sys_created_on>
         <sys_id>0fe3459b1b946e1072d325cb234bcb80</sys_id>
-        <sys_mod_count>1</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>cost_model_diagram_node_map/nodes</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_0fe3459b1b946e1072d325cb234bcb80</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-10-17 14:41:38</sys_updated_on>
+        <sys_updated_on>2025-10-17 20:51:08</sys_updated_on>
         <target>macroponent</target>
         <type>transform</type>
     </sys_ux_client_script>
