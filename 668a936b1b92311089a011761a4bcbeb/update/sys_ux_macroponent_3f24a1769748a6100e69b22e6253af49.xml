@@ -1652,14 +1652,14 @@
                                                                             "value": false
                                                                         },
                                                                         "items": {
-                                                                            "type": "CLIENT_TRANSFORM_SCRIPT",
                                                                             "script": {
                                                                                 "apiVersion": "2.0.0",
                                                                                 "controllerElementId": null,
                                                                                 "inlineScript": null,
                                                                                 "scriptSysId": "983429769748a6100e69b22e6253af8e",
                                                                                 "target": null
-                                                                            }
+                                                                            },
+                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
                                                                         },
                                                                         "itemsListConstrain": {
                                                                             "type": "JSON_LITERAL",
@@ -13298,36 +13298,21 @@
         "readEvaluationMode": "EXPLICIT"
     },
     {
-        "elementId": "get_allocation_units",
-        "elementLabel": "Get Allocation Units",
-        "readEvaluationMode": "EAGER",
         "definition": {
             "id": "b997a84053021010cbc2ddeeff7b1228",
             "type": "COMPOSITE"
         },
+        "elementId": "get_allocation_units",
+        "elementLabel": "Get Allocation Units",
+        "eventMappings": [],
         "inputValues": {
-            "table": {
-                "type": "JSON_LITERAL",
-                "value": "x_prop_pocm_allocation_unit"
-            },
             "encodedQuery": {
-                "type": "STATE_BINDING",
                 "binding": {
                     "address": [
                         "allocationUnitQuery"
                     ]
-                }
-            },
-            "returnFields": {
-                "type": "JSON_LITERAL",
-                "value": "name,sys_id"
-            },
-            "orderBy": {
-                "type": "JSON_LITERAL"
-            },
-            "sortType": {
-                "type": "JSON_LITERAL",
-                "value": "asc"
+                },
+                "type": "STATE_BINDING"
             },
             "limit": {
                 "type": "JSON_LITERAL",
@@ -13337,6 +13322,9 @@
                 "type": "JSON_LITERAL",
                 "value": null
             },
+            "orderBy": {
+                "type": "JSON_LITERAL"
+            },
             "queryCategory": {
                 "type": "JSON_LITERAL",
                 "value": ""
@@ -13344,15 +13332,26 @@
             "returnFieldMetadata": {
                 "type": "JSON_LITERAL",
                 "value": false
+            },
+            "returnFields": {
+                "type": "JSON_LITERAL",
+                "value": "name,sys_id"
+            },
+            "sortType": {
+                "type": "JSON_LITERAL",
+                "value": "asc"
+            },
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_pocm_allocation_unit"
             }
         },
-        "eventMappings": []
+        "readEvaluationMode": "EAGER"
     }
 ]</data>
         <description/>
         <disable_auto_reflow>false</disable_auto_reflow>
         <dispatched_events>e6e888dc1bde4a1489a011761a4bcbec,033225811bae82504929fc451a4bcb39,e6e888dc1bde4a1489a011761a4bcbec,033225811bae82504929fc451a4bcb39,f43469769748a6100e69b22e6253af29,783469769748a6100e69b22e6253af39</dispatched_events>
-        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -13494,7 +13493,7 @@
     "version": "3.0.0"
 }</layout>
         <macroponent_dependencies/>
-        <name>Import-Data (Reparent)</name>
+        <name>Import-Data (old)</name>
         <output_prop_mapping/>
         <props>[
     {
@@ -14100,17 +14099,19 @@
         "valueType": "string"
     }
 ]</state_properties>
+        <style_config/>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2025-03-06 17:10:59</sys_created_on>
         <sys_id>3f24a1769748a6100e69b22e6253af49</sys_id>
-        <sys_mod_count>2</sys_mod_count>
-        <sys_name>Import-Data (Reparent)</sys_name>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Import-Data (old)</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_3f24a1769748a6100e69b22e6253af49</sys_update_name>
-        <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-03-06 17:11:05</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2025-10-27 20:22:12</sys_updated_on>
     </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=3f24a1769748a6100e69b22e6253af49"/>
 </record_update>
