@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Import Results copy">60b4261b33f8b690321b9b273e5c7b54</macroponent>
+        <name>stylized_text_1/text</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+function evaluateProperty({api, helpers}) {
+  const table = api.data.look_up_a_single_record_1.result.target.value;
+  let message = '';
+  if (table == 'x_prop_pocm_operational_data' && api.data.look_up_a_single_record_1.result.allocation_method.value == "80cf382f1b22fd1089a011761a4bcb7b" ){
+
+    message = "Below is a table of all the data that was imported. You can tab through the two tables with data (Operational Data and Allocation Rules) and verify the import.";
+  } else{
+    
+    message = 'Below is a table of all the data that was imported.';
+  }
+	return message;
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2025-10-30 14:08:04</sys_created_on>
+        <sys_id>f8b4661b33f8b690321b9b273e5c7b1c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>stylized_text_1/text</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_f8b4661b33f8b690321b9b273e5c7b1c</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2025-10-30 14:08:04</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>

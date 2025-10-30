@@ -629,6 +629,7 @@
                                             {
                                                 "broker": null,
                                                 "clientScript": null,
+                                                "clientTransformScript": "javascript(/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst addNewData = {...api.state.addNewData};\n\tconst proxyAllocationMethodSysId = api.data.get_proxy_allocation_method.results[0]._row_data.uniqueValue;\n\taddNewData.type = proxyAllocationMethodSysId;\n\treturn {\n\t\tpropName: \"addNewData\",\n\t\tvalue: addNewData\n\t};\n})",
                                                 "conditional": null,
                                                 "declarativeAction": null,
                                                 "event": {
@@ -637,7 +638,7 @@
                                                         "script": {
                                                             "apiVersion": "1.0.0",
                                                             "controllerElementId": null,
-                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst addNewData = {...api.state.addNewData};\n\tconst proxyAllocationMethodSysId = api.data.get_proxy_allocation_method.results[0].sys_id.value;\n\taddNewData.type = proxyAllocationMethodSysId;\n\treturn {\n\t\tpropName: \"addNewData\",\n\t\tvalue: addNewData\n\t};\n}",
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst addNewData = {...api.state.addNewData};\n\tconst proxyAllocationMethodSysId = api.data.get_proxy_allocation_method.results[0]._row_data.uniqueValue;\n\taddNewData.type = proxyAllocationMethodSysId;\n\treturn {\n\t\tpropName: \"addNewData\",\n\t\tvalue: addNewData\n\t};\n}",
                                                             "scriptSysId": null,
                                                             "target": null
                                                         },
@@ -722,6 +723,7 @@
                                             {
                                                 "broker": null,
                                                 "clientScript": null,
+                                                "clientTransformScript": "javascript(/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst addNewData = {...api.state.addNewData};\n\tconst usageAllocationMethodSysId = api.data.get_usage_allocation_method.results[0]._row_data.uniqueValue;\n\taddNewData.type = usageAllocationMethodSysId;\n\treturn {\n\t\tpropName: \"addNewData\",\n\t\tvalue: addNewData\n\t};\n})",
                                                 "conditional": null,
                                                 "declarativeAction": null,
                                                 "event": {
@@ -730,7 +732,7 @@
                                                         "script": {
                                                             "apiVersion": "1.0.0",
                                                             "controllerElementId": null,
-                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst addNewData = {...api.state.addNewData};\n\tconst usageAllocationMethodSysId = api.data.get_usage_allocation_method.results[0].sys_id.value;\n\taddNewData.type = usageAllocationMethodSysId;\n\treturn {\n\t\tpropName: \"addNewData\",\n\t\tvalue: addNewData\n\t};\n}",
+                                                            "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst addNewData = {...api.state.addNewData};\n\tconst usageAllocationMethodSysId = api.data.get_usage_allocation_method.results[0]._row_data.uniqueValue;\n\taddNewData.type = usageAllocationMethodSysId;\n\treturn {\n\t\tpropName: \"addNewData\",\n\t\tvalue: addNewData\n\t};\n}",
                                                             "scriptSysId": null,
                                                             "target": null
                                                         },
@@ -1504,7 +1506,6 @@
         <description/>
         <disable_auto_reflow>false</disable_auto_reflow>
         <dispatched_events>f328e6b31b9c52904929fc451a4bcb49,3728e6b31b9c52904929fc451a4bcb49</dispatched_events>
-        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point display_value="Proven Optics Cost Model">b4d414e3c37a461022c4d41d0501314f</extension_point>
@@ -1632,17 +1633,19 @@
         "valueType": "json"
     }
 ]</state_properties>
+        <style_config>{}</style_config>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-09-17 18:45:59</sys_created_on>
         <sys_id>f5ab924c1b341a1072d325cb234bcba5</sys_id>
-        <sys_mod_count>5</sys_mod_count>
+        <sys_mod_count>6</sys_mod_count>
         <sys_name>Main Modal</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_f5ab924c1b341a1072d325cb234bcba5</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2025-01-10 16:58:43</sys_updated_on>
+        <sys_updated_on>2025-10-30 16:26:08</sys_updated_on>
     </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=f5ab924c1b341a1072d325cb234bcba5"/>
 </record_update>

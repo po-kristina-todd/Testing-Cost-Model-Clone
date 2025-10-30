@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Allocation Rule Record [viewport]">30c9fe93337cb690321b9b273e5c7b91</macroponent>
+        <name>select_3/disabled</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+function evaluateProperty({api, helpers}) {
+	var state = api.data.look_up_a_single_record_1.result.state.value;
+  var method = api.state.methodName;
+  if (state == 'approved'){
+    return true;
+  } else if(method == 'Usage' || method == 'Proxy'){
+    return true;
+  }
+  else{
+    return false;
+  }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2025-10-30 15:40:07</sys_created_on>
+        <sys_id>59c9b2d3337cb690321b9b273e5c7b39</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>select_3/disabled</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_59c9b2d3337cb690321b9b273e5c7b39</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2025-10-30 15:40:07</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>
