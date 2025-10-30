@@ -52,14 +52,14 @@
 				costSummaryGA.addQuery("cost_model", costModelSysId);
 				costSummaryGA.addQuery("service.segment.order", "1");
 				costSummaryGA.groupBy("fiscal_period");
-				costSummaryGA.addAggregate("SUM", "amount");
+				costSummaryGA.addAggregate("SUM", "base_amount");
 				costSummaryGA.query();
 
 				let amount = "0";
 				let endDate = fiscalsMonthsYtdGR.getValue("end_date_time");
 				if (costSummaryGA.next()) {
 					currencySymbol = costSummaryGA.amount.getDisplayValue()[0];
-					amount = costSummaryGA.getAggregate("SUM", "amount");
+					amount = costSummaryGA.getAggregate("SUM", "base_amount");
 					totalAmount += parseFloat(amount);
 				}
 
@@ -128,13 +128,14 @@
         <sys_created_by>reece.poulsen</sys_created_by>
         <sys_created_on>2024-07-23 21:15:23</sys_created_on>
         <sys_id>ec23eacac3a306100ae9ffbc050131b6</sys_id>
-        <sys_mod_count>124</sys_mod_count>
+        <sys_mod_count>125</sys_mod_count>
         <sys_name>Get Total IT Cost YTD</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_data_broker_transform_ec23eacac3a306100ae9ffbc050131b6</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2024-08-05 22:02:24</sys_updated_on>
+        <sys_updated_on>2025-10-29 23:25:46</sys_updated_on>
     </sys_ux_data_broker_transform>
+    <sys_translated_text action="delete_multiple" query="documentkey=ec23eacac3a306100ae9ffbc050131b6"/>
 </record_update>
