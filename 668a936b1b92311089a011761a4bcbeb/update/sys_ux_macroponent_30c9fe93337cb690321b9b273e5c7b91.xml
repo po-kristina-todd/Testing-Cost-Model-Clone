@@ -5112,6 +5112,7 @@
                                                                     {
                                                                         "broker": null,
                                                                         "clientScript": null,
+                                                                        "clientTransformScript": "javascript(/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\tvar sysId = api.item.value._row_data.uniqueValue;\n\tvar selectedRecord = 'sys_id='+sysId;\n\n\treturn {\n\t\tpropName: 'selectedRecord',\n\t\tvalue: selectedRecord\n\t};\n\n})",
                                                                         "conditional": null,
                                                                         "declarativeAction": null,
                                                                         "event": {
@@ -5120,7 +5121,7 @@
                                                                                 "script": {
                                                                                     "apiVersion": "1.0.0",
                                                                                     "controllerElementId": null,
-                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\tvar sysId = api.item.value.sys_id.value;\n\tvar selectedRecord = 'sys_id='+sysId;\n\n\treturn {\n\t\tpropName: 'selectedRecord',\n\t\tvalue: selectedRecord\n\t};\n\n}",
+                                                                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\n\tvar sysId = api.item.value._row_data.uniqueValue;\n\tvar selectedRecord = 'sys_id='+sysId;\n\n\treturn {\n\t\tpropName: 'selectedRecord',\n\t\tvalue: selectedRecord\n\t};\n\n}",
                                                                                     "scriptSysId": null,
                                                                                     "target": null
                                                                                 },
@@ -5275,7 +5276,7 @@
                                                                 "value": {
                                                                     "code": null,
                                                                     "comment": "",
-                                                                    "message": "Enter a label"
+                                                                    "message": "Delete Assignment"
                                                                 }
                                                             },
                                                             "variant": {
@@ -12440,13 +12441,13 @@
   "message" : "Delete Allocation Rule",
   "comment" : ""
 }, {
+  "message" : "Delete Assignment",
+  "comment" : ""
+}, {
   "message" : "Description",
   "comment" : ""
 }, {
   "message" : "Dismiss",
-  "comment" : ""
-}, {
-  "message" : "Enter a label",
   "comment" : ""
 }, {
   "message" : "Finished",
@@ -12842,14 +12843,14 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2025-10-30 15:40:06</sys_created_on>
         <sys_id>30c9fe93337cb690321b9b273e5c7b91</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>Allocation Rule Record [viewport]</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_30c9fe93337cb690321b9b273e5c7b91</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2025-10-30 15:40:11</sys_updated_on>
+        <sys_updated_on>2025-11-03 19:00:00</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=30c9fe93337cb690321b9b273e5c7b91"/>
 </record_update>
