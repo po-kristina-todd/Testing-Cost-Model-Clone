@@ -3837,6 +3837,7 @@
                     {
                         "broker": null,
                         "clientScript": null,
+                        "clientTransformScript": "javascript(/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: \"viewport_2\",\n\t\troute: \"allocation-record-for-viewport\",\n\t\tfields: {\n\t\t\ttable: \"x_prop_pocm_allocation_rule\"\n\t\t},\n\t\tparams: {sysId: api.data.look_up_multiple_records_1.results[0]._row_data.uniqueValue}\n\t};\n})",
                         "conditional": null,
                         "declarativeAction": null,
                         "event": {
@@ -3845,7 +3846,7 @@
                                 "script": {
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: \"viewport_2\",\n\t\troute: \"allocation-record-for-viewport\",\n\t\tfields: {\n\t\t\ttable: \"x_prop_pocm_allocation_rule\"\n\t\t},\n\t\tparams: {sysId: api.data.look_up_multiple_records_1.results[0].sys_id.value}\n\t};\n}",
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: \"viewport_2\",\n\t\troute: \"allocation-record-for-viewport\",\n\t\tfields: {\n\t\t\ttable: \"x_prop_pocm_allocation_rule\"\n\t\t},\n\t\tparams: {sysId: api.data.look_up_multiple_records_1.results[0]._row_data.uniqueValue}\n\t};\n}",
                                     "scriptSysId": null,
                                     "target": null
                                 },
@@ -3910,7 +3911,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "sys_id"
+                "value": "active,from_cost_object"
             },
             "sortType": {
                 "type": "JSON_LITERAL",
@@ -3927,7 +3928,6 @@
         <description/>
         <disable_auto_reflow>false</disable_auto_reflow>
         <dispatched_events>bd92de30db00561047e2c58a139619e0,fd92de30db00561047e2c58a139619e0</dispatched_events>
-        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -4224,17 +4224,19 @@
         "valueType": "string"
     }
 ]</state_properties>
+        <style_config>{}</style_config>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>Dana.Weiland</sys_created_by>
         <sys_created_on>2024-07-16 18:31:39</sys_created_on>
         <sys_id>293c797bdbdf0e1047e2c58a13961902</sys_id>
-        <sys_mod_count>156</sys_mod_count>
+        <sys_mod_count>158</sys_mod_count>
         <sys_name>Cost Object Record</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_293c797bdbdf0e1047e2c58a13961902</sys_update_name>
-        <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-03-13 14:37:00</sys_updated_on>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2025-09-25 13:47:42</sys_updated_on>
     </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=293c797bdbdf0e1047e2c58a13961902"/>
 </record_update>
