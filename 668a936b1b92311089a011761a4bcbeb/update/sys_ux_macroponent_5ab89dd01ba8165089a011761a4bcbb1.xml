@@ -415,6 +415,7 @@
                                                         {
                                                             "broker": null,
                                                             "clientScript": null,
+                                                            "clientTransformScript": "javascript(/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst dataSourceSysId = api.state.updateExistingData.dataSourceSysId;\n\tconst targetTable = api.data.get_data_source_target.results[0].target.value;\n\tconst sourceType = api.data.get_data_source_target.results[0].source_type.value;\n\n\treturn {\n\t\troute: \"data-import-set-up\",\n\t\tfields: {\n\t\t\ttable: targetTable,\n\t\t\tsource: sourceType\n\t\t},\n\t\tparams: {\n\t\t\tsys: dataSourceSysId\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n})",
                                                             "conditional": null,
                                                             "declarativeAction": null,
                                                             "event": {
@@ -423,7 +424,7 @@
                                                                     "script": {
                                                                         "apiVersion": "1.0.0",
                                                                         "controllerElementId": null,
-                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst dataSourceSysId = api.state.updateExistingData.dataSourceSysId;\n\tconst targetTable = api.data.get_data_source_target.results[0].target.value;\n\tconst sourceType = api.data.get_data_source_target.results[0].source_type.value;\n\tconsole.log(`datasource ${dataSourceSysId} targetTable ${targetTable} sourceType ${sourceType}`);\n\n\treturn {\n\t\troute: \"data-import-set-up\",\n\t\tfields: {\n\t\t\ttable: targetTable,\n\t\t\tsource: sourceType\n\t\t},\n\t\tparams: {\n\t\t\tsys: dataSourceSysId\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
+                                                                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tconst dataSourceSysId = api.state.updateExistingData.dataSourceSysId;\n\tconst targetTable = api.data.get_data_source_target.results[0].target.value;\n\tconst sourceType = api.data.get_data_source_target.results[0].source_type.value;\n\n\treturn {\n\t\troute: \"data-import-set-up\",\n\t\tfields: {\n\t\t\ttable: targetTable,\n\t\t\tsource: sourceType\n\t\t},\n\t\tparams: {\n\t\t\tsys: dataSourceSysId\n\t\t},\n\t\tredirect: null,\n\t\tpassiveNavigation: null,\n\t\ttitle: null,\n\t\tmultiInstField: null,\n\t\ttargetRoute: null,\n\t\texternal: null,\n\t\tnavigationOptions: null\n\t};\n}",
                                                                         "scriptSysId": null,
                                                                         "target": null
                                                                     },
@@ -1873,14 +1874,14 @@
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-09-05 22:16:20</sys_created_on>
         <sys_id>5ab89dd01ba8165089a011761a4bcbb1</sys_id>
-        <sys_mod_count>46</sys_mod_count>
+        <sys_mod_count>47</sys_mod_count>
         <sys_name>Update Data Import</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_5ab89dd01ba8165089a011761a4bcbb1</sys_update_name>
         <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2025-10-30 16:37:27</sys_updated_on>
+        <sys_updated_on>2025-11-10 17:42:16</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=5ab89dd01ba8165089a011761a4bcbb1"/>
 </record_update>
