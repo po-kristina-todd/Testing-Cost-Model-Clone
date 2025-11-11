@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Import-Data [viewport]">d642625733f8b690321b9b273e5c7bd7</macroponent>
+        <name>stylized_text_1/text</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {TransformApiHelpers} params.helpers
+ */
+function evaluateProperty({
+    api,
+    helpers
+}) {
+
+    var message = '';
+    var target = api.state.importRecordObj.target;
+    if (target == 'x_prop_enablement_financial_transaction') {
+        if (api.state.importRecordObj.source_type == 'external') {
+            message = 'To upload transactional data from an external document, you will need to fill in the fields below. After you fill in the fields below, upload your document and tell the application how to interpret it.  Once you’ve created a Data Source for your document, you will always use the same Data Source each time you upload that document.';
+        } else {
+            message = "To import transactional data from another table in ServiceNow, you will need to fill in the fields below. Then, tell the application how to interpret it and if needed, how often it should automatically check that table for updates and pull in the data.  Once you’ve created a Data Source for this import, you will always use the same Data Source each time you want to kick off the process to update it.";
+        }
+    } else if (target == 'x_prop_pocm_operational_data') {
+        var defaultName = 'Operational';
+        var allocations = api.data.allocation_methods.output;
+        for (var i = 0; i < allocations.length; i++) {
+            if (allocations[i].id == api.state.importRecordObj.allocation_method) {
+                if (allocations[i].label == 'Proxy') {
+                    if (api.state.importRecordObj.source_type == 'external') {
+                        message = 'To upload data from an external document, you will need to fill in the fields below. After you fill in the fields below, upload your document and tell the application how to interpret it.  Once you’ve created a Data Source for your document, you will always use the same Data Source each time you upload that document.';
+                    } else {
+                        message = 'To import proxy data from another table in ServiceNow, you will need to fill in the fields below. Then, tell the application how to interpret it and if needed, how often it should automatically check that table for updates and pull in the data.  Once you’ve created a Data Source for this import, you will always use the same Data Source each time you want to kick off the process to update it.';
+                    }
+
+                }
+
+                if (allocations[i].label == 'Usage') {
+                    if (api.state.importRecordObj.source_type == 'external') {
+                        message = 'To upload usage data from an external document, you will need to fill in the fields below. After you fill in the fields below, upload your document and tell the application how to interpret it.  Once you’ve created a Data Source for your document, you will always use the same Data Source each time you upload that document.';
+                    } else {
+                        message = 'To import usage data from another table in ServiceNow, you will need to fill in the fields below. Then, tell the application how to interpret it and if needed, how often it should automatically check that table for updates and pull in the data.  Once you’ve created a Data Source for this import, you will always use the same Data Source each time you want to kick off the process to update it.';
+                    }
+
+                }
+            }
+        }
+    } else {
+        message = 'To upload cost objects from an external document, you will need to fill in the fields below. After you fill in the fields below, upload your document and tell the application how to interpret it.  Once you’ve created a Data Source for your document, you will always use the same Data Source each time you upload that document';
+    }
+
+    return message;
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2025-10-30 13:57:35</sys_created_on>
+        <sys_id>4f42265733f8b690321b9b273e5c7b28</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>stylized_text_1/text</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_4f42265733f8b690321b9b273e5c7b28</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2025-10-30 13:57:35</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>
