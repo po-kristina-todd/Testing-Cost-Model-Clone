@@ -15,8 +15,9 @@
         <condition/>
         <description/>
         <execute_function>false</execute_function>
-        <filter_condition table="x_prop_pocm_allocations">operational_dataISNOTEMPTY^operational_dataVALCHANGES^EQ<item endquery="false" field="operational_data" goto="false" newquery="false" operator="ISNOTEMPTY" or="false" value=""/>
+        <filter_condition table="x_prop_pocm_allocations">operational_dataISNOTEMPTY^operational_dataVALCHANGES^operational_data.import_sourceISEMPTY^EQ<item endquery="false" field="operational_data" goto="false" newquery="false" operator="ISNOTEMPTY" or="false" value=""/>
             <item endquery="false" field="operational_data" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
+            <item endquery="false" field="operational_data.import_source" goto="false" newquery="false" operator="ISEMPTY" or="false" value=""/>
             <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
         </filter_condition>
         <is_rest>false</is_rest>
@@ -76,15 +77,15 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>9e9e59201bc8025089a011761a4bcbf3</sys_id>
-        <sys_mod_count>43</sys_mod_count>
+        <sys_mod_count>44</sys_mod_count>
         <sys_name>Populate Percentage Based on Op Data</sys_name>
         <sys_overrides/>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_9e9e59201bc8025089a011761a4bcbf3</sys_update_name>
-        <sys_updated_by>Dana.Weiland</sys_updated_by>
-        <sys_updated_on>2025-02-14 14:54:55</sys_updated_on>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2025-10-02 16:06:58</sys_updated_on>
         <template/>
         <when>before</when>
     </sys_script>

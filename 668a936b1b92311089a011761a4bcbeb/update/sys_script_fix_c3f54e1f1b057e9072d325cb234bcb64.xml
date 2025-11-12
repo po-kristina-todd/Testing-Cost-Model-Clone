@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_fix">
+    <sys_script_fix action="INSERT_OR_UPDATE">
+        <before>false</before>
+        <description>Populates the float version of the amount field (base_amount) on the cost summary by cost driver table. Float fields can be used for reliable aggregate calculations</description>
+        <name>Populate Cost Summary Base Amount</name>
+        <record_for_rollback>true</record_for_rollback>
+        <script><![CDATA[const lib = "Fix Script";
+const func = "Populate Cost Summary Base Amount";
+const logger = new x_prop_enablement.LogIQ();
+logger.trace(lib, func, "ENTERING");
+try {
+
+	const costSumGR = new GlideRecord("x_prop_pocm_cost_summary_by_cost_object");
+	costSumGR.addQuery("base_amount", "");
+	costSumGR.addQuery("amount", "!=", "");
+	costSumGR.query();
+
+	while (costSumGR.next()) {
+		const amount = costSumGR.getValue("amount");
+		costSumGR.base_amount = amount;
+		costSumGR.update();
+	}
+
+} catch(e) {
+	logger.reportError(lib, func, e);
+} finally {
+	logger.trace(lib, func, "LEAVING");
+	logger.writeLogs();
+}]]></script>
+        <sys_class_name>sys_script_fix</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2025-11-11 22:10:59</sys_created_on>
+        <sys_id>c3f54e1f1b057e9072d325cb234bcb64</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Populate Cost Summary Base Amount</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_script_fix_c3f54e1f1b057e9072d325cb234bcb64</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2025-11-11 22:10:59</sys_updated_on>
+        <unloadable>false</unloadable>
+    </sys_script_fix>
+</record_update>
