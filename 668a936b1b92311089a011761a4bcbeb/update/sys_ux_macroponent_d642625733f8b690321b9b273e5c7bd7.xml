@@ -12006,6 +12006,7 @@
                     {
                         "broker": null,
                         "clientScript": null,
+                        "clientTransformScript": "javascript(/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet notReady = false;\n\n\tconst transformMappings = api.data.look_up_transform_mappings_records.results;\n\tconsole.log(`Transform mappings`, transformMappings);\n\tfor (const mapping of transformMappings) {\n\t\tconst required = mapping.required.value;\n\t\tif (!required) continue; // Skip non-required mappings\n\n\t\tconst scripted = mapping.is_scripted.value;\n\t\tif (scripted) continue; // Scripted mappings need different validation\n\t\t\n\t\tconst sourceField = mapping.source_field.value;\n\t\tconst targetField = mapping.target_field.value;\n\n\t\tif (!sourceField || !targetField) {\n\t\t\tnotReady = true;\n\t\t}\n\t}\n\t\n\treturn {\n    \tpropName: \"importNotReady\",\n        value: notReady,\n    };\n})",
                         "conditional": null,
                         "declarativeAction": null,
                         "event": {
@@ -12014,7 +12015,7 @@
                                 "script": {
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet notReady = false;\n\tvar mappingArr = api.data.look_up_transform_mappings_records.results;\n\n\tfor (var i = 0; i &lt; mappingArr.length; i++){\n\t\tvar required = mappingArr[i].required.value;\n\t\tif(required == true &amp;&amp; (mappingArr[i].source_field.displayValue.length &lt;= 0 || mappingArr[i].target_field.displayValue.length &lt;= 0)){\n\t\t\tnotReady =true;\n\t\t}\n\t};\n\t\n\treturn {\n    \tpropName: \"importNotReady\",\n        value: notReady,\n    };\n}",
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet notReady = false;\n\n\tconst transformMappings = api.data.look_up_transform_mappings_records.results;\n\tconsole.log(`Transform mappings`, transformMappings);\n\tfor (const mapping of transformMappings) {\n\t\tconst required = mapping.required.value;\n\t\tif (!required) continue; // Skip non-required mappings\n\n\t\tconst scripted = mapping.is_scripted.value;\n\t\tif (scripted) continue; // Scripted mappings need different validation\n\t\t\n\t\tconst sourceField = mapping.source_field.value;\n\t\tconst targetField = mapping.target_field.value;\n\n\t\tif (!sourceField || !targetField) {\n\t\t\tnotReady = true;\n\t\t}\n\t}\n\t\n\treturn {\n    \tpropName: \"importNotReady\",\n        value: notReady,\n    };\n}",
                                     "scriptSysId": null,
                                     "target": null
                                 },
@@ -12075,7 +12076,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "target_field,required,source_field,sys_created_on,source_field_type,target_field_type,data_import_definition,target_table,target_ref_name"
+                "value": "target_field,required,source_field,sys_created_on,source_field_type,target_field_type,data_import_definition,target_table,target_ref_name,is_scripted"
             },
             "sortType": {
                 "type": "JSON_LITERAL",
@@ -14104,14 +14105,14 @@
         <sys_created_by>kristina.todd</sys_created_by>
         <sys_created_on>2025-10-30 13:57:32</sys_created_on>
         <sys_id>d642625733f8b690321b9b273e5c7bd7</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_mod_count>6</sys_mod_count>
         <sys_name>Import-Data [viewport]</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_d642625733f8b690321b9b273e5c7bd7</sys_update_name>
-        <sys_updated_by>kristina.todd</sys_updated_by>
-        <sys_updated_on>2025-10-30 14:31:05</sys_updated_on>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2025-11-18 16:42:51</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=d642625733f8b690321b9b273e5c7bd7"/>
 </record_update>

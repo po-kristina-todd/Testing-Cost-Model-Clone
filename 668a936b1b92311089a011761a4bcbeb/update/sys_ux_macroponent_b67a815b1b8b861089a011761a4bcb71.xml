@@ -1652,14 +1652,14 @@
                                                                             "value": false
                                                                         },
                                                                         "items": {
-                                                                            "type": "CLIENT_TRANSFORM_SCRIPT",
                                                                             "script": {
                                                                                 "apiVersion": "2.0.0",
                                                                                 "controllerElementId": null,
                                                                                 "inlineScript": null,
                                                                                 "scriptSysId": "745331ee1b0ce21072d325cb234bcbcb",
                                                                                 "target": null
-                                                                            }
+                                                                            },
+                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
                                                                         },
                                                                         "itemsListConstrain": {
                                                                             "type": "JSON_LITERAL",
@@ -12006,6 +12006,7 @@
                     {
                         "broker": null,
                         "clientScript": null,
+                        "clientTransformScript": "javascript(/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet notReady = false;\n\n\tconst transformMappings = api.data.look_up_transform_mappings_records.results;\n\tfor (const mapping of transformMappings) {\n\t\tconst required = mapping.required.value;\n\t\tif (!required) continue; // Skip non-required mappings\n\n\t\tconst scripted = mapping.is_scripted.value;\n\t\tif (scripted) continue; // Scripted mappings need different validation\n\t\t\n\t\tconst sourceField = mapping.source_field.value;\n\t\tconst targetField = mapping.target_field.value;\n\n\t\tif (!sourceField || !targetField) {\n\t\t\tnotReady = true;\n\t\t}\n\t}\n\t\n\treturn {\n    \tpropName: \"importNotReady\",\n        value: notReady,\n    };\n})",
                         "conditional": null,
                         "declarativeAction": null,
                         "event": {
@@ -12014,7 +12015,7 @@
                                 "script": {
                                     "apiVersion": "1.0.0",
                                     "controllerElementId": null,
-                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet notReady = false;\n\tvar mappingArr = api.data.look_up_transform_mappings_records.results;\n\n\tfor (var i = 0; i &lt; mappingArr.length; i++){\n\t\tvar required = mappingArr[i].required.value;\n\t\tif(required == true &amp;&amp; (mappingArr[i].source_field.displayValue.length &lt;= 0 || mappingArr[i].target_field.displayValue.length &lt;= 0)){\n\t\t\tnotReady =true;\n\t\t}\n\t};\n\t\n\treturn {\n    \tpropName: \"importNotReady\",\n        value: notReady,\n    };\n}",
+                                    "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\tlet notReady = false;\n\n\tconst transformMappings = api.data.look_up_transform_mappings_records.results;\n\tfor (const mapping of transformMappings) {\n\t\tconst required = mapping.required.value;\n\t\tif (!required) continue; // Skip non-required mappings\n\n\t\tconst scripted = mapping.is_scripted.value;\n\t\tif (scripted) continue; // Scripted mappings need different validation\n\t\t\n\t\tconst sourceField = mapping.source_field.value;\n\t\tconst targetField = mapping.target_field.value;\n\n\t\tif (!sourceField || !targetField) {\n\t\t\tnotReady = true;\n\t\t}\n\t}\n\t\n\treturn {\n    \tpropName: \"importNotReady\",\n        value: notReady,\n    };\n}",
                                     "scriptSysId": null,
                                     "target": null
                                 },
@@ -12075,7 +12076,7 @@
             },
             "returnFields": {
                 "type": "JSON_LITERAL",
-                "value": "target_field,required,source_field,sys_created_on,source_field_type,target_field_type,data_import_definition,target_table,target_ref_name"
+                "value": "target_field,required,source_field,sys_created_on,source_field_type,target_field_type,data_import_definition,target_table,target_ref_name,is_scripted"
             },
             "sortType": {
                 "type": "JSON_LITERAL",
@@ -13298,36 +13299,21 @@
         "readEvaluationMode": "EXPLICIT"
     },
     {
-        "elementId": "get_allocation_units",
-        "elementLabel": "Get Allocation Units",
-        "readEvaluationMode": "EAGER",
         "definition": {
             "id": "b997a84053021010cbc2ddeeff7b1228",
             "type": "COMPOSITE"
         },
+        "elementId": "get_allocation_units",
+        "elementLabel": "Get Allocation Units",
+        "eventMappings": [],
         "inputValues": {
-            "table": {
-                "type": "JSON_LITERAL",
-                "value": "x_prop_pocm_allocation_unit"
-            },
             "encodedQuery": {
-                "type": "STATE_BINDING",
                 "binding": {
                     "address": [
                         "allocationUnitQuery"
                     ]
-                }
-            },
-            "returnFields": {
-                "type": "JSON_LITERAL",
-                "value": "name,sys_id"
-            },
-            "orderBy": {
-                "type": "JSON_LITERAL"
-            },
-            "sortType": {
-                "type": "JSON_LITERAL",
-                "value": "asc"
+                },
+                "type": "STATE_BINDING"
             },
             "limit": {
                 "type": "JSON_LITERAL",
@@ -13337,6 +13323,9 @@
                 "type": "JSON_LITERAL",
                 "value": null
             },
+            "orderBy": {
+                "type": "JSON_LITERAL"
+            },
             "queryCategory": {
                 "type": "JSON_LITERAL",
                 "value": ""
@@ -13344,15 +13333,26 @@
             "returnFieldMetadata": {
                 "type": "JSON_LITERAL",
                 "value": false
+            },
+            "returnFields": {
+                "type": "JSON_LITERAL",
+                "value": "name,sys_id"
+            },
+            "sortType": {
+                "type": "JSON_LITERAL",
+                "value": "asc"
+            },
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": "x_prop_pocm_allocation_unit"
             }
         },
-        "eventMappings": []
+        "readEvaluationMode": "EAGER"
     }
 ]</data>
         <description/>
         <disable_auto_reflow>false</disable_auto_reflow>
         <dispatched_events>e6e888dc1bde4a1489a011761a4bcbec,033225811bae82504929fc451a4bcb39,3bc0e5981bdf4e504929fc451a4bcb71,bbc0e5981bdf4e504929fc451a4bcb71</dispatched_events>
-        <events/>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -14100,17 +14100,19 @@
         "valueType": "string"
     }
 ]</state_properties>
+        <style_config/>
         <sys_class_name>sys_ux_macroponent</sys_class_name>
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-07-02 15:21:42</sys_created_on>
         <sys_id>b67a815b1b8b861089a011761a4bcb71</sys_id>
-        <sys_mod_count>593</sys_mod_count>
+        <sys_mod_count>594</sys_mod_count>
         <sys_name>Import-Data</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_macroponent_b67a815b1b8b861089a011761a4bcb71</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-03-06 00:30:04</sys_updated_on>
+        <sys_updated_on>2025-11-18 16:35:14</sys_updated_on>
     </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=b67a815b1b8b861089a011761a4bcb71"/>
 </record_update>
