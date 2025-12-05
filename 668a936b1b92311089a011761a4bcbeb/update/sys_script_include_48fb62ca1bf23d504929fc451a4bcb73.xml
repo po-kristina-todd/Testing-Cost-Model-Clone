@@ -122,7 +122,9 @@ allocationUtil.prototype = {
             allocationHelper.allocationAggregate(costModel, fiscalPeriods, costModelRunRec);
     
     	*/
-    allocationAggregate: function(costModel, fiscalPeriods, costModelRunRec) {
+    allocationAggregate: function (costModel, fiscalPeriods, costModelRunRec) {
+        const $ = this;
+        var grouping = $._getGrouping();
 
         var preAggregate = new GlideAggregate('x_prop_pocm_transaction_cost_object_assignment');
         preAggregate.addQuery('cost_model', costModel);
@@ -131,9 +133,13 @@ allocationUtil.prototype = {
         preAggregate.addNotNullQuery('amount');
         preAggregate.groupBy('to_cost_object');
         preAggregate.groupBy('fiscal_period');
-        preAggregate.groupBy('transaction_category');
+        //preAggregate.groupBy('transaction_category');
+        //set Grouping defaults to transactions categories
+        $._setGroupBy(preAggregate, grouping);
+
         preAggregate.addAggregate('SUM', 'amount');
         preAggregate.query();
+
         while (preAggregate.next()) {
 
             var costObj = preAggregate.to_cost_object;
@@ -148,7 +154,9 @@ allocationUtil.prototype = {
             costSummary.cost_model = costModel;
             costSummary.cost_model_run = costModelRunRec.sys_id;
             costSummary.direct_indirect = 'direct';
-            costSummary.transaction_category = preAggregate.transaction_category;
+            //costSummary.transaction_category = preAggregate.transaction_category;
+            $._setGroupByValue(costSummary, preAggregate, grouping);
+
             costSummary.insert();
         }
 
@@ -173,6 +181,9 @@ allocationUtil.prototype = {
     rollUpAggregate: function(costModelId, fiscalPeriods, costModelRunRec) {
         var $ = this;
         const modelCurrency = gs.getProperty('x_prop_enablement.proven_optics_default_currency');
+        var grouping = $._getGrouping();
+
+
         var fiscalArray = fiscalPeriods.split(',');
         const segmentGR = new GlideRecord('x_prop_pocm_segment');
         segmentGR.addQuery('cost_model', costModelId);
@@ -180,8 +191,6 @@ allocationUtil.prototype = {
         segmentGR.query();
 
         while (segmentGR.next()) {
-            //let segmentObj = [];
-
             for (let i = 0; i < fiscalArray.length; i++) {
                 const fiscalPeriod = new GlideRecord('fiscal_period');
                 if (!fiscalPeriod.get(fiscalArray[i])) continue;
@@ -198,6 +207,7 @@ allocationUtil.prototype = {
                         fromSumTotal.addQuery('service', costObject.sys_id);
                         fromSumTotal.addQuery('fiscal_period', fiscalArray[i]);
                         fromSumTotal.addAggregate('SUM', 'base_amount');
+                        fromSumTotal.groupBy('service')
                         fromSumTotal.query();
 
                         while (fromSumTotal.next()) {
@@ -218,13 +228,17 @@ allocationUtil.prototype = {
 
                             costObjectObj.totalCost = totalAmount;
                             costObjectObj.unitCost = costObjectObj.totalUnits > 0 ? totalAmount / costObjectObj.totalUnits : 0;
-                            //segmentObj.push(costObjectObj);
+                            gs.info(JSON.stringify(costObjectObj))
 
                             const costSummary = new GlideAggregate($.SUM_TBL);
                             costSummary.addQuery('cost_model', costModelId);
                             costSummary.addQuery('service', costObjectObj.objectId);
                             costSummary.addQuery('fiscal_period', fiscalArray[i]);
-                            costSummary.groupBy('transaction_category');
+
+                            //costSummary.groupBy('transaction_category');
+                            //sets groupings
+                            $._setGroupBy(costSummary, grouping);
+
                             costSummary.addAggregate('SUM', 'base_amount');
                             costSummary.query();
 
@@ -245,13 +259,17 @@ allocationUtil.prototype = {
                                     direct_indirect: 'indirect'
                                 };
 
+                                $._setGroupByValue(summaryObjTemplate, costSummary, grouping);
+
                                 allocations.forEach(alloc => {
                                     const percentTotal = Math.floor(((categoryTotal * alloc.percentage) / 100) * 10000) / 10000;
+
+                                    let unitCount = (percentTotal / costObjectObj.unitCost);
 
                                     const summaryObj = Object.assign({}, summaryObjTemplate, {
                                         base_amount: percentTotal,
                                         amount: `${modelCurrency};${percentTotal}`,
-                                        quantity: alloc.units,
+                                        quantity: unitCount,
                                         service: alloc.toObject
                                     });
 
@@ -260,48 +278,6 @@ allocationUtil.prototype = {
                             }
                         }
                     });
-
-                // for (let j = 0; j < segmentObj.length; j++) {
-                //     const costObj = segmentObj[j];
-                //     const allocations = costObj.allocations;
-
-                //     const costSummary = new GlideAggregate($.SUM_TBL);
-                //     costSummary.addQuery('cost_model', costModelId);
-                //     costSummary.addQuery('service', costObj.objectId);
-                //     costSummary.addQuery('fiscal_period', fiscalArray[i]);
-                //     costSummary.groupBy('transaction_category');
-                //     costSummary.addAggregate('SUM', 'base_amount');
-                //     costSummary.query();
-
-                //     while (costSummary.next()) {
-                //         const categoryTotal = parseFloat(costSummary.getAggregate('SUM', 'base_amount'));
-
-                //         const summaryObjTemplate = {
-                //             cost_object: costObj.objectId,
-                //             unit_cost_float: costObj.unitCost,
-                //             unit_cost: `${modelCurrency};${costObj.unitCost}`,
-                //             transaction_category: costSummary.transaction_category,
-                //             fiscal_period: fiscalPeriod.getUniqueValue(),
-                //             cost_model_run: costModelRunRec.sys_id,
-                //             cost_model: costModelId,
-                //             unit_type: costObj.allocation_unit,
-                //             direct_indirect: 'indirect'
-                //         };
-
-                //         allocations.forEach(alloc => {
-                //             const percentTotal = Math.floor(((categoryTotal * alloc.percentage) / 100) * 1000) / 1000;
-
-                //             const summaryObj = Object.assign({}, summaryObjTemplate, {
-                //                 base_amount: percentTotal,
-                //                 amount: `${modelCurrency};${percentTotal}`,
-                //                 quantity: alloc.units,
-                //                 service: alloc.toObject
-                //             });
-
-                //             $._insertCostSummary(summaryObj);
-                //         });
-                //     }
-                // }
             }
         }
 
@@ -393,126 +369,6 @@ allocationUtil.prototype = {
 
         return costObjectObj;
     },
-
-
-    /*    _findAllocations: function(costSummary, agg, allocationRule, newSummaryRec, costModelRunRec) {
-
-            var allocation = new GlideRecord(this.ALL_TBL);
-            allocation.addQuery('allocation_rule', allocationRule);
-            allocation.query();
-            while (allocation.next()) {
-                newSummaryRec.newService = allocation.to_cost_object; //now the to object
-                var percent = allocation.getValue('percentage');
-                newSummaryRec.cdTotal = ((agg * percent) / 100);
-
-                var units = 0;
-                var allocationUnit = '';
-
-                var operationalData = new GlideRecord('x_prop_pocm_operational_data');
-                if (operationalData.get(allocation.getValue('operational_data'))) {
-                    units = operationalData.total;
-                    newSummaryRec.allocationUnit = operationalData.allocation_unit;
-                } else {
-                    units = parseFloat(percent);
-                }
-
-                newSummaryRec.units = units;
-
-
-                var newSummary = this._createCostSummary(costSummary, costModelRunRec, newSummaryRec);
-            }
-
-        },
-
-        _createCostSummary: function(costSummary, costModelRunRec, newSummaryRec) {
-
-            var newSummary = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
-            newSummary.initialize();
-
-            newSummary.service = newSummaryRec.newService; //to object
-            newSummary.cost_object = newSummaryRec.oldService; //from object
-            newSummary.base_amount = newSummaryRec.cdTotal;
-            newSummary.amount = gs.getProperty('x_prop_enablement.proven_optics_default_currency') + ";" + newSummaryRec.cdTotal;
-            newSummary.fiscal_period = costSummary.fiscal_period;
-            newSummary.cost_model = costModelRunRec.cost_model;
-            newSummary.cost_model_run = costModelRunRec.sys_id;
-            newSummary.units = newSummaryRec.units;
-            newSummary.quantity = newSummaryRec.units;
-            newSummary.unit_type = newSummaryRec.allocationUnit;
-            newSummary.direct_indirect = 'indirect';
-            newSummary.transaction_category = costSummary.transaction_category;
-            var sysId = newSummary.insert();
-
-            return sysId;
-        },
-
-        _calculateUnitCost: function(costModel, fiscalPeriods, costModelRunRec, cost_object) {
-
-            var costSummary = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
-            costSummary.addQuery('cost_model', costModel);
-            costSummary.addQuery('cost_model_run', costModelRunRec.sys_id);
-            costSummary.addQuery('fiscal_period', 'IN', fiscalPeriods);
-            costSummary.addQuery('cost_object', cost_object);
-            costSummary.groupBy('fiscal_period');
-            costSummary.addAggregate('COUNT', 'transaction_category');
-            costSummary.addAggregate('COUNT(DISTINCT', 'transaction_category');
-            costSummary.addAggregate('SUM', 'base_amount');
-            costSummary.query();
-
-            while (costSummary.next()) {
-                var totalAmount = parseFloat(costSummary.getAggregate('SUM', 'base_amount'));
-                var emptyCategory = costSummary.getAggregate('COUNT', 'transaction_category');
-                var divider = parseFloat(costSummary.getAggregate('COUNT(DISTINCT', 'transaction_category'));
-                if (parseFloat(emptyCategory) > 0) {
-                    divider += 1;
-                }
-
-            }
-
-            var totalUnitCount = 0;
-
-            var costSum = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
-            costSum.addQuery('cost_model', costModel);
-            costSum.addQuery('cost_model_run', costModelRunRec.sys_id);
-            costSum.addQuery('fiscal_period', 'IN', fiscalPeriods);
-            costSum.addQuery('cost_object', cost_object);
-            costSum.groupBy('fiscal_period');
-            costSum.groupBy('unit_type');
-            costSum.addAggregate('SUM', 'quantity');
-            costSum.query();
-            while (costSum.next()) {
-
-                //totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'quantity'));
-                //checking if unit type is percent.  Percent record is an application file
-                // if (divider == 0) {
-                //     totalUnitCount = parseFloat(costSum.getAggregate('SUM', 'quantity'));
-                // } else {
-                //     totalUnitCount = (parseFloat(costSum.getAggregate('SUM', 'quantity')) / divider);
-                // }
-                totalUnitCount = (parseFloat(costSum.getAggregate('SUM', 'quantity')) / divider);
-                if (costSum.unit_type == "0d48015e1b94421089a011761a4bcb69") {
-                    totalUnitCount = 100;
-                }
-            }
-
-
-            var unitCost = (totalAmount / totalUnitCount);
-
-
-            var sumGr = new GlideRecord('x_prop_pocm_cost_summary_by_cost_object');
-            sumGr.addQuery('cost_model', costModel);
-            sumGr.addQuery('cost_model_run', costModelRunRec.sys_id);
-            sumGr.addQuery('fiscal_period', 'IN', fiscalPeriods);
-            sumGr.addQuery('cost_object', cost_object);
-            sumGr.query();
-            while (sumGr.next()) {
-
-                sumGr.setValue('unit_cost', gs.getProperty('x_prop_enablement.proven_optics_default_currency') + ";" + unitCost);
-                sumGR.setValue("unit_cost_float", unitCost);
-                sumGr.update();
-            }
-
-        },*/
 
     /**SNDOC
     	@name setActive
@@ -760,6 +616,30 @@ allocationUtil.prototype = {
         }
     },
 
+    _getGrouping: function () {
+        var grouping = gs.getProperty('x_prop_pocm.cost_model_grouping').trim().replaceAll(' ', '');
+        if (grouping == '') {
+            grouping = ['transaction_category'];
+        }
+
+        return grouping.split(',');
+    },
+
+    _setGroupBy: function (query, grouping) {
+        for (var i = 0; i < grouping.length; i++) {
+            query.groupBy(grouping[i]);
+        }
+        return query;
+    },
+
+    _setGroupByValue: function (targetObj, glideAgg, grouping) {
+        for (var i = 0; i < grouping.length; i++) {
+            targetObj[grouping[i]] = glideAgg[grouping[i]];
+        }
+
+        return targetObj;
+    },
+
     _updatCostModelRun: function(costRunSysId, params) {
         var costRun = new GlideRecord('x_prop_pocm_cost_model_run');
         if (costRun.get(costRunSysId)) {
@@ -775,14 +655,14 @@ allocationUtil.prototype = {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2023-11-30 20:28:48</sys_created_on>
         <sys_id>48fb62ca1bf23d504929fc451a4bcb73</sys_id>
-        <sys_mod_count>232</sys_mod_count>
+        <sys_mod_count>241</sys_mod_count>
         <sys_name>allocationUtil</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>protected</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_48fb62ca1bf23d504929fc451a4bcb73</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2025-07-25 21:46:37</sys_updated_on>
+        <sys_updated_on>2025-12-05 16:08:38</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>48fb62ca1bf23d504929fc451a4bcb73</id>
