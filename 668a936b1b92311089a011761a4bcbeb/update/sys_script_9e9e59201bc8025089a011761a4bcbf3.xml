@@ -15,9 +15,9 @@
         <condition/>
         <description/>
         <execute_function>false</execute_function>
-        <filter_condition table="x_prop_pocm_allocations">operational_dataISNOTEMPTY^operational_dataVALCHANGES^operational_data.import_sourceISEMPTY^EQ<item endquery="false" field="operational_data" goto="false" newquery="false" operator="ISNOTEMPTY" or="false" value=""/>
+        <filter_condition table="x_prop_pocm_allocations">operational_dataISNOTEMPTY^operational_dataVALCHANGES^importing=false^EQ<item endquery="false" field="operational_data" goto="false" newquery="false" operator="ISNOTEMPTY" or="false" value=""/>
             <item endquery="false" field="operational_data" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
-            <item endquery="false" field="operational_data.import_source" goto="false" newquery="false" operator="ISEMPTY" or="false" value=""/>
+            <item endquery="false" field="importing" goto="false" newquery="false" operator="=" or="false" value="false"/>
             <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
         </filter_condition>
         <is_rest>false</is_rest>
@@ -32,44 +32,87 @@
         <rest_variables/>
         <role_conditions/>
         <script><![CDATA[(function executeRule(current, previous /*null when async*/ ) {
-	
-    var quantity = parseFloat(current.operational_data.total);
-    var rule = current.allocation_rule;
-	var ruleTotal= 0;
+	const lib = "BR";
+	const func = "Populate Percentage Based on Op Data";
+	const logger = new x_prop_enablement.LogIQ();
+	logger.trace(lib, func, "ENTERING");
+	try {
+		// Helper
+		const getNum = (value) => parseFloat(value + "" || "0");
+		const roundNum = (num) => Math.floor(num * 10000000) / 10000000;
+		const decimalToPercent = (decimal) => roundNum(decimal * 100);
 
-    var getQuantity = new GlideRecord('x_prop_pocm_allocations');
-    getQuantity.addQuery('allocation_rule', rule);
-    getQuantity.addQuery('sys_id', '!=', current.sys_id);
-    getQuantity.query();
-    while (getQuantity.next()) {
-		quantity += parseFloat(getQuantity.operational_data.total);
-    }
-	
-    var allocations = new GlideRecord('x_prop_pocm_allocations');
-    allocations.addQuery('allocation_rule', rule);
-    allocations.addQuery('sys_id', '!=', current.sys_id);
-    allocations.query();
-    while (allocations.next()) {
-        var allPercent = (allocations.operational_data.total / quantity) * 100;
-        var value = Math.floor(allPercent * 10000000) / 10000000;
-        if (allocations.percentage != value) {
-            allocations.percentage = Math.floor(allPercent * 10000000) / 10000000;
-            allocations.update();
-        }
-		ruleTotal += allocations.percentage;
-    }
+		// Set up some values and get related records
+		const allocationGR = current;
+		const allocationSysId = allocationGR.getValue("sys_id");
+		const curAllocationQty = getNum(allocationGR.operational_data.total);
+		const ruleSysId = allocationGR.getValue("allocation_rule");
+		const ruleGR = new GlideRecord("x_prop_pocm_allocation_rule");
+		if (!ruleGR.get(ruleSysId)) throw new Error(`${lib} - ${func}: unable to find an allocation rule with sys_id ${ruleSysId}`);
 
-    var percent = (current.operational_data.total / quantity) * 100;
-    current.percentage = Math.floor(percent * 10000000) / 10000000;
+		// -------------------- PHASE 1 -------------------- 
+		// Get the total quantity of all siblings from their operational data records
+		const getQuantityGR = new GlideRecord('x_prop_pocm_allocations');
+		getQuantityGR.addQuery('allocation_rule', ruleSysId);
+		getQuantityGR.addQuery("sys_id", "!=", allocationSysId);
+		getQuantityGR.query();
 
-	ruleTotal += current.percentage;
+		let totalQuantity = curAllocationQty;
+		while (getQuantityGR.next()) {
+			totalQuantity += getNum(getQuantityGR.operational_data.total);
+		}
 
-	var allRule = new GlideRecord('x_prop_pocm_allocation_rule');
-	if(allRule.get('sys_id', rule)){
-		allRule.percent_allocated = ruleTotal;
-		allRule.update();
+		// If this is a delete, remove this allocations quantity from the total quantity
+		if (current.operation() == "delete") totalQuantity -= curAllocationQty; 
+
+		// If there isn't any quantity then we are 0% allocated, no need to do any more work
+		if (totalQuantity <= 0) {
+			ruleGR.percent_allocated = 0;
+			ruleGR.update();
+			return;
+		}
+		
+		// -------------------- PHASE 2 -------------------- 
+		// Recalculate all sibling allocation percentages proportionally based on operational data quantities
+		const sibAllocsGR = new GlideRecord('x_prop_pocm_allocations');
+		sibAllocsGR.addQuery('allocation_rule', ruleSysId);
+		sibAllocsGR.addQuery('sys_id', '!=', allocationSysId);
+		sibAllocsGR.query();
+
+		let totalPercentAllocated = 0;
+		while (sibAllocsGR.next()) {
+			const sibTotal = getNum(sibAllocsGR.operational_data.total);
+			const sibOldPercent = getNum(sibAllocsGR.percentage);
+			const sibNewPercent = decimalToPercent(sibTotal / totalQuantity);
+
+			// Update siblings who don't have the correct percent of the total
+			if (sibOldPercent != sibNewPercent) {
+				sibAllocsGR.percentage = sibNewPercent;
+				sibAllocsGR.setWorkflow(false); // IMPORTANT: prevents cascading reruns of this same BR, a single adjustment already rebalances all siblings
+				sibAllocsGR.update();
+			}
+
+			totalPercentAllocated += sibNewPercent;
+		}
+
+		// -------------------- PHASE 3 -------------------- 
+		// If not deleting, update this record's percent portion of the total and add it to the total percent allocated
+		if (current.operation() != "delete") {
+			const curNewPercent = decimalToPercent(curAllocationQty / totalQuantity);
+			allocationGR.percentage = curNewPercent;
+
+			totalPercentAllocated += curNewPercent;
+		}
+
+		// Update the allocation rule record with the total percent allocated
+		ruleGR.percent_allocated = totalPercentAllocated;
+		ruleGR.update();
+	} catch(e) {
+		logger.reportError(lib, func, e);
+	} finally {
+		logger.trace(lib, func, "LEAVING");
+		logger.writeLogs();
 	}
-
 })(current, previous);]]></script>
         <sys_class_name>sys_script</sys_class_name>
         <sys_created_by>kristina.todd</sys_created_by>
@@ -77,7 +120,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>9e9e59201bc8025089a011761a4bcbf3</sys_id>
-        <sys_mod_count>44</sys_mod_count>
+        <sys_mod_count>57</sys_mod_count>
         <sys_name>Populate Percentage Based on Op Data</sys_name>
         <sys_overrides/>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
@@ -85,7 +128,7 @@
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_9e9e59201bc8025089a011761a4bcbf3</sys_update_name>
         <sys_updated_by>reece.poulsen</sys_updated_by>
-        <sys_updated_on>2025-10-02 16:06:58</sys_updated_on>
+        <sys_updated_on>2026-01-24 00:15:34</sys_updated_on>
         <template/>
         <when>before</when>
     </sys_script>
