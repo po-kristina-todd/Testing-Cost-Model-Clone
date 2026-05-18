@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="">e178eed81b931610f8943112cd4bcbfe</macroponent>
+        <name>updateRecordObj</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+    var importRecord = {...api.state.importRecordObj};
+    var element = event.elementId;
+    var value = event.payload.value + '';
+    var updated = false;
+    if(importRecord[element] != value){
+        if (element =='schedule_automatic_imports' || element =='select_from_cost_object'){
+            if (value == 'true'){
+                value = true;
+            } else{
+                value = false;
+            } 
+        }
+        importRecord[element] = value;
+        updated = true;
+    }
+    
+    var canSave = true;
+
+    if(importRecord.cost_model == ''){
+        canSave = false;
+    }
+
+    if(importRecord.source == ''){
+        canSave = false;
+    }
+
+    if(importRecord.source_type == 'internal' && importRecord.source_table == ''){
+        canSave = false;
+    }
+
+    if(importRecord.target == 'x_prop_pocm_operational_data'){
+        if (importRecord.allocation_method == '80cf382f1b22fd1089a011761a4bcb7b'){
+			if(importRecord.allocation_unit ==''){
+				canSave = false;
+			}
+			
+			if (importRecord.select_from_cost_object){
+				if (importRecord.from_cost_object == ''|| importRecord.from_cost_object == null){
+					canSave = false;
+				}
+			}
+		}
+        
+    }
+
+    if(importRecord.source_type == 'internal' && importRecord.source_table == ''){
+        canSave = false;
+    }   
+
+    // if(importRecord.source_type == 'external' && importRecord.import_file == ''){
+    //     canSave = false;
+    // }
+
+    importRecord['updated'] = updated;
+    api.setState('importRecordObj',importRecord);
+    api.setState('canSave',canSave);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2025-01-20 20:57:27</sys_created_on>
+        <sys_id>5678261c1b931610f8943112cd4bcb70</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>updateRecordObj</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_5678261c1b931610f8943112cd4bcb70</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2025-01-20 20:57:27</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.Get Correlated Process Executions</api_name>
+        <batch_exclude>false</batch_exclude>
+        <description>Gets all process executions with the given sys_id as the correlated record. Returns a list of processExecution objects with the following information inside&#13;
+{&#13;
+   sys_id, process, name, order, state, steps: [{sys_id, name, order, state}]&#13;
+}</description>
+        <mutates_server_data>false</mutates_server_data>
+        <name>Get Correlated Process Executions</name>
+        <output_schema/>
+        <private>false</private>
+        <props>[&#13;
+   {&#13;
+        "name": "correlatedRecordSysId",&#13;
+        "label": "Correlated Record sys_id",&#13;
+        "description": "The sys_id of the correlated record to retrieve process executions for",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    }&#13;
+]&#13;
+</props>
+        <required_translations>[ {
+  "message" : "Correlated Record sys_id",
+  "comment" : ""
+}, {
+  "message" : "The sys_id of the correlated record to retrieve process executions for",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(inputs) {
+	const processExeGR = new GlideRecord("x_prop_enablement_process_execution");
+	processExeGR.addQuery("correlated_record", inputs.correlatedRecordSysId);
+	processExeGR.orderBy("process.order");
+	processExeGR.query();
+
+	let processExecutions = [];
+	while(processExeGR.next()) {
+		const stepExeGR = new GlideRecord("x_prop_enablement_step_execution");
+		stepExeGR.addQuery("stage_execution.process_execution", processExeGR.getValue("sys_id"));
+		stepExeGR.orderBy("step.order");
+		stepExeGR.query();
+		
+		let stepExecutions = [];
+		while (stepExeGR.next()) {
+			stepExecutions.push({
+				sys_id: stepExeGR.getValue("sys_id"),
+				name: stepExeGR.step.name + "",
+				order: stepExeGR.step.order + "",
+				state: stepExeGR.state.getDisplayValue()
+			});
+		}
+
+		processExecutions.push({
+			sys_id: processExeGR.getValue("sys_id"),
+			process: processExeGR.getValue("process"),
+			name: processExeGR.process.name + "",
+			order: processExeGR.process.order + "",
+			state: processExeGR.state.getDisplayValue(),
+			steps: stepExecutions
+		});
+	}
+
+	return processExecutions;
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-07-09 15:10:03</sys_created_on>
+        <sys_id>87b6cdadc313021022c4d41d05013162</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Get Correlated Process Executions</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_87b6cdadc313021022c4d41d05013162</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-07-09 18:55:36</sys_updated_on>
+    </sys_ux_data_broker_transform>
+</record_update>

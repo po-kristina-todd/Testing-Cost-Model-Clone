@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_fix">
+    <sys_script_fix action="INSERT_OR_UPDATE">
+        <before>false</before>
+        <description/>
+        <name>Cost Object Generator Migration</name>
+        <record_for_rollback>true</record_for_rollback>
+        <script><![CDATA[let importTable = 'x_prop_enablement_data_import_definition';
+let mappingTable = 'x_prop_enablement_transform_mappings';
+let costObjTable = 'x_prop_pocm_cost_object';
+
+let costObjsMapTable = 'x_prop_pocm_generator_field_mapping';
+
+let costObjGr = new GlideRecord('x_prop_pocm_cost_object_generator');
+costObjGr.addNotNullQuery('table');
+costObjGr.addNotNullQuery('cost_model');
+costObjGr.query();
+
+while(costObjGr.next()){
+	
+	let create = true;
+	const costSys = `${costObjGr.sys_id}`;	
+	const dataImport = new GlideRecord(importTable);
+	const sourceTable = `${costObjGr.table}`;
+	const model = `${costObjGr.cost_model}`;
+	const query = `${costObjGr.condition}`;
+	const genNumber = `${costObjGr.number}`;
+	
+	var importCheck = new GlideRecord(importTable);
+	importCheck.addQuery('source', genNumber);
+	importCheck.query();
+	
+	if (importCheck.hasNext()){
+		create = false;
+	}
+
+	if (create){
+
+		dataImport.setValue('cost_model',model);
+		dataImport.setValue('source_table',sourceTable);
+		dataImport.setValue('conditions',query);
+		dataImport.setValue('target',costObjTable);
+		dataImport.setValue('source',genNumber);
+		dataImport.setValue('source_type','internal');
+		
+		const importSys = dataImport.insert();
+
+		let objMappings = new GlideRecord(costObjsMapTable);
+		objMappings.addQuery('cost_object_generator',costSys);
+		objMappings.addNotNullQuery('source_field');
+		objMappings.query();
+
+		while(objMappings.next()){
+			const sourceField = `${objMappings.source_field}`;
+			const targetField = `${objMappings.target_field}`;
+			
+			let dataMapping = new GlideRecord(mappingTable);
+			dataMapping.addQuery('target_field',targetField);
+			dataMapping.addQuery('data_import_definition',importSys);
+			dataMapping.query();
+
+			if (dataMapping.hasNext() && dataMapping.next()){
+				
+				dataMapping.setValue('source_field',sourceField);
+				dataMapping.update();
+			}else{
+				dataMapping.initialize();
+				dataMapping.setValue('data_import_definition',importSys);
+				dataMapping.setValue('source_field',sourceField);
+				dataMapping.setValue('target_field',targetField);
+				dataMapping.setValue('target_table',costObjTable);
+				dataMapping.insert();
+			}			
+		}
+	}
+}
+
+// function findFieldType(tableName,field){
+// 	var table = new GlideTableHierarchy(tableName);
+//             var tables = table.getHierarchy();
+
+//             var fields = tableField.split('.');
+
+//             for (var i = 0; i <= fields.length; i++) {
+//                 var count = (fields.length - i);
+//                 var dictionaryGr = new GlideRecord('sys_dictionary');
+
+//                 if (count == 1) {
+//                     dictionaryGr.addQuery('name', 'IN', tables);
+//                     dictionaryGr.addQuery('element', fields[i]);
+//                     dictionaryGr.query();
+// }]]></script>
+        <sys_class_name>sys_script_fix</sys_class_name>
+        <sys_created_by>jonathan.salazar</sys_created_by>
+        <sys_created_on>2024-09-11 17:29:10</sys_created_on>
+        <sys_id>9f50130e972812100e69b22e6253afaf</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>Cost Object Generator Migration</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_script_fix_9f50130e972812100e69b22e6253afaf</sys_update_name>
+        <sys_updated_by>jonathan.salazar</sys_updated_by>
+        <sys_updated_on>2024-09-11 17:59:56</sys_updated_on>
+        <unloadable>false</unloadable>
+    </sys_script_fix>
+</record_update>

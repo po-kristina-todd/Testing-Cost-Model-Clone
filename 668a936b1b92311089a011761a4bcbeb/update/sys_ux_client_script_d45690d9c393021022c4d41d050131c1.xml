@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Admin Home">d4d3c9dfc347821022c4d41d05013182</macroponent>
+        <name>activity_data_repeater/repeatWith</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+function evaluateProperty({api, helpers}) {
+  const lastDataRun = api.data.get_last_data_run.results[0];
+
+  let repeaterData = [];
+
+  if (lastDataRun) {
+    // Add the number link
+    repeaterData.push({
+        "data": {
+            "type": "link",
+            "url": "",
+            "value": lastDataRun.number.value
+        },
+        "icon": "upload-outline",
+        "label": "Last Data Load"
+    });
+
+    // Add the status
+    const status = api.state.lastDataRunStatus || lastDataRun.import_status.displayValue;
+    let statusColor = "gray";
+    if (status == "In Progress") statusColor = "yellow";
+    else if (status == "Complete") statusColor = "green";
+    else if (status == "Error") statusColor = "critical";
+    repeaterData.push({
+        "data": {
+            "type": "text",
+            "value": "",
+            "highlightedValue": status,
+            "highlightColor": statusColor
+        },
+        "icon": "heartbeat-outline",
+        "label": "Status"
+    });
+
+    // Add the date
+    // Determine how many days ago the data source ran
+    const date = lastDataRun.last_run;
+    const now = new Date();
+    let daysAgo = Math.floor((now - new Date(date.displayValue)) / (1000 * 60 * 60 * 24));
+    
+    let recentTagMessage = "";
+    if (daysAgo == 0) recentTagMessage = "Recently";
+    else if (daysAgo == 1) recentTagMessage = `1 day ago`;
+    else if (daysAgo > 1 && daysAgo <= 7) recentTagMessage = `${daysAgo} days ago`;
+    repeaterData.push({
+        "data": {
+            "type": "text",
+            "value": date.displayValue,
+            "highlightedValue": recentTagMessage,
+            "highlightColor": "info"
+        },
+        "icon": "clock-outline",
+        "label": "Date"
+    });
+
+  } else {
+    repeaterData = [
+      {
+          "data": {
+              "type": "link",
+              "url": "",
+              "value": "None"
+          },
+          "icon": "upload-outline",
+          "label": "Last Data Load"
+      },
+      {
+          "data": {
+              "type": "text",
+              "value": "None",
+              "highlightedValue": "",
+              "highlightColor": ""
+          },
+          "icon": "heartbeat-outline",
+          "label": "Status"
+      },
+      {
+          "data": {
+              "type": "text",
+              "value": "None",
+              "highlightedValue": "",
+              "highlightColor": ""
+          },
+          "icon": "clock-outline",
+          "label": "Date"
+      }
+    ];
+  }
+
+	return repeaterData;
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-07-08 16:46:21</sys_created_on>
+        <sys_id>d45690d9c393021022c4d41d050131c1</sys_id>
+        <sys_mod_count>49</sys_mod_count>
+        <sys_name>activity_data_repeater/repeatWith</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_d45690d9c393021022c4d41d050131c1</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-08-14 20:52:32</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>

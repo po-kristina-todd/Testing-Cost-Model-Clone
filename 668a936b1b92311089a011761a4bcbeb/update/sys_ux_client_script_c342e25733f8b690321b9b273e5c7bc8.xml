@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Import-Data [viewport]">d642625733f8b690321b9b273e5c7bd7</macroponent>
+        <name>insertUpdateRecord</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    api.emit("NOW_UXF_PAGE#SET_LOADING_STATE", {
+        id: "page_load_blocker",
+        loading: true,
+        label: "Saving..."
+    });
+    var mainRecord = api.state.importRecordObj;
+    if (event.elementId == 'button_1'){
+        mainRecord.import_file = '';
+    }
+
+    if (api.context.props.sys != '-1') {
+        api.data.updaterecordpocm_1.execute({
+            'table': 'x_prop_enablement_data_import_definition',
+            'sysID': api.context.props.sys,
+            'stateObj': mainRecord
+        });
+
+    } else if (api.context.props.sys == '-1') {
+        if (mainRecord.updated) {
+            delete mainRecord['updated'];
+            api.data.insertrecordpocm_1.execute({
+                'table': 'x_prop_enablement_data_import_definition',
+                'sysID': api.context.props.sys,
+                'stateObj': mainRecord
+            });
+        }
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2025-10-30 13:57:34</sys_created_on>
+        <sys_id>c342e25733f8b690321b9b273e5c7bc8</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>insertUpdateRecord</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_c342e25733f8b690321b9b273e5c7bc8</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2025-10-30 13:57:34</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

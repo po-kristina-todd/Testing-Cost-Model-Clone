@@ -6,7 +6,9 @@
         <caller_access/>
         <client_callable>true</client_callable>
         <description/>
+        <mobile_callable>false</mobile_callable>
         <name>costModalAjax</name>
+        <sandbox_callable>true</sandbox_callable>
         <script><![CDATA[var costModalAjax = Class.create();
 costModalAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
     type: 'costModalAjax',
@@ -47,7 +49,7 @@ costModalAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
 			fetchCosts.addAggregate('sum', 'amount');
 			fetchCosts.groupBy('cost_model');
 			fetchCosts.groupBy('fiscal_period');
-			fetchCosts.addEncodedQuery(filter);
+			fetchCosts.addEncodedQuery(filter, true);
 			fetchCosts.addQuery('service.segment.order', '1');
 			fetchCosts.orderByDesc('fiscal_period');
 			fetchCosts.query();
@@ -89,7 +91,7 @@ costModalAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
 		filter = filter.replace('service=','cost_object=');
 		var costGA = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');	
 		costGA.groupBy('service');
-		costGA.addEncodedQuery(filter);
+		costGA.addEncodedQuery(filter, true);
 		costGA.addAggregate('SUM','amount');
 		costGA.orderByAggregate('SUM','amount');
 		costGA.query();
@@ -112,7 +114,7 @@ costModalAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
 		filter = filter.replace('service=','cost_object=');
 		var costGA = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');	
 		costGA.groupBy('cost_object');
-		costGA.addEncodedQuery(filter);
+		costGA.addEncodedQuery(filter, true);
 		costGA.addAggregate('AVG','unit_cost');
 		costGA.orderByAggregate('AVG','unit_cost');
 		costGA.query();
@@ -135,7 +137,7 @@ costModalAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
 		filter = filter.replace('service=','cost_object=');
 		var costGA = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');	
 		costGA.groupBy('cost_object');
-		costGA.addEncodedQuery(filter);
+		costGA.addEncodedQuery(filter, true);
 		costGA.groupBy('unit_type');
 		costGA.addAggregate('AVG','unit_cost');
 		costGA.orderByAggregate('AVG','unit_cost');
@@ -181,7 +183,7 @@ costModalAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
 
 		var costGA = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
 		costGA.addQuery('cost_model','IN',costModelsSys);
-		costGA.addEncodedQuery(fiscalPeriods);
+		costGA.addEncodedQuery(fiscalPeriods, true);
 		costGA.addQuery('service.segment.order','!=','1');//service.segment.order!=1^ORservice.segment.order=NULL
 		costGA.groupBy('cost_model');
 		costGA.groupBy('fiscal_period');
@@ -233,13 +235,13 @@ costModalAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-02-09 21:33:04</sys_created_on>
         <sys_id>f01a70091b500a1089a011761a4bcb9e</sys_id>
-        <sys_mod_count>90</sys_mod_count>
+        <sys_mod_count>91</sys_mod_count>
         <sys_name>costModalAjax</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_script_include_f01a70091b500a1089a011761a4bcb9e</sys_update_name>
-        <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-03-11 16:39:24</sys_updated_on>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2024-10-22 14:26:09</sys_updated_on>
     </sys_script_include>
 </record_update>

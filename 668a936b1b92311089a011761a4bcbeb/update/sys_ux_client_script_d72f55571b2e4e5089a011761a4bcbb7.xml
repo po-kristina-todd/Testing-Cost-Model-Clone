@@ -2,7 +2,7 @@
     <sys_ux_client_script action="INSERT_OR_UPDATE">
         <controller_preset/>
         <includes/>
-        <macroponent display_value="Default">57a1f8041b668e104929fc451a4bcbf6</macroponent>
+        <macroponent display_value="Transaction Mapping">57a1f8041b668e104929fc451a4bcbf6</macroponent>
         <name>updateMappingRuleFilter</name>
         <preset/>
         <required_translations>[
@@ -27,10 +27,16 @@ function handler({
 
         api.setState('cardFilter', 'sys_id=-1');
     } else {
-        var stateFilter = api.state.stateFilter;
         var cardFilter = selecteCostObject;
-        if (stateFilter !== 'empty') {
+
+        var stateFilter = api.state.stateFilter;        
+        if (stateFilter != 'empty') {
             cardFilter = cardFilter + '^state=' + stateFilter;
+        }
+        
+        var activeFilter = api.state.activeFilter;
+        if (activeFilter != 'empty') {
+            cardFilter = cardFilter + '^active=' + activeFilter;
         }
         api.setState('cardFilter', cardFilter);
     }
@@ -41,14 +47,14 @@ function handler({
         <sys_created_by>jonathan.salazar</sys_created_by>
         <sys_created_on>2024-06-07 20:39:36</sys_created_on>
         <sys_id>d72f55571b2e4e5089a011761a4bcbb7</sys_id>
-        <sys_mod_count>19</sys_mod_count>
+        <sys_mod_count>35</sys_mod_count>
         <sys_name>updateMappingRuleFilter</sys_name>
         <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
         <sys_policy/>
         <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
         <sys_update_name>sys_ux_client_script_d72f55571b2e4e5089a011761a4bcbb7</sys_update_name>
         <sys_updated_by>jonathan.salazar</sys_updated_by>
-        <sys_updated_on>2024-06-07 22:09:01</sys_updated_on>
+        <sys_updated_on>2024-07-23 08:00:10</sys_updated_on>
         <target>macroponent</target>
         <type>default</type>
     </sys_ux_client_script>

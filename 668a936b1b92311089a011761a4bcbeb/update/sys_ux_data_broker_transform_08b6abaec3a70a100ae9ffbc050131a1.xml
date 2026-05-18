@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.Get Total IT Cost Previous Fiscal Year</api_name>
+        <batch_exclude>false</batch_exclude>
+        <description>Returns the data necessary for the single score with sparkline used in the 'Total IT Cost - Previous Fiscal Year' tile on the Cost Model Dashboard Overview page</description>
+        <mutates_server_data>false</mutates_server_data>
+        <name>Get Total IT Cost Previous Fiscal Year</name>
+        <output_schema/>
+        <private>false</private>
+        <props>[&#13;
+    {&#13;
+        "name": "costModelSysId",&#13;
+        "label": "Cost Model sys_id",&#13;
+        "description": "The sys_id of the Cost Model to get the Total IT Cost YTD for",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    }&#13;
+]</props>
+        <required_translations>[ {
+  "message" : "Cost Model sys_id",
+  "comment" : ""
+}, {
+  "message" : "The sys_id of the Cost Model to get the Total IT Cost YTD for",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(inputs) {
+	try {
+		const uiHelper = new x_prop_pocm.costModelWorkspaceHelper();
+		const nowUnixMS = new GlideDateTime().getNumericValue() + "";
+		const costModelSysId = inputs.costModelSysId;
+		if (!costModelSysId) return;
+
+		const fiscalMonthsPrevYearGR = new GlideRecord("fiscal_period");
+		fiscalMonthsPrevYearGR.addEncodedQuery("fiscal_end_date_timeONLast Fiscal Year@javascript:sn_bc.GlideBusinessCalendarUtil.getCalendarStart('Fiscal Year', '-1', 'Last Fiscal Year')@javascript:sn_bc.GlideBusinessCalendarUtil.getCalendarEnd('Fiscal Year', '-1', 'Last Fiscal Year')");
+		fiscalMonthsPrevYearGR.addQuery("fiscal_type", "month");
+		fiscalMonthsPrevYearGR.orderBy("end_date_time");
+		fiscalMonthsPrevYearGR.query();
+
+		const sparklineData = [];
+		let totalAmount = 0;
+		let currencySymbol;
+		while (fiscalMonthsPrevYearGR.next()) {
+			const fiscalPeriodStartUnixMS = uiHelper.convertToUnixEpochMs(fiscalMonthsPrevYearGR.getValue("start_date_time")) + "";
+
+			const costSummaryGA = new GlideAggregate("x_prop_pocm_cost_summary_by_cost_object");
+			costSummaryGA.addQuery("fiscal_period", fiscalMonthsPrevYearGR.getValue("sys_id"));
+			costSummaryGA.addQuery("cost_model", costModelSysId);
+			costSummaryGA.addQuery("service.segment.order", "1");
+			costSummaryGA.groupBy("fiscal_period");
+			costSummaryGA.addAggregate("SUM", "base_amount");
+			costSummaryGA.query();
+
+			let amount = "0";
+			let endDate = fiscalMonthsPrevYearGR.getValue("end_date_time");
+			if (costSummaryGA.next()) {
+				currencySymbol = costSummaryGA.amount.getDisplayValue()[0];
+				amount = costSummaryGA.getAggregate("SUM", "base_amount");
+				totalAmount += parseFloat(amount);
+			}
+
+			sparklineData.push({
+				timestamp: uiHelper.convertToUnixEpochMs(endDate) + "",
+				value: amount
+			});
+		}
+
+		const singleScoreData = {
+			data: [{
+				value: totalAmount + "",
+				change: "0",
+				changePercent: "0"
+			}],
+			metadata: {
+				scoreDate: nowUnixMS + "",
+				previousScoreDate: "", // Like 1642809500000 (milliseconds since unix epoch)
+				dataSourceLabel: "Previous Fiscal Year",
+				changeArrow: "steady", // "steady" | "up" | "down",
+				format: {
+					frequency: "daily",
+					thousandSeparatorEnabled: true,
+					precision: 2,
+					unitFormat: `${currencySymbol ? currencySymbol : ""}{0}`
+				},
+			},
+			sparkline: {
+				data: sparklineData,
+				metadata: {
+					series: [
+						{
+							"label": "Current Fiscal Year",
+							"id": "value",
+							"type": "value"
+						}
+					]
+				}
+			}
+		};
+
+		if (sparklineData.length > 1) {
+			const curSparklineObj = sparklineData[sparklineData.length - 1];
+			const prevSparklineObj = sparklineData.length >= 2 ? sparklineData[sparklineData.length - 2] : curSparklineObj;
+
+			const changeAmount = curSparklineObj.value - prevSparklineObj.value;
+			const changePercent = prevSparklineObj.value != 0 ? (Math.abs(changeAmount) / prevSparklineObj.value) * 100 : Math.abs(changeAmount) / 100;
+			const changeDirection = changeAmount > 0 ? "up" : changeAmount == 0 ? "steady" : "down";
+
+			singleScoreData.data[0].change = Math.abs(changeAmount) + "";
+			singleScoreData.data[0].changePercent = changePercent + "";
+			singleScoreData.metadata.previousScoreDate = prevSparklineObj.timestamp;
+			singleScoreData.metadata.changeArrow = changeDirection;
+		}
+
+
+		return [singleScoreData];
+	} catch (e) {
+		gs.error(`Error in the 'Get Total IT Cost YTD' Data Broker ${e}`);
+	}
+}
+
+]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-07-25 15:20:08</sys_created_on>
+        <sys_id>08b6abaec3a70a100ae9ffbc050131a1</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_name>Get Total IT Cost Previous Fiscal Year</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_08b6abaec3a70a100ae9ffbc050131a1</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2025-10-29 23:25:24</sys_updated_on>
+    </sys_ux_data_broker_transform>
+</record_update>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Import-Data [viewport]">d642625733f8b690321b9b273e5c7bd7</macroponent>
+        <name>setPageDefaults</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    console.log("Setting Defaults");
+    var mainObj = {...api.state.importRecordObj};
+
+    var recordInfo = api.data.look_up_data_import_setup_record.result;
+
+    var sys = api.context.props.sys;
+
+    if (sys == '-1') {
+        mainObj = {
+            'cost_model': api.context.props.costModel || '',
+            'conditions': '',
+            'allocation_unit': '',
+            'data_owner': '',
+            'from_cost_object': '',
+            'import_file': '',
+            'select_from_cost_object': false,
+            'source': '',
+            'source_type': api.context.props.source || '',
+            'source_table': api.context.props.sourceTable || '',
+            'target': api.context.props.table || '',
+            'schedule_automatic_imports': false,
+            'frequency': '',
+            'day_of_month': '',
+            'days_interval': '',
+            'interval_start_date': '',
+            'allocation_method': api.context.props.allocationMethod || ''            
+        };
+
+    } else {
+        mainObj = {
+            'cost_model': recordInfo.cost_model.value,
+            'conditions': recordInfo.conditions.value,
+            'allocation_unit': recordInfo.allocation_unit.value,
+            'data_owner': recordInfo.data_owner.value || '',
+            'from_cost_object': recordInfo.from_cost_object.value,
+            'import_file': recordInfo.import_file.value,
+            'select_from_cost_object': recordInfo.select_from_cost_object.value,
+            'source': recordInfo.source.value,
+            'source_type': recordInfo.source_type.value,
+            'source_table': recordInfo.source_table.value,
+            'target': recordInfo.target.value,
+            'schedule_automatic_imports': recordInfo.schedule_automatic_imports.value,
+            'frequency': recordInfo.frequency.value,
+            'week_day': recordInfo.week_day.value,
+            'day_of_month': recordInfo.day_of_month.value,
+            'days_interval': recordInfo.days_interval.value,
+            'interval_start_date': recordInfo.interval_start_date.value,
+            'allocation_method': recordInfo.allocation_method.value || '',
+        };
+
+        api.setState('sysForAttachment', recordInfo._row_data.uniqueValue);
+    }
+
+    //sets the main record object to be used by the page
+    api.setState('importRecordObj', mainObj);
+    
+    //sets import type
+    api.setState('importType', api.context.props.source);
+
+    if (mainObj.source_table != '') {
+        api.setState('sourceTable', mainObj.source_table);
+    }
+
+    var query = 'ORDERBYcolumn_label^nameSTARTSWITH' + mainObj.source_table + '^element!=NULL^';
+    api.setState('sourceMappingQuert', query);    
+
+    var mainTargetTable = mainObj.target;
+    api.setState('newMappingTargetTable', mainTargetTable);
+
+    if (mainTargetTable == 'x_prop_pocm_operational_data') {
+        api.setState('availableTargetTables', '{"targetTables":"x_prop_pocm_allocation_rule,x_prop_pocm_allocations,x_prop_pocm_operational_data"}');
+
+        // finds the sysId for the allocation Method if the name is passed in
+        var methods = api.data.allocation_methods.output;
+        
+        for (var i=0; i<methods.length;i++){
+            if(methods[i].label.toLowerCase() == mainObj.allocation_method.toLowerCase()){
+                mainObj.allocation_method = methods[i].id;
+            }
+        }
+    } else {
+        api.setState('availableTargetTables', '{"targetTables":"' + mainTargetTable + '"}');
+    }
+    
+    var allocationUnitQuery = `ORDERBYname^allocation_methodology=${mainObj.allocation_method}^ORallocation_methodology.nameSTARTSWITH${mainObj.allocation_method}`;//allocation_methodology='+mainObj.allocation_method;
+    
+    api.setState('allocationUnitQuery', allocationUnitQuery);
+    
+    //builds options for the monthly date value on the monthly schedule type
+    var dateArr = [];
+    for (var i = 1; i <= 31; i++) {
+        var object = {
+            id: `${i}`,
+            label: i
+        };
+        dateArr.push(object);
+    }
+
+    api.setState('datesForMonthSelect', dateArr);
+
+    //set the query for cost objects
+    api.setState('costObjectQuery','ORDERBYname^cost_model='+ mainObj.cost_model);
+    api.data.cost_object_dropdown.refresh();
+    helpers.screen.updateStatus({
+        title: 'Import Set Up'
+    });
+
+    if (mainObj.import_file != '' && mainObj.import_file != null) {
+        api.setState('hasAttachment',true);
+    }    
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>kristina.todd</sys_created_by>
+        <sys_created_on>2025-10-30 13:57:34</sys_created_on>
+        <sys_id>7642e25733f8b690321b9b273e5c7b8b</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>setPageDefaults</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_client_script_7642e25733f8b690321b9b273e5c7b8b</sys_update_name>
+        <sys_updated_by>kristina.todd</sys_updated_by>
+        <sys_updated_on>2025-10-30 13:57:34</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.Run Allocation Script</api_name>
+        <batch_exclude>false</batch_exclude>
+        <description>Used to call the allocationUtilPublic script include run allocation script</description>
+        <mutates_server_data>false</mutates_server_data>
+        <name>Run Allocation Script</name>
+        <output_schema/>
+        <private>false</private>
+        <props>[&#13;
+    {&#13;
+        "name": "allocationRuleID",&#13;
+        "label": "Allocation Rule Sys ID",&#13;
+        "description": "The sys ID of the allocation rule",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    }&#13;
+]</props>
+        <required_translations>[ {
+  "message" : "Allocation Rule Sys ID",
+  "comment" : ""
+}, {
+  "message" : "The sys ID of the allocation rule",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(input) {
+	var allocationRule;
+    var allocationRuleID = input.allocationRuleID;
+	var arGR = new GlideRecord('x_prop_pocm_allocation_rule');
+	arGR.addQuery('sys_id', allocationRuleID);
+	arGR.query();
+	if(arGR.next()){
+		allocationRule = arGR;
+	}
+
+    var helper = new allocationUtilPublic();
+   helper.runScriptAllocation(allocationRule);
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>Dana.Weiland</sys_created_by>
+        <sys_created_on>2024-10-23 17:49:53</sys_created_on>
+        <sys_id>9257a7e747111a101e26acad416d4306</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>Run Allocation Script</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_9257a7e747111a101e26acad416d4306</sys_update_name>
+        <sys_updated_by>Dana.Weiland</sys_updated_by>
+        <sys_updated_on>2024-10-23 19:54:45</sys_updated_on>
+    </sys_ux_data_broker_transform>
+</record_update>

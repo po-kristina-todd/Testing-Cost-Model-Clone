@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.Get Cost Objects Without Allocation Rules</api_name>
+        <batch_exclude>false</batch_exclude>
+        <description>Gets the cost objects within a give cost model that don't have allocation rules, excluding cost objects in the top segment. Returns a list of sys_ids for the cost objects.</description>
+        <mutates_server_data>false</mutates_server_data>
+        <name>Get Cost Objects Without Allocation Rules</name>
+        <output_schema/>
+        <private>false</private>
+        <props>[&#13;
+    {&#13;
+        "name": "costModelSysId",&#13;
+        "label": "Cost Model",&#13;
+        "description": "The sys_id of the Cost Model to lookup Cost Objects for",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    }&#13;
+]</props>
+        <required_translations>[ {
+  "message" : "Cost Model",
+  "comment" : ""
+}, {
+  "message" : "The sys_id of the Cost Model to lookup Cost Objects for",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(inputs) {
+	const costModelSysId = inputs.costModelSysId;
+	if (!costModelSysId) return [];
+
+	// Get allocation rules that exist for the cost objects in this cost model
+	const allocationRuleGA = new GlideAggregate("x_prop_pocm_allocation_rule");
+	allocationRuleGA.addQuery("from_cost_object", "!=", "");
+	allocationRuleGA.addQuery("from_cost_object.cost_model", costModelSysId);
+	allocationRuleGA.addQuery("active", true);
+	allocationRuleGA.groupBy("from_cost_object");
+	allocationRuleGA.addAggregate("COUNT");
+	allocationRuleGA.query();
+
+	// Store the cost object sys_ids that have allocation rules
+	const allocatedCostObjects = [];
+	while(allocationRuleGA.next()) {
+		allocatedCostObjects.push(allocationRuleGA.getValue("from_cost_object"));
+	}
+
+	// Get the cost objects for this cost model that aren't in the allocated list
+	const costObjectGR = new GlideRecord("x_prop_pocm_cost_object");
+	costObjectGR.addQuery("cost_model", costModelSysId);
+	costObjectGR.addQuery("sys_id", "NOT IN", allocatedCostObjects);
+	costObjectGR.addQuery("segment.parent", "!=", "");
+	costObjectGR.query();
+
+	// Store a list of unallocated cost object sys_ids
+	const unallocatedCostObjects = [];
+	while(costObjectGR.next()) {
+		unallocatedCostObjects.push(costObjectGR.getValue("sys_id"));
+	}
+
+	// Return the list of unallocated cost object sys_ids
+	return unallocatedCostObjects;
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-09-09 15:26:13</sys_created_on>
+        <sys_id>874d1cadc36012100ae9ffbc050131b0</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Get Cost Objects Without Allocation Rules</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_874d1cadc36012100ae9ffbc050131b0</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-09-23 17:56:56</sys_updated_on>
+    </sys_ux_data_broker_transform>
+</record_update>

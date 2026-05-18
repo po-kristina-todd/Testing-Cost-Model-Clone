@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_prop_pocm.Get Segment Allocation List Data</api_name>
+        <batch_exclude>false</batch_exclude>
+        <description>Returns the data necessary for the custom list used in the 'Where is this segment allocating money to?' tile on the Cost Model Dashboard Segment page</description>
+        <mutates_server_data>false</mutates_server_data>
+        <name>Get Segment Allocation List Data</name>
+        <output_schema/>
+        <private>false</private>
+        <props>[&#13;
+    {&#13;
+        "name": "segmentSysId",&#13;
+        "label": "Segment sys_id",&#13;
+        "description": "The sys_id of the segment to get allocation data for",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    },&#13;
+    {&#13;
+        "name": "fiscalPeriods",&#13;
+        "label": "Fiscal Periods",&#13;
+        "description": "A comma separated list of fiscal period sys_ids",&#13;
+        "readOnly": false,&#13;
+        "fieldType": "string",&#13;
+        "mandatory": true,&#13;
+        "defaultValue": ""&#13;
+    }&#13;
+]</props>
+        <required_translations>[ {
+  "message" : "A comma separated list of fiscal period sys_ids",
+  "comment" : ""
+}, {
+  "message" : "Fiscal Periods",
+  "comment" : ""
+}, {
+  "message" : "Segment sys_id",
+  "comment" : ""
+}, {
+  "message" : "The sys_id of the segment to get allocation data for",
+  "comment" : ""
+} ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(inputs) {
+	try {
+		const uiHelper = new x_prop_pocm.costModelWorkspaceHelper();
+		const segmentSysId = inputs.segmentSysId;
+		const fiscalPeriods = inputs.fiscalPeriods + "";
+		if (!segmentSysId) return;
+
+		var costGA = new GlideAggregate('x_prop_pocm_cost_summary_by_cost_object');
+		costGA.addQuery("cost_object.segment", segmentSysId);
+		if (fiscalPeriods) costGA.addQuery("fiscal_period", "IN", fiscalPeriods);
+		costGA.groupBy('service');
+		costGA.addAggregate('SUM', 'amount');
+		costGA.orderByAggregate('SUM', 'amount');
+		costGA.query();
+
+		const data = {
+			columns: [
+				{
+					"header": "Consuming Object"
+				},
+				{
+					"header": "Amount"
+				}
+			],
+			rows: []
+		};
+
+		let rowCounter = 1;
+		while (costGA.next()) {
+			const currencySymbol = costGA.amount.getDisplayValue()[0];
+			const amount = costGA.getAggregate('SUM', 'amount');
+			const serviceName = costGA.service.getDisplayValue();
+			const serviceSysId = costGA.getValue("service");
+
+			data.rows.push({
+				"rowData": [
+					{
+						"column": "Consuming Object",
+						"displayValue": serviceName,
+						"table": "x_prop_pocm_cost_object",
+						"type": "reference",
+						"value": serviceSysId
+					},
+					{
+						"column": "Amount",
+						"displayValue": uiHelper.formatToCurrencyAmount(amount, currencySymbol),
+						"type": "string",
+						"value": uiHelper.formatToCurrencyAmount(amount, currencySymbol)
+					}
+				],
+				"rowNum": rowCounter
+			});
+
+			rowCounter++;
+		}
+
+		return data;
+	} catch (e) {
+		gs.error(`Error in 'Get Segment Allocation Data' Data Broker ${e}`);
+	}
+
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>reece.poulsen</sys_created_by>
+        <sys_created_on>2024-07-22 20:21:56</sys_created_on>
+        <sys_id>6b5e0dfdc3ab42100ae9ffbc0501312e</sys_id>
+        <sys_mod_count>17</sys_mod_count>
+        <sys_name>Get Segment Allocation List Data</sys_name>
+        <sys_package display_value="Proven Optics Cost Model" source="x_prop_pocm">668a936b1b92311089a011761a4bcbeb</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Proven Optics Cost Model">668a936b1b92311089a011761a4bcbeb</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_6b5e0dfdc3ab42100ae9ffbc0501312e</sys_update_name>
+        <sys_updated_by>reece.poulsen</sys_updated_by>
+        <sys_updated_on>2024-07-31 18:24:33</sys_updated_on>
+    </sys_ux_data_broker_transform>
+</record_update>
